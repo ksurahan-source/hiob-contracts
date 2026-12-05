@@ -9,6 +9,10 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+klingvideo = []
+heroine = []
+media_artifact = []
+audio_clip = []
 identity_qa_fields = []
 url_policy = []
 reel_kpi_provider = []

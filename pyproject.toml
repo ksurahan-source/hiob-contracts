@@ -75,6 +75,34 @@ binding = "PyO3"
 features = ["identity_qa_fields"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.audio_clip"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["audio_clip"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.media_artifact"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["media_artifact"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.heroine"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["heroine"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.klingvideo"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["klingvideo"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

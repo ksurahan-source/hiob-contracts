@@ -133,3 +133,50 @@ pub fn identity_qa(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(panel_with_identity_qa, m)?)?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn qa_fields_and_urls_keep_contract_boundaries() {
+        Python::attach(|py| -> PyResult<()> {
+            let qa = py.import("hiob_contracts.identity_qa_fields")?;
+            let out = PyDict::new(py);
+            out.set_item("id", "p1")?;
+            let opts = PyDict::new(py);
+            opts.set_item("refs", ["r2/key/a", "r2/key/b"])?;
+            opts.set_item("score", 0.71)?;
+            let result = qa.call_method("attach_identity_qa", (&out,), Some(&opts))?;
+            let model = qa
+                .getattr("IdentityQaFields")?
+                .call_method1("model_validate", (result,))?;
+            assert!(model
+                .getattr("ref_storage_keys")?
+                .eq(["r2/key/a", "r2/key/b"])?);
+            assert!(model.getattr("identity_qa_score")?.eq(0.71)?);
+            assert!(model.getattr("id")?.eq("p1")?);
+            assert_eq!(out.len(), 1);
+            let urls = py.import("hiob_contracts.url_policy")?;
+            for (url, web, forbidden) in [
+                ("HTTP://example.org", true, true),
+                ("data:text/plain,a", false, true),
+                ("file:asset", false, true),
+                ("https:opaque", false, false),
+                ("asset-key", false, false),
+            ] {
+                assert_eq!(
+                    urls.call_method1("starts_with_web_url", (url,))?
+                        .is_truthy()?,
+                    web
+                );
+                assert_eq!(
+                    urls.call_method1("starts_with_forbidden_artifact_reference", (url,))?
+                        .is_truthy()?,
+                    forbidden
+                );
+            }
+            Ok(())
+        })
+        .unwrap();
+    }
+}

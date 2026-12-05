@@ -1,0 +1,50 @@
+{
+  "MediaArtifact": {
+    "fields": [
+      [
+        "kind",
+        "MediaKind"
+      ],
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "storage_key",
+        "Optional[str]",
+        null
+      ],
+      [
+        "duration_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "width",
+        "Optional[int]",
+        null
+      ],
+      [
+        "height",
+        "Optional[int]",
+        null
+      ],
+      [
+        "mime",
+        "Optional[str]",
+        null
+      ],
+      [
+        "style",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": null
+  }
+}

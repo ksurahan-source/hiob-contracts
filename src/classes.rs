@@ -120,7 +120,14 @@ pub fn instance_method<'py>(
         let attrs = PyDict::new(py);
         if params.is_empty() {
             receiver = n.clone();
-            attrs.set_item("name", "self")?;
+            attrs.set_item(
+                "name",
+                spec.cast::<PyDict>()?
+                    .get_item("receiver")?
+                    .map(|v| v.extract::<String>())
+                    .transpose()?
+                    .unwrap_or_else(|| "self".into()),
+            )?;
         } else if let Some(annotation) = annotations.get_item(&n)? {
             attrs.set_item("annotation", annotation)?;
         }
