@@ -2368,11 +2368,37 @@ mod tests {
     use super::*;
     #[test]
     fn projection_approval_and_budget_evidence() {
-        Python::attach(|py| {
-            crate::model_cases::check(
+        Python::attach(|py| -> PyResult<()> {
+            let coverage = if let Some(file) = std::env::var_os("HIOB_CONTRACTS_COVERAGE_FILE") {
+                let options = PyDict::new(py);
+                options.set_item("data_file", file)?;
+                options.set_item("source", ["hiob_contracts"])?;
+                options.set_item("branch", true)?;
+                let session = py
+                    .import("coverage")?
+                    .getattr("Coverage")?
+                    .call((), Some(&options))?;
+                session.call_method0("start")?;
+                Some(session)
+            } else {
+                None
+            };
+            let model_result = crate::model_cases::check(
                 &py.import(MOD)?,
                 include_str!("../tests/native/star-reels-models.json"),
-            )
+            );
+            let receipt = py
+                .import("hiob_contracts.storyboard_two_stage_v1")?
+                .getattr("StoryboardImageSetReceiptV1")?
+                .call_method0("model_construct")?;
+            let bound =
+                receipt.call_method1("binds_paid_operations", (py.None(), PyTuple::empty(py)))?;
+            assert!(!bound.is_truthy()?);
+            if let Some(session) = coverage {
+                session.call_method0("stop")?;
+                session.call_method0("save")?;
+            }
+            model_result
         })
         .unwrap();
     }
