@@ -139,14 +139,17 @@ pub fn instance_method<'py>(
                     .transpose()?
                     .unwrap_or_else(|| "self".into()),
             )?;
-        } else if let Some(annotation) = annotations.get_item(&n)? {
+        }
+        if let Some(annotation) = annotations.get_item(&n)? {
             attrs.set_item("annotation", annotation)?;
         }
         params.append(param.call_method("replace", (), Some(&attrs))?)?;
     }
     let attrs = PyDict::new(py);
     attrs.set_item("parameters", params)?;
-    attrs.set_item("return_annotation", annotations.get_item("return")?)?;
+    if let Some(annotation) = annotations.get_item("return")? {
+        attrs.set_item("return_annotation", annotation)?;
+    }
     let method = Bound::new(
         py,
         ContractMethod {

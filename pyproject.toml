@@ -299,6 +299,20 @@ binding = "PyO3"
 features = ["karma_edge"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.planet_output_builder"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["planet_output_builder"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.stage_receipt_builder"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["stage_receipt_builder"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

@@ -27,6 +27,8 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "planet_output_builder",
+    feature = "stage_receipt_builder",
     feature = "karma_edge",
     feature = "state",
     feature = "edge_registry",
@@ -365,4 +367,23 @@ pub mod factory_karma;
 #[pymodule(name = "karma_edge")]
 fn populate_karma_edge(m: &Bound<'_, PyModule>) -> PyResult<()> {
     factory_karma::karma_edge(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "planet_output_builder",
+    feature = "stage_receipt_builder"
+))]
+pub mod factory_builders;
+
+#[cfg(feature = "planet_output_builder")]
+#[pymodule(name = "planet_output_builder")]
+fn populate_planet_output_builder(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_builders::output_builder(m)
+}
+
+#[cfg(feature = "stage_receipt_builder")]
+#[pymodule(name = "stage_receipt_builder")]
+fn populate_stage_receipt_builder(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_builders::stage_builder(m)
 }

@@ -9,6 +9,8 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+stage_receipt_builder=[]
+planet_output_builder=[]
 karma_edge=[]
 edge_registry=[]
 state=[]
