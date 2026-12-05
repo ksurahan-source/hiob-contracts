@@ -493,6 +493,18 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
             )?;
             Some(("_bind_request", wrap_pyfunction!(image_request, m)?))
         }
+        "StoryboardImageSetReceiptV1" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_images_tuple",
+                &["paid_source_beat_indices", "images", "provider_receipts"],
+                FieldMethod::Validate("before"),
+                wrap_pyfunction!(tuple_fields, m)?,
+            )?;
+            Some(("_bind_complete_unique_set", wrap_pyfunction!(image_set, m)?))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -966,6 +978,160 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                     "from_verified",
                     wrap_pyfunction!(mint_image, m)?.into_any(),
                 )?,),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_bind_complete_image_order",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_complete_image_order",
+                wrap_pyfunction!(image_order, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_bind_unique_image_fields",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_unique_image_fields",
+                wrap_pyfunction!(image_unique, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_bind_complete_provider_receipts",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_complete_provider_receipts",
+                wrap_pyfunction!(image_receipts, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_bind_image_provider_projection",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_image_provider_projection",
+                wrap_pyfunction!(image_projection, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_current_authority_receipts",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_current_authority_receipts",
+                wrap_pyfunction!(current_image_receipts, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_bind_current_authority_sources",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_current_authority_sources",
+                wrap_pyfunction!(image_sources, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_bind_image_set_lineage",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_image_set_lineage",
+                wrap_pyfunction!(image_lineage, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_bind_image_set_completion",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_image_set_completion",
+                wrap_pyfunction!(image_completion, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "binds_paid_operations",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds_paid_operations",
+                wrap_pyfunction!(paid_images, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_binds_paid_image_authority",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_binds_paid_image_authority",
+                wrap_pyfunction!(paid_image_authority, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_binds_paid_image_lineage",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_binds_paid_image_lineage",
+                wrap_pyfunction!(paid_image_lineage, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_binds_paid_image_receipts",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_binds_paid_image_receipts",
+                wrap_pyfunction!(paid_image_receipts, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_binds_all_initial_image_receipts",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_binds_all_initial_image_receipts",
+                wrap_pyfunction!(initial_images, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageSetReceiptV1" {
+        cls.setattr(
+            "_binds_unchanged_regen_images",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_binds_unchanged_regen_images",
+                wrap_pyfunction!(unchanged_images, m)?.into_any(),
             )?,
         )?;
     }
@@ -3423,4 +3589,376 @@ fn historyfrom_verified<'p>(
         "historical evidence resolver did not verify completed operation",
     )?;
     crate::storyboard_capabilities::mint(crate::storyboard_capabilities::HISTORICAL, &evidence)
+}
+
+fn strict_pairs<'p>(left: &Obj<'p>, right: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let kw = PyDict::new(left.py());
+    kw.set_item("strict", true)?;
+    left.py()
+        .import("builtins")?
+        .call_method("zip", (left, right), Some(&kw))
+}
+#[pyfunction]
+fn image_set<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    for method in [
+        "_bind_complete_image_order",
+        "_bind_unique_image_fields",
+        "_bind_complete_provider_receipts",
+    ] {
+        obj.call_method0(method)?;
+    }
+    let current = obj.call_method0("_current_authority_receipts")?;
+    let receipts = current.get_item(0)?;
+    obj.call_method1("_bind_current_authority_sources", (&receipts,))?;
+    obj.call_method1("_bind_image_set_lineage", (receipts, current.get_item(1)?))?;
+    obj.call_method0("_bind_image_set_completion")?;
+    Ok(obj.clone())
+}
+#[pyfunction]
+fn image_order(obj: &Obj<'_>) -> PyResult<()> {
+    check(
+        field_values(&obj.getattr("images")?, "source_beat_index")?
+            .eq(PyList::new(obj.py(), 0..16)?)?,
+        "images must cover source beats exactly 0..15 in order",
+    )
+}
+#[pyfunction]
+fn image_unique(obj: &Obj<'_>) -> PyResult<()> {
+    unique_fields(
+        &obj.getattr("images")?,
+        &[
+            "artifact_id",
+            "storage_key",
+            "provider_receipt_digest",
+            "generation_nonce",
+        ],
+        "image",
+    )
+}
+#[pyfunction]
+fn image_receipts(obj: &Obj<'_>) -> PyResult<()> {
+    let receipts = obj.getattr("provider_receipts")?;
+    let requests = field_values(&receipts, "request")?;
+    check(
+        field_values(&requests, "source_beat_index")?.eq(PyList::new(obj.py(), 0..16)?)?,
+        "provider receipts must cover source beats exactly 0..15 in order",
+    )?;
+    unique_fields(
+        &receipts,
+        &["provider_task_id", "receipt_digest"],
+        "provider receipt",
+    )?;
+    unique_fields(
+        &requests,
+        &[
+            "operation_key",
+            "request_digest",
+            "execution_request_digest",
+            "idempotency_key",
+            "generation_nonce",
+        ],
+        "provider receipt",
+    )?;
+    unique_fields(
+        &receipts,
+        &["artifact_id", "storage_key"],
+        "provider receipt",
+    )?;
+    for pair in strict_pairs(&obj.getattr("images")?, &receipts)?.try_iter()? {
+        let pair = pair?;
+        obj.call_method1(
+            "_bind_image_provider_projection",
+            (pair.get_item(0)?, pair.get_item(1)?),
+        )?;
+    }
+    Ok(())
+}
+#[pyfunction]
+fn image_projection(obj: &Obj<'_>, image: &Obj<'_>, receipt: &Obj<'_>) -> PyResult<()> {
+    let req = receipt.getattr("request")?;
+    check(
+        same(image, &req, &["source_beat_index"])?
+            && same(
+                image,
+                receipt,
+                &[
+                    "artifact_id",
+                    "storage_key",
+                    "sha256",
+                    "mime",
+                    "width",
+                    "height",
+                ],
+            )?
+            && attr_eq(image, "provider_receipt_digest", receipt, "receipt_digest")?
+            && attr_eq(
+                image,
+                "frame_plan_digest",
+                &req.getattr("frame_plan")?,
+                "plan_digest",
+            )?
+            && same(image, &req, &["generation_nonce"])?
+            && same(
+                &req,
+                obj,
+                &["workspace_id", "run_id", "factory_revision", "plan_digest"],
+            )?,
+        "image does not match provider receipt projection",
+    )
+}
+#[pyfunction]
+fn current_image_receipts<'p>(
+    obj: &Obj<'p>,
+) -> PyResult<(Bound<'p, pyo3::types::PyTuple>, Obj<'p>)> {
+    let receipts = PyList::empty(obj.py());
+    let purposes = pyo3::types::PySet::empty(obj.py())?;
+    for receipt in obj.getattr("provider_receipts")?.try_iter()? {
+        let receipt = receipt?;
+        let req = receipt.getattr("request")?;
+        if same(&req, obj, &["paid_budget_authority_digest"])? {
+            receipts.append(&receipt)?;
+            purposes.add(req.getattr("purpose")?)?;
+        }
+    }
+    check(
+        !receipts.is_empty() && purposes.len() == 1,
+        "image set current paid authority output is ambiguous",
+    )?;
+    Ok((receipts.to_tuple(), purposes.call_method0("pop")?))
+}
+#[pyfunction]
+fn image_sources(obj: &Obj<'_>, current_receipts: &Obj<'_>) -> PyResult<()> {
+    let requests = field_values(current_receipts, "request")?;
+    check(
+        field_values(&requests, "source_beat_index")?
+            .to_tuple()
+            .eq(obj.getattr("paid_source_beat_indices")?)?,
+        "paid_source_beat_indices must equal current authority receipts",
+    )
+}
+#[pyfunction]
+fn image_lineage(
+    obj: &Obj<'_>,
+    current_receipts: &Obj<'_>,
+    current_purpose: &Obj<'_>,
+) -> PyResult<()> {
+    let sources = obj.getattr("paid_source_beat_indices")?;
+    let prior = obj.getattr("previous_image_set_receipt_digest")?;
+    if current_purpose.eq("storyboard_draft")? {
+        check(
+            current_receipts.len()? == 16,
+            "storyboard_draft image set requires all 16 current authority receipts",
+        )?;
+        check(
+            sources.eq(PyList::new(obj.py(), 0..16)?.to_tuple())? && prior.is_none(),
+            "initial image set cannot carry prior regen lineage",
+        )?;
+    }
+    if current_purpose.eq("storyboard_regen")? {
+        let builtins = obj.py().import("builtins")?;
+        check(
+            !prior.is_none()
+                && builtins
+                    .call_method1("sorted", (&sources,))?
+                    .cast::<PyList>()?
+                    .to_tuple()
+                    .eq(&sources)?
+                && builtins.call_method1("set", (&sources,))?.len()? == sources.len()?,
+            "regen image set requires exact prior lineage and paid subset",
+        )?;
+        for receipt in current_receipts.try_iter()? {
+            check(
+                receipt?
+                    .getattr("request")?
+                    .getattr("purpose")?
+                    .eq("storyboard_regen")?,
+                "regen image set contains mismatched current receipts",
+            )?;
+        }
+    }
+    Ok(())
+}
+#[pyfunction]
+fn image_completion(obj: &Obj<'_>) -> PyResult<()> {
+    let completed = utc(&obj.getattr("completed_at_utc")?)?;
+    let times = PyList::empty(obj.py());
+    for receipt in obj.getattr("provider_receipts")?.try_iter()? {
+        times.append(utc(&receipt?.getattr("completed_at_utc")?)?)?;
+    }
+    check(
+        !completed.lt(obj.py().import("builtins")?.call_method1("max", (times,))?)?,
+        "completed_at_utc precedes a provider receipt",
+    )?;
+    sealed(
+        obj,
+        "receipt_digest",
+        "derive_storyboard_image_set_receipt_digest_v1",
+        "receipt_digest does not match storyboard image set",
+    )?;
+    Ok(())
+}
+#[pyfunction(signature=(obj,authority,operation_proofs,*,previous_image_set=None))]
+fn paid_images<'p>(
+    obj: &Obj<'p>,
+    authority: &Obj<'p>,
+    operation_proofs: &Obj<'p>,
+    previous_image_set: Option<&Obj<'p>>,
+) -> PyResult<bool> {
+    let py = obj.py();
+    let previous = previous_image_set
+        .cloned()
+        .unwrap_or_else(|| py.None().into_bound(py));
+    let resolution = py.import(MOD)?.call_method1(
+        "_resolve_terminal_paid_budget_resolution_v2",
+        (authority, operation_proofs),
+    )?;
+    if resolution.is_none() {
+        return Ok(false);
+    }
+    let paid = resolution.getattr("paid_budget_authority")?;
+    if !obj
+        .call_method1("_binds_paid_image_authority", (&paid, operation_proofs))?
+        .is_truthy()?
+        || !obj
+            .call_method1("_binds_paid_image_lineage", (&paid, &previous))?
+            .is_truthy()?
+        || !obj
+            .call_method1("_binds_paid_image_receipts", (&paid, operation_proofs))?
+            .is_truthy()?
+    {
+        return Ok(false);
+    }
+    if paid.getattr("purpose")?.eq("storyboard_draft")? {
+        obj.call_method1("_binds_all_initial_image_receipts", (paid,))?
+            .extract()
+    } else {
+        obj.call_method1("_binds_unchanged_regen_images", (previous,))?
+            .extract()
+    }
+}
+#[pyfunction]
+fn paid_image_authority(
+    obj: &Obj<'_>,
+    paid_authority: &Obj<'_>,
+    operation_proofs: &Obj<'_>,
+) -> PyResult<bool> {
+    let p = paid_authority.getattr("purpose")?;
+    let sources = obj.getattr("paid_source_beat_indices")?;
+    Ok((p.eq("storyboard_draft")? || p.eq("storyboard_regen")?)
+        && same(
+            paid_authority,
+            obj,
+            &["workspace_id", "run_id", "factory_revision"],
+        )?
+        && attr_eq(
+            paid_authority,
+            "authority_digest",
+            obj,
+            "paid_budget_authority_digest",
+        )?
+        && paid_authority
+            .getattr("image_source_beat_indices")?
+            .eq(&sources)?
+        && operation_proofs.len()? == sources.len()?)
+}
+#[pyfunction]
+fn paid_image_lineage(
+    obj: &Obj<'_>,
+    paid_authority: &Obj<'_>,
+    previous_image_set: &Obj<'_>,
+) -> PyResult<bool> {
+    if paid_authority.getattr("purpose")?.eq("storyboard_draft")? {
+        return Ok(paid_authority.getattr("plan_digest")?.is_none()
+            && previous_image_set.is_none()
+            && obj.getattr("previous_image_set_receipt_digest")?.is_none()
+            && obj
+                .getattr("paid_source_beat_indices")?
+                .eq(PyList::new(obj.py(), 0..16)?.to_tuple())?);
+    }
+    Ok(!previous_image_set.is_none()
+        && same(paid_authority, obj, &["plan_digest"])?
+        && attr_eq(
+            obj,
+            "previous_image_set_receipt_digest",
+            previous_image_set,
+            "receipt_digest",
+        )?
+        && same(
+            previous_image_set,
+            obj,
+            &["workspace_id", "run_id", "factory_revision", "plan_digest"],
+        )?)
+}
+#[pyfunction]
+fn paid_image_receipts(
+    obj: &Obj<'_>,
+    paid_authority: &Obj<'_>,
+    operation_proofs: &Obj<'_>,
+) -> PyResult<bool> {
+    let keyed = PyDict::new(obj.py());
+    for receipt in obj.getattr("provider_receipts")?.try_iter()? {
+        let receipt = receipt?;
+        keyed.set_item(
+            receipt.getattr("request")?.getattr("source_beat_index")?,
+            &receipt,
+        )?;
+    }
+    let m = obj.py().import(MOD)?;
+    for pair in
+        strict_pairs(&obj.getattr("paid_source_beat_indices")?, operation_proofs)?.try_iter()?
+    {
+        let pair = pair?;
+        let receipt = keyed.as_any().get_item(pair.get_item(0)?)?;
+        let req = receipt.getattr("request")?;
+        if !attr_eq(
+            &req,
+            "paid_budget_authority_digest",
+            paid_authority,
+            "authority_digest",
+        )? || !same(&req, paid_authority, &["purpose"])?
+            || !m
+                .call_method1(
+                    "_image_receipt_binds_operation_proof_v2",
+                    (receipt, pair.get_item(1)?),
+                )?
+                .is_truthy()?
+        {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+#[pyfunction]
+fn initial_images(obj: &Obj<'_>, paid_authority: &Obj<'_>) -> PyResult<bool> {
+    for receipt in obj.getattr("provider_receipts")?.try_iter()? {
+        let req = receipt?.getattr("request")?;
+        if !attr_eq(
+            &req,
+            "paid_budget_authority_digest",
+            paid_authority,
+            "authority_digest",
+        )? || !req.getattr("purpose")?.eq("storyboard_draft")?
+        {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+#[pyfunction]
+fn unchanged_images(obj: &Obj<'_>, previous_image_set: &Obj<'_>) -> PyResult<bool> {
+    let paid = obj.getattr("paid_source_beat_indices")?;
+    for source in 0..16 {
+        if !paid.contains(source)? {
+            for field in ["images", "provider_receipts"] {
+                if !obj
+                    .getattr(field)?
+                    .get_item(source)?
+                    .eq(previous_image_set.getattr(field)?.get_item(source)?)?
+                {
+                    return Ok(false);
+                }
+            }
+        }
+    }
+    Ok(true)
 }
