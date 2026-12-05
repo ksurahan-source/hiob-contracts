@@ -9,6 +9,8 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+identity_qa_fields = []
+url_policy = []
 reel_kpi_provider = []
 defect_signal_provider = []
 execution_backend = []

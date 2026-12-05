@@ -61,6 +61,20 @@ binding = "PyO3"
 features = ["reel_kpi_provider"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.url_policy"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["url_policy"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.identity_qa_fields"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["identity_qa_fields"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

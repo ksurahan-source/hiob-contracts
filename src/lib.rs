@@ -1,6 +1,7 @@
 #[allow(unused_imports)]
 use pyo3::prelude::*;
 
+pub mod boundaries;
 pub mod brand;
 pub mod classes;
 pub mod digest;
@@ -49,4 +50,16 @@ fn populate_defect_signal_provider(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "reel_kpi_provider")]
 fn populate_reel_kpi_provider(m: &Bound<'_, PyModule>) -> PyResult<()> {
     providers::kpis(m)
+}
+
+#[cfg(feature = "url_policy")]
+#[pymodule(name = "url_policy")]
+fn populate_url_policy(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    boundaries::urls(m)
+}
+
+#[cfg(feature = "identity_qa_fields")]
+#[pymodule(name = "identity_qa_fields")]
+fn populate_identity_qa_fields(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    boundaries::identity_qa(m)
 }
