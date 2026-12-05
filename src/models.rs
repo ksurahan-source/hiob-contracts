@@ -69,7 +69,10 @@ fn build<'p>(
     let decorated = pd
         .call_method("model_validator", (), Some(&after))?
         .call1((descriptor,))?;
-    let validators = PyDict::new(py);
+    let validators = match fields.get_item("__validators__")? {
+        Some(value) => value.cast_into::<PyDict>()?,
+        None => PyDict::new(py),
+    };
     validators.set_item(method, decorated)?;
     fields.set_item("__module__", m.name()?)?;
     fields.set_item("__doc__", doc)?;
@@ -364,6 +367,11 @@ mod tests {
             let sdk = py.import("hiob_contracts")?;
             let json_mode = PyDict::new(py);
             json_mode.set_item("mode", "json")?;
+            let additional = py.import("json")?.call_method1(
+                "loads",
+                (include_str!("../tests/native/character-models.json"),),
+            )?;
+            cases.call_method1("extend", (additional,))?;
             for case in cases.try_iter()? {
                 let case = case?.cast_into::<PyDict>()?;
                 let fld = |k: &str| case.as_any().get_item(k);
@@ -408,4 +416,392 @@ mod tests {
         })
         .unwrap();
     }
+}
+
+fn add_field_rule<'p>(
+    m: &Bound<'p, PyModule>,
+    class: &str,
+    fields: &Bound<'p, PyDict>,
+    key: &str,
+    target: &[&str],
+    when: &str,
+    func: Bound<'p, PyCFunction>,
+) -> PyResult<()> {
+    let py = m.py();
+    let validators = PyDict::new(py);
+    let options = PyDict::new(py);
+    options.set_item("mode", when)?;
+    let method = instance_method(m, class, key, func.into_any())?;
+    let classmethod = py
+        .import("builtins")?
+        .call_method1("classmethod", (method,))?;
+    let validator = py
+        .import("pydantic")?
+        .call_method("field_validator", PyTuple::new(py, target)?, Some(&options))?
+        .call1((classmethod,))?;
+    validators.set_item(key, validator)?;
+    fields.set_item("__validators__", validators)
+}
+fn field<'p>(py: Python<'p>, kwargs: &Bound<'p, PyDict>) -> PyResult<Obj<'p>> {
+    py.import("pydantic")?
+        .call_method("Field", (), Some(kwargs))
+}
+fn annotated<'p>(ty: Obj<'p>, constraint: Obj<'p>) -> PyResult<Obj<'p>> {
+    ty.py()
+        .import("typing")?
+        .getattr("Annotated")?
+        .get_item((ty, constraint))
+}
+fn positive<'p>(py: Python<'p>) -> PyResult<Obj<'p>> {
+    let kw = PyDict::new(py);
+    kw.set_item("gt", 0)?;
+    kw.set_item("le", 9007199254740991_i64)?;
+    kw.set_item("strict", true)?;
+    field(py, &kw)
+}
+fn projected_digest<'p>(value: &Obj<'p>, module: &str, unicode: bool) -> PyResult<Obj<'p>> {
+    let py = value.py();
+    let m = py.import(module)?;
+    let d = dictionary(value)?;
+    let payload = PyDict::new(py);
+    for field in m.getattr("_DIGEST_FIELDS")?.try_iter()? {
+        let f = field?;
+        let mut v = d.get_item(&f)?;
+        if (!unicode || v.is_instance_of::<pyo3::types::PyString>()) && f.eq("brand_slug")? {
+            v = m.call_method1("canonical_brand_slug", (v,))?;
+        } else if unicode && v.is_instance_of::<pyo3::types::PyString>() {
+            v = m.call_method1("normalize_unicode_scalars", (v,))?;
+        }
+        payload.set_item(f, v)?;
+    }
+    m.call_method1("sha256_digest", (payload,))
+}
+
+const CHARACTER_MODULE: &str = "hiob_contracts.character_lock_v1";
+const MAKE_MODULE: &str = "hiob_contracts.ares_v3_make_context_v1";
+const STYLE_MODULE: &str = "hiob_contracts.voice_spec_v1";
+#[pyfunction]
+fn derive_character_lock_digest_v1<'p>(value: &Obj<'p>) -> PyResult<Obj<'p>> {
+    projected_digest(value, CHARACTER_MODULE, true)
+}
+#[pyfunction]
+fn _valid_unicode<'p>(cls: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
+    cls.py()
+        .import(CHARACTER_MODULE)?
+        .call_method1("normalize_unicode_scalars", (value,))
+}
+fn verify<'p>(
+    obj: &Obj<'p>,
+    module: &str,
+    derive: &str,
+    field: &str,
+    message: &str,
+) -> PyResult<Obj<'p>> {
+    if !obj
+        .getattr(field)?
+        .eq(obj.py().import(module)?.call_method1(derive, (obj,))?)?
+    {
+        return Err(PyValueError::new_err(message.to_owned()));
+    }
+    Ok(obj.clone())
+}
+#[pyfunction]
+fn _validate_digest<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    verify(
+        obj,
+        CHARACTER_MODULE,
+        "derive_character_lock_digest_v1",
+        "digest",
+        "digest does not match CharacterLock payload",
+    )
+}
+pub fn character(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    let py = m.py();
+    import(m, "typing", &["Annotated", "Any", "Literal", "Mapping"])?;
+    import(
+        m,
+        "pydantic",
+        &[
+            "BaseModel",
+            "ConfigDict",
+            "Field",
+            "field_validator",
+            "model_validator",
+        ],
+    )?;
+    import(
+        m,
+        "hiob_contracts.ares_script_revision_v1",
+        &["DigestStr", "NonBlankStr"],
+    )?;
+    import(
+        m,
+        "hiob_contracts.brand_scope",
+        &[
+            "CanonicalBrandSlug",
+            "canonical_brand_slug",
+            "normalize_unicode_scalars",
+        ],
+    )?;
+    import(m, "hiob_contracts.factory.digest", &["sha256_digest"])?;
+    m.add("_STRICT_FROZEN", strict(py)?)?;
+    let b = py.import("builtins")?;
+    let uuid = PyDict::new(py);
+    uuid.set_item(
+        "pattern",
+        r"^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    )?;
+    uuid.set_item("strict", true)?;
+    m.add("UuidStr", annotated(b.getattr("str")?, field(py, &uuid)?)?)?;
+    m.add(
+        "PositiveVersion",
+        annotated(b.getattr("int")?, positive(py)?)?,
+    )?;
+    let schema = [
+        ("workspace_id", "UuidStr"),
+        ("brand_slug", "CanonicalBrandSlug"),
+        ("subject_id", "NonBlankStr"),
+        ("version", "PositiveVersion"),
+        ("face_id", "NonBlankStr"),
+        ("voice_id", "NonBlankStr"),
+        ("source_receipt_ref", "NonBlankStr"),
+        ("source_record_version", "PositiveVersion"),
+        ("source_receipt_digest", "DigestStr"),
+    ];
+    let mut keys = vec!["contract_version"];
+    keys.extend(schema.iter().map(|(k, _)| *k));
+    m.add("_DIGEST_FIELDS", PyTuple::new(py, keys)?)?;
+    m.add_function(wrap_pyfunction!(derive_character_lock_digest_v1, m)?)?;
+    let fields = PyDict::new(py);
+    required(
+        &fields,
+        "contract_version",
+        literal(py, &["CharacterLock.v1"])?,
+    )?;
+    for (key, t) in schema {
+        required(&fields, key, m.getattr(t)?)?;
+    }
+    required(&fields, "digest", m.getattr("DigestStr")?)?;
+    add_field_rule(
+        m,
+        "CharacterLockV1",
+        &fields,
+        "_valid_unicode",
+        &["subject_id", "face_id", "voice_id", "source_receipt_ref"],
+        "after",
+        wrap_pyfunction!(_valid_unicode, m)?,
+    )?;
+    build(
+        m,
+        "CharacterLockV1",
+        Some("Append-only reusable identity owned by Star, never by a run."),
+        &fields,
+        "_validate_digest",
+        wrap_pyfunction!(_validate_digest, m)?,
+    )?;
+    m.add(
+        "__all__",
+        vec!["CharacterLockV1", "derive_character_lock_digest_v1"],
+    )?;
+    Ok(())
+}
+#[pyfunction]
+fn derive_ares_v3_make_context_digest_v1<'p>(value: &Obj<'p>) -> PyResult<Obj<'p>> {
+    projected_digest(value, MAKE_MODULE, false)
+}
+#[pyfunction]
+fn _bind_make_context<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    verify(
+        obj,
+        MAKE_MODULE,
+        "derive_ares_v3_make_context_digest_v1",
+        "make_context_digest",
+        "make_context_digest does not match server make context",
+    )
+}
+pub fn make_context(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    let py = m.py();
+    import(m, "typing", &["Any", "Literal", "Mapping"])?;
+    import(m, "pydantic", &["BaseModel", "Field", "model_validator"])?;
+    import(
+        m,
+        "hiob_contracts.ares_script_revision_v1",
+        &["DigestStr", "NonBlankStr", "UuidStr", "_FROZEN_STRICT"],
+    )?;
+    import(
+        m,
+        "hiob_contracts.brand_scope",
+        &["CanonicalBrandSlug", "canonical_brand_slug"],
+    )?;
+    import(m, "hiob_contracts.factory", &["sha256_digest"])?;
+    let schema = [
+        ("workspace_id", "UuidStr"),
+        ("run_id", "UuidStr"),
+        ("brand_slug", "CanonicalBrandSlug"),
+        ("subject_id", "NonBlankStr"),
+        ("product_id", "NonBlankStr"),
+        ("character_lock_digest", "DigestStr"),
+        ("character_lock_version", "int"),
+        ("product_lock_digest", "DigestStr"),
+        ("artemis_approval_receipt_id", "NonBlankStr"),
+        ("artemis_approval_receipt_digest", "DigestStr"),
+        ("artemis_approval_state_revision", "int"),
+    ];
+    m.add(
+        "_DIGEST_FIELDS",
+        PyTuple::new(py, schema.iter().map(|(key, _)| key))?,
+    )?;
+    m.add_function(wrap_pyfunction!(derive_ares_v3_make_context_digest_v1, m)?)?;
+    let fields = PyDict::new(py);
+    required(
+        &fields,
+        "contract_version",
+        literal(py, &["AresV3MakeContext.v1"])?,
+    )?;
+    for (key, t) in schema {
+        if t == "int" {
+            fields.set_item(key, (py.import("builtins")?.getattr("int")?, positive(py)?))?;
+        } else {
+            required(&fields, key, m.getattr(t)?)?;
+        }
+    }
+    required(&fields, "make_context_digest", m.getattr("DigestStr")?)?;
+    build(
+        m,
+        "AresV3MakeContextV1",
+        Some("The only public make-readiness contract used by Star."),
+        &fields,
+        "_bind_make_context",
+        wrap_pyfunction!(_bind_make_context, m)?,
+    )?;
+    m.add(
+        "__all__",
+        vec![
+            "AresV3MakeContextV1",
+            "derive_ares_v3_make_context_digest_v1",
+        ],
+    )?;
+    Ok(())
+}
+#[pyfunction]
+fn _voice_spec_payload_v1<'p>(value: &Obj<'p>) -> PyResult<Bound<'p, PyDict>> {
+    let d = dictionary(value)?;
+    let out = PyDict::new(value.py());
+    for k in [
+        "contract_version",
+        "subject_id",
+        "rhythm",
+        "vocabulary",
+        "forbidden_phrases",
+        "approved_examples",
+    ] {
+        if d.contains(k)? {
+            out.set_item(k, d.get_item(k)?)?;
+        }
+    }
+    Ok(out)
+}
+#[pyfunction]
+fn derive_voice_spec_digest_v1<'p>(value: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let m = value.py().import(STYLE_MODULE)?;
+    m.call_method1(
+        "canonical_contract_digest_v1",
+        (m.call_method1("_voice_spec_payload_v1", (value,))?,),
+    )
+}
+#[pyfunction]
+fn _tuples<'p>(cls: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
+    if value.is_instance_of::<pyo3::types::PyList>() {
+        cls.py().get_type::<PyTuple>().call1((value,))
+    } else {
+        Ok(value.clone())
+    }
+}
+#[pyfunction]
+fn voice_digest_check<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    verify(
+        obj,
+        STYLE_MODULE,
+        "derive_voice_spec_digest_v1",
+        "voice_spec_digest",
+        "voice_spec_digest does not match VoiceSpec content",
+    )
+}
+pub fn voice_spec(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    let py = m.py();
+    import(m, "typing", &["Annotated", "Any", "Literal", "Mapping"])?;
+    import(
+        m,
+        "pydantic",
+        &["BaseModel", "Field", "field_validator", "model_validator"],
+    )?;
+    import(
+        m,
+        "hiob_contracts.ares_script_revision_v1",
+        &[
+            "DigestStr",
+            "NonBlankStr",
+            "_FROZEN_STRICT",
+            "canonical_contract_digest_v1",
+        ],
+    )?;
+    m.add_function(wrap_pyfunction!(_voice_spec_payload_v1, m)?)?;
+    m.add_function(wrap_pyfunction!(derive_voice_spec_digest_v1, m)?)?;
+    let fields = PyDict::new(py);
+    fields.set_item(
+        "contract_version",
+        (literal(py, &["VoiceSpec.v1"])?, "VoiceSpec.v1"),
+    )?;
+    for (key, max) in [
+        ("subject_id", 128),
+        ("rhythm", 300),
+        ("vocabulary", 80),
+        ("forbidden_phrases", 120),
+        ("approved_examples", 500),
+    ] {
+        let opts = PyDict::new(py);
+        opts.set_item("max_length", max)?;
+        let text = annotated(m.getattr("NonBlankStr")?, field(py, &opts)?)?;
+        if key == "subject_id" || key == "rhythm" {
+            required(&fields, key, text)?;
+        } else {
+            let limits = PyDict::new(py);
+            if key == "approved_examples" {
+                limits.set_item("min_length", 3)?;
+                limits.set_item("max_length", 5)?;
+            } else {
+                limits.set_item("max_length", 12)?;
+            }
+            fields.set_item(
+                key,
+                (
+                    py.get_type::<PyTuple>().get_item((text, py.Ellipsis()))?,
+                    field(py, &limits)?,
+                ),
+            )?;
+        }
+    }
+    required(&fields, "voice_spec_digest", m.getattr("DigestStr")?)?;
+    add_field_rule(
+        m,
+        "VoiceSpecV1",
+        &fields,
+        "_tuples",
+        &["vocabulary", "forbidden_phrases", "approved_examples"],
+        "before",
+        wrap_pyfunction!(_tuples, m)?,
+    )?;
+    build(
+        m,
+        "VoiceSpecV1",
+        Some("Bounded style evidence. Parzifal produces it; Ares only consumes it."),
+        &fields,
+        "_digest_matches_content",
+        wrap_pyfunction!(voice_digest_check, m)?,
+    )?;
+    m.add(
+        "__all__",
+        vec!["VoiceSpecV1", "derive_voice_spec_digest_v1"],
+    )?;
+    Ok(())
 }
