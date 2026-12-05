@@ -131,6 +131,27 @@ binding = "PyO3"
 features = ["feedback_signal"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.render_persistence_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["render_persistence_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.accepted_identity_receipt_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["accepted_identity_receipt_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.parzifal_voice_envelope_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["parzifal_voice_envelope_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

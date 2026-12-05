@@ -9,6 +9,9 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+parzifal_voice_envelope_v1 = []
+accepted_identity_receipt_v1 = []
+render_persistence_v1 = []
 feedback_signal = []
 composition_snapshot = []
 defect_signal = []

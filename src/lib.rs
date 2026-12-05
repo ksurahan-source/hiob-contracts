@@ -7,6 +7,9 @@ pub mod boundaries;
 pub mod brand;
 #[cfg(any(
     test,
+    feature = "render_persistence_v1",
+    feature = "accepted_identity_receipt_v1",
+    feature = "parzifal_voice_envelope_v1",
     feature = "reel_metric",
     feature = "defect_signal",
     feature = "composition_snapshot",
@@ -42,6 +45,13 @@ pub mod identity;
     feature = "heroine"
 ))]
 pub mod media;
+#[cfg(any(
+    test,
+    feature = "render_persistence_v1",
+    feature = "accepted_identity_receipt_v1",
+    feature = "parzifal_voice_envelope_v1"
+))]
+pub mod models;
 #[cfg(any(test, feature = "overnight"))]
 pub mod overnight;
 #[cfg(any(
@@ -151,4 +161,22 @@ fn populate_composition_snapshot(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "feedback_signal")]
 fn populate_feedback_signal(m: &Bound<'_, PyModule>) -> PyResult<()> {
     feedback::register(m)
+}
+
+#[cfg(feature = "render_persistence_v1")]
+#[pymodule(name = "render_persistence_v1")]
+fn populate_render_persistence_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    models::render(m)
+}
+
+#[cfg(feature = "accepted_identity_receipt_v1")]
+#[pymodule(name = "accepted_identity_receipt_v1")]
+fn populate_accepted_identity_receipt_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    models::accepted(m)
+}
+
+#[cfg(feature = "parzifal_voice_envelope_v1")]
+#[pymodule(name = "parzifal_voice_envelope_v1")]
+fn populate_parzifal_voice_envelope_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    models::voice(m)
 }
