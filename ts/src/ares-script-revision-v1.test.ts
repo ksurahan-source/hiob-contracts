@@ -230,6 +230,8 @@ test('Python parity vectors for artifacts and G1 subject', () => {
 test('mirror validates split revisions and rejects segment/scene drift', () => {
   AresScriptRevisionV1Schema.parse(scriptRevisionData());
   AresBeatPlanRevisionV1Schema.parse(planRevisionData());
+  const stalePackage = { ...scriptPackageData(), package_digest: 'sha256:' + '0'.repeat(64) };
+  assert.equal(ScriptPackageV1Schema.safeParse(stalePackage).success, false);
   const badPackage = scriptPackageData();
   badPackage.voice_script = [
     { beat_index: 1, text: 'a' },

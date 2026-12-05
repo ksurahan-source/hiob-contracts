@@ -66,12 +66,12 @@ function isJsonValue(value: unknown): boolean {
 }
 
 const CanonicalOrderPayloadSchema = z
-  .record(z.unknown())
+  .record(z.string(), z.unknown())
   .refine((value) => Object.keys(value).length > 0, 'canonical_order_payload must not be empty')
   .refine(isJsonValue, 'canonical_order_payload must be JSON and exclude runtime identity');
 
 const RevisionMapSchema = z
-  .record(NonEmptyString)
+  .record(z.string(), NonEmptyString)
   .refine((value) => Object.keys(value).length > 0, 'at least one revision is required')
   .refine(
     (value) => Object.keys(value).every((key) => key.trim().length > 0),
