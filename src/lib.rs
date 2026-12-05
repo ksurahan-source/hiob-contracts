@@ -1,12 +1,42 @@
 #[allow(unused_imports)]
 use pyo3::prelude::*;
 
+#[cfg(any(test, feature = "url_policy", feature = "identity_qa_fields"))]
+pub mod boundaries;
+#[cfg(any(test, feature = "brand"))]
 pub mod brand;
+#[cfg(any(
+    test,
+    feature = "audio_clip",
+    feature = "media_artifact",
+    feature = "klingvideo",
+    feature = "heroine",
+    feature = "execution_backend",
+    feature = "defect_signal_provider",
+    feature = "reel_kpi_provider"
+))]
 pub mod classes;
+#[cfg(any(test, feature = "digest", feature = "overnight", feature = "identity"))]
 pub mod digest;
+#[cfg(any(test, feature = "execution_backend"))]
 pub mod execution;
+#[cfg(any(test, feature = "identity"))]
 pub mod identity;
+#[cfg(any(
+    test,
+    feature = "audio_clip",
+    feature = "media_artifact",
+    feature = "klingvideo",
+    feature = "heroine"
+))]
+pub mod media;
+#[cfg(any(test, feature = "overnight"))]
 pub mod overnight;
+#[cfg(any(
+    test,
+    feature = "defect_signal_provider",
+    feature = "reel_kpi_provider"
+))]
 pub mod providers;
 
 #[cfg(feature = "digest")]
@@ -49,4 +79,40 @@ fn populate_defect_signal_provider(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "reel_kpi_provider")]
 fn populate_reel_kpi_provider(m: &Bound<'_, PyModule>) -> PyResult<()> {
     providers::kpis(m)
+}
+
+#[cfg(feature = "url_policy")]
+#[pymodule(name = "url_policy")]
+fn populate_url_policy(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    boundaries::urls(m)
+}
+
+#[cfg(feature = "identity_qa_fields")]
+#[pymodule(name = "identity_qa_fields")]
+fn populate_identity_qa_fields(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    boundaries::identity_qa(m)
+}
+
+#[cfg(feature = "audio_clip")]
+#[pymodule(name = "audio_clip")]
+fn populate_audio_clip(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    media::register(m)
+}
+
+#[cfg(feature = "media_artifact")]
+#[pymodule(name = "media_artifact")]
+fn populate_media_artifact(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    media::register(m)
+}
+
+#[cfg(feature = "heroine")]
+#[pymodule(name = "heroine")]
+fn populate_heroine(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    media::register(m)
+}
+
+#[cfg(feature = "klingvideo")]
+#[pymodule(name = "klingvideo")]
+fn populate_klingvideo(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    media::register(m)
 }

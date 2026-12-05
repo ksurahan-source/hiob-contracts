@@ -89,5 +89,127 @@
         "doc": "run_id의 per-beat DefectSignal 행(dict). 각 행 최소 키: run_id, beat_index, metric,\n        value, arc_pct, treatment, hint, confidence. min_confidence 미만은 제외(잡음 방지).\n        없으면 []. 실 측정만(합성 금지). DefectSignal.from_dict로 파싱 가능한 형태.\n        "
       }
     }
+  },
+  "AudioClip": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_slot_artifact": {
+        "receiver": "cls",
+        "annotations": {
+          "slot": "dict",
+          "artifact": "Optional[dict]",
+          "return": "'AudioClip'"
+        },
+        "doc": "slot row + 그 current artifact row → AudioClip (실 DB 모델 매핑)."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'AudioClip'"
+        },
+        "doc": "dict → AudioClip (envelope_validation path; not DB slot mapping)."
+      }
+    }
+  },
+  "MediaArtifact": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_slot_artifact": {
+        "receiver": "cls",
+        "annotations": {
+          "slot": "dict",
+          "artifact": "Optional[dict]",
+          "return": "'MediaArtifact'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'MediaArtifact'"
+        },
+        "doc": "dict → MediaArtifact (envelope_validation path)."
+      }
+    }
+  },
+  "Heroine": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "Heroine 완전성 검증."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict",
+          "return": "'Heroine'"
+        },
+        "doc": "dict → Heroine."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "Heroine → dict."
+      }
+    }
+  },
+  "KlingVideo": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "KlingVideo 완전성 검증."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict",
+          "return": "'KlingVideo'"
+        },
+        "doc": "dict → KlingVideo."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "KlingVideo → dict."
+      }
+    }
   }
 }

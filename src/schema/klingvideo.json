@@ -1,0 +1,44 @@
+{
+  "KlingVideo": {
+    "fields": [
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "style",
+        "Literal['photoreal', 'cute_illustration']"
+      ],
+      [
+        "script_line",
+        "str"
+      ],
+      [
+        "emotion",
+        "Optional[str]",
+        null
+      ],
+      [
+        "duration_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "storage_key",
+        "Optional[str]",
+        null
+      ],
+      [
+        "lip_sync_confidence",
+        "Optional[float]",
+        null
+      ]
+    ],
+    "doc": "Kling 모델 생성 여성 아바타 영상."
+  }
+}

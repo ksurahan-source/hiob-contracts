@@ -1,0 +1,37 @@
+{
+  "Heroine": {
+    "fields": [
+      [
+        "brief_protagonist",
+        "str"
+      ],
+      [
+        "visual_archetype",
+        "HeroineArchetype"
+      ],
+      [
+        "voice_concept",
+        "str"
+      ],
+      [
+        "visual_style",
+        "Literal['photoreal', 'cute_illustration']"
+      ],
+      [
+        "locale",
+        "str"
+      ],
+      [
+        "age_range",
+        "Optional[str]",
+        null
+      ],
+      [
+        "name",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "여성 주연 캐스팅 + 비주얼/목소리 일관성."
+  }
+}

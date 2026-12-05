@@ -1,0 +1,50 @@
+{
+  "AudioClip": {
+    "fields": [
+      [
+        "track",
+        "Track"
+      ],
+      [
+        "beat_index",
+        "Optional[int]"
+      ],
+      [
+        "url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "storage_key",
+        "Optional[str]",
+        null
+      ],
+      [
+        "duration_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "voice_concept",
+        "Optional[str]",
+        null
+      ],
+      [
+        "affinity",
+        "Optional[str]",
+        null
+      ],
+      [
+        "bpm",
+        "Optional[int]",
+        null
+      ],
+      [
+        "beat_markers",
+        "Optional[list]",
+        null
+      ]
+    ],
+    "doc": null
+  }
+}
