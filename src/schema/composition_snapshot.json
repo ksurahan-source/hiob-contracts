@@ -1,0 +1,53 @@
+{
+  "CompositionSnapshot": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "selection",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "render_status",
+        "str",
+        "pending"
+      ],
+      [
+        "output_url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "preview_artifact_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "final_artifact_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "share_token",
+        "Optional[str]",
+        null
+      ],
+      [
+        "gate_passed",
+        "bool",
+        false
+      ],
+      [
+        "rendered_at",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": null
+  }
+}

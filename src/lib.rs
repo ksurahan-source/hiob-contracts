@@ -7,6 +7,10 @@ pub mod boundaries;
 pub mod brand;
 #[cfg(any(
     test,
+    feature = "reel_metric",
+    feature = "defect_signal",
+    feature = "composition_snapshot",
+    feature = "feedback_signal",
     feature = "audio_clip",
     feature = "media_artifact",
     feature = "klingvideo",
@@ -20,6 +24,14 @@ pub mod classes;
 pub mod digest;
 #[cfg(any(test, feature = "execution_backend"))]
 pub mod execution;
+#[cfg(any(
+    test,
+    feature = "reel_metric",
+    feature = "defect_signal",
+    feature = "composition_snapshot",
+    feature = "feedback_signal"
+))]
+pub mod feedback;
 #[cfg(any(test, feature = "identity"))]
 pub mod identity;
 #[cfg(any(
@@ -115,4 +127,28 @@ fn populate_heroine(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "klingvideo")]
 fn populate_klingvideo(m: &Bound<'_, PyModule>) -> PyResult<()> {
     media::register(m)
+}
+
+#[cfg(feature = "reel_metric")]
+#[pymodule(name = "reel_metric")]
+fn populate_reel_metric(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    feedback::register(m)
+}
+
+#[cfg(feature = "defect_signal")]
+#[pymodule(name = "defect_signal")]
+fn populate_defect_signal(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    feedback::register(m)
+}
+
+#[cfg(feature = "composition_snapshot")]
+#[pymodule(name = "composition_snapshot")]
+fn populate_composition_snapshot(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    feedback::register(m)
+}
+
+#[cfg(feature = "feedback_signal")]
+#[pymodule(name = "feedback_signal")]
+fn populate_feedback_signal(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    feedback::register(m)
 }

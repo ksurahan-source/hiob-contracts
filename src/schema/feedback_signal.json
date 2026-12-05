@@ -1,0 +1,45 @@
+{
+  "FeedbackSignal": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "metric_date",
+        "str"
+      ],
+      [
+        "roas",
+        "float"
+      ],
+      [
+        "ctr",
+        "float"
+      ],
+      [
+        "learned_constraints",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "spend_krw",
+        "Optional[float]",
+        null
+      ],
+      [
+        "impressions",
+        "Optional[int]",
+        null
+      ],
+      [
+        "conversions",
+        "Optional[int]",
+        null
+      ]
+    ],
+    "doc": "ROAS 기반 창작 피드백 신호."
+  }
+}
