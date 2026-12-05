@@ -27,6 +27,11 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "planet_output",
+    feature = "stage_receipt",
+    feature = "approval",
+    feature = "degradation",
+    feature = "lock_registry",
     feature = "janus_brief",
     feature = "cut_contract",
     feature = "locale_pack",
@@ -292,4 +297,44 @@ fn populate_six_realm(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "dossier_contract")]
 fn populate_dossier_contract(m: &Bound<'_, PyModule>) -> PyResult<()> {
     briefs::dossier(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "planet_output",
+    feature = "stage_receipt",
+    feature = "approval",
+    feature = "degradation",
+    feature = "lock_registry"
+))]
+pub mod factory_models;
+
+#[cfg(feature = "planet_output")]
+#[pymodule(name = "planet_output")]
+fn populate_planet_output(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_models::planet_output(m)
+}
+
+#[cfg(feature = "stage_receipt")]
+#[pymodule(name = "stage_receipt")]
+fn populate_stage_receipt(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_models::stage_receipt(m)
+}
+
+#[cfg(feature = "approval")]
+#[pymodule(name = "approval")]
+fn populate_approval(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_models::approval(m)
+}
+
+#[cfg(feature = "degradation")]
+#[pymodule(name = "degradation")]
+fn populate_degradation(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_models::degradation(m)
+}
+
+#[cfg(feature = "lock_registry")]
+#[pymodule(name = "lock_registry")]
+fn populate_lock_registry(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_models::lock_registry(m)
 }

@@ -530,5 +530,147 @@
         "doc": "llm 콜러블에 넘길 맥락 텍스트(사람이 UI에서 읽는 것과 등가). 순수·결정론적."
       }
     }
+  },
+  "ContractRef": {
+    "methods": {
+      "_check_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ContractRef'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtifactRef": {
+    "methods": {
+      "_check_digests": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ArtifactRef'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "PlanetOutput": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'PlanetOutput'"
+        },
+        "doc": null
+      },
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "output_id": "str",
+          "run_id": "str",
+          "factory_revision": "int",
+          "workspace_id": "str",
+          "trace_id": "str",
+          "execution_id": "str",
+          "attempt_no": "int",
+          "producer": "dict[str, str]",
+          "contract": "ContractRef",
+          "payload": "dict[str, Any]",
+          "emitted_at": "str",
+          "artifacts": "tuple[ArtifactRef, ...]",
+          "prior_edge_receipt_id": "str | None",
+          "return": "'PlanetOutput'"
+        },
+        "doc": "Construct with `payload_digest`/`output_digest` computed deterministically."
+      },
+      "verify": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": "Recompute digests and confirm the envelope is internally consistent."
+      }
+    }
+  },
+  "StageError": {
+    "methods": {}
+  },
+  "StageReceipt": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StageReceipt'"
+        },
+        "doc": null
+      },
+      "is_terminal": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "is_success": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ApprovalReceipt": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ApprovalReceipt'"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "target_digest": "Digest",
+          "now": "str | None",
+          "return": "bool"
+        },
+        "doc": "True iff this receipt approves exactly `target_digest` and is still valid.\n\n        Rejects boolean-only, stale (revision mismatch handled by caller), revoked,\n        expired, and mismatched-digest approvals — the checks FR-8 requires of\n        Hephaestus. `now` is an ISO-8601 string compared lexicographically (ISO-8601\n        UTC sorts chronologically), passed by the caller (no wall-clock in contracts).\n        "
+      }
+    }
+  },
+  "DegradationReceipt": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'DegradationReceipt'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "LockEntry": {
+    "methods": {}
+  },
+  "LockRegistry": {
+    "methods": {
+      "get": {
+        "receiver": "self",
+        "annotations": {
+          "lock_key": "str",
+          "return": "Optional[LockEntry]"
+        },
+        "doc": null
+      },
+      "upsert": {
+        "receiver": "self",
+        "annotations": {
+          "entry": "LockEntry",
+          "return": "'LockRegistry'"
+        },
+        "doc": "Return new registry with entry upserted (immutable)."
+      }
+    }
   }
 }
