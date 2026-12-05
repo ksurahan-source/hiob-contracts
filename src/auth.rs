@@ -652,11 +652,12 @@ mod legacy_verification {
             opts.set_item("expected_audience", "hiob-ares")?;
             opts.set_item("secret", &secret)?;
             opts.set_item("leeway_s", 0)?;
-            let encode =
-                |data: &Bound<'_, PyDict>| jwt.call_method1("encode", (data, &secret, "HS256"));
+            let encode = |data: Bound<'_, PyDict>| {
+                jwt.call_method1("encode", (data.unbind(), &secret, "HS256"))
+            };
             let verify =
-                |token: &Obj<'_>| m.call_method("verify_service_token", (token,), Some(&opts));
-            let token = encode(&base)?;
+                |token: &Py<PyAny>| m.call_method("verify_service_token", (token,), Some(&opts));
+            let token = encode(base.clone())?.unbind();
             let claims = verify(&token)?;
             let dump = m.call_method1("claims_to_dict", (&claims,))?;
             for key in EXTRA {
@@ -669,7 +670,7 @@ mod legacy_verification {
                 ("not-a-token", "missing or malformed"),
                 ("a.b.c", "invalid service JWT header"),
             ] {
-                assert!(verify(&PyString::new(py, raw).into_any())
+                assert!(verify(&PyString::new(py, raw).into_any().unbind())
                     .unwrap_err()
                     .to_string()
                     .contains(message));
@@ -680,12 +681,12 @@ mod legacy_verification {
             ] {
                 let data = base.copy()?;
                 data.set_item(field, value)?;
-                let err = verify(&encode(&data)?).unwrap_err();
+                let err = verify(&encode(data)?.unbind()).unwrap_err();
                 assert!(err.to_string().contains(message));
             }
             let expired = base.copy()?;
             expired.set_item("exp", now - 60)?;
-            assert!(verify(&encode(&expired)?)
+            assert!(verify(&encode(expired)?.unbind())
                 .unwrap_err()
                 .to_string()
                 .contains("expired"));
@@ -738,7 +739,7 @@ mod legacy_verification {
                 let stub = py.import("unittest.mock")?.getattr("Mock")?.call0()?;
                 stub.getattr("get_unverified_header")?
                     .setattr("return_value", headers)?;
-                let err = _verified_header(&stub, &token, alg, kid).unwrap_err();
+                let err = _verified_header(&stub, token.bind(py), alg, kid).unwrap_err();
                 assert!(err.to_string().contains("algorithm mismatch"));
             }
             let err = py.import("jwt")?.getattr("PyJWTError")?;
