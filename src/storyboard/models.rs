@@ -458,6 +458,21 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
         "FactoryPaidBudgetResolutionV2" => {
             Some(("_bind_resolution", wrap_pyfunction!(resolution, m)?))
         }
+        "StoryboardExecutionManifestV1" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_tuple_fields",
+                &["cards", "images", "scenes"],
+                FieldMethod::Validate("before"),
+                wrap_pyfunction!(tuple_fields, m)?,
+            )?;
+            Some((
+                "_bind_resolved_selections",
+                wrap_pyfunction!(execution_manifest, m)?,
+            ))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -801,6 +816,17 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 name,
                 "from_verified",
                 wrap_pyfunction!(verify_resolution, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardExecutionManifestV1" {
+        cls.setattr(
+            "binds",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds",
+                wrap_pyfunction!(manifest_binds, m)?.into_any(),
             )?,
         )?;
     }
@@ -2355,4 +2381,112 @@ fn verify_resolution<'p>(obj: &Obj<'p>, at_utc: &Obj<'p>, resolver: &Obj<'p>) ->
         "authority requires current durable approval",
     )?;
     crate::storyboard_capabilities::mint_authority(&canonical)
+}
+
+#[pyfunction]
+fn execution_manifest<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let m = obj.py().import(MOD)?;
+    let cards = obj.getattr("cards")?;
+    let images = obj.getattr("images")?;
+    let kw = scope(obj, &["plan_digest"])?;
+    m.call_method("_assert_card_permutations", (&cards,), Some(&kw))?;
+    let sources = field_values(&images, "source_beat_index")?;
+    let builtins = obj.py().import("builtins")?;
+    check(
+        builtins
+            .call_method1("sorted", (&sources,))?
+            .eq(PyList::new(obj.py(), 0..16)?)?,
+        "manifest images must cover source beats exactly 0..15",
+    )?;
+    check(
+        sources.eq(field_values(&cards, "source_beat_index")?)?,
+        "manifest images must follow card sequence order",
+    )?;
+    unique_fields(
+        &images,
+        &[
+            "artifact_id",
+            "storage_key",
+            "provider_receipt_digest",
+            "generation_nonce",
+        ],
+        "manifest image",
+    )?;
+    let strict = PyDict::new(obj.py());
+    strict.set_item("strict", true)?;
+    for pair in builtins
+        .call_method("zip", (&cards, &images), Some(&strict))?
+        .try_iter()?
+    {
+        let pair = pair?;
+        let selected = pair.get_item(0)?.getattr("selected_artifact")?;
+        let image = pair.get_item(1)?;
+        check(
+            same(&selected, &image, &["artifact_id"])?
+                && attr_eq(&selected, "artifact_digest", &image, "sha256")?,
+            "resolved image does not match selected artifact identity",
+        )?;
+    }
+    check(
+        obj.getattr("scenes")?
+            .eq(m.call_method1("derive_storyboard_scenes_v1", (cards,))?)?,
+        "manifest scenes do not match derived scenes",
+    )?;
+    sealed(
+        obj,
+        "manifest_digest",
+        "derive_storyboard_execution_manifest_digest_v1",
+        "manifest_digest does not match execution manifest",
+    )
+}
+#[pyfunction]
+fn manifest_binds(
+    obj: &Obj<'_>,
+    approval: &Obj<'_>,
+    draft: &Obj<'_>,
+    image_set: &Obj<'_>,
+    authority: &Obj<'_>,
+) -> PyResult<bool> {
+    let paid = match obj.py().import(MOD)?.call_method1(
+        "_unwrap_verified_factory_paid_budget_authority_v2",
+        (authority,),
+    ) {
+        Ok(paid) => paid,
+        Err(e) if e.is_instance_of::<pyo3::exceptions::PyTypeError>(obj.py()) => return Ok(false),
+        Err(e) => return Err(e),
+    };
+    let scope = ["workspace_id", "run_id", "factory_revision", "plan_digest"];
+    Ok(approval
+        .call_method1("binds", (draft, image_set))?
+        .is_truthy()?
+        && paid.getattr("purpose")?.eq("final_production")?
+        && same(&paid, obj, &scope)?
+        && attr_eq(&paid, "storyboard_draft_digest", draft, "draft_digest")?
+        && attr_eq(
+            &paid,
+            "storyboard_approval_receipt_digest",
+            approval,
+            "receipt_digest",
+        )?
+        && paid
+            .getattr("storyboard_scene_count")?
+            .eq(obj.getattr("scenes")?.len()?)?
+        && attr_eq(
+            &paid,
+            "authority_digest",
+            obj,
+            "final_production_authority_digest",
+        )?
+        && same(obj, draft, &scope)?
+        && same(obj, draft, &["draft_id"])?
+        && attr_eq(obj, "draft_revision", draft, "revision")?
+        && attr_eq(obj, "storyboard_draft_digest", draft, "draft_digest")?
+        && attr_eq(obj, "image_set_receipt_digest", image_set, "receipt_digest")?
+        && attr_eq(
+            obj,
+            "storyboard_approval_receipt_digest",
+            approval,
+            "receipt_digest",
+        )?
+        && same(obj, draft, &["cards"])?)
 }
