@@ -502,632 +502,287 @@ pub(super) fn install_model<'p>(
         }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
-    let cls = model_with_validators(m, &specs, name, after, &rules)?;
-    if name == "ReelsFactoryFailureReceiptV3" {
-        cls.setattr(
+    let cls = model_with_validators(m, specs, name, after, &rules)?;
+    let methods: Vec<(&str, Bound<'p, pyo3::types::PyCFunction>, Option<&str>)> = match name {
+        "ReelsFactoryFailureReceiptV3" => vec![(
             "structurally_binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "structurally_binds",
-                wrap_pyfunction!(structurally_binds, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "ReelsFactoryProgressReceiptV3" {
-        cls.setattr(
+            wrap_pyfunction!(structurally_binds, m)?,
+            None,
+        )],
+        "ReelsFactoryProgressReceiptV3" => vec![(
             "structurally_binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "structurally_binds",
-                wrap_pyfunction!(structurally_binds, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryCostProfileV1" {
-        cls.setattr(
-            "is_valid_at",
-            crate::classes::instance_method(
-                m,
-                name,
-                "is_valid_at",
-                wrap_pyfunction!(valid_at, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryCostProfileV1" {
-        cls.setattr(
-            "worst_case_cost_microunits",
-            crate::classes::instance_method(
-                m,
-                name,
+            wrap_pyfunction!(structurally_binds, m)?,
+            None,
+        )],
+        "FactoryCostProfileV1" => vec![
+            ("is_valid_at", wrap_pyfunction!(valid_at, m)?, None),
+            (
                 "worst_case_cost_microunits",
-                wrap_pyfunction!(worst_case_cost_microunits, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidBudgetApprovalReceiptV2" {
-        cls.setattr(
-            "structurally_binds",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(worst_case_cost_microunits, m)?,
+                None,
+            ),
+        ],
+        "FactoryPaidBudgetApprovalReceiptV2" => vec![
+            (
                 "structurally_binds",
-                wrap_pyfunction!(budget_binds, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidBudgetApprovalReceiptV2" {
-        cls.setattr(
-            "authorizes",
-            crate::classes::instance_method(
-                m,
-                name,
-                "authorizes",
-                wrap_pyfunction!(authorizes, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardApprovalReceiptV1" {
-        cls.setattr(
-            "binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "binds",
-                wrap_pyfunction!(board_binds, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardDraftV1" {
-        cls.setattr(
-            "binds_image_set",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(budget_binds, m)?,
+                None,
+            ),
+            ("authorizes", wrap_pyfunction!(authorizes, m)?, None),
+        ],
+        "StoryboardApprovalReceiptV1" => vec![("binds", wrap_pyfunction!(board_binds, m)?, None)],
+        "StoryboardDraftV1" => vec![
+            (
                 "binds_image_set",
-                wrap_pyfunction!(binds_image_set, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardDraftV1" {
-        cls.setattr(
-            "is_valid_successor_of",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(binds_image_set, m)?,
+                None,
+            ),
+            (
                 "is_valid_successor_of",
-                wrap_pyfunction!(successor, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "ReelsFactoryCompletionSummaryV3" {
-        cls.setattr(
-            "from_receipt",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_receipt",
-                    wrap_pyfunction!(factory_summary, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "ReelsFactoryCompletionSummaryV3" {
-        cls.setattr(
-            "binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "binds",
-                wrap_pyfunction!(binds_factory_summary, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoSetSummaryV1" {
-        cls.setattr(
-            "from_receipt",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_receipt",
-                    wrap_pyfunction!(scene_summary, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoSetSummaryV1" {
-        cls.setattr(
-            "binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "binds",
-                wrap_pyfunction!(binds_scene_summary, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoReceiptV1" {
-        cls.setattr(
-            "from_verified_request",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_verified_request",
-                    wrap_pyfunction!(verified_scene, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoReceiptV1" {
-        cls.setattr(
-            "binds_verified_request",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(successor, m)?,
+                None,
+            ),
+        ],
+        "ReelsFactoryCompletionSummaryV3" => vec![
+            (
+                "from_receipt",
+                wrap_pyfunction!(factory_summary, m)?,
+                Some("classmethod"),
+            ),
+            ("binds", wrap_pyfunction!(binds_factory_summary, m)?, None),
+        ],
+        "StoryboardSceneVideoSetSummaryV1" => vec![
+            (
+                "from_receipt",
+                wrap_pyfunction!(scene_summary, m)?,
+                Some("classmethod"),
+            ),
+            ("binds", wrap_pyfunction!(binds_scene_summary, m)?, None),
+        ],
+        "StoryboardSceneVideoReceiptV1" => vec![
+            (
+                "from_verified_request",
+                wrap_pyfunction!(verified_scene, m)?,
+                Some("classmethod"),
+            ),
+            (
                 "binds_verified_request",
-                wrap_pyfunction!(binds_scene_request, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoReceiptV1" {
-        cls.setattr(
-            "from_historical_evidence",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_historical_evidence",
-                    wrap_pyfunction!(historical_scene, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoReceiptV1" {
-        cls.setattr(
-            "from_reconciled_claim",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_reconciled_claim",
-                    wrap_pyfunction!(reconciled_result, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageProviderReceiptV1" {
-        cls.setattr(
-            "from_verified_request",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_verified_request",
-                    wrap_pyfunction!(verified_image, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageProviderReceiptV1" {
-        cls.setattr(
-            "from_historical_evidence",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_historical_evidence",
-                    wrap_pyfunction!(historical_image, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageProviderReceiptV1" {
-        cls.setattr(
-            "from_reconciled_claim",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_reconciled_claim",
-                    wrap_pyfunction!(reconciled_result, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "ReelsFactoryReceiptV3" {
-        cls.setattr(
-            "binds_scene_video_set",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(binds_scene_request, m)?,
+                None,
+            ),
+            (
+                "from_historical_evidence",
+                wrap_pyfunction!(historical_scene, m)?,
+                Some("classmethod"),
+            ),
+            (
+                "from_reconciled_claim",
+                wrap_pyfunction!(reconciled_result, m)?,
+                Some("classmethod"),
+            ),
+        ],
+        "StoryboardImageProviderReceiptV1" => vec![
+            (
+                "from_verified_request",
+                wrap_pyfunction!(verified_image, m)?,
+                Some("classmethod"),
+            ),
+            (
+                "from_historical_evidence",
+                wrap_pyfunction!(historical_image, m)?,
+                Some("classmethod"),
+            ),
+            (
+                "from_reconciled_claim",
+                wrap_pyfunction!(reconciled_result, m)?,
+                Some("classmethod"),
+            ),
+        ],
+        "ReelsFactoryReceiptV3" => vec![
+            (
                 "binds_scene_video_set",
-                wrap_pyfunction!(factory_binds_scenes, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "ReelsFactoryReceiptV3" {
-        cls.setattr(
-            "binds_chain",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(factory_binds_scenes, m)?,
+                None,
+            ),
+            (
                 "binds_chain",
-                wrap_pyfunction!(factory_binds_chain, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneFanInManifestV1" {
-        cls.setattr(
-            "binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "binds",
-                wrap_pyfunction!(fan_in_binds, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoSetReceiptV1" {
-        cls.setattr(
-            "_bind_scene_receipt_cardinality",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(factory_binds_chain, m)?,
+                None,
+            ),
+        ],
+        "StoryboardSceneFanInManifestV1" => {
+            vec![("binds", wrap_pyfunction!(fan_in_binds, m)?, None)]
+        }
+        "StoryboardSceneVideoSetReceiptV1" => vec![
+            (
                 "_bind_scene_receipt_cardinality",
-                wrap_pyfunction!(scene_count, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoSetReceiptV1" {
-        cls.setattr(
-            "_bind_scene_receipt_uniqueness",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(scene_count, m)?,
+                None,
+            ),
+            (
                 "_bind_scene_receipt_uniqueness",
-                wrap_pyfunction!(unique_scenes, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoSetReceiptV1" {
-        cls.setattr(
-            "_bind_projection_order",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(unique_scenes, m)?,
+                None,
+            ),
+            (
                 "_bind_projection_order",
-                wrap_pyfunction!(projection_order, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoSetReceiptV1" {
-        cls.setattr(
-            "_bind_projection_sequence",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(projection_order, m)?,
+                None,
+            ),
+            (
                 "_bind_projection_sequence",
-                wrap_pyfunction!(projection_sequence, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoSetReceiptV1" {
-        cls.setattr(
-            "binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "binds",
-                wrap_pyfunction!(scene_set_binds, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidBudgetResolutionV2" {
-        cls.setattr(
+                wrap_pyfunction!(projection_sequence, m)?,
+                None,
+            ),
+            ("binds", wrap_pyfunction!(scene_set_binds, m)?, None),
+        ],
+        "FactoryPaidBudgetResolutionV2" => vec![(
             "from_verified",
-            crate::classes::instance_method(
-                m,
-                name,
-                "from_verified",
-                wrap_pyfunction!(verify_resolution, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardExecutionManifestV1" {
-        cls.setattr(
-            "binds",
-            crate::classes::instance_method(
-                m,
-                name,
-                "binds",
-                wrap_pyfunction!(manifest_binds, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidOperationHistoricalEvidenceV2" {
-        cls.setattr(
-            "_bind_historical_resolution",
-            crate::classes::instance_method(
-                m,
-                name,
+            wrap_pyfunction!(verify_resolution, m)?,
+            None,
+        )],
+        "StoryboardExecutionManifestV1" => {
+            vec![("binds", wrap_pyfunction!(manifest_binds, m)?, None)]
+        }
+        "FactoryPaidOperationHistoricalEvidenceV2" => vec![
+            (
                 "_bind_historical_resolution",
-                wrap_pyfunction!(history_bind_historical_resolution, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidOperationHistoricalEvidenceV2" {
-        cls.setattr(
-            "_bind_historical_operation_scope",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(history_bind_historical_resolution, m)?,
+                None,
+            ),
+            (
                 "_bind_historical_operation_scope",
-                wrap_pyfunction!(history_bind_historical_operation_scope, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidOperationHistoricalEvidenceV2" {
-        cls.setattr(
-            "_bind_historical_image_scope",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(history_bind_historical_operation_scope, m)?,
+                None,
+            ),
+            (
                 "_bind_historical_image_scope",
-                wrap_pyfunction!(history_bind_historical_image_scope, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidOperationHistoricalEvidenceV2" {
-        cls.setattr(
-            "_bind_historical_video_scope",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(history_bind_historical_image_scope, m)?,
+                None,
+            ),
+            (
                 "_bind_historical_video_scope",
-                wrap_pyfunction!(history_bind_historical_video_scope, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidOperationHistoricalEvidenceV2" {
-        cls.setattr(
-            "_bind_historical_timeline",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(history_bind_historical_video_scope, m)?,
+                None,
+            ),
+            (
                 "_bind_historical_timeline",
-                wrap_pyfunction!(history_bind_historical_timeline, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidOperationHistoricalEvidenceV2" {
-        cls.setattr(
-            "_bind_historical_output",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(history_bind_historical_timeline, m)?,
+                None,
+            ),
+            (
                 "_bind_historical_output",
-                wrap_pyfunction!(history_bind_historical_output, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "FactoryPaidOperationHistoricalEvidenceV2" {
-        cls.setattr(
-            "from_verified",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_verified",
-                    wrap_pyfunction!(historyfrom_verified, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoRequestV1" {
-        cls.setattr(
-            "from_verified",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_verified",
-                    wrap_pyfunction!(mint_scene, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardSceneVideoRequestV1" {
-        cls.setattr(
-            "_binds_manifest_authority_and_cost_profile",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(history_bind_historical_output, m)?,
+                None,
+            ),
+            (
+                "from_verified",
+                wrap_pyfunction!(historyfrom_verified, m)?,
+                Some("classmethod"),
+            ),
+        ],
+        "StoryboardSceneVideoRequestV1" => vec![
+            (
+                "from_verified",
+                wrap_pyfunction!(mint_scene, m)?,
+                Some("classmethod"),
+            ),
+            (
                 "_binds_manifest_authority_and_cost_profile",
-                wrap_pyfunction!(bind_scene_authority, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageProviderRequestV1" {
-        cls.setattr(
+                wrap_pyfunction!(bind_scene_authority, m)?,
+                None,
+            ),
+        ],
+        "StoryboardImageProviderRequestV1" => vec![(
             "from_verified",
-            m.py().import("builtins")?.call_method1(
-                "classmethod",
-                (crate::classes::instance_method(
-                    m,
-                    name,
-                    "from_verified",
-                    wrap_pyfunction!(mint_image, m)?.into_any(),
-                )?,),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_bind_complete_image_order",
-            crate::classes::instance_method(
-                m,
-                name,
+            wrap_pyfunction!(mint_image, m)?,
+            Some("classmethod"),
+        )],
+        "StoryboardImageSetReceiptV1" => vec![
+            (
                 "_bind_complete_image_order",
-                wrap_pyfunction!(image_order, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_bind_unique_image_fields",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(image_order, m)?,
+                None,
+            ),
+            (
                 "_bind_unique_image_fields",
-                wrap_pyfunction!(image_unique, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_bind_complete_provider_receipts",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(image_unique, m)?,
+                None,
+            ),
+            (
                 "_bind_complete_provider_receipts",
-                wrap_pyfunction!(image_receipts, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_bind_image_provider_projection",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(image_receipts, m)?,
+                None,
+            ),
+            (
                 "_bind_image_provider_projection",
-                wrap_pyfunction!(image_projection, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_current_authority_receipts",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(image_projection, m)?,
+                None,
+            ),
+            (
                 "_current_authority_receipts",
-                wrap_pyfunction!(current_image_receipts, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_bind_current_authority_sources",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(current_image_receipts, m)?,
+                None,
+            ),
+            (
                 "_bind_current_authority_sources",
-                wrap_pyfunction!(image_sources, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_bind_image_set_lineage",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(image_sources, m)?,
+                None,
+            ),
+            (
                 "_bind_image_set_lineage",
-                wrap_pyfunction!(image_lineage, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_bind_image_set_completion",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(image_lineage, m)?,
+                None,
+            ),
+            (
                 "_bind_image_set_completion",
-                wrap_pyfunction!(image_completion, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "binds_paid_operations",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(image_completion, m)?,
+                None,
+            ),
+            (
                 "binds_paid_operations",
-                wrap_pyfunction!(paid_images, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_binds_paid_image_authority",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(paid_images, m)?,
+                None,
+            ),
+            (
                 "_binds_paid_image_authority",
-                wrap_pyfunction!(paid_image_authority, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_binds_paid_image_lineage",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(paid_image_authority, m)?,
+                None,
+            ),
+            (
                 "_binds_paid_image_lineage",
-                wrap_pyfunction!(paid_image_lineage, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_binds_paid_image_receipts",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(paid_image_lineage, m)?,
+                None,
+            ),
+            (
                 "_binds_paid_image_receipts",
-                wrap_pyfunction!(paid_image_receipts, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_binds_all_initial_image_receipts",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(paid_image_receipts, m)?,
+                None,
+            ),
+            (
                 "_binds_all_initial_image_receipts",
-                wrap_pyfunction!(initial_images, m)?.into_any(),
-            )?,
-        )?;
-    }
-    if name == "StoryboardImageSetReceiptV1" {
-        cls.setattr(
-            "_binds_unchanged_regen_images",
-            crate::classes::instance_method(
-                m,
-                name,
+                wrap_pyfunction!(initial_images, m)?,
+                None,
+            ),
+            (
                 "_binds_unchanged_regen_images",
-                wrap_pyfunction!(unchanged_images, m)?.into_any(),
-            )?,
+                wrap_pyfunction!(unchanged_images, m)?,
+                None,
+            ),
+        ],
+        _ => vec![],
+    };
+    for (name_, function, decorator) in methods {
+        let method = crate::classes::instance_method(m, name, name_, function.into_any())?;
+        cls.setattr(
+            name_,
+            if let Some(wrapper) = decorator {
+                m.py()
+                    .import("builtins")?
+                    .call_method1(wrapper, (method,))?
+            } else {
+                method
+            },
         )?;
     }
     Ok(cls)
