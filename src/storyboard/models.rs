@@ -428,6 +428,18 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 wrap_pyfunction!(terminal_factory, m)?,
             ))
         }
+        "StoryboardSceneFanInManifestV1" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_audio_tuple",
+                &["audio_artifacts", "captions"],
+                FieldMethod::Validate("before"),
+                wrap_pyfunction!(tuple_fields, m)?,
+            )?;
+            Some(("_bind_fan_in", wrap_pyfunction!(fan_in, m)?))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -694,6 +706,17 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 name,
                 "binds_chain",
                 wrap_pyfunction!(factory_binds_chain, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneFanInManifestV1" {
+        cls.setattr(
+            "binds",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds",
+                wrap_pyfunction!(fan_in_binds, m)?.into_any(),
             )?,
         )?;
     }
@@ -1748,4 +1771,166 @@ fn factory_binds_chain<'p>(
         && fan_in
             .call_method1("binds", (&manifest, &authority, &verified_requests))?
             .is_truthy()?))
+}
+
+fn field_values<'p>(items: &Obj<'p>, name: &str) -> PyResult<Bound<'p, PyList>> {
+    let values = PyList::empty(items.py());
+    for item in items.try_iter()? {
+        values.append(item?.getattr(name)?)?;
+    }
+    Ok(values)
+}
+#[pyfunction]
+fn fan_in<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let py = obj.py();
+    let builtins = py.import("builtins")?;
+    let m = py.import(MOD)?;
+    let scene_set = obj.getattr("storyboard_scene_video_set_receipt")?;
+    check(
+        same(
+            &scene_set,
+            obj,
+            &[
+                "workspace_id",
+                "run_id",
+                "factory_revision",
+                "plan_digest",
+                "storyboard_execution_manifest_digest",
+            ],
+        )? && attr_eq(
+            &scene_set,
+            "final_production_authority_digest",
+            obj,
+            "paid_budget_authority_digest",
+        )? && attr_eq(
+            &scene_set,
+            "receipt_digest",
+            obj,
+            "storyboard_scene_video_set_receipt_digest",
+        )?,
+        "scene video set scope or digest does not match fan-in",
+    )?;
+    let artifacts = obj.getattr("audio_artifacts")?;
+    for item in artifacts.try_iter()? {
+        m.call_method1("_assert_audio_artifact", (item?,))?;
+    }
+    let order = field_values(&artifacts, "beat_index")?;
+    let expected = PyList::new(py, 0..16)?;
+    check(
+        order.eq(field_values(
+            &scene_set.getattr("beat_projections")?,
+            "source_beat_index",
+        )?)? && builtins.call_method1("sorted", (&order,))?.eq(&expected)?,
+        "audio artifacts must match beat projection source order",
+    )?;
+    for field in ["artifact_id", "uri", "execution_id"] {
+        let values = field_values(&artifacts, field)?;
+        check(
+            builtins.call_method1("set", (&values,))?.len()? == values.len(),
+            &format!("audio artifact {field} values must be unique"),
+        )?;
+    }
+    let captions = obj.getattr("captions")?;
+    check(
+        field_values(&captions, "sequence_index")?.eq(&expected)?,
+        "captions must be in sequence order 0..15",
+    )?;
+    check(
+        builtins
+            .call_method1("sorted", (field_values(&captions, "source_beat_index")?,))?
+            .eq(&expected)?,
+        "captions must cover source beats exactly 0..15",
+    )?;
+    check(
+        obj.getattr("caption_set_digest")?
+            .eq(m.call_method1("derive_storyboard_caption_set_digest_v1", (&captions,))?)?,
+        "caption_set_digest must bind ordered captions",
+    )?;
+    let duration = builtins.call_method1("sum", (field_values(&captions, "duration_ms")?,))?;
+    check(
+        duration.ge(45000)? && duration.le(55000)?,
+        "fan-in duration must be between 45 and 55 seconds",
+    )?;
+    let audio = PyList::empty(py);
+    for item in artifacts.try_iter()? {
+        audio.append(super::budget::dumped(&item?)?)?;
+    }
+    let body = PyDict::new(py);
+    body.set_item("audio_artifacts", audio)?;
+    check(
+        obj.getattr("audio_mix_digest")?
+            .eq(m.call_method1("canonical_contract_digest_v1", (body,))?)?,
+        "audio_mix_digest must bind ordered audio artifacts",
+    )?;
+    sealed(
+        obj,
+        "manifest_digest",
+        "derive_storyboard_scene_fan_in_manifest_digest_v1",
+        "manifest_digest does not match storyboard scene fan-in",
+    )
+}
+#[pyfunction]
+fn fan_in_binds(
+    obj: &Obj<'_>,
+    manifest: &Obj<'_>,
+    authority: &Obj<'_>,
+    verified_requests: &Obj<'_>,
+) -> PyResult<bool> {
+    let py = obj.py();
+    let m = py.import(MOD)?;
+    let resolved = m.call_method1(
+        "_resolve_terminal_paid_budget_resolution_v2",
+        (authority, verified_requests),
+    )?;
+    if resolved.is_none() {
+        return Ok(false);
+    }
+    let paid = resolved.getattr("paid_budget_authority")?;
+    let expected = PyList::empty(py);
+    for card in manifest.getattr("cards")?.try_iter()? {
+        let card = card?;
+        let body = scope(
+            &card,
+            &["source_beat_index", "sequence_index", "duration_ms"],
+        )?;
+        body.set_item(
+            "contract_version",
+            m.getattr("STORYBOARD_BEAT_CAPTION_VERSION_V1")?,
+        )?;
+        body.set_item("text_content", card.getattr("caption_text")?)?;
+        body.set_item(
+            "caption_digest",
+            m.call_method1("derive_storyboard_beat_caption_digest_v1", (&body,))?,
+        )?;
+        expected.append(
+            m.getattr("StoryboardBeatCaptionV1")?
+                .call_method1("model_validate", (body,))?,
+        )?;
+    }
+    Ok(same(
+        obj,
+        manifest,
+        &["workspace_id", "run_id", "factory_revision", "plan_digest"],
+    )? && attr_eq(
+        obj,
+        "paid_budget_authority_digest",
+        &paid,
+        "authority_digest",
+    )? && attr_eq(
+        obj,
+        "storyboard_execution_manifest_digest",
+        manifest,
+        "manifest_digest",
+    )? && same(
+        &paid,
+        manifest,
+        &[
+            "storyboard_draft_digest",
+            "storyboard_approval_receipt_digest",
+        ],
+    )? && obj.getattr("captions")?.eq(expected.to_tuple())?
+        && obj
+            .getattr("storyboard_scene_video_set_receipt")?
+            .call_method1("binds", (manifest, authority, verified_requests))?
+            .is_truthy()?)
 }

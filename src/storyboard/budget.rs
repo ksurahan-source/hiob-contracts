@@ -114,7 +114,7 @@ fn _v3_attempt_limits<'p>(
     d.set_item("video", storyboard_scene_count)?;
     Ok(d)
 }
-fn dumped<'p>(object: &Obj<'p>) -> PyResult<Obj<'p>> {
+pub(super) fn dumped<'p>(object: &Obj<'p>) -> PyResult<Obj<'p>> {
     let kw = PyDict::new(object.py());
     kw.set_item("mode", "python")?;
     object.call_method("model_dump", (), Some(&kw))
