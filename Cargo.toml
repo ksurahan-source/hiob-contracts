@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+planet_envelopes=[]
 parzifal_identity_authority_v1=[]
 orpheus_voice_materialization_v1=[]
 planet_io=[]

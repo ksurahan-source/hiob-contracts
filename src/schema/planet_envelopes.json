@@ -1,0 +1,228 @@
+{
+  "VisualContext": {
+    "fields": [
+      [
+        "visual_style",
+        "str",
+        ""
+      ],
+      [
+        "ethnicity",
+        "str",
+        ""
+      ],
+      [
+        "listing_environment_lock",
+        "str",
+        ""
+      ],
+      [
+        "vertical_style_lock",
+        "str",
+        ""
+      ],
+      [
+        "axis_gaze_lock",
+        "str",
+        ""
+      ],
+      [
+        "product_present",
+        "bool",
+        false
+      ]
+    ],
+    "doc": "Athena가 run_id로 DB서 끌어오던 시각 컨텍스트의 정형화.",
+    "frozen": true
+  },
+  "VisualRequest": {
+    "fields": [
+      [
+        "beat_plan",
+        "BeatPlan"
+      ],
+      [
+        "context",
+        "VisualContext",
+        {
+          "factory": "VisualContext"
+        }
+      ],
+      [
+        "beat_personas",
+        "BeatPersonas",
+        {
+          "factory": "BeatPersonas"
+        }
+      ],
+      [
+        "element_locks",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "Athena 노드 입력 = BeatPlan + VisualContext + (Ares→Athena seam) BeatPersonas·element_locks.\n\nbeat_personas = Ares 산출 인물·연출 메타(비트별) 정형화. element_locks = D-56 승인 도면\n(status=approved만 소비). 둘 다 부재 허용(byte-identical 폴백) — 기존 소비자 무영향.",
+    "frozen": true
+  },
+  "AudioRequest": {
+    "fields": [
+      [
+        "voice_persona",
+        "str",
+        ""
+      ],
+      [
+        "voice_concept",
+        "str",
+        ""
+      ],
+      [
+        "source_text",
+        "str",
+        ""
+      ],
+      [
+        "beat_index",
+        "int | None",
+        null
+      ],
+      [
+        "music_vibe",
+        "str",
+        ""
+      ],
+      [
+        "music_bpm",
+        "int",
+        0
+      ],
+      [
+        "music_pool",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "target_ms",
+        "int",
+        0
+      ]
+    ],
+    "doc": "Orpheus 노드 입력. voice는 beat_index 결박(P1), music은 run-level.",
+    "frozen": true
+  },
+  "SFXRequest": {
+    "fields": [
+      [
+        "cues",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "asset_pool",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "shot_list_digest",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "Apollo 노드 입력 — 순수 데이터(DB 0).\n\ncues: [{beat_index, text, duration_ms}, ...] (비트별 효과음 요청)\nasset_pool: [{storage_key, url, name, tags}, ...] (후보 효과음 자산)\nshot_list_digest: 선택사항 Athena ShotList 다이제스트 (음정 정렬 시 필수)",
+    "frozen": true
+  },
+  "RenderJobRequest": {
+    "fields": [
+      [
+        "render_job_id",
+        "str"
+      ],
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "composition",
+        "str",
+        "timelineV2"
+      ],
+      [
+        "mode",
+        "str",
+        "final"
+      ],
+      [
+        "approved_final_render",
+        "bool",
+        false
+      ],
+      [
+        "modifications",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "Hephaestus 노드 입력. approved_final_render = 게이트.",
+    "frozen": true
+  },
+  "RenderJobResponse": {
+    "fields": [
+      [
+        "render_job_id",
+        "str"
+      ],
+      [
+        "snapshot_id",
+        "str"
+      ],
+      [
+        "render_status",
+        "str"
+      ],
+      [
+        "output_url",
+        "str | None",
+        null
+      ],
+      [
+        "duration_s",
+        "float | None",
+        null
+      ],
+      [
+        "error",
+        "dict | None",
+        null
+      ]
+    ],
+    "doc": "Hephaestus 노드 출력. output_url = 최종 MP4.",
+    "frozen": true
+  },
+  "ProcessInsightsRequest": {
+    "fields": [
+      [
+        "raw_insights",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "run_brand_map",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "window_days",
+        "int",
+        30
+      ]
+    ],
+    "doc": "Metis 노드 입력. sb 인자 없음 = DSL 순수성 (DB fetch는 셸로).",
+    "frozen": true
+  }
+}

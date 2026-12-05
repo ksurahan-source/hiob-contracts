@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "planet_envelopes",
     feature = "parzifal_identity_authority_v1",
     feature = "orpheus_voice_materialization_v1",
     feature = "planet_io",
@@ -572,4 +573,13 @@ pub mod parzifal;
 #[pymodule(name = "parzifal_identity_authority_v1")]
 fn populate_parzifal_identity_authority_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     parzifal::install(m)
+}
+
+#[cfg(any(test, feature = "planet_envelopes"))]
+pub mod envelopes;
+
+#[cfg(feature = "planet_envelopes")]
+#[pymodule(name = "planet_envelopes")]
+fn populate_planet_envelopes(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    envelopes::install(m)
 }

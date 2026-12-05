@@ -1463,5 +1463,196 @@
         "doc": null
       }
     }
+  },
+  "VisualContext": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'VisualContext'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VisualRequest": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'VisualRequest'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AudioRequest": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'AudioRequest'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "SFXRequest": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'SFXRequest'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "RenderJobRequest": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dispatch": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "순수 노드 — 렌더러(Lambda) dispatch 페이로드. final 모드는 승인 게이트 강제."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'RenderJobRequest'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "RenderJobResponse": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_render_result": {
+        "receiver": "cls",
+        "annotations": {
+          "render_job_id": "str",
+          "result": "dict",
+          "return": "'RenderJobResponse'"
+        },
+        "doc": "순수 노드 — 렌더러 응답 dict → 타입 RenderJobResponse."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'RenderJobResponse'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ProcessInsightsRequest": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'ProcessInsightsRequest'"
+        },
+        "doc": null
+      }
+    }
   }
 }

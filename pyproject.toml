@@ -439,6 +439,13 @@ binding = "PyO3"
 features = ["parzifal_identity_authority_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.planet_envelopes"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["planet_envelopes"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]
