@@ -876,3 +876,30 @@ def test_manifest_binding_rejects_out_of_range_beat() -> None:
         update={"beat_index": len(manifest.beats)}
     )
     assert not beat_video_request_binds_manifest_v1(request, manifest)
+
+
+def test_manifest_admits_only_the_verified_budget_for_its_exact_beat_count():
+    import json
+    from pathlib import Path
+    from unittest.mock import Mock
+
+    sample = json.loads((Path(__file__).parent / "native" / "paid-approval.json").read_text())
+    receipt = hiob_contracts.FactoryPaidBudgetApprovalReceiptV1.model_validate(sample["receipt"])
+    resolver = Mock()
+    resolver.is_current_approval.return_value = True
+    token = hiob_contracts.FactoryPaidBudgetAuthorityV1.from_verified(
+        sample["authority"], approval_receipt=receipt, at_utc="2026-08-01T08:00:00Z", resolver=resolver
+    )
+    authority = token.authority
+    manifest = SimpleNamespace(
+        workspace_id=authority.workspace_id, run_id=authority.run_id,
+        factory_revision=authority.factory_revision, beats=[None] * authority.all_beat_count,
+        paid_budget_authority_digest=authority.authority_digest,
+    )
+    require = all_beat_video.require_factory_beat_manifest_paid_authority_v1
+    assert require(manifest, token) is token
+    with pytest.raises(TypeError):
+        require(manifest, authority)
+    manifest.beats.pop()
+    with pytest.raises(ValueError, match="does not bind"):
+        require(manifest, token)
