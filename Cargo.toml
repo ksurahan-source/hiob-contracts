@@ -43,3 +43,7 @@ sha2 = "0.10"
 
 [dev-dependencies]
 pyo3 = { version = "0.29", features = ["auto-initialize"] }
+
+[workspace]
+members = ["wire"]
+resolver = "2"
