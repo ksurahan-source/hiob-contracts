@@ -440,6 +440,21 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
             )?;
             Some(("_bind_fan_in", wrap_pyfunction!(fan_in, m)?))
         }
+        "StoryboardSceneVideoSetReceiptV1" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_tuple_fields",
+                &["scene_video_receipts", "beat_projections"],
+                FieldMethod::Validate("before"),
+                wrap_pyfunction!(tuple_fields, m)?,
+            )?;
+            Some((
+                "_bind_complete_scene_video_set",
+                wrap_pyfunction!(scene_set, m)?,
+            ))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -717,6 +732,61 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 name,
                 "binds",
                 wrap_pyfunction!(fan_in_binds, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoSetReceiptV1" {
+        cls.setattr(
+            "_bind_scene_receipt_cardinality",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_scene_receipt_cardinality",
+                wrap_pyfunction!(scene_count, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoSetReceiptV1" {
+        cls.setattr(
+            "_bind_scene_receipt_uniqueness",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_scene_receipt_uniqueness",
+                wrap_pyfunction!(unique_scenes, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoSetReceiptV1" {
+        cls.setattr(
+            "_bind_projection_order",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_projection_order",
+                wrap_pyfunction!(projection_order, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoSetReceiptV1" {
+        cls.setattr(
+            "_bind_projection_sequence",
+            crate::classes::instance_method(
+                m,
+                name,
+                "_bind_projection_sequence",
+                wrap_pyfunction!(projection_sequence, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoSetReceiptV1" {
+        cls.setattr(
+            "binds",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds",
+                wrap_pyfunction!(scene_set_binds, m)?.into_any(),
             )?,
         )?;
     }
@@ -1933,4 +2003,273 @@ fn fan_in_binds(
             .getattr("storyboard_scene_video_set_receipt")?
             .call_method1("binds", (manifest, authority, verified_requests))?
             .is_truthy()?)
+}
+
+#[pyfunction]
+fn scene_set<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let receipts = obj.getattr("scene_video_receipts")?;
+    for name in [
+        "_bind_scene_receipt_cardinality",
+        "_bind_scene_receipt_uniqueness",
+    ] {
+        obj.call_method1(name, (&receipts,))?;
+    }
+    obj.call_method0("_bind_projection_order")?;
+    obj.call_method1("_bind_projection_sequence", (receipts,))?;
+    sealed(
+        obj,
+        "receipt_digest",
+        "derive_storyboard_scene_video_set_receipt_digest_v1",
+        "receipt_digest does not match scene video set",
+    )
+}
+#[pyfunction]
+fn scene_count(obj: &Obj<'_>, scene_receipts: &Obj<'_>) -> PyResult<()> {
+    let count = scene_receipts.len()?;
+    check(
+        obj.getattr("storyboard_scene_count")?.eq(count)?,
+        "scene video receipt count must equal storyboard_scene_count",
+    )?;
+    let requests = field_values(scene_receipts, "request")?;
+    check(
+        field_values(&requests, "scene_sequence_index")?.eq(PyList::new(obj.py(), 0..count)?)?,
+        "scene video receipts must use dense sequence order",
+    )
+}
+fn unique_fields(items: &Obj<'_>, fields: &[&str], prefix: &str) -> PyResult<()> {
+    for field in fields {
+        let values = field_values(items, field)?;
+        check(
+            items
+                .py()
+                .import("builtins")?
+                .call_method1("set", (&values,))?
+                .len()?
+                == values.len(),
+            &format!("{prefix} {field} values must be unique"),
+        )?;
+    }
+    Ok(())
+}
+#[pyfunction]
+fn unique_scenes(_obj: &Obj<'_>, scene_receipts: &Obj<'_>) -> PyResult<()> {
+    unique_fields(
+        &field_values(scene_receipts, "request")?,
+        &[
+            "scene_id",
+            "scene_digest",
+            "generation_nonce",
+            "request_digest",
+            "execution_request_digest",
+            "idempotency_key",
+        ],
+        "scene video request",
+    )?;
+    unique_fields(
+        scene_receipts,
+        &["provider_job_id", "receipt_digest"],
+        "scene video",
+    )?;
+    unique_fields(
+        &field_values(scene_receipts, "artifact")?,
+        &["artifact_id", "storage_key"],
+        "scene video artifact",
+    )
+}
+#[pyfunction]
+fn projection_order(obj: &Obj<'_>) -> PyResult<()> {
+    let items = obj.getattr("beat_projections")?;
+    let expected = PyList::new(obj.py(), 0..16)?;
+    check(
+        field_values(&items, "sequence_index")?.eq(&expected)?,
+        "beat projections must be in sequence order 0..15",
+    )?;
+    check(
+        obj.py()
+            .import("builtins")?
+            .call_method1("sorted", (field_values(&items, "source_beat_index")?,))?
+            .eq(&expected)?,
+        "beat projections must cover source beats exactly 0..15",
+    )
+}
+fn projection_artifact(proj: &Obj<'_>, artifact: &Obj<'_>) -> PyResult<bool> {
+    Ok(attr_eq(proj, "video_artifact_id", artifact, "artifact_id")?
+        && attr_eq(proj, "video_artifact_digest", artifact, "artifact_digest")?)
+}
+#[pyfunction]
+fn projection_sequence(obj: &Obj<'_>, scene_receipts: &Obj<'_>) -> PyResult<()> {
+    let mut scene = -1;
+    let mut repeat = 0;
+    for item in obj.getattr("beat_projections")?.try_iter()? {
+        let item = item?;
+        let index = item.getattr("scene_sequence_index")?;
+        if index.eq(scene + 1)? {
+            scene += 1;
+            repeat = 0;
+        } else {
+            check(
+                index.eq(scene)?,
+                "beat projection scenes must be contiguous and dense",
+            )?;
+        }
+        check(
+            item.getattr("repeat_index")?.eq(repeat)?,
+            "repeat_index must be dense within its scene run",
+        )?;
+        let receipt = scene_receipts.get_item(scene)?;
+        check(
+            same(&item, &receipt.getattr("request")?, &["scene_digest"])?
+                && projection_artifact(&item, &receipt.getattr("artifact")?)?,
+            "beat projection does not match its scene video",
+        )?;
+        repeat += 1;
+    }
+    check(
+        obj.getattr("storyboard_scene_count")?.eq(scene + 1)?,
+        "every scene video must be referenced by a beat projection",
+    )
+}
+#[pyfunction]
+fn scene_set_binds(
+    obj: &Obj<'_>,
+    manifest: &Obj<'_>,
+    authority: &Obj<'_>,
+    verified_requests: &Obj<'_>,
+) -> PyResult<bool> {
+    let py = obj.py();
+    let m = py.import(MOD)?;
+    let resolved = m.call_method1(
+        "_resolve_terminal_paid_budget_resolution_v2",
+        (authority, verified_requests),
+    )?;
+    if resolved.is_none() {
+        return Ok(false);
+    }
+    let paid = resolved.getattr("paid_budget_authority")?;
+    let profile = resolved.getattr("cost_profile")?;
+    let count = obj.getattr("storyboard_scene_count")?;
+    let scenes = manifest.getattr("scenes")?;
+    let scope_fields = ["workspace_id", "run_id", "factory_revision", "plan_digest"];
+    if !(paid.getattr("purpose")?.eq("final_production")?
+        && same(&paid, manifest, &scope_fields)?
+        && attr_eq(
+            &paid,
+            "authority_digest",
+            obj,
+            "final_production_authority_digest",
+        )?
+        && paid.getattr("storyboard_scene_count")?.eq(&count)?
+        && same(
+            &paid,
+            manifest,
+            &[
+                "storyboard_draft_digest",
+                "storyboard_approval_receipt_digest",
+            ],
+        )?
+        && attr_eq(
+            manifest,
+            "final_production_authority_digest",
+            &paid,
+            "authority_digest",
+        )?
+        && attr_eq(
+            manifest,
+            "manifest_digest",
+            obj,
+            "storyboard_execution_manifest_digest",
+        )?
+        && same(manifest, obj, &scope_fields)?
+        && count.eq(scenes.len()?)?
+        && count.eq(verified_requests.len()?)?)
+    {
+        return Ok(false);
+    }
+    let by_source = PyDict::new(py);
+    for (i, scene) in scenes.try_iter()?.enumerate() {
+        let scene = scene?;
+        for source in scene.getattr("source_beat_indices")?.try_iter()? {
+            by_source.set_item(source?, (i, &scene))?;
+        }
+    }
+    let builtins = py.import("builtins")?;
+    let strict = PyDict::new(py);
+    strict.set_item("strict", true)?;
+    let receipts = obj.getattr("scene_video_receipts")?;
+    for (i, group) in builtins
+        .call_method(
+            "zip",
+            (&scenes, &receipts, verified_requests),
+            Some(&strict),
+        )?
+        .try_iter()?
+        .enumerate()
+    {
+        let group = group?;
+        let scene = group.get_item(0)?;
+        let receipt = group.get_item(1)?;
+        let cap = group.get_item(2)?;
+        let req = receipt.getattr("request")?;
+        if !(m
+            .call_method1("_scene_receipt_binds_operation_proof_v2", (&receipt, cap))?
+            .is_truthy()?
+            && req.getattr("scene_sequence_index")?.eq(i)?
+            && same(&req, &scene, &["scene_id", "scene_digest"])?
+            && attr_eq(
+                &req.getattr("anchor")?,
+                "selected_artifact",
+                &scene,
+                "anchor_selected_artifact",
+            )?
+            && attr_eq(
+                &req,
+                "storyboard_execution_manifest_digest",
+                manifest,
+                "manifest_digest",
+            )?
+            && attr_eq(
+                &req,
+                "final_production_authority_digest",
+                &paid,
+                "authority_digest",
+            )?
+            && attr_eq(&req, "cost_profile_digest", &profile, "profile_digest")?
+            && same(&req, &profile, &["pricing_policy_revision"])?
+            && same(
+                &req,
+                &profile.getattr("operations")?.getattr("video")?,
+                &["provider", "model"],
+            )?)
+        {
+            return Ok(false);
+        }
+    }
+    for group in builtins
+        .call_method(
+            "zip",
+            (manifest.getattr("cards")?, obj.getattr("beat_projections")?),
+            Some(&strict),
+        )?
+        .try_iter()?
+    {
+        let group = group?;
+        let card = group.get_item(0)?;
+        let proj = group.get_item(1)?;
+        let source = card.getattr("source_beat_index")?;
+        let entry = by_source.as_any().get_item(&source)?;
+        let index = entry.get_item(0)?;
+        let scene = entry.get_item(1)?;
+        let receipt = receipts.get_item(&index)?;
+        if !(same(&proj, &card, &["sequence_index", "source_beat_index"])?
+            && proj.getattr("scene_sequence_index")?.eq(index)?
+            && same(&proj, &scene, &["scene_digest"])?
+            && projection_artifact(&proj, &receipt.getattr("artifact")?)?
+            && proj.getattr("repeat_index")?.eq(scene
+                .getattr("source_beat_indices")?
+                .call_method1("index", (source,))?)?)
+        {
+            return Ok(false);
+        }
+    }
+    Ok(true)
 }
