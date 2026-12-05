@@ -1367,5 +1367,30 @@
   },
   "JanusStoryProductRecordRefV4": {
     "methods": {}
+  },
+  "ServiceJwtError": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "message": "str",
+          "code": "str",
+          "return": "None"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ServiceClaims": {
+    "methods": {
+      "has_scope": {
+        "receiver": "self",
+        "annotations": {
+          "required": "str",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
   }
 }
