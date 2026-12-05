@@ -1,0 +1,269 @@
+{
+  "OperationRef": {
+    "fields": [
+      [
+        "operation_id",
+        "str"
+      ],
+      [
+        "provider",
+        "str"
+      ],
+      [
+        "call_id",
+        "str"
+      ]
+    ],
+    "doc": "Handle to a submitted operation (provider-neutral).\n\nAttributes:\n    operation_id: Unique operation ID (stable across attempts).\n    provider: Execution provider (e.g., \"modal\", \"temporal\", \"lambda\").\n    call_id: Provider-specific call/job ID (may change on retry)."
+  },
+  "OperationStatus": {
+    "fields": [
+      [
+        "operation_id",
+        "str"
+      ],
+      [
+        "status",
+        "OperationStatusType"
+      ],
+      [
+        "attempt_no",
+        "int",
+        1
+      ],
+      [
+        "started_at",
+        "datetime | None",
+        null
+      ],
+      [
+        "completed_at",
+        "datetime | None",
+        null
+      ],
+      [
+        "error_message",
+        "str | None",
+        null
+      ],
+      [
+        "provider_error_code",
+        "str | None",
+        null
+      ],
+      [
+        "metadata",
+        "dict[str, Any]",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "Current status of an operation.\n\nAttributes:\n    operation_id: Unique operation ID.\n    status: One of {queued, running, succeeded, failed, cancel_requested, cancelled, unknown}.\n    attempt_no: Current attempt number (1-based).\n    started_at: Timestamp when attempt started (None if queued).\n    completed_at: Timestamp when operation completed (None if still running).\n    error_message: Failure reason (None if successful).\n    provider_error_code: Provider-specific error code for debugging (None if no error).\n    metadata: Additional provider-specific data (side effect phase, revision, etc.)."
+  },
+  "CancelResult": {
+    "fields": [
+      [
+        "operation_id",
+        "str"
+      ],
+      [
+        "was_running",
+        "bool"
+      ],
+      [
+        "side_effect_phase",
+        "Literal['none', 'started', 'committed']"
+      ],
+      [
+        "compensation_workflow",
+        "str | None",
+        null
+      ],
+      [
+        "cancelled_at",
+        "datetime | None",
+        null
+      ]
+    ],
+    "doc": "Result of a cancel operation.\n\nAttributes:\n    operation_id: Unique operation ID.\n    was_running: True if operation was running when cancel was requested.\n    side_effect_phase: Where side effects were when cancel took effect.\n        - none: No side effects committed\n        - started: Side effects began but may not be complete\n        - committed: Side effects are durable (compensation workflow required)\n    compensation_workflow: Name of workflow to clean up side effects (if phase=committed).\n    cancelled_at: Timestamp of cancellation."
+  },
+  "RouteSnapshot": {
+    "fields": [
+      [
+        "provider",
+        "str"
+      ],
+      [
+        "target_kind",
+        "str"
+      ],
+      [
+        "target_resource",
+        "str"
+      ],
+      [
+        "artifact_digest",
+        "str"
+      ],
+      [
+        "spec_digest",
+        "str"
+      ]
+    ],
+    "doc": "Immutable routing info captured at operation creation (never changes on retry).\n\nAttributes:\n    provider: Execution backend (e.g., \"modal\", \"temporal\").\n    target_kind: Function/workflow kind (e.g., \"voiceover\", \"visual\", \"compose\").\n    target_resource: Fully qualified resource ID (e.g., \"app.voiceover_run\").\n    artifact_digest: SHA256 of target code/config (for cache invalidation).\n    spec_digest: SHA256 of operation spec/parameters (for idempotency)."
+  },
+  "JobEnvelope": {
+    "fields": [
+      [
+        "operation_id",
+        "str"
+      ],
+      [
+        "job_id",
+        "str"
+      ],
+      [
+        "node_id",
+        "str"
+      ],
+      [
+        "contract_version",
+        "str"
+      ],
+      [
+        "workspace_id",
+        "str"
+      ],
+      [
+        "input_uri",
+        "str | None"
+      ],
+      [
+        "output_uri",
+        "str | None"
+      ],
+      [
+        "image_digest",
+        "str"
+      ],
+      [
+        "idempotency_key",
+        "str"
+      ],
+      [
+        "trace_id",
+        "str"
+      ],
+      [
+        "deadline_at",
+        "datetime | None"
+      ],
+      [
+        "route_snapshot",
+        "RouteSnapshot"
+      ],
+      [
+        "parameters",
+        "dict[str, Any]",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "attributes",
+        "dict[str, Any]",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "Complete operation input contract (PRD 5.2 + attempt ledger binding).\n\nAttributes:\n    operation_id: Unique operation ID (stable across retries + attempts).\n    job_id: Business-level job ID (e.g., run_id in hiob).\n    node_id: Logical node/step in orchestration graph (e.g., \"voice\", \"visual\").\n    contract_version: Contract schema version for forward compatibility.\n    workspace_id: Multi-tenant isolation key (e.g., brand slug).\n    input_uri: S3/R2 path to input data (if large).\n    output_uri: S3/R2 path where output should land.\n    image_digest: Container image SHA256 (for L4 audit trail).\n    idempotency_key: Token for end-to-end idempotency (unchanged across retries).\n    trace_id: Distributed trace ID (from studio/orchestrator).\n    deadline_at: Absolute deadline (operation fails if exceeded).\n    route_snapshot: Immutable routing (fixed at creation, same on all retries).\n    parameters: Execution parameters (passed to target function).\n    attributes: Extra metadata (not used for routing/idempotency)."
+  },
+  "ExecutionAttempt": {
+    "fields": [
+      [
+        "operation_id",
+        "str"
+      ],
+      [
+        "attempt_no",
+        "int"
+      ],
+      [
+        "execution_provider",
+        "str"
+      ],
+      [
+        "provider_call_id",
+        "str"
+      ],
+      [
+        "revision",
+        "str"
+      ],
+      [
+        "started_at",
+        "datetime"
+      ],
+      [
+        "completed_at",
+        "datetime | None",
+        null
+      ],
+      [
+        "status",
+        "OperationStatusType",
+        "queued"
+      ],
+      [
+        "error_code",
+        "str | None",
+        null
+      ],
+      [
+        "error_message",
+        "str | None",
+        null
+      ]
+    ],
+    "doc": "Record of a single execution attempt (immutable log entry).\n\nAttributes:\n    operation_id: Parent operation ID.\n    attempt_no: Attempt number (1-based).\n    execution_provider: Backend that executed this attempt.\n    provider_call_id: Backend-specific call/job ID.\n    revision: Retryable state revision (e.g., artifact digest).\n    started_at: When attempt started.\n    completed_at: When attempt finished (None if still running).\n    status: Outcome status (queued, running, succeeded, failed, etc.).\n    error_code: Provider error code (if failed).\n    error_message: Human-readable error (if failed)."
+  },
+  "OutboxEntry": {
+    "fields": [
+      [
+        "operation_id",
+        "str"
+      ],
+      [
+        "job_id",
+        "str"
+      ],
+      [
+        "envelope",
+        "JobEnvelope"
+      ],
+      [
+        "outbox_status",
+        "Literal['pending', 'published', 'completed']",
+        "pending"
+      ],
+      [
+        "created_at",
+        "datetime | None",
+        null
+      ],
+      [
+        "published_at",
+        "datetime | None",
+        null
+      ],
+      [
+        "completed_at",
+        "datetime | None",
+        null
+      ]
+    ],
+    "doc": "Durable record for transactional outbox (operation + route snapshot committed together).\n\nThis is a write-ahead log entry. The operation is persisted BEFORE any invocation.\nOn success, a corresponding completion event is written. Consumers use this for\nexactly-once semantics.\n\nAttributes:\n    operation_id: Unique operation ID.\n    job_id: Business-level job ID.\n    envelope: Complete JobEnvelope (persisted before execution).\n    outbox_status: \"pending\" (not yet acked), \"published\" (acked to bus), \"completed\" (finished).\n    created_at: When outbox entry was written.\n    published_at: When acked to event bus (None if still pending).\n    completed_at: When operation finished (None if still running)."
+  }
+}

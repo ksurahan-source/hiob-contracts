@@ -29,6 +29,10 @@ jobs:
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Install locked Python dependencies
         run: uv sync --frozen --dev
+      - name: Audit locked Rust dependencies
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
       - name: Run native contract checks against the installed SDK
         run: |
           export PYTHONHOME="$pythonLocation"

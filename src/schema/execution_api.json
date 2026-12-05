@@ -1,0 +1,93 @@
+{
+  "JobEnvelope": {
+    "methods": {
+      "validate": {
+        "annotations": {
+          "return": "None"
+        },
+        "doc": "Ensure minimum required fields are present."
+      }
+    }
+  },
+  "ExecutionContractError": {
+    "doc": "Base error for execution backend violations.",
+    "methods": {}
+  },
+  "ProviderError": {
+    "doc": "Provider-specific error (normalized to contract errors).",
+    "methods": {}
+  },
+  "IdempotencyError": {
+    "doc": "Idempotency conflict (same request already processed).",
+    "methods": {}
+  },
+  "DeadlineExceededError": {
+    "doc": "Operation deadline exceeded.",
+    "methods": {}
+  },
+  "UnknownOperationError": {
+    "doc": "Operation not found (not failure, not re-run authorization).",
+    "methods": {}
+  },
+  "ExecutionBackend": {
+    "doc": "Provider-neutral interface for executing operations.\n\n    All implementations MUST:\n    - Preserve existing behavior (Modal adapter is the reference)\n    - Fix route snapshot at operation creation (never change on retry)\n    - Normalize provider errors to contract errors\n    - Support idempotency via idempotency_key\n    - Record attempts in append-only ledger\n    - NOT cross-provider fallback (one envelope = one provider)\n    - Handle unknown/cancel/side-effect-phase transitions per spec\n\n    Domain code imports ONLY this module and calls these methods.\n    Runtime adapters live in hiob-infra.runtime_adapters.\n    ",
+    "methods": {
+      "is_configured": {
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": "Check if this backend is configured and available."
+      },
+      "submit": {
+        "annotations": {
+          "envelope": "JobEnvelope",
+          "return": "OperationRef"
+        },
+        "doc": "Submit an operation for execution.\n\n        MUST:\n        - Validate envelope\n        - Persist envelope + route snapshot in durable outbox (DUR-01)\n        - Invoke target function with parameters\n        - Return operation_id immediately (do not wait for completion)\n\n        On success, operation_id is stable across retries and attempts.\n        On provider error, normalize to contract error type.\n\n        Args:\n            envelope: Complete operation definition.\n\n        Returns:\n            OperationRef with operation_id, provider, call_id.\n\n        Raises:\n            ExecutionContractError: If envelope invalid or provider unavailable.\n            IdempotencyError: If idempotency_key already processed.\n        "
+      },
+      "status": {
+        "annotations": {
+          "operation_id": "str",
+          "return": "OperationStatus"
+        },
+        "doc": "Fetch current status of an operation.\n\n        MUST:\n        - Consult attempt ledger + provider for latest state\n        - Return \"unknown\" if operation not found (NOT failure, NOT re-run)\n        - Normalize provider status to canonical types\n        - Include attempt_no, provider_error_code, side effect metadata\n\n        Args:\n            operation_id: Unique operation ID from submit().\n\n        Returns:\n            OperationStatus with current state.\n        "
+      },
+      "cancel": {
+        "annotations": {
+          "operation_id": "str",
+          "return": "CancelResult"
+        },
+        "doc": "Request cancellation of a running operation.\n\n        MUST:\n        - Mark operation as cancel_requested\n        - If still running, halt execution\n        - Record side_effect_phase (none/started/committed)\n        - If committed side effects, emit compensation_workflow name\n        - Return immediately (do not wait for full cancellation)\n\n        Args:\n            operation_id: Unique operation ID to cancel.\n\n        Returns:\n            CancelResult with cancellation details.\n        "
+      }
+    }
+  },
+  "ReelKpiProvider": {
+    "doc": "ROAS 상위 릴 KPI 행을 반환하는 소스 계약. Metis가 DB 대신 이 인터페이스에 의존.",
+    "methods": {
+      "fetch_reel_kpi": {
+        "annotations": {
+          "brand": "str",
+          "product": "str",
+          "listing": "str",
+          "cutoff": "str",
+          "limit": "int",
+          "return": "list[dict[str, Any]]"
+        },
+        "doc": "brand(+선택 product/listing)의 cutoff 이후 ROAS 상위 limit개 reel_kpi 행.\n\n        각 행 최소 키: run_id, hook_text, vertical, reel_mode, journey_archetype, roas,\n        leads, last_metric_date. roas 내림차순. 없으면 []. 실제 KPI만(합성 금지·표시광고법).\n        "
+      }
+    }
+  },
+  "DefectSignalProvider": {
+    "doc": "run의 per-beat 편집 결함/성과 신호(DefectSignal dict)를 반환하는 소스 계약.\n\n    Artemis 화룡점정 오케가 DB 대신 이 인터페이스에 의존 — Metis가 구현체를 주입.\n    ",
+    "methods": {
+      "fetch_defect_signals": {
+        "annotations": {
+          "run_id": "str",
+          "min_confidence": "float",
+          "return": "list[dict[str, Any]]"
+        },
+        "doc": "run_id의 per-beat DefectSignal 행(dict). 각 행 최소 키: run_id, beat_index, metric,\n        value, arc_pct, treatment, hint, confidence. min_confidence 미만은 제외(잡음 방지).\n        없으면 []. 실 측정만(합성 금지). DefectSignal.from_dict로 파싱 가능한 형태.\n        "
+      }
+    }
+  }
+}
