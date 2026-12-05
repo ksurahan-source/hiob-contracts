@@ -71,10 +71,25 @@ fn answered_count(obj: &Obj<'_>) -> PyResult<usize> {
 #[pyfunction]
 fn intake_from_dict<'p>(cls: &Obj<'p>, d: &Obj<'p>) -> PyResult<Obj<'p>> {
     let d = mapping(d.clone())?;
-    let kw = PyDict::new(cls.py());
-    for k in cls.getattr("FIELDS")?.try_iter()? {
+    let py = cls.py();
+    let kw = PyDict::new(py);
+    for (index, k) in cls.getattr("FIELDS")?.try_iter()?.enumerate() {
         let k = k?;
-        kw.set_item(&k, d.call_method1("get", (&k,))?)?;
+        let mut value = d.call_method1("get", (&k,))?;
+        if value.is_none() && !d.contains(&k)? {
+            let legacy_key = format!("{}_{k}", index + 1);
+            let mut legacy = get(&d, &format!("q{legacy_key}"))?;
+            if !legacy.is_truthy()? {
+                legacy = get(&d, &legacy_key)?;
+            }
+            if legacy.is_truthy()? {
+                let text = legacy.str()?.call_method0("strip")?;
+                if text.is_truthy()? {
+                    value = text;
+                }
+            }
+        }
+        kw.set_item(&k, value)?;
     }
     cls.call((), Some(&kw))
 }
@@ -104,18 +119,38 @@ fn brief_from_dict<'p>(cls: &Obj<'p>, d: &Obj<'p>) -> PyResult<Obj<'p>> {
             or(get(&d, "brand")?, "")?
         },
     )?;
+    let intake_type = py
+        .import("hiob_contracts.janus_brief")?
+        .getattr("Intake13Q")?;
     let intake = get(&d, "intake")?;
     let intake = if intake.is_truthy()? {
         intake
     } else {
-        or(get(&d, "intake_answers")?, &d)?
+        let answers = get(&d, "intake_answers")?;
+        if answers.is_truthy()? {
+            answers
+        } else {
+            let legacy = get(&d, "intake_13q")?;
+            let mut use_legacy = legacy.is_instance_of::<PyDict>()
+                && legacy.is_truthy()?
+                && !d.contains("intake")?
+                && !d.contains("intake_answers")?;
+            if use_legacy {
+                for key in intake_type.getattr("FIELDS")?.try_iter()? {
+                    if d.contains(key?)? {
+                        use_legacy = false;
+                        break;
+                    }
+                }
+            }
+            if use_legacy {
+                legacy
+            } else {
+                d.clone()
+            }
+        }
     };
-    out.set_item(
-        "intake",
-        py.import("hiob_contracts.janus_brief")?
-            .getattr("Intake13Q")?
-            .call_method1("from_dict", (intake,))?,
-    )?;
+    out.set_item("intake", intake_type.call_method1("from_dict", (intake,))?)?;
     out.set_item("locale", d.call_method1("get", ("locale", "ko"))?)?;
     let style = get(&d, "style")?;
     out.set_item(
@@ -690,6 +725,67 @@ pub fn dossier(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stored_janus_intake_retains_answers_without_overriding_current_fields() -> PyResult<()> {
+        Python::attach(|py| {
+            let contracts = py.import("hiob_contracts.janus_brief")?;
+            let intake_type = contracts.getattr("Intake13Q")?;
+            let parse_brief = contracts.getattr("JanusBrief")?.getattr("from_dict")?;
+            let legacy = PyDict::new(py);
+            let canonical = PyDict::new(py);
+            for (index, name) in intake_type.getattr("FIELDS")?.try_iter()?.enumerate() {
+                let name = name?.extract::<String>()?;
+                let number_key = format!("{}_{name}", index + 1);
+                let key = if index % 2 == 0 {
+                    format!("q{number_key}")
+                } else {
+                    number_key
+                };
+                legacy.set_item(&key, format!(" 답변 {index} "))?;
+                canonical.set_item(&name, format!("답변 {index}"))?;
+            }
+            let expected = intake_type.call((), Some(&canonical))?;
+            let intake = intake_type.call_method1("from_dict", (&legacy,))?;
+            assert!(intake.eq(&expected)?);
+            assert_eq!(intake.getattr("answered_count")?.extract::<u8>()?, 13);
+
+            let raw = PyDict::new(py);
+            raw.set_item("brand_slug", "example")?;
+            raw.set_item("intake_13q", &legacy)?;
+            let brief = parse_brief.call1((&raw,))?;
+            assert!(brief.getattr("intake")?.eq(&expected)?);
+            let serialized = brief.call_method0("to_dict")?;
+            assert!(serialized.get_item("intake")?.eq(&canonical)?);
+            assert!(parse_brief.call1((serialized,))?.eq(&brief)?);
+
+            for key in ["intake", "intake_answers"] {
+                let current = PyDict::new(py);
+                current.set_item("audience", "새 고객")?;
+                current.set_item("q7_audience", "이전 고객")?;
+                current.set_item("identity", py.None())?;
+                current.set_item("q1_identity", "이전 제품")?;
+                raw.set_item(key, &current)?;
+                let intake = parse_brief.call1((&raw,))?.getattr("intake")?;
+                assert!(intake.getattr("audience")?.eq("새 고객")?);
+                assert!(intake.getattr("identity")?.is_none());
+                for cleared in [&py.None().into_bound(py), PyDict::new(py).as_any()] {
+                    raw.set_item(key, cleared)?;
+                    let intake = parse_brief.call1((&raw,))?.getattr("intake")?;
+                    assert!(intake.getattr("audience")?.is_none());
+                }
+                raw.del_item(key)?;
+            }
+            raw.set_item("audience", "직접 저장된 현재 고객")?;
+            assert!(parse_brief
+                .call1((&raw,))?
+                .getattr("intake")?
+                .getattr("audience")?
+                .eq("직접 저장된 현재 고객")?);
+            Ok(())
+        })
+    }
+
     #[test]
     fn input_output_vectors() {
         Python::attach(|py| -> PyResult<()> {
