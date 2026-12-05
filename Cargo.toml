@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+service_jwt=[]
 janus_story_product_record_v4=[]
 element_lock_v3=[]
 ares_script_input=[]

@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "service_jwt",
     feature = "element_lock_v3",
     feature = "janus_story_product_record_v4",
     feature = "script_contract",
@@ -520,4 +521,13 @@ fn populate_element_lock_v3(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "janus_story_product_record_v4")]
 fn populate_janus_story_product_record_v4(m: &Bound<'_, PyModule>) -> PyResult<()> {
     evidence::record(m)
+}
+
+#[cfg(any(test, feature = "service_jwt"))]
+pub mod auth;
+
+#[cfg(feature = "service_jwt")]
+#[pymodule(name = "service_jwt")]
+fn populate_service_jwt(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    auth::register(m)
 }

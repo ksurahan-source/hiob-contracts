@@ -404,6 +404,13 @@ binding = "PyO3"
 features = ["janus_story_product_record_v4"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.service_jwt"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["service_jwt"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]
