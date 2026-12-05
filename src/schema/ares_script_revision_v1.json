@@ -1,0 +1,1261 @@
+{
+  "aliases": {
+    "_FROZEN_STRICT": {
+      "constraint": "ConfigDict",
+      "kwargs": {
+        "frozen": true,
+        "extra": "forbid",
+        "strict": true,
+        "revalidate_instances": "always"
+      },
+      "refs": {}
+    },
+    "NonEmptyStr": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "strip_whitespace": true,
+            "min_length": 1
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "NonBlankStr": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "name": "_after_non_blank"
+        }
+      ]
+    },
+    "UuidStr": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "name": "_after_valid_uuid"
+        }
+      ]
+    },
+    "DigestStr": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "name": "_after_valid_digest"
+        }
+      ]
+    },
+    "NonNegativeInt": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 0
+          },
+          "refs": {
+            "le": "_JSON_SAFE_INTEGER_MAX"
+          }
+        }
+      ]
+    },
+    "DbRevisionInt": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 0
+          },
+          "refs": {
+            "le": "_PG_INT4_MAX"
+          }
+        }
+      ]
+    },
+    "ExpectedStateRevisionInt": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 1
+          },
+          "refs": {
+            "lt": "_PG_INT4_MAX"
+          }
+        }
+      ]
+    },
+    "ApprovedStateRevisionInt": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 2
+          },
+          "refs": {
+            "le": "_PG_INT4_MAX"
+          }
+        }
+      ]
+    },
+    "ApprovalKind": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "script"
+        },
+        {
+          "value": "production_plan"
+        }
+      ]
+    },
+    "UtcTimestamp": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "name": "_after_valid_utc"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "_FrozenMapping": {
+      "doc": "Immutable mapping with no ``dict`` mutation backdoor.",
+      "fields": {},
+      "config": null,
+      "base": "Mapping"
+    },
+    "AresScriptSegmentV1": {
+      "doc": "Actual DB segment shape used by voice_script and caption_script.",
+      "fields": {
+        "beat_index": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "str"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresSceneDirectionV1": {
+      "doc": "Normalized Ares scene prose; no alternate keys are accepted.",
+      "fields": {
+        "shot": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "strip_whitespace": true,
+                  "max_length": 300
+                },
+                "refs": {}
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "subject": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "strip_whitespace": true,
+                  "max_length": 500
+                },
+                "refs": {}
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "setting": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "strip_whitespace": true,
+                  "max_length": 300
+                },
+                "refs": {}
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "overlay": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "strip_whitespace": true,
+                  "max_length": 200
+                },
+                "refs": {}
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresBeatV1": {
+      "doc": "One ordered production beat with mandatory spoken dialogue and direction.",
+      "fields": {
+        "beat_index": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "caption": [
+          {
+            "name": "str"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scene_direction": [
+          {
+            "name": "AresSceneDirectionV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "ScriptPackageV1": {
+      "doc": "Complete approved Ares script candidate, losslessly bound by digest.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresScriptPackage.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "candidate_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "DbRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "master_sales_script": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_script": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresScriptSegmentV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "caption_script": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresScriptSegmentV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "pronunciation_overrides": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "NonEmptyStr"
+              },
+              {
+                "name": "NonEmptyStr"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "BeatPlanV1": {
+      "doc": "Ordered production plan bound to one approved ScriptPackage digest.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresBeatPlan.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "DbRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beats": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresBeatV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "production_plan": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "plan_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresScriptRevisionV1": {
+      "doc": "Append-only ScriptPackage revision; first approval-gate subject.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresScriptRevision.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "candidate_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "DbRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_package": [
+          {
+            "name": "ScriptPackageV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresBeatPlanRevisionV1": {
+      "doc": "Append-only BeatPlan revision bound to an approved ScriptPackage digest.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresBeatPlanRevision.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "DbRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_script_package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_plan": [
+          {
+            "name": "BeatPlanV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresApprovalCommandV1": {
+      "doc": "Authenticated intent to approve one exact revision artifact.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresApprovalCommand.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "command_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_kind": [
+          {
+            "name": "ApprovalKind"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "target_profile_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "identity_lock_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_plan_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "g1_subject_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approver_account_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "policy_version": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "DbRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "expected_state_revision": [
+          {
+            "name": "ExpectedStateRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "issued_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "command_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresApprovalBeginCommandV1": {
+      "doc": "Star intent to open the script gate for one selected candidate.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresApprovalBeginCommand.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "command_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "candidate_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "requester_account_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "policy_version": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "DbRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "expected_state_revision": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "issued_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "command_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresApprovalResolverV1": {
+      "doc": "Durable authority required to resolve current receipt state.",
+      "fields": {},
+      "config": null,
+      "base": "Protocol"
+    },
+    "AresApprovalReceiptV1": {
+      "doc": "Approval evidence that requires a durable resolver before authorization.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresApprovalReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "command_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "command_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_kind": [
+          {
+            "name": "ApprovalKind"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "target_profile_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "identity_lock_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_plan_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "g1_subject_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approver_account_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "decision": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "approved"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "policy_version": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "DbRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "state_revision": [
+          {
+            "name": "ApprovedStateRevisionInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "expires_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revoked_at_utc": [
+          {
+            "union": [
+              {
+                "name": "UtcTimestamp"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "transaction_audit_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "AresApprovalBeginCommandV1",
+    "AresApprovalCommandV1",
+    "AresApprovalReceiptV1",
+    "AresApprovalResolverV1",
+    "AresBeatPlanRevisionV1",
+    "AresBeatV1",
+    "AresSceneDirectionV1",
+    "AresScriptRevisionV1",
+    "AresScriptSegmentV1",
+    "BeatPlanV1",
+    "ScriptPackageV1",
+    "canonical_contract_json_v1",
+    "canonical_contract_digest_v1",
+    "derive_ares_g1_subject_digest_v1"
+  ]
+}

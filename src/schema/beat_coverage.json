@@ -1,0 +1,103 @@
+{
+  "BeatLaneTerminalReceiptV1": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "workspace_id",
+        "str"
+      ],
+      [
+        "package_digest",
+        "str"
+      ],
+      [
+        "plan_digest",
+        "str"
+      ],
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "lane",
+        "str"
+      ],
+      [
+        "status",
+        "str",
+        "succeeded"
+      ],
+      [
+        "output_digest",
+        "str | None",
+        null
+      ],
+      [
+        "receipt_digest",
+        "str",
+        ""
+      ],
+      [
+        "contract_version",
+        "str",
+        "BeatLaneTerminalReceipt.v1"
+      ]
+    ],
+    "doc": "One terminal result for one beat/lane pair."
+  },
+  "BeatCoverageV1": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "workspace_id",
+        "str"
+      ],
+      [
+        "package_digest",
+        "str"
+      ],
+      [
+        "plan_digest",
+        "str"
+      ],
+      [
+        "expected_n_beats",
+        "int"
+      ],
+      [
+        "expected_beat_indices",
+        "tuple[int, ...]"
+      ],
+      [
+        "lane_receipts",
+        "tuple[BeatLaneTerminalReceiptV1, ...]"
+      ],
+      [
+        "required_lanes",
+        "tuple[str, ...]",
+        [
+          "athena",
+          "orpheus_vo",
+          "atropos"
+        ]
+      ],
+      [
+        "coverage_digest",
+        "str",
+        ""
+      ],
+      [
+        "contract_version",
+        "str",
+        "BeatCoverage.v1"
+      ]
+    ],
+    "doc": "Terminal exact beat coverage for a serial fan-in run."
+  }
+}
