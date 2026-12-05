@@ -434,5 +434,101 @@
         "doc": null
       }
     }
+  },
+  "Intake13Q": {
+    "methods": {
+      "answered_count": {
+        "receiver": "self",
+        "annotations": {
+          "return": "int"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'Intake13Q'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "JanusBrief": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "완전성 점검. Janus의 책임 = brief의 완전성·일관성."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict",
+          "return": "'JanusBrief'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ClipEdit": {
+    "methods": {
+      "to_patch": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      }
+    }
+  },
+  "RhythmSuggestion": {
+    "methods": {
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'RhythmSuggestion'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "LocalePack": {
+    "methods": {}
+  },
+  "DecisionContext": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "is_reel_global": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "to_prompt_context": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": "llm 콜러블에 넘길 맥락 텍스트(사람이 UI에서 읽는 것과 등가). 순수·결정론적."
+      }
+    }
   }
 }

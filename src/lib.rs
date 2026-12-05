@@ -27,6 +27,12 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "janus_brief",
+    feature = "cut_contract",
+    feature = "locale_pack",
+    feature = "decision_callable",
+    feature = "six_realm",
+    feature = "dossier_contract",
     feature = "media_artifact",
     feature = "klingvideo",
     feature = "heroine",
@@ -239,4 +245,51 @@ fn populate_ares_v3_make_context_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "voice_spec_v1")]
 fn populate_voice_spec_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     models::voice_spec(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "janus_brief",
+    feature = "cut_contract",
+    feature = "locale_pack",
+    feature = "decision_callable",
+    feature = "six_realm",
+    feature = "dossier_contract"
+))]
+pub mod briefs;
+
+#[cfg(feature = "janus_brief")]
+#[pymodule(name = "janus_brief")]
+fn populate_janus_brief(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    briefs::janus(m)
+}
+
+#[cfg(feature = "cut_contract")]
+#[pymodule(name = "cut_contract")]
+fn populate_cut_contract(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    briefs::cut(m)
+}
+
+#[cfg(feature = "locale_pack")]
+#[pymodule(name = "locale_pack")]
+fn populate_locale_pack(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    briefs::locale(m)
+}
+
+#[cfg(feature = "decision_callable")]
+#[pymodule(name = "decision_callable")]
+fn populate_decision_callable(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    briefs::decision(m)
+}
+
+#[cfg(feature = "six_realm")]
+#[pymodule(name = "six_realm")]
+fn populate_six_realm(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    briefs::realms(m)
+}
+
+#[cfg(feature = "dossier_contract")]
+#[pymodule(name = "dossier_contract")]
+fn populate_dossier_contract(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    briefs::dossier(m)
 }

@@ -201,6 +201,48 @@ binding = "PyO3"
 features = ["voice_spec_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.janus_brief"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["janus_brief"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.cut_contract"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["cut_contract"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.locale_pack"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["locale_pack"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.decision_callable"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["decision_callable"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.six_realm"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["six_realm"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.dossier_contract"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["dossier_contract"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

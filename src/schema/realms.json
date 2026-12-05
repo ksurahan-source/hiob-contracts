@@ -1,0 +1,42 @@
+{
+  "REALM_CRAFT_PRESETS": {
+    "지옥": {
+      "caption_position": "mid",
+      "sfx_category": "impact",
+      "transition": "cut"
+    },
+    "축생": {
+      "caption_position": "mid-top",
+      "sfx_category": "tense",
+      "transition": "cut"
+    },
+    "아수라": {
+      "caption_position": "top",
+      "sfx_category": "impact",
+      "transition": "flash"
+    },
+    "인간": {
+      "caption_position": "mid",
+      "sfx_category": "neutral",
+      "transition": "cut"
+    },
+    "아귀": {
+      "caption_position": "mid-bottom",
+      "sfx_category": "hope",
+      "transition": "dissolve"
+    },
+    "천상": {
+      "caption_position": "top",
+      "sfx_category": "soft",
+      "transition": "dissolve"
+    }
+  },
+  "REALM_TO_SFX_CUE": {
+    "지옥": "impact-kick",
+    "축생": "impact-snap",
+    "아수라": "ambient-impact",
+    "인간": "neutral-click",
+    "아귀": "hope-uplift",
+    "천상": "soft-whoosh"
+  }
+}

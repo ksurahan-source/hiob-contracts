@@ -1,0 +1,76 @@
+{
+  "ClipEdit": {
+    "fields": [
+      [
+        "clip_id",
+        "str",
+        ""
+      ],
+      [
+        "start_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "duration_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "in_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "split_at_ms",
+        "Optional[int]",
+        null
+      ]
+    ],
+    "doc": "단일 클립에 대한 원자 제안 — 적용하면 그대로 PATCH 필드가 된다.",
+    "frozen": false
+  },
+  "RhythmSuggestion": {
+    "fields": [
+      [
+        "id",
+        "str",
+        ""
+      ],
+      [
+        "kind",
+        "str",
+        ""
+      ],
+      [
+        "title",
+        "str",
+        ""
+      ],
+      [
+        "reason",
+        "str",
+        ""
+      ],
+      [
+        "delta_ms",
+        "int",
+        0
+      ],
+      [
+        "edits",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "confidence",
+        "float",
+        0.5
+      ]
+    ],
+    "doc": "에디터 제안 카드 1장 — 사람이 읽고 판단할 수 있어야 한다.",
+    "frozen": false
+  }
+}

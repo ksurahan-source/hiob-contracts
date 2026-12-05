@@ -9,6 +9,12 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+dossier_contract=[]
+six_realm=[]
+decision_callable=[]
+locale_pack=[]
+cut_contract=[]
+janus_brief=[]
 voice_spec_v1=[]
 ares_v3_make_context_v1=[]
 character_lock_v1=[]

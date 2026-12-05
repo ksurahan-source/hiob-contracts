@@ -1,0 +1,42 @@
+{
+  "DecisionContext": {
+    "fields": [
+      [
+        "stage",
+        "str"
+      ],
+      [
+        "decision",
+        "str"
+      ],
+      [
+        "beat_index",
+        "int",
+        -1
+      ],
+      [
+        "brief",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "upstream",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "persona",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "한 창작 결정에 필요한 최소 입력 — 사람 에디터가 화면에서 보는 것과 동일 맥락.\n\nbeat_index<0 = 릴 전역 결정(예: 캐릭터 도면). upstream=상류 행성 산출(Ares→Athena→Artemis).\npersona=결박된 인물(persona_id·gender·image 등). brief=리스팅/제품 맥락(request_interpretation\n포함 가능). 전부 평면 dict로 받아 계약 간 순환 import를 피한다.",
+    "frozen": true
+  }
+}
