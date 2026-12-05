@@ -1,0 +1,104 @@
+{
+  "CREATED": [
+    "PLANNING",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "PLANNING": [
+    "WAITING_SCRIPT_APPROVAL",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "WAITING_SCRIPT_APPROVAL": [
+    "PLANNING",
+    "MEDIA_PLANNING",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "MEDIA_PLANNING": [
+    "WAITING_PLAN_APPROVAL",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "WAITING_PLAN_APPROVAL": [
+    "MEDIA_PLANNING",
+    "MATERIALIZING",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "MATERIALIZING": [
+    "MEDIA_READY",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "MEDIA_READY": [
+    "DRAFT_ASSEMBLY",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "DRAFT_ASSEMBLY": [
+    "EDITORIAL_REVIEW",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "EDITORIAL_REVIEW": [
+    "WAITING_FINAL_APPROVAL",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "WAITING_FINAL_APPROVAL": [
+    "EDITORIAL_REVIEW",
+    "FINAL_SNAPSHOT_LOCKED",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "FINAL_SNAPSHOT_LOCKED": [
+    "RENDER_QUEUED",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "RENDER_QUEUED": [
+    "RENDERING",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "RENDERING": [
+    "SUCCEEDED",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "SUCCEEDED": [],
+  "BLOCKED": [
+    "CREATED",
+    "PLANNING",
+    "WAITING_SCRIPT_APPROVAL",
+    "MEDIA_PLANNING",
+    "WAITING_PLAN_APPROVAL",
+    "MATERIALIZING",
+    "MEDIA_READY",
+    "DRAFT_ASSEMBLY",
+    "EDITORIAL_REVIEW",
+    "WAITING_FINAL_APPROVAL",
+    "FINAL_SNAPSHOT_LOCKED",
+    "RENDER_QUEUED",
+    "RENDERING",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "FAILED": [],
+  "CANCELLED": []
+}

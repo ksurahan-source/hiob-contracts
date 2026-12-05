@@ -1,0 +1,110 @@
+[
+  {
+    "edge_id": "j2p",
+    "source_planet": "janus",
+    "source_contract": "JanusBrief",
+    "target_planet": "parzifal",
+    "target_node_id": "parzifal.target.consolidate",
+    "target_contract": "ParzifalTargetInput",
+    "policy_id": "policy.j2p",
+    "timeout_ms": 30000,
+    "criticality": "required",
+    "note": "Janus evidence brief refined for Parzifal target/identity derivation"
+  },
+  {
+    "edge_id": "p2a",
+    "source_planet": "parzifal+janus+artemis+metis+star",
+    "source_contract": "IdentityLock+ProductTruth+EvidenceBundle+HookDirective+AresV3CommandScope",
+    "target_planet": "ares",
+    "target_node_id": "ares.scripts.generate",
+    "target_contract": "AresP2ATargetProjection",
+    "policy_id": "policy.p2a",
+    "timeout_ms": 30000,
+    "criticality": "required",
+    "note": "Four producer authority outputs plus Star command scope projected for Ares V3"
+  },
+  {
+    "edge_id": "a2athena",
+    "source_planet": "ares",
+    "source_contract": "ScriptPackage+BeatPlan",
+    "target_planet": "athena",
+    "target_node_id": "athena.plan",
+    "target_contract": "AthenaPlanInput",
+    "policy_id": "policy.a2media",
+    "timeout_ms": 30000,
+    "criticality": "required",
+    "note": "Ares beats refined for Athena visual planning"
+  },
+  {
+    "edge_id": "a2orpheus",
+    "source_planet": "ares",
+    "source_contract": "ScriptPackage+BeatPlan",
+    "target_planet": "orpheus",
+    "target_node_id": "orpheus.plan",
+    "target_contract": "OrpheusPlanInput",
+    "policy_id": "policy.a2media",
+    "timeout_ms": 30000,
+    "criticality": "required",
+    "note": "Ares beats refined for Orpheus voice/music planning (voice required)"
+  },
+  {
+    "edge_id": "a2apollo",
+    "source_planet": "ares",
+    "source_contract": "ScriptPackage+BeatPlan",
+    "target_planet": "apollo",
+    "target_node_id": "apollo.plan",
+    "target_contract": "ApolloPlanInput",
+    "policy_id": "policy.a2media",
+    "timeout_ms": 30000,
+    "criticality": "optional",
+    "note": "Ares beats refined for Apollo SFX planning (optional enhancement, §9.1)"
+  },
+  {
+    "edge_id": "media2atropos",
+    "source_planet": "athena+orpheus+apollo",
+    "source_contract": "VisualArtifactSet+VoiceMusicArtifactSet+SfxArtifactSet",
+    "target_planet": "atropos",
+    "target_node_id": "atropos.draft",
+    "target_contract": "AtroposDraftInput",
+    "policy_id": "policy.media2atropos",
+    "timeout_ms": 45000,
+    "criticality": "required",
+    "note": "Required-media fan-in refined into an Atropos draft snapshot input"
+  },
+  {
+    "edge_id": "atropos2artemis",
+    "source_planet": "atropos",
+    "source_contract": "CompositionSnapshot",
+    "target_planet": "artemis",
+    "target_node_id": "artemis.review",
+    "target_contract": "ArtemisReviewInput",
+    "policy_id": "policy.atropos2artemis",
+    "timeout_ms": 45000,
+    "criticality": "optional",
+    "note": "SUNSET: not on F1 spine; Artemis = product/evidence seal only (was editorial QA)"
+  },
+  {
+    "edge_id": "artemis2atropos",
+    "source_planet": "artemis",
+    "source_contract": "EditorialProposal",
+    "target_planet": "atropos",
+    "target_node_id": "atropos.apply",
+    "target_contract": "AtroposApplyInput",
+    "policy_id": "policy.artemis2atropos",
+    "timeout_ms": 30000,
+    "criticality": "optional",
+    "note": "SUNSET: human-accepted editorial proposals (optional; not live produce path)"
+  },
+  {
+    "edge_id": "atropos2hephaestus",
+    "source_planet": "atropos",
+    "source_contract": "CompositionSnapshot",
+    "target_planet": "hephaestus",
+    "target_node_id": "hephaestus.render",
+    "target_contract": "HephaestusRenderInput",
+    "policy_id": "policy.atropos2hephaestus",
+    "timeout_ms": 60000,
+    "criticality": "required",
+    "note": "Final snapshot + G3 approval reference refined for render authorization (FR-8)"
+  }
+]

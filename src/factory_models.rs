@@ -17,6 +17,12 @@ fn field_type<'py>(m: &Bound<'py, PyModule>, spec: &Obj<'py>) -> PyResult<Obj<'p
         };
     }
     let name = spec.get_item(0)?.extract::<String>()?;
+    if name == "literal" {
+        return py
+            .import("typing")?
+            .getattr("Literal")?
+            .get_item(spec.get_item(1)?);
+    }
     if name == "optional" {
         return py
             .import("typing")?
@@ -39,7 +45,7 @@ fn config<'p>(m: &Bound<'p, PyModule>) -> PyResult<Bound<'p, PyDict>> {
     }
     Ok(c)
 }
-fn model<'p>(
+pub(crate) fn model<'p>(
     m: &Bound<'p, PyModule>,
     class: &str,
     rule: Option<(&str, Bound<'p, PyCFunction>)>,
@@ -91,20 +97,20 @@ fn model<'p>(
     m.add(class, &cls)?;
     Ok(cls)
 }
-fn imports(m: &Bound<'_, PyModule>, path: &str, names: &[&str]) -> PyResult<()> {
+pub(crate) fn imports(m: &Bound<'_, PyModule>, path: &str, names: &[&str]) -> PyResult<()> {
     let source = m.py().import(path)?;
     for &k in names {
         m.add(k, source.getattr(k)?)?;
     }
     Ok(())
 }
-fn register(m: &Bound<'_, PyModule>, typing: &[&str], digest: &[&str]) -> PyResult<()> {
+pub(crate) fn register(m: &Bound<'_, PyModule>, typing: &[&str], digest: &[&str]) -> PyResult<()> {
     imports(m, "typing", typing)?;
     imports(m, "pydantic", &["BaseModel", "Field", "model_validator"])?;
     imports(m, "hiob_contracts.factory.digest", digest)?;
     m.add("_FROZEN", config(m)?)
 }
-fn method<'p>(
+pub(crate) fn method<'p>(
     m: &Bound<'p, PyModule>,
     class: &str,
     name: &str,
@@ -135,7 +141,7 @@ fn _check_digest<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     )?;
     Ok(obj.clone())
 }
-fn check_digests(
+pub(crate) fn check_digests(
     m: &Bound<'_, PyModule>,
     obj: &Obj<'_>,
     fields: &[&str],
