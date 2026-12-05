@@ -1,0 +1,115 @@
+{
+  "hiob_contracts.accepted_identity_receipt_v1": [
+    "AcceptedIdentityReceiptV1",
+    "derive_accepted_identity_receipt_digest_v1"
+  ],
+  "hiob_contracts.ares_narration_document_v1": [
+    "AresNarrationDocumentV1",
+    "AresNarrationSegmentV1"
+  ],
+  "hiob_contracts.ares_v3_make_context_v1": [
+    "AresV3MakeContextV1",
+    "derive_ares_v3_make_context_digest_v1"
+  ],
+  "hiob_contracts.brand_scope": [
+    "CanonicalBrandSlug",
+    "canonical_brand_slug",
+    "has_surrounding_contract_whitespace",
+    "is_contract_blank",
+    "normalize_unicode_scalars"
+  ],
+  "hiob_contracts.character_identity_v1": [
+    "character_identity_binding_payload_v1",
+    "derive_character_identity_binding_digest_v1",
+    "character_identity_binding_errors_v1"
+  ],
+  "hiob_contracts.character_lock_v1": [
+    "CharacterLockV1",
+    "derive_character_lock_digest_v1"
+  ],
+  "hiob_contracts.element_lock_v3": [
+    "CreateElementLockRequestV1",
+    "ElementArtifactRefV1",
+    "ElementLockPackageV1"
+  ],
+  "hiob_contracts.janus_story_product_record_v4": [
+    "CatalogSnapshotRefV4",
+    "JanusStoryProductRecordRefV4",
+    "JanusStoryProductRecordV4",
+    "JanusStoryProductScopeV4",
+    "StudioIntakeReceiptRefV4",
+    "ThumbnailContentBindingRefV4",
+    "VerifiedSourceMaterialReceiptRefV4",
+    "assert_janus_story_product_record_ref_matches_v4",
+    "janus_story_product_record_digest_v4"
+  ],
+  "hiob_contracts.orpheus_voice_materialization_v1": [
+    "ORPHEUS_VOICE_SOURCE_TEXT_MAX_CHARS_V1",
+    "ORPHEUS_VOICE_SOURCE_TEXT_MAX_UTF8_BYTES_V1",
+    "OrpheusVoiceMaterializationInputV1",
+    "derive_orpheus_voice_materialization_input_digest_v1"
+  ],
+  "hiob_contracts.parzifal_identity_authority_v1": [
+    "ParzifalIdentityRecordRefV1",
+    "ParzifalIdentityAuthorityRecordV1",
+    "ParzifalIdentityAuthorityMaterialV1",
+    "derive_parzifal_identity_authority_record_digest_v1",
+    "derive_parzifal_identity_authority_material_payload_digest_v1"
+  ],
+  "hiob_contracts.parzifal_voice_envelope_v1": [
+    "ParzifalVoiceEnvelopeV1",
+    "derive_parzifal_voice_envelope_digest_v1"
+  ],
+  "hiob_contracts.planet_envelopes": [
+    "VisualContext",
+    "VisualRequest",
+    "AudioRequest",
+    "SFXRequest",
+    "RenderJobRequest",
+    "RenderJobResponse",
+    "ProcessInsightsRequest",
+    "BeatPersona",
+    "BeatPersonas"
+  ],
+  "hiob_contracts.reels_factory_failure_v1": [
+    "ReelsFactoryFailureReceiptV1",
+    "ReelsFactoryFailureReceiptV2",
+    "derive_reels_factory_failure_receipt_digest_v1"
+  ],
+  "hiob_contracts.reels_factory_progress_v1": [
+    "ReelsFactoryProgressReceiptV1",
+    "ReelsFactoryProgressReceiptV2",
+    "ReelsFactoryProviderAttemptsV1",
+    "ReelsFactoryProviderAttemptsV2",
+    "derive_reels_factory_progress_receipt_digest_v1"
+  ],
+  "hiob_contracts.render_persistence_v1": [
+    "RenderPersistenceV1"
+  ],
+  "hiob_contracts.story_script_review_v1": [
+    "voice_text_metrics_v1",
+    "story_voice_limits_v1",
+    "StoryIntake13QV1",
+    "StoryScriptPaidCallsV1",
+    "StoryScriptRequestV1",
+    "StoryProductCardV1",
+    "StoryCharacterCardV1",
+    "StoryScriptBeatV1",
+    "StoryScriptReviewBundleV1"
+  ],
+  "hiob_contracts.timeline_v2_payload": [
+    "TIMELINE_V2_PAYLOAD_KEYS",
+    "normalize_render_dispatch_url",
+    "stable_snapshot_id",
+    "build_timeline_v2_payload",
+    "hephaestus_render_node_input"
+  ],
+  "hiob_contracts.url_policy": [
+    "starts_with_forbidden_artifact_reference",
+    "starts_with_web_url"
+  ],
+  "hiob_contracts.voice_spec_v1": [
+    "VoiceSpecV1",
+    "derive_voice_spec_digest_v1"
+  ]
+}

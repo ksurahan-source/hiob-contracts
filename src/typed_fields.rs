@@ -66,10 +66,15 @@ pub(crate) fn schema<'p>(m: &Bound<'p, PyModule>, raw: &str) -> PyResult<Obj<'p>
     for (k, e) in data.get_item("aliases")?.cast::<PyDict>()? {
         m.add(k.extract::<String>()?, field_type(m, &e)?)?;
     }
-    if let Some(exports) = data.cast::<PyDict>()?.get_item("exports")? {
-        m.add("__all__", exports)?;
-    }
     data.get_item("classes")
+}
+pub(crate) fn finish_exports(m: &Bound<'_, PyModule>, schema: &str) -> PyResult<()> {
+    let exports = m
+        .py()
+        .import("json")?
+        .call_method1("loads", (schema,))?
+        .get_item("exports")?;
+    m.setattr("__all__", exports)
 }
 pub(crate) fn model<'p>(
     m: &Bound<'p, PyModule>,

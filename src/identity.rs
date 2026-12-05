@@ -84,14 +84,7 @@ fn character_identity_binding_errors_v1(
 
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("CONTRACT_VERSION", VERSION)?;
-    m.add(
-        "__all__",
-        vec![
-            "character_identity_binding_payload_v1",
-            "derive_character_identity_binding_digest_v1",
-            "character_identity_binding_errors_v1",
-        ],
-    )?;
+
     m.add_function(wrap_pyfunction!(_required_text, m)?)?;
     m.add_function(wrap_pyfunction!(character_identity_binding_payload_v1, m)?)?;
     m.add_function(wrap_pyfunction!(
@@ -99,5 +92,13 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(character_identity_binding_errors_v1, m)?)?;
+    m.setattr(
+        "__all__",
+        vec![
+            "character_identity_binding_payload_v1",
+            "derive_character_identity_binding_digest_v1",
+            "character_identity_binding_errors_v1",
+        ],
+    )?;
     Ok(())
 }

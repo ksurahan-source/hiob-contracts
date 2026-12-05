@@ -2090,5 +2090,254 @@
         "doc": null
       }
     }
+  },
+  "ContractViolation": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "contract": "str",
+          "errors": "list[str]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ValidationResult": {
+    "methods": {}
+  },
+  "AthenaPlanInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'AthenaPlanInput'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "OrpheusPlanInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'OrpheusPlanInput'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ApolloPlanInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'ApolloPlanInput'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AtroposDraftInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'AtroposDraftInput'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtemisReviewInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'ArtemisReviewInput'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AtroposApplyInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'AtroposApplyInput'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "HephaestusRenderInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'HephaestusRenderInput'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "CAPIEvent": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'CAPIEvent'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "CAPIPayload": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'CAPIPayload'"
+        },
+        "doc": null
+      }
+    }
   }
 }

@@ -9,6 +9,8 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+edge_target_inputs=[]
+envelope_validation=[]
 parzifal_master_sheet=[]
 element_locks=[]
 story_script_review_v1=[]

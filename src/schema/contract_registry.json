@@ -1,0 +1,298 @@
+{
+  "JanusBrief": [
+    "hiob_contracts.janus_brief",
+    "JanusBrief"
+  ],
+  "Intake13Q": [
+    "hiob_contracts.janus_brief",
+    "Intake13Q"
+  ],
+  "BeatPlan": [
+    "hiob_contracts.beat_plan",
+    "BeatPlan"
+  ],
+  "Beat": [
+    "hiob_contracts.beat_plan",
+    "Beat"
+  ],
+  "BeatCoverageV1": [
+    "hiob_contracts.beat_coverage",
+    "BeatCoverageV1"
+  ],
+  "SerialFanInReceiptV1": [
+    "hiob_contracts.beat_coverage",
+    "SerialFanInReceiptV1"
+  ],
+  "MediaArtifact": [
+    "hiob_contracts.media_artifact",
+    "MediaArtifact"
+  ],
+  "AudioClip": [
+    "hiob_contracts.audio_clip",
+    "AudioClip"
+  ],
+  "KlingVideo": [
+    "hiob_contracts.klingvideo",
+    "KlingVideo"
+  ],
+  "Heroine": [
+    "hiob_contracts.heroine",
+    "Heroine"
+  ],
+  "FeedbackSignal": [
+    "hiob_contracts.feedback_signal",
+    "FeedbackSignal"
+  ],
+  "DefectSignal": [
+    "hiob_contracts.defect_signal",
+    "DefectSignal"
+  ],
+  "ReelMetric": [
+    "hiob_contracts.reel_metric",
+    "ReelMetric"
+  ],
+  "CompositionSnapshot": [
+    "hiob_contracts.composition_snapshot",
+    "CompositionSnapshot"
+  ],
+  "BeatPersona": [
+    "hiob_contracts.beat_personas",
+    "BeatPersona"
+  ],
+  "BeatPersonas": [
+    "hiob_contracts.beat_personas",
+    "BeatPersonas"
+  ],
+  "ElementLocks": [
+    "hiob_contracts.element_locks",
+    "ElementLocks"
+  ],
+  "FactoryBeatManifest": [
+    "hiob_contracts.all_beat_video",
+    "FactoryBeatManifestV1"
+  ],
+  "BeatVideoRequest": [
+    "hiob_contracts.all_beat_video",
+    "BeatVideoRequestV1"
+  ],
+  "BeatVideoReceipt": [
+    "hiob_contracts.all_beat_video",
+    "BeatVideoReceiptV1"
+  ],
+  "BeatArtifactSetReceipt": [
+    "hiob_contracts.all_beat_video",
+    "BeatArtifactSetReceiptV1"
+  ],
+  "AtroposFanInManifest": [
+    "hiob_contracts.all_beat_video",
+    "AtroposFanInManifestV2"
+  ],
+  "AtroposFanInManifestV2": [
+    "hiob_contracts.all_beat_video",
+    "AtroposFanInManifestV2"
+  ],
+  "AtroposFanInManifestV3": [
+    "hiob_contracts.all_beat_video",
+    "AtroposFanInManifestV3"
+  ],
+  "HephaestusFinalRenderReceipt": [
+    "hiob_contracts.all_beat_video",
+    "HephaestusFinalRenderReceiptV2"
+  ],
+  "ReelsFactoryReceiptV2": [
+    "hiob_contracts.all_beat_video",
+    "ReelsFactoryReceiptV2"
+  ],
+  "FactoryPaidBudgetAuthority": [
+    "hiob_contracts.factory_paid_budget_authority_v1",
+    "FactoryPaidBudgetAuthorityV1"
+  ],
+  "FactoryPaidBudgetApprovalReceipt": [
+    "hiob_contracts.factory_paid_budget_authority_v1",
+    "FactoryPaidBudgetApprovalReceiptV1"
+  ],
+  "FactoryPaidBudgetAuthorityV2": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "FactoryPaidBudgetAuthorityV2"
+  ],
+  "FactoryPaidBudgetApprovalReceiptV2": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "FactoryPaidBudgetApprovalReceiptV2"
+  ],
+  "FactoryPaidBudgetResolutionV2": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "FactoryPaidBudgetResolutionV2"
+  ],
+  "FactoryPaidOperationHistoricalEvidenceV2": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "FactoryPaidOperationHistoricalEvidenceV2"
+  ],
+  "FactoryCostProfile": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "FactoryCostProfileV1"
+  ],
+  "ReelsFactoryProgressReceiptV3": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "ReelsFactoryProgressReceiptV3"
+  ],
+  "ReelsFactoryFailureReceiptV3": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "ReelsFactoryFailureReceiptV3"
+  ],
+  "StoryboardImageArtifactRef": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardImageArtifactRefV1"
+  ],
+  "AthenaFramePlanReceipt": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "AthenaFramePlanReceiptV1"
+  ],
+  "StoryboardImageProviderRequest": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardImageProviderRequestV1"
+  ],
+  "StoryboardImageProviderReceipt": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardImageProviderReceiptV1"
+  ],
+  "StoryboardImageSetReceipt": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardImageSetReceiptV1"
+  ],
+  "StoryboardPhaseACompletionReceipt": [
+    "hiob_contracts.star_reels_view_v1",
+    "StoryboardPhaseACompletionReceiptV1"
+  ],
+  "StoryboardPhaseACompletionSummary": [
+    "hiob_contracts.star_reels_view_v1",
+    "StoryboardPhaseACompletionSummaryV1"
+  ],
+  "StoryboardScene": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardSceneV1"
+  ],
+  "StoryboardSceneVideoReceipt": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardSceneVideoReceiptV1"
+  ],
+  "StoryboardSceneVideoRequest": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardSceneVideoRequestV1"
+  ],
+  "StoryboardSceneVideoSetReceipt": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardSceneVideoSetReceiptV1"
+  ],
+  "StoryboardSceneVideoSetSummary": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardSceneVideoSetSummaryV1"
+  ],
+  "StoryboardBeatCaption": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardBeatCaptionV1"
+  ],
+  "StoryboardSceneFanInManifest": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardSceneFanInManifestV1"
+  ],
+  "ReelsFactoryReceiptV3": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "ReelsFactoryReceiptV3"
+  ],
+  "ReelsFactoryCompletionSummaryV3": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "ReelsFactoryCompletionSummaryV3"
+  ],
+  "StoryboardDraft": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardDraftV1"
+  ],
+  "StoryboardApprovalReceipt": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardApprovalReceiptV1"
+  ],
+  "StoryboardExecutionManifest": [
+    "hiob_contracts.storyboard_two_stage_v1",
+    "StoryboardExecutionManifestV1"
+  ],
+  "ParzifalTargetInput": [
+    "hiob_contracts.parzifal_target_input",
+    "ParzifalTargetInput"
+  ],
+  "AresScriptInput": [
+    "hiob_contracts.ares_script_input",
+    "AresScriptInput"
+  ],
+  "AresP2ATargetProjection": [
+    "hiob_contracts.ares_create_script_v3",
+    "AresP2ATargetProjectionV3"
+  ],
+  "AthenaPlanInput": [
+    "hiob_contracts.edge_target_inputs",
+    "AthenaPlanInput"
+  ],
+  "OrpheusPlanInput": [
+    "hiob_contracts.edge_target_inputs",
+    "OrpheusPlanInput"
+  ],
+  "ApolloPlanInput": [
+    "hiob_contracts.edge_target_inputs",
+    "ApolloPlanInput"
+  ],
+  "AtroposDraftInput": [
+    "hiob_contracts.edge_target_inputs",
+    "AtroposDraftInput"
+  ],
+  "ArtemisReviewInput": [
+    "hiob_contracts.edge_target_inputs",
+    "ArtemisReviewInput"
+  ],
+  "AtroposApplyInput": [
+    "hiob_contracts.edge_target_inputs",
+    "AtroposApplyInput"
+  ],
+  "HephaestusRenderInput": [
+    "hiob_contracts.edge_target_inputs",
+    "HephaestusRenderInput"
+  ],
+  "AudioRequest": [
+    "hiob_contracts.planet_envelopes",
+    "AudioRequest"
+  ],
+  "SFXRequest": [
+    "hiob_contracts.planet_envelopes",
+    "SFXRequest"
+  ],
+  "VisualRequest": [
+    "hiob_contracts.planet_envelopes",
+    "VisualRequest"
+  ],
+  "VisualContext": [
+    "hiob_contracts.planet_envelopes",
+    "VisualContext"
+  ],
+  "RenderJobRequest": [
+    "hiob_contracts.planet_envelopes",
+    "RenderJobRequest"
+  ],
+  "RenderJobResponse": [
+    "hiob_contracts.planet_envelopes",
+    "RenderJobResponse"
+  ],
+  "ProcessInsightsRequest": [
+    "hiob_contracts.planet_envelopes",
+    "ProcessInsightsRequest"
+  ],
+  "CAPIEvent": [
+    "hiob_contracts.edge_target_inputs",
+    "CAPIEvent"
+  ],
+  "CAPIPayload": [
+    "hiob_contracts.edge_target_inputs",
+    "CAPIPayload"
+  ],
+  "PlanVisualsInput": [
+    "hiob_contracts.edge_target_inputs",
+    "AthenaPlanInput"
+  ]
+}
