@@ -385,5 +385,54 @@
         "doc": null
       }
     }
+  },
+  "CharacterLockV1": {
+    "methods": {
+      "_valid_unicode": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_validate_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'CharacterLockV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresV3MakeContextV1": {
+    "methods": {
+      "_bind_make_context": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresV3MakeContextV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VoiceSpecV1": {
+    "methods": {
+      "_tuples": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_digest_matches_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'VoiceSpecV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }

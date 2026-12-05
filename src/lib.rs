@@ -17,6 +17,9 @@ pub mod brand;
 #[cfg(any(
     test,
     feature = "render_persistence_v1",
+    feature = "character_lock_v1",
+    feature = "ares_v3_make_context_v1",
+    feature = "voice_spec_v1",
     feature = "accepted_identity_receipt_v1",
     feature = "parzifal_voice_envelope_v1",
     feature = "reel_metric",
@@ -57,6 +60,9 @@ pub mod media;
 #[cfg(any(
     test,
     feature = "render_persistence_v1",
+    feature = "character_lock_v1",
+    feature = "ares_v3_make_context_v1",
+    feature = "voice_spec_v1",
     feature = "accepted_identity_receipt_v1",
     feature = "parzifal_voice_envelope_v1"
 ))]
@@ -215,4 +221,22 @@ fn populate_package_hiob_contracts_planets_ares(m: &Bound<'_, PyModule>) -> PyRe
         m,
         include_str!("schema/hiob_contracts_planets_ares_api.json"),
     )
+}
+
+#[cfg(feature = "character_lock_v1")]
+#[pymodule(name = "character_lock_v1")]
+fn populate_character_lock_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    models::character(m)
+}
+
+#[cfg(feature = "ares_v3_make_context_v1")]
+#[pymodule(name = "ares_v3_make_context_v1")]
+fn populate_ares_v3_make_context_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    models::make_context(m)
+}
+
+#[cfg(feature = "voice_spec_v1")]
+#[pymodule(name = "voice_spec_v1")]
+fn populate_voice_spec_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    models::voice_spec(m)
 }

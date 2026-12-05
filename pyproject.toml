@@ -180,6 +180,27 @@ binding = "PyO3"
 features = ["package_hiob_contracts_planets_ares"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.character_lock_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["character_lock_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.ares_v3_make_context_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["ares_v3_make_context_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.voice_spec_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["voice_spec_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

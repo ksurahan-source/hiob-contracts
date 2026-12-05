@@ -9,6 +9,9 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+voice_spec_v1=[]
+ares_v3_make_context_v1=[]
+character_lock_v1=[]
 package_hiob_contracts_planets_ares=[]
 package_hiob_contracts_planets=[]
 package_hiob_contracts_factory=[]
