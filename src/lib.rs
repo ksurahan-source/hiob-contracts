@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "target_sheet",
     feature = "ares_create_story_v4",
     feature = "story_producer_seal_v4",
     feature = "script_generation_v1",
@@ -691,4 +692,13 @@ pub mod ares_story;
 #[pymodule(name = "ares_create_story_v4")]
 fn populate_ares_create_story_v4(m: &Bound<'_, PyModule>) -> PyResult<()> {
     ares_story::install(m)
+}
+
+#[cfg(any(test, feature = "target_sheet"))]
+pub mod target_sheet;
+
+#[cfg(feature = "target_sheet")]
+#[pymodule(name = "target_sheet")]
+fn populate_target_sheet(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    target_sheet::install(m)
 }

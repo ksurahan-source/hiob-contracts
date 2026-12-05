@@ -1,0 +1,380 @@
+{
+  "IdentityLayer": {
+    "fields": [
+      [
+        "id",
+        "str",
+        ""
+      ],
+      [
+        "name",
+        "str",
+        ""
+      ],
+      [
+        "age",
+        "Optional[int]",
+        null
+      ],
+      [
+        "age_band",
+        "str",
+        ""
+      ],
+      [
+        "gender",
+        "str",
+        ""
+      ],
+      [
+        "region",
+        "str",
+        ""
+      ],
+      [
+        "background",
+        "str",
+        ""
+      ],
+      [
+        "language",
+        "str",
+        "ko"
+      ],
+      [
+        "confidence",
+        "str",
+        "approved"
+      ]
+    ],
+    "doc": "L1: Identity (Soul) — 고정된 기본정체성. 변경 불가.",
+    "frozen": true
+  },
+  "GroundingLayer": {
+    "fields": [
+      [
+        "pain_points",
+        "str",
+        ""
+      ],
+      [
+        "pain_points_source",
+        "str",
+        ""
+      ],
+      [
+        "blocker",
+        "str",
+        ""
+      ],
+      [
+        "blocker_source",
+        "str",
+        ""
+      ],
+      [
+        "jtbd",
+        "str",
+        ""
+      ],
+      [
+        "jtbd_source",
+        "str",
+        ""
+      ],
+      [
+        "activity_context",
+        "str",
+        ""
+      ],
+      [
+        "interest",
+        "str",
+        ""
+      ],
+      [
+        "children",
+        "str",
+        ""
+      ],
+      [
+        "demographics",
+        "str",
+        ""
+      ],
+      [
+        "voc_evidence",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "L2: Grounding (Motivation) — 동기·배경 설정. Janus NarrowPersona 데이터.",
+    "frozen": true
+  },
+  "PersonaLayer": {
+    "fields": [
+      [
+        "protagonist_role",
+        "str",
+        ""
+      ],
+      [
+        "actor_archetype",
+        "str",
+        ""
+      ],
+      [
+        "narrative_arc",
+        "str",
+        ""
+      ],
+      [
+        "voice_persona",
+        "str",
+        ""
+      ],
+      [
+        "voice_concept",
+        "str",
+        ""
+      ],
+      [
+        "speaking_style",
+        "str",
+        ""
+      ],
+      [
+        "logic_structure",
+        "str",
+        ""
+      ],
+      [
+        "tone_and_manner",
+        "str",
+        ""
+      ],
+      [
+        "backstory",
+        "str",
+        ""
+      ],
+      [
+        "gender_axis",
+        "str",
+        ""
+      ],
+      [
+        "gaze_mode",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "L3: Persona (Speak) — 인물상·발화방식. Ares protagonist_axis + Character 통합.",
+    "frozen": true
+  },
+  "ElementLocksProfile": {
+    "fields": [
+      [
+        "persona_id",
+        "str",
+        ""
+      ],
+      [
+        "gender_axis",
+        "str",
+        ""
+      ],
+      [
+        "gaze_mode",
+        "str",
+        ""
+      ],
+      [
+        "voice_persona",
+        "str",
+        ""
+      ],
+      [
+        "protagonist_role",
+        "str",
+        ""
+      ],
+      [
+        "narrative_context",
+        "str",
+        ""
+      ],
+      [
+        "angles",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "expressions",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "wardrobe",
+        "list",
+        {
+          "factory": "list"
+        }
+      ]
+    ],
+    "doc": "Athena 전용 Element Locks 브릿지 — L3 Persona + L4 Visual 필드로 구성.\n\nTargetSheet에서 parzifal_adapter.element_locks_from_parzifal()가 소비.\nAthena가 beat_personas 직접 의존성 제거, TargetSheet 단일 진실로 통합.\n\n필드:\n- persona_id: 고유 ID (L1 Identity)\n- gender_axis: female_led | hero | neutral (L3 Persona)\n- gaze_mode: female_gaze | neutral (L3 Persona)\n- voice_persona: male1-3 | female1-3 (L3 Persona voice lane lock)\n- protagonist_role: narrator | hero | heroine | opponent (L3 Persona)\n- angles: [SheetPanel] (L4 Visual)\n- expressions: [SheetPanel] (L4 Visual)\n- wardrobe: [dict] (L4 Visual)\n- narrative_context: str (L3 Persona narrative_arc + backstory merged for element decision)",
+    "frozen": true
+  },
+  "SourceTag": {
+    "fields": [
+      [
+        "field_name",
+        "str",
+        ""
+      ],
+      [
+        "source_type",
+        "str",
+        ""
+      ],
+      [
+        "evidence",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "TargetProfile 카드의 필드 소스 태그 — [설정] | [naver_review] | [catalog] | [설정/invented].",
+    "frozen": true
+  },
+  "TargetProfile": {
+    "fields": [
+      [
+        "persona_id",
+        "str",
+        ""
+      ],
+      [
+        "name",
+        "str",
+        ""
+      ],
+      [
+        "age",
+        "Optional[int]",
+        null
+      ],
+      [
+        "age_band",
+        "str",
+        ""
+      ],
+      [
+        "gender",
+        "str",
+        ""
+      ],
+      [
+        "region",
+        "str",
+        ""
+      ],
+      [
+        "profile_image_placeholder",
+        "str",
+        ""
+      ],
+      [
+        "pain_points",
+        "str",
+        ""
+      ],
+      [
+        "blocker",
+        "str",
+        ""
+      ],
+      [
+        "jtbd",
+        "str",
+        ""
+      ],
+      [
+        "narrative_arc",
+        "str",
+        ""
+      ],
+      [
+        "voice_persona",
+        "str",
+        ""
+      ],
+      [
+        "speaking_style",
+        "str",
+        ""
+      ],
+      [
+        "gender_axis",
+        "str",
+        ""
+      ],
+      [
+        "source_tags",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "approval_status",
+        "str",
+        "approved"
+      ]
+    ],
+    "doc": "Studio UX용 생생한 타겟 카드 — Parzifal TargetProfile 산출물.\n\nBrandUnderstanding 화면에서 유저가 브랜드 이해한 타겟을 시각적으로 보기.\nTargetSheet 4층을 압축 + 출처 태그 추가하여 신뢰성 신호 전달.\n\n필드:\n- persona_id: 고유 ID\n- name: \"정수진\" (L1 Identity.name)\n- age: 36 (L1 Identity.age)\n- age_band: \"30-40\" (L1 Identity.age_band)\n- gender: \"female\" (L1 Identity.gender)\n- region: \"서울\" (L1 Identity.region)\n- profile_image_placeholder: str (placeholder URI for avatar thumbnail)\n- pain_points: str (L2 Grounding.pain_points + source)\n- blocker: str (L2 Grounding.blocker + source)\n- jtbd: str (L2 Grounding.jtbd + source, 진정한 욕구)\n- narrative_arc: str (L3 Persona.narrative_arc, \"여성주연 호영\" 등)\n- voice_persona: str (L3 Persona.voice_persona, 성별·배우 lane)\n- speaking_style: str (L3 Persona.speaking_style)\n- source_tags: [SourceTag] (각 필드의 출처)\n- approval_status: str (ear_test_pending | approved)",
+    "frozen": true
+  },
+  "TargetSheet": {
+    "fields": [
+      [
+        "persona_id",
+        "str",
+        ""
+      ],
+      [
+        "identity",
+        "IdentityLayer",
+        {
+          "factory": "IdentityLayer"
+        }
+      ],
+      [
+        "grounding",
+        "GroundingLayer",
+        {
+          "factory": "GroundingLayer"
+        }
+      ],
+      [
+        "persona",
+        "PersonaLayer",
+        {
+          "factory": "PersonaLayer"
+        }
+      ],
+      [
+        "visual",
+        "CharacterMasterSheet",
+        {
+          "factory": "_default_visual"
+        }
+      ]
+    ],
+    "doc": "4층 타겟시트 — Identity·Grounding·Persona·Visual 분해.\n\nCharacterMasterSheet를 4층 고분해능으로 풀어 각 계층의 의존성 명시화.\nParzifal의 CharacterMasterSheet.identity + narrow_target + 추가필드를\nL1, L2, L3, (L4=CharacterMasterSheet)로 구조화.\n\n소비: Athena는 as_master_sheet() 브릿지로 기존 CharacterMasterSheet와 동일하게 처리.",
+    "frozen": true
+  }
+}
