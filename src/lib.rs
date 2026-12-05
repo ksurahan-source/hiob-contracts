@@ -819,3 +819,10 @@ pub mod star_view;
 fn populate_star_view(m: &Bound<'_, PyModule>) -> PyResult<()> {
     star_view::install(m)
 }
+
+#[cfg(any(test,feature="storyboard_wire"))]
+#[path="storyboard/digests.rs"]
+pub mod storyboard_digests;
+#[cfg(feature="storyboard_wire")]
+#[pymodule(name="_storyboard_wire")]
+fn populate_storyboard_wire(m:&Bound<'_,PyModule>)->PyResult<()>{storyboard_digests::install(m)}

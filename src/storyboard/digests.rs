@@ -619,7 +619,7 @@ fn derive_factory_cost_profile_digest_v1(value: &Obj<'_>) -> PyResult<String> {
     canonical(&data)
 }
 
-pub(super) fn install(m: &Bound<'_, PyModule>) -> PyResult<()> {
+pub fn install(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(_as_json_dict, m)?)?;
     m.add_function(wrap_pyfunction!(_derive_digest, m)?)?;
     m.add_function(wrap_pyfunction!(

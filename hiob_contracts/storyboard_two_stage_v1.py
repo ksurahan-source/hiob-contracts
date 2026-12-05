@@ -49,6 +49,56 @@ from .ares_script_revision_v1 import (
 from .url_policy import starts_with_forbidden_artifact_reference
 
 
+from ._storyboard_wire import (
+    _non_blank_limited,
+    _as_json_dict,
+    _derive_digest,
+    derive_storyboard_image_generation_nonce_v1,
+    derive_storyboard_image_operation_key_v1,
+    derive_storyboard_image_provider_request_digest_v1,
+    derive_storyboard_image_expected_artifact_id_v1,
+    derive_storyboard_image_expected_storage_key_v1,
+    derive_storyboard_image_provider_execution_request_digest_v1,
+    derive_storyboard_image_provider_idempotency_key_v1,
+    derive_storyboard_image_provider_receipt_digest_v1,
+    derive_factory_paid_operation_claim_output_digest_v2,
+    derive_factory_paid_operation_historical_evidence_digest_v2,
+    derive_athena_frame_plan_receipt_digest_v1,
+    derive_storyboard_image_artifact_digest_v1,
+    derive_storyboard_image_set_receipt_digest_v1,
+    derive_storyboard_beat_identity_digest_v1,
+    derive_storyboard_card_digest_v1,
+    derive_storyboard_scene_digest_v1,
+    derive_storyboard_scene_video_artifact_digest_v1,
+    derive_storyboard_scene_video_operation_key_v1,
+    derive_storyboard_scene_video_request_digest_v1,
+    _derive_storyboard_scene_video_request_digest_from_anchor_v1,
+    derive_storyboard_scene_video_idempotency_key_v1,
+    derive_storyboard_scene_video_execution_request_digest_v1,
+    derive_storyboard_scene_video_provider_prompt_v1,
+    derive_storyboard_scene_video_receipt_digest_v1,
+    derive_storyboard_beat_scene_video_projection_digest_v1,
+    derive_storyboard_scene_video_set_receipt_digest_v1,
+    derive_storyboard_scene_video_set_summary_digest_v1,
+    derive_storyboard_beat_caption_digest_v1,
+    derive_storyboard_caption_set_digest_v1,
+    derive_storyboard_beat_scene_projection_summary_digest_v1,
+    derive_storyboard_scene_fan_in_manifest_digest_v1,
+    derive_reels_factory_receipt_digest_v3,
+    derive_reels_factory_completion_summary_digest_v3,
+    derive_storyboard_draft_digest_v1,
+    derive_storyboard_approval_receipt_digest_v1,
+    derive_storyboard_execution_manifest_digest_v1,
+    derive_factory_paid_budget_approval_subject_digest_v2,
+    derive_factory_paid_budget_idempotency_key_v2,
+    derive_factory_paid_budget_authority_digest_v2,
+    derive_factory_paid_budget_approval_receipt_digest_v2,
+    derive_factory_cost_profile_digest_v1,
+    derive_reels_factory_progress_receipt_digest_v3,
+    derive_reels_factory_failure_receipt_digest_v3,
+)
+
+
 STORYBOARD_IMAGE_ARTIFACT_REF_VERSION_V1 = "StoryboardImageArtifactRef.v1"
 ATHENA_FRAME_PLAN_RECEIPT_VERSION_V1 = "AthenaFramePlanReceipt.v1"
 STORYBOARD_IMAGE_PROVIDER_REQUEST_VERSION_V1 = "StoryboardImageProviderRequest.v1"
@@ -122,12 +172,6 @@ _STORYBOARD_BEAT_COUNT = 16
 STORYBOARD_SCENE_VIDEO_PROVIDER_PROMPT_MAX_CHARS_V1 = 2_500
 
 
-def _non_blank_limited(value: str) -> str:
-    if not value.strip():
-        raise ValueError("string must not be blank")
-    return value
-
-
 StoryboardBeatIndex = Annotated[int, Field(ge=0, le=15)]
 PositiveSafeInt = Annotated[int, Field(gt=0, le=_JSON_SAFE_INTEGER_MAX)]
 PositiveDimension = Annotated[int, Field(gt=0, le=65_535)]
@@ -188,601 +232,6 @@ FactoryPaidBudgetPurposeV2 = Literal[
     "storyboard_regen",
     "final_production",
 ]
-
-
-def _as_json_dict(value: Mapping[str, Any] | BaseModel) -> dict[str, Any]:
-    if isinstance(value, BaseModel):
-        return value.model_dump(mode="json")
-    return dict(value)
-
-
-def _derive_digest(
-    value: Mapping[str, Any] | BaseModel,
-    digest_field: str,
-) -> str:
-    return canonical_contract_digest_v1(value, exclude={digest_field})
-
-
-def derive_storyboard_image_generation_nonce_v1(
-    *,
-    authority_idempotency_key: str,
-    purpose: FactoryPaidBudgetPurposeV2,
-    source_beat_index: int,
-) -> str:
-    """Return the sole deterministic image nonce for one paid authority slot."""
-
-    if purpose not in {"storyboard_draft", "storyboard_regen"}:
-        raise ValueError("image generation nonce requires a storyboard image purpose")
-    if type(source_beat_index) is not int or not 0 <= source_beat_index < 16:
-        raise ValueError("source_beat_index must be an integer in 0..15")
-    return str(
-        uuid5(
-            NAMESPACE_URL,
-            (
-                "hiob:storyboard-image-generation.v1:"
-                f"{authority_idempotency_key}:{purpose}:image:{source_beat_index}"
-            ),
-        )
-    )
-
-
-def derive_storyboard_image_operation_key_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return (
-        f"reels:{data['workspace_id']}:{data['run_id']}:{data['plan_digest']}:"
-        f"{data['generation_nonce']}:image:{data['source_beat_index']}"
-    )
-
-
-def derive_storyboard_image_provider_request_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "storyboard-image-provider-request.v1",
-            "contract_version": data["contract_version"],
-            "workspace_id": data["workspace_id"],
-            "run_id": data["run_id"],
-            "factory_revision": data["factory_revision"],
-            "budget_purpose": data["purpose"],
-            "plan_digest": data["plan_digest"],
-            "ares_script_revision_digest": data["ares_script_revision_digest"],
-            "ares_beat_plan_revision_digest": data["ares_beat_plan_revision_digest"],
-            "paid_budget_authority_digest": data["paid_budget_authority_digest"],
-            "source_beat_index": data["source_beat_index"],
-            "frame_plan": data["frame_plan"],
-            "athena_frame_plan_receipt_digest": data[
-                "athena_frame_plan_receipt_digest"
-            ],
-            "provider": data["provider"],
-            "model": data["model"],
-            "cost_profile_digest": data["cost_profile_digest"],
-            "pricing_policy_revision": data["pricing_policy_revision"],
-            "generation_nonce": data["generation_nonce"],
-            "operation_key": data["operation_key"],
-        }
-    )
-
-
-def derive_storyboard_image_expected_artifact_id_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return str(
-        uuid5(
-            NAMESPACE_URL,
-            (
-                "hiob:storyboard-image-artifact.v1:"
-                f"{data['operation_key']}:{data['request_digest']}"
-            ),
-        )
-    )
-
-
-def derive_storyboard_image_expected_storage_key_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return (
-        f"workspaces/{data['workspace_id']}/runs/{data['run_id']}/"
-        f"storyboard/images/{data['source_beat_index']:02d}/"
-        f"{data['expected_artifact_id']}"
-    )
-
-
-def derive_storyboard_image_provider_execution_request_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "storyboard-image-provider-execution-request.v1",
-            "contract_version": data["contract_version"],
-            "workspace_id": data["workspace_id"],
-            "run_id": data["run_id"],
-            "factory_revision": data["factory_revision"],
-            "budget_purpose": data["purpose"],
-            "plan_digest": data["plan_digest"],
-            "ares_script_revision_digest": data["ares_script_revision_digest"],
-            "ares_beat_plan_revision_digest": data["ares_beat_plan_revision_digest"],
-            "paid_budget_authority_digest": data["paid_budget_authority_digest"],
-            "source_beat_index": data["source_beat_index"],
-            "frame_plan": data["frame_plan"],
-            "athena_frame_plan_receipt_digest": data[
-                "athena_frame_plan_receipt_digest"
-            ],
-            "provider": data["provider"],
-            "model": data["model"],
-            "cost_profile_digest": data["cost_profile_digest"],
-            "pricing_policy_revision": data["pricing_policy_revision"],
-            "generation_nonce": data["generation_nonce"],
-            "operation_key": data["operation_key"],
-            "request_digest": data["request_digest"],
-            "expected_artifact_id": data["expected_artifact_id"],
-            "expected_storage_key": data["expected_storage_key"],
-        }
-    )
-
-
-def derive_storyboard_image_provider_idempotency_key_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "storyboard-image-provider-idempotency.v1",
-            "operation_key": data["operation_key"],
-            "execution_request_digest": data["execution_request_digest"],
-        }
-    )
-
-
-def derive_storyboard_image_provider_receipt_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_factory_paid_operation_claim_output_digest_v2(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    """Seal the full typed provider result stored by a completed operation claim."""
-
-    return canonical_contract_digest_v1(_as_json_dict(value))
-
-
-def derive_factory_paid_operation_historical_evidence_digest_v2(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "evidence_digest")
-
-
-def derive_athena_frame_plan_receipt_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_storyboard_image_artifact_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    """Return the binary lookup digest exposed to browser editor state."""
-
-    data = _as_json_dict(value)
-    digest = data.get("sha256")
-    if not isinstance(digest, str):
-        raise ValueError("sha256 is required to derive artifact_digest")
-    return digest
-
-
-def derive_storyboard_image_set_receipt_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_storyboard_beat_identity_digest_v1(
-    plan_digest: str,
-    source_beat_index: int,
-    voice_text: str,
-    caption_text: str,
-) -> str:
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "storyboard-beat-identity.v1",
-            "plan_digest": plan_digest,
-            "source_beat_index": source_beat_index,
-            "voice_text": voice_text,
-            "caption_text": caption_text,
-        }
-    )
-
-
-def derive_storyboard_card_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "card_digest")
-
-
-def derive_storyboard_scene_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "scene_digest")
-
-
-def derive_storyboard_scene_video_artifact_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    digest = data.get("sha256")
-    if not isinstance(digest, str):
-        raise ValueError("sha256 is required to derive video artifact_digest")
-    return digest
-
-
-def derive_storyboard_scene_video_operation_key_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    """Match Star's immutable paid operation key for one scene ordinal."""
-
-    data = _as_json_dict(value)
-    plan_nonce = str(data["plan_digest"]).removeprefix("sha256:")
-    return (
-        f"reels:{data['workspace_id']}:{data['run_id']}:"
-        f"{data['factory_revision']}:{plan_nonce}:video:"
-        f"{data['scene_sequence_index']}"
-    )
-
-
-def derive_storyboard_scene_video_request_digest_v1(
-    value: Mapping[str, Any] | BaseModel | None = None,
-    *,
-    scene: Mapping[str, Any] | BaseModel | None = None,
-    anchor_card: Mapping[str, Any] | BaseModel | None = None,
-    storyboard_execution_manifest_digest: str | None = None,
-    final_production_authority_digest: str | None = None,
-) -> str:
-    """Bind only the approved anchor and manifest/authority scene scope."""
-
-    if value is not None:
-        data = _as_json_dict(value)
-        return _derive_storyboard_scene_video_request_digest_from_anchor_v1(
-            scene_sequence_index=data["scene_sequence_index"],
-            scene_id=data["scene_id"],
-            scene_digest=data["scene_digest"],
-            anchor=data["anchor"],
-            storyboard_execution_manifest_digest=data[
-                "storyboard_execution_manifest_digest"
-            ],
-            final_production_authority_digest=data["final_production_authority_digest"],
-        )
-    if (
-        scene is None
-        or anchor_card is None
-        or storyboard_execution_manifest_digest is None
-        or final_production_authority_digest is None
-    ):
-        raise TypeError("full request or complete legacy anchor scope is required")
-
-    scene_data = _as_json_dict(scene)
-    card_data = _as_json_dict(anchor_card)
-    source_beat_indices = scene_data["source_beat_indices"]
-    if (
-        not source_beat_indices
-        or card_data["source_beat_index"] != source_beat_indices[0]
-        or card_data["selected_artifact"] != scene_data["anchor_selected_artifact"]
-    ):
-        raise ValueError("anchor_card must be the scene's first selected card")
-    anchor = {
-        "source_beat_index": card_data["source_beat_index"],
-        "beat_identity_digest": card_data["beat_identity_digest"],
-        "prompt_override": card_data["prompt_override"],
-        "crop_mode": card_data["crop_mode"],
-        "focal_x_basis_points": card_data["focal_x_basis_points"],
-        "focal_y_basis_points": card_data["focal_y_basis_points"],
-        "motion_note": card_data["motion_note"],
-        "selected_artifact": card_data["selected_artifact"],
-    }
-    return _derive_storyboard_scene_video_request_digest_from_anchor_v1(
-        scene_sequence_index=scene_data["sequence_index"],
-        scene_id=scene_data["scene_id"],
-        scene_digest=scene_data["scene_digest"],
-        anchor=anchor,
-        storyboard_execution_manifest_digest=storyboard_execution_manifest_digest,
-        final_production_authority_digest=final_production_authority_digest,
-    )
-
-
-def _derive_storyboard_scene_video_request_digest_from_anchor_v1(
-    *,
-    scene_sequence_index: int,
-    scene_id: str,
-    scene_digest: str,
-    anchor: Mapping[str, Any],
-    storyboard_execution_manifest_digest: str,
-    final_production_authority_digest: str,
-) -> str:
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "storyboard-scene-video-request.v1",
-            "storyboard_execution_manifest_digest": storyboard_execution_manifest_digest,
-            "final_production_authority_digest": final_production_authority_digest,
-            "scene_sequence_index": scene_sequence_index,
-            "scene_id": scene_id,
-            "scene_digest": scene_digest,
-            "anchor": dict(anchor),
-        }
-    )
-
-
-def derive_storyboard_scene_video_idempotency_key_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "storyboard-scene-video-idempotency.v1",
-            "workspace_id": data["workspace_id"],
-            "run_id": data["run_id"],
-            "factory_revision": data["factory_revision"],
-            "plan_digest": data["plan_digest"],
-            "storyboard_execution_manifest_digest": data[
-                "storyboard_execution_manifest_digest"
-            ],
-            "final_production_authority_digest": data[
-                "final_production_authority_digest"
-            ],
-            "scene_sequence_index": data["scene_sequence_index"],
-            "scene_id": data["scene_id"],
-            "scene_digest": data["scene_digest"],
-            "provider": data["provider"],
-            "model": data["model"],
-            "generation_nonce": data["generation_nonce"],
-            "duration_ms": data["duration_ms"],
-            "fps": data["fps"],
-            "width": data["width"],
-            "height": data["height"],
-            "audio_mode": data["audio_mode"],
-            "cost_profile_digest": data["cost_profile_digest"],
-            "pricing_policy_revision": data["pricing_policy_revision"],
-            "request_digest": data["request_digest"],
-            "execution_request_digest": data["execution_request_digest"],
-        }
-    )
-
-
-def derive_storyboard_scene_video_execution_request_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    """Seal exact paid transport while preserving the anchor-only request digest."""
-
-    data = _as_json_dict(value)
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "storyboard-scene-video-execution-request.v1",
-            "contract_version": data["contract_version"],
-            "workspace_id": data["workspace_id"],
-            "run_id": data["run_id"],
-            "factory_revision": data["factory_revision"],
-            "plan_digest": data["plan_digest"],
-            "storyboard_execution_manifest_digest": data[
-                "storyboard_execution_manifest_digest"
-            ],
-            "final_production_authority_digest": data[
-                "final_production_authority_digest"
-            ],
-            "scene_sequence_index": data["scene_sequence_index"],
-            "scene_id": data["scene_id"],
-            "scene_digest": data["scene_digest"],
-            "request_digest": data["request_digest"],
-            "provider": data["provider"],
-            "model": data["model"],
-            "cost_profile_digest": data["cost_profile_digest"],
-            "pricing_policy_revision": data["pricing_policy_revision"],
-            "duration_ms": data["duration_ms"],
-            "fps": data["fps"],
-            "width": data["width"],
-            "height": data["height"],
-            "audio_mode": data["audio_mode"],
-            "generation_nonce": data["generation_nonce"],
-        }
-    )
-
-
-def derive_storyboard_scene_video_provider_prompt_v1(
-    anchor: Mapping[str, Any] | BaseModel,
-) -> str:
-    """Compile only approved anchor fields into the exact Kling prompt surface."""
-
-    value = StoryboardSceneVideoAnchorV1.model_validate(_as_json_dict(anchor))
-    lines = [
-        "@image1",
-        f"crop_mode: {value.crop_mode}",
-        f"focal_x_basis_points: {value.focal_x_basis_points}",
-        f"focal_y_basis_points: {value.focal_y_basis_points}",
-    ]
-    for field_name, approved_text in (
-        ("prompt_override", value.prompt_override),
-        ("motion_note", value.motion_note),
-    ):
-        if approved_text is None:
-            continue
-        if "@image_" in approved_text.casefold():
-            raise ValueError("provider prompt permits sole image reference @image1")
-        lines.extend((f"{field_name}:", approved_text))
-    prompt = "\n".join(lines)
-    if len(prompt) > STORYBOARD_SCENE_VIDEO_PROVIDER_PROMPT_MAX_CHARS_V1:
-        raise ValueError("provider prompt exceeds 2500 character limit")
-    return prompt
-
-
-def derive_storyboard_scene_video_receipt_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_storyboard_beat_scene_video_projection_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "projection_digest")
-
-
-def derive_storyboard_scene_video_set_receipt_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_storyboard_scene_video_set_summary_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "summary_digest")
-
-
-def derive_storyboard_beat_caption_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "caption_digest")
-
-
-def derive_storyboard_caption_set_digest_v1(
-    value: tuple[BaseModel, ...] | list[BaseModel] | list[Mapping[str, Any]],
-) -> str:
-    captions = [
-        item.model_dump(mode="json") if isinstance(item, BaseModel) else dict(item)
-        for item in value
-    ]
-    return canonical_contract_digest_v1({"captions": captions})
-
-
-def derive_storyboard_beat_scene_projection_summary_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "projection_digest")
-
-
-def derive_storyboard_scene_fan_in_manifest_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "manifest_digest")
-
-
-def derive_reels_factory_receipt_digest_v3(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_reels_factory_completion_summary_digest_v3(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "summary_digest")
-
-
-def derive_storyboard_draft_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "draft_digest")
-
-
-def derive_storyboard_approval_receipt_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_storyboard_execution_manifest_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "manifest_digest")
-
-
-def derive_factory_paid_budget_approval_subject_digest_v2(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return canonical_contract_digest_v1(
-        {
-            "contract_version": "FactoryPaidBudgetApprovalSubject.v2",
-            "workspace_id": data["workspace_id"],
-            "run_id": data["run_id"],
-            "factory_revision": data["factory_revision"],
-            "all_beat_count": data["all_beat_count"],
-            "purpose": data["purpose"],
-            "plan_digest": data["plan_digest"],
-            "storyboard_draft_digest": data["storyboard_draft_digest"],
-            "storyboard_approval_receipt_digest": data[
-                "storyboard_approval_receipt_digest"
-            ],
-            "storyboard_scene_count": data["storyboard_scene_count"],
-            "image_source_beat_indices": data["image_source_beat_indices"],
-            "paid_calls": data["paid_calls"],
-            "max_total_cost_microunits": data["max_total_cost_microunits"],
-            "currency": data["currency"],
-            "cost_profile_digest": data["cost_profile_digest"],
-            "pricing_policy_revision": data["pricing_policy_revision"],
-        }
-    )
-
-
-def derive_factory_paid_budget_idempotency_key_v2(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    return canonical_contract_digest_v1(
-        {
-            "purpose": "factory-paid-budget-authority.v2",
-            "workspace_id": data["workspace_id"],
-            "run_id": data["run_id"],
-            "factory_revision": data["factory_revision"],
-            "budget_purpose": data["purpose"],
-            "approval_subject_digest": data["approval_subject_digest"],
-            "approval_receipt_id": data["approval_receipt_id"],
-            "approval_receipt_digest": data["approval_receipt_digest"],
-            "cost_profile_digest": data["cost_profile_digest"],
-            "pricing_policy_revision": data["pricing_policy_revision"],
-        }
-    )
-
-
-def derive_factory_paid_budget_authority_digest_v2(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "authority_digest")
-
-
-def derive_factory_paid_budget_approval_receipt_digest_v2(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_factory_cost_profile_digest_v1(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    data = _as_json_dict(value)
-    data.pop("profile_digest", None)
-    if data.get("all_beat_count") is None:
-        data.pop("all_beat_count", None)
-    if data.get("purpose_policies") is None:
-        data.pop("purpose_policies", None)
-    return canonical_contract_digest_v1(data)
-
-
-def derive_reels_factory_progress_receipt_digest_v3(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
-
-
-def derive_reels_factory_failure_receipt_digest_v3(
-    value: Mapping[str, Any] | BaseModel,
-) -> str:
-    return _derive_digest(value, "receipt_digest")
 
 
 class FactoryPaidBudgetApprovalResolverV2(Protocol):
