@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "artemis_product_lock_v1",
     feature = "all_beat_video",
     feature = "overnight_first_customer_v2",
     feature = "factory_paid_budget_authority_v1",
@@ -461,6 +462,7 @@ pub mod reels_receipts;
     feature = "factory_paid_budget_authority_v1",
     feature = "overnight_first_customer_v2",
     feature = "all_beat_video",
+    feature = "artemis_product_lock_v1",
     feature = "ares_create_script_v3",
     feature = "ares_create_script_v2",
     feature = "ares_create_story_v4",
@@ -766,4 +768,13 @@ pub mod all_beat;
 #[pymodule(name = "all_beat_video")]
 fn populate_all_beat_video(m: &Bound<'_, PyModule>) -> PyResult<()> {
     all_beat::install(m)
+}
+
+#[cfg(any(test, feature = "artemis_product_lock_v1"))]
+pub mod artemis_lock;
+
+#[cfg(feature = "artemis_product_lock_v1")]
+#[pymodule(name = "artemis_product_lock_v1")]
+fn populate_artemis_product_lock_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    artemis_lock::install(m)
 }

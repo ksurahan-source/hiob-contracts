@@ -1,0 +1,909 @@
+{
+  "aliases": {
+    "_CONFIG": {
+      "constraint": "ConfigDict",
+      "kwargs": {
+        "frozen": true,
+        "extra": "forbid",
+        "strict": true,
+        "revalidate_instances": "always"
+      },
+      "refs": {}
+    },
+    "Text": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "strip_whitespace": true
+          },
+          "refs": {}
+        },
+        {
+          "name": "_after_non_blank"
+        }
+      ]
+    },
+    "OpaqueId": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "strip_whitespace": true
+          },
+          "refs": {}
+        },
+        {
+          "name": "_after_opaque"
+        }
+      ]
+    },
+    "DigestStr": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "name": "_after_digest"
+        }
+      ]
+    },
+    "ObservationKind": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "product_fact"
+        },
+        {
+          "value": "forbidden_claim"
+        },
+        {
+          "value": "social_proof"
+        }
+      ]
+    },
+    "ClaimKind": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "product_fact"
+        },
+        {
+          "value": "social_proof"
+        }
+      ]
+    },
+    "BlockCode": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "APPROVAL_INVALID"
+        },
+        {
+          "value": "SCOPE_MISMATCH"
+        },
+        {
+          "value": "SOURCE_STALE"
+        },
+        {
+          "value": "DIGEST_MISMATCH"
+        },
+        {
+          "value": "PRODUCT_LOCK_INCOMPLETE"
+        },
+        {
+          "value": "NO_APPROVED_EVIDENCE"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "_StrictModel": {
+      "doc": null,
+      "fields": {},
+      "config": {
+        "name": "_CONFIG"
+      },
+      "base": "BaseModel"
+    },
+    "ObservationProvenanceV1": {
+      "doc": null,
+      "fields": {
+        "source_record_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "quote": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    },
+    "_EvidenceItem": {
+      "doc": null,
+      "fields": {
+        "evidence_artifact_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "evidence_sha256": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provenance": [
+          {
+            "name": "ObservationProvenanceV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    },
+    "JanusProductObservationV1": {
+      "doc": "Observed source atom. It is evidence, not an approved claim.",
+      "fields": {
+        "observation_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "kind": [
+          {
+            "name": "ObservationKind"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_EvidenceItem"
+    },
+    "_ProductScope": {
+      "doc": null,
+      "fields": {
+        "workspace_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "brand_slug": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "listing_slug": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_name": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_image_artifact_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_image_storage_key": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_image_sha256": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    },
+    "_JanusObservationsContent": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "JanusProductObservations.v1"
+              }
+            ]
+          },
+          {
+            "value": "JanusProductObservations.v1"
+          }
+        ],
+        "observations": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "JanusProductObservationV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": null,
+      "base": "_ProductScope"
+    },
+    "JanusProductObservationsV1": {
+      "doc": "Immutable source material owned by Janus.",
+      "fields": {
+        "observations_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_JanusObservationsContent"
+    },
+    "ArtemisCompileRequestV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ArtemisCompileRequest.v1"
+              }
+            ]
+          },
+          {
+            "value": "ArtemisCompileRequest.v1"
+          }
+        ],
+        "observations": [
+          {
+            "name": "JanusProductObservationsV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    },
+    "ArtemisClaimV1": {
+      "doc": "Claim owned by Artemis and grounded in Janus observations.",
+      "fields": {
+        "claim_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "kind": [
+          {
+            "name": "ClaimKind"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_observation_ids": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "OpaqueId"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1,
+              "max_length": 1
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": null,
+      "base": "_EvidenceItem"
+    },
+    "_ProductLockDraftContent": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ProductElementLockDraft.v1"
+              }
+            ]
+          },
+          {
+            "value": "ProductElementLockDraft.v1"
+          }
+        ],
+        "claims": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "ArtemisClaimV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "Text"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "tuple": []
+          }
+        ],
+        "source_observations_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "compile_request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_ProductScope"
+    },
+    "ProductElementLockDraftV1": {
+      "doc": "Reviewable product understanding with no approval authority.",
+      "fields": {
+        "draft_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_ProductLockDraftContent"
+    },
+    "ArtemisCompileResultV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ArtemisCompileResult.v1"
+              }
+            ]
+          },
+          {
+            "value": "ArtemisCompileResult.v1"
+          }
+        ],
+        "status": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "compiled"
+              },
+              {
+                "value": "blocked"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "draft": [
+          {
+            "union": [
+              {
+                "name": "ProductElementLockDraftV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "error_code": [
+          {
+            "union": [
+              {
+                "name": "BlockCode"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    },
+    "ArtemisApprovalResolverV1": {
+      "doc": "Durable Star authority required before Artemis may seal.",
+      "fields": {},
+      "config": null,
+      "base": "Protocol"
+    },
+    "_ApprovalReceiptContent": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ArtemisApprovalReceipt.v1"
+              }
+            ]
+          },
+          {
+            "value": "ArtemisApprovalReceipt.v1"
+          }
+        ],
+        "receipt_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "listing_slug": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "compile_request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "draft_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approver_account_id": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "environment": [
+          {
+            "name": "OpaqueId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "decision": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "approved"
+              }
+            ]
+          },
+          {
+            "value": "approved"
+          }
+        ],
+        "state_revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 9007199254740991
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    },
+    "ArtemisApprovalReceiptV1": {
+      "doc": "Approval evidence. It authorizes only through a durable resolver.",
+      "fields": {
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_ApprovalReceiptContent"
+    },
+    "_SealRequestContent": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ArtemisSealRequest.v1"
+              }
+            ]
+          },
+          {
+            "value": "ArtemisSealRequest.v1"
+          }
+        ],
+        "draft": [
+          {
+            "name": "ProductElementLockDraftV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_receipt": [
+          {
+            "name": "ArtemisApprovalReceiptV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    },
+    "ArtemisSealRequestV1": {
+      "doc": null,
+      "fields": {
+        "request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_SealRequestContent"
+    },
+    "ProductElementLockV1": {
+      "doc": "Approved immutable lock that preserves its approval evidence.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ProductElementLock.v1"
+              }
+            ]
+          },
+          {
+            "value": "ProductElementLock.v1"
+          }
+        ],
+        "draft_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_receipt": [
+          {
+            "name": "ArtemisApprovalReceiptV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "lock_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "_ProductLockDraftContent"
+    },
+    "ArtemisSealResultV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ArtemisSealResult.v1"
+              }
+            ]
+          },
+          {
+            "value": "ArtemisSealResult.v1"
+          }
+        ],
+        "status": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "sealed"
+              },
+              {
+                "value": "blocked"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "lock": [
+          {
+            "union": [
+              {
+                "name": "ProductElementLockV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "error_code": [
+          {
+            "union": [
+              {
+                "name": "BlockCode"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": null,
+      "base": "_StrictModel"
+    }
+  },
+  "exports": [
+    "ArtemisApprovalReceiptV1",
+    "ArtemisApprovalResolverV1",
+    "ArtemisClaimV1",
+    "ArtemisCompileRequestV1",
+    "ArtemisCompileResultV1",
+    "ArtemisSealRequestV1",
+    "ArtemisSealResultV1",
+    "JanusProductObservationV1",
+    "JanusProductObservationsV1",
+    "ObservationProvenanceV1",
+    "ProductElementLockDraftV1",
+    "ProductElementLockV1"
+  ]
+}
