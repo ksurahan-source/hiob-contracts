@@ -1,6 +1,15 @@
 #[allow(unused_imports)]
 use pyo3::prelude::*;
 
+#[cfg(any(
+    test,
+    feature = "package_hiob_contracts",
+    feature = "package_hiob_contracts_factory",
+    feature = "package_hiob_contracts_planets",
+    feature = "package_hiob_contracts_planets_ares"
+))]
+pub mod package;
+
 #[cfg(any(test, feature = "url_policy", feature = "identity_qa_fields"))]
 pub mod boundaries;
 #[cfg(any(test, feature = "brand"))]
@@ -179,4 +188,31 @@ fn populate_accepted_identity_receipt_v1(m: &Bound<'_, PyModule>) -> PyResult<()
 #[pymodule(name = "parzifal_voice_envelope_v1")]
 fn populate_parzifal_voice_envelope_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     models::voice(m)
+}
+
+#[cfg(feature = "package_hiob_contracts")]
+#[pymodule(name = "hiob_contracts")]
+fn populate_package_hiob_contracts(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    package::register(m, include_str!("schema/hiob_contracts_api.json"))
+}
+
+#[cfg(feature = "package_hiob_contracts_factory")]
+#[pymodule(name = "factory")]
+fn populate_package_hiob_contracts_factory(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    package::register(m, include_str!("schema/hiob_contracts_factory_api.json"))
+}
+
+#[cfg(feature = "package_hiob_contracts_planets")]
+#[pymodule(name = "planets")]
+fn populate_package_hiob_contracts_planets(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    package::register(m, include_str!("schema/hiob_contracts_planets_api.json"))
+}
+
+#[cfg(feature = "package_hiob_contracts_planets_ares")]
+#[pymodule(name = "ares")]
+fn populate_package_hiob_contracts_planets_ares(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    package::register(
+        m,
+        include_str!("schema/hiob_contracts_planets_ares_api.json"),
+    )
 }
