@@ -523,6 +523,13 @@ binding = "PyO3"
 features = ["ares_create_script_v2"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.ares_create_script_v3"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["ares_create_script_v3"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

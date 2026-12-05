@@ -3138,5 +3138,237 @@
         "doc": null
       }
     }
+  },
+  "AresRequestScopeV3": {
+    "methods": {}
+  },
+  "AresAuthorityArtifactRefV3": {
+    "methods": {
+      "_bind_receipt_subject": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresAuthorityArtifactRefV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresP2ATargetProjectionV3": {
+    "methods": {
+      "_require_authority_owners": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresP2ATargetProjectionV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresAuthorityBundleV3": {
+    "methods": {
+      "_freeze_p2a_receipt": {
+        "receiver": "cls",
+        "annotations": {
+          "receipt": "KarmaEdgeReceipt",
+          "return": "KarmaEdgeReceipt"
+        },
+        "doc": null
+      },
+      "_serialize_p2a_receipt": {
+        "receiver": "self",
+        "annotations": {
+          "receipt": "KarmaEdgeReceipt",
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "_validate_authority_owners_and_p2a": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresAuthorityBundleV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresCreateScriptRequestV3": {
+    "methods": {
+      "_assert_authority_scope": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_canonical_p2a_projection": {
+        "receiver": "self",
+        "annotations": {
+          "return": "tuple[AresP2ATargetProjectionV3, dict[str, Any], str]"
+        },
+        "doc": null
+      },
+      "_assert_projection_binding": {
+        "receiver": "self",
+        "annotations": {
+          "projection_payload": "dict[str, Any]",
+          "projection_digest": "str",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_source_coverage": {
+        "receiver": "self",
+        "annotations": {
+          "projection": "AresP2ATargetProjectionV3",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_sealed_payload_bindings": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_scope_authority_and_payloads": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresCreateScriptRequestV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ScriptPackageV3": {
+    "methods": {
+      "_segments_to_tuples": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_freeze_master": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "Mapping[str, Any]"
+        },
+        "doc": null
+      },
+      "_freeze_pronunciation": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, str]",
+          "return": "Mapping[str, str]"
+        },
+        "doc": null
+      },
+      "_serialize_frozen_mappings": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "_assert_segment_shape": {
+        "receiver": "self",
+        "annotations": {
+          "return": "int"
+        },
+        "doc": null
+      },
+      "_assert_master_beats": {
+        "receiver": "self",
+        "annotations": {
+          "count": "int",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ScriptPackageV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresSemanticBeatV3": {
+    "methods": {
+      "_roles_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      }
+    }
+  },
+  "SemanticBeatPlanV3": {
+    "methods": {
+      "_beats_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'SemanticBeatPlanV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresQualityFindingV3": {
+    "methods": {}
+  },
+  "AresGenerateProvenanceV3": {
+    "methods": {}
+  },
+  "AresGenerateUsageV3": {
+    "methods": {}
+  },
+  "AresCreateScriptResultV3": {
+    "methods": {
+      "_findings_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_assert_ok_artifacts": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_non_ok_artifacts": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_status_and_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresCreateScriptResultV3'"
+        },
+        "doc": null
+      }
+    }
   }
 }

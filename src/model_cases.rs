@@ -61,7 +61,11 @@ pub(crate) fn check(module: &Bound<'_, PyModule>, fixture: &str) -> PyResult<()>
         let actual = if how == "model_validate" {
             module.getattr(&class)?.call_method(&how, (arg,), Some(&kw))
         } else {
-            arg.call_method(&how, (), Some(&kw))
+            if row.contains("args")? {
+                arg.call_method(&how, item("args")?.cast_into::<PyTuple>()?, Some(&kw))
+            } else {
+                arg.call_method(&how, (), Some(&kw))
+            }
         };
         if let Some(message) = row.get_item("error")? {
             assert!(

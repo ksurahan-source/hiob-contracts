@@ -1,0 +1,1021 @@
+{
+  "pool": [
+    [
+      "value",
+      "AresV3MakeContext.v1"
+    ],
+    [
+      "value",
+      "4d2b4b89-77de-4f6a-8b3c-8abdafc1e2f1"
+    ],
+    [
+      "value",
+      "7bdf3494-b232-4f15-93ea-b4a99625ba9c"
+    ],
+    [
+      "value",
+      "viewok"
+    ],
+    [
+      "value",
+      "lead"
+    ],
+    [
+      "value",
+      "c4404dda-a191-4bd3-942d-21a45f202554"
+    ],
+    [
+      "value",
+      "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ],
+    [
+      "value",
+      3
+    ],
+    [
+      "value",
+      "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    ],
+    [
+      "value",
+      "artemis-approval-1"
+    ],
+    [
+      "value",
+      "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    ],
+    [
+      "value",
+      4
+    ],
+    [
+      "value",
+      "sha256:f369af8b4c5612c927528d1bb53f083692b03f8a38f63091bcefab3d42864a9f"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "dict",
+      {}
+    ],
+    [
+      "tuple",
+      []
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_v3_make_context_v1",
+      "AresV3MakeContextV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "value",
+      "not-a-db-uuid"
+    ],
+    [
+      "value",
+      "sha256:6f2f43b766f2f8cd48d3f328a2cbd732d43e5f21bb6a7476f0f385a4fe4efe05"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 17,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 18
+      }
+    ],
+    [
+      "value",
+      "sha256:b475f0733fd34760f8efb510c5ae2b102e50b0417245f7c8ff0114136cc34ea3"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 17,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 20
+      }
+    ],
+    [
+      "value",
+      "11111111-1111-4111-8111-111111111111"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 22,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "value",
+      "22222222-2222-4222-8222-222222222222"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 24,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "value",
+      "changed"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 26,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 26,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 26,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "value",
+      "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 30,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 11,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 30,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 26,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 30,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "value",
+      5
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 36,
+        "make_context_digest": 12
+      }
+    ],
+    [
+      "value",
+      "\ud788\uc635-\ub9c8\ucf00\ud305"
+    ],
+    [
+      "value",
+      "sha256:9c7a155e87588af1237481439143140ecc6c778007f5e112da3bfafa18b95028"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 38,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 39
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_v3_make_context_v1",
+      "AresV3MakeContextV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 38,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 39
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 39
+      }
+    ],
+    [
+      "value",
+      " viewok"
+    ],
+    [
+      "value",
+      "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 43,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 44
+      }
+    ],
+    [
+      "value",
+      "viewok "
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 46,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 44
+      }
+    ],
+    [
+      "value",
+      "viewok\ufeff"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 48,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 44
+      }
+    ],
+    [
+      "value",
+      "view\u0000ok"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 50,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 44
+      }
+    ],
+    [
+      "value",
+      "\ud800"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 52,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 44
+      }
+    ],
+    [
+      "value",
+      "2a86daca-f5f2-4a3d-a868-f283a0a57d84"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "brand_id": 54
+      }
+    ],
+    [
+      "value",
+      "client-owned"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "run_revision": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "command_id": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "request_digest": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "receipt_digest": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "provider_call": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "dispatch": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "make_ready_receipt": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "scope": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "operation_id": 56
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "brand_slug": 3,
+        "subject_id": 4,
+        "product_id": 5,
+        "character_lock_digest": 6,
+        "character_lock_version": 7,
+        "product_lock_digest": 8,
+        "artemis_approval_receipt_id": 9,
+        "artemis_approval_receipt_digest": 10,
+        "artemis_approval_state_revision": 11,
+        "make_context_digest": 12,
+        "idempotency_key": 56
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "arg": 13,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "kw": 14,
+      "method": "model_validate",
+      "result": 16
+    },
+    {
+      "arg": 19,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, identifier must be a UUID",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 21,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, identifier must be a UUID",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 23,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 25,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 27,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 28,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 29,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 31,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 32,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 33,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 34,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 35,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 37,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 40,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "kw": 14,
+      "method": "model_validate",
+      "result": 41
+    },
+    {
+      "arg": 42,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, make_context_digest does not match server make context",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 45,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, brand_slug must not have surrounding whitespace",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 47,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, brand_slug must not have surrounding whitespace",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 49,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, brand_slug must not have surrounding whitespace",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 51,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, brand_slug must not contain control characters",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 53,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Value error, text must contain valid Unicode scalar values",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 55,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 57,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 58,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 59,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 60,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 61,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 62,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 63,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 64,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 65,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    },
+    {
+      "arg": 66,
+      "args": 15,
+      "class": "AresV3MakeContextV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 14,
+      "method": "model_validate"
+    }
+  ]
+}

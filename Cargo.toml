@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+ares_create_script_v3=[]
 ares_create_script_v2=[]
 target_sheet=[]
 ares_create_story_v4=[]

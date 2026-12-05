@@ -1,32 +1,15 @@
+use crate::script_common::{check, ordered, pronunciation, seals, serialize, sha, to_tuple};
 use crate::typed_fields::{field_method, imports, model_with_validators, schema, FieldMethod};
 use pyo3::{
     exceptions::PyValueError,
     prelude::*,
-    types::{PyDict, PyList, PySet, PyTuple},
+    types::{PyDict, PyList},
 };
 use std::collections::HashSet;
 type Obj<'p> = Bound<'p, PyAny>;
 const MOD: &str = "hiob_contracts.ares_create_script_v2";
 const REV: &str = "hiob_contracts.ares_script_revision_v1";
-fn check(ok: bool, msg: impl Into<String>) -> PyResult<()> {
-    if ok {
-        Ok(())
-    } else {
-        Err(PyValueError::new_err(msg.into()))
-    }
-}
-fn seals(obj: &Obj<'_>, field: &str, msg: &str) -> PyResult<()> {
-    let kw = PyDict::new(obj.py());
-    kw.set_item("exclude", PySet::new(obj.py(), [field])?)?;
-    check(
-        obj.getattr(field)?.eq(obj.py().import(REV)?.call_method(
-            "canonical_contract_digest_v1",
-            (obj,),
-            Some(&kw),
-        )?)?,
-        msg,
-    )
-}
+
 #[pyfunction]
 fn request_content_digest<'p>(request: &Obj<'p>) -> PyResult<Obj<'p>> {
     request
@@ -111,14 +94,7 @@ fn roles<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     }
     Ok(obj.clone())
 }
-#[pyfunction]
-fn to_tuple<'p>(_cls: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
-    if value.is_instance_of::<PyList>() {
-        value.py().get_type::<PyTuple>().call1((value,))
-    } else {
-        Ok(value.clone())
-    }
-}
+
 fn freeze<'p>(value: &Obj<'p>, name: &str) -> PyResult<Obj<'p>> {
     let rev = value.py().import(REV)?;
     rev.call_method1("_validate_json", (value, name))?;
@@ -133,20 +109,7 @@ fn master<'p>(_cls: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
     check(value.is_truthy()?, "master_sales_script must not be empty")?;
     freeze(value, "master_sales_script")
 }
-#[pyfunction]
-fn pronunciation<'p>(_cls: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
-    value.py().import(REV)?.call_method1(
-        "_FrozenMapping",
-        (value.py().get_type::<PyDict>().call1((value,))?,),
-    )
-}
-#[pyfunction]
-fn serialize<'p>(_obj: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
-    value
-        .py()
-        .import(REV)?
-        .call_method1("_json_value", (value,))
-}
+
 #[pyfunction]
 fn claims<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     let allowed = obj.getattr("allowed_claim_ids")?;
@@ -184,12 +147,7 @@ fn request<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     }
     Ok(obj.clone())
 }
-fn ordered(segments: &Obj<'_>, message: &str) -> PyResult<()> {
-    for (i, v) in segments.try_iter()?.enumerate() {
-        check(v?.getattr("beat_index")?.eq(i)?, message)?;
-    }
-    Ok(())
-}
+
 #[pyfunction]
 fn package<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     let voice = obj.getattr("voice_script")?;
@@ -211,6 +169,7 @@ fn package<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
         )?;
     }
     seals(
+        MOD,
         obj,
         "package_digest",
         "package_digest does not match ScriptPackageV2 payload",
@@ -237,6 +196,7 @@ fn plan<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     }
     check(valid, "beat_role_intents beat_index out of range")?;
     seals(
+        MOD,
         obj,
         "plan_digest",
         "plan_digest does not match BeatPlanV2 payload",
@@ -271,6 +231,7 @@ fn result<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
         )?;
     }
     seals(
+        MOD,
         obj,
         "content_digest",
         "content_digest does not match AresCreateScriptResultV2 payload",
@@ -348,11 +309,7 @@ fn ares_create_script_request_schema_descriptor_v2(py: Python<'_>) -> PyResult<B
     d.call_method1("update", (ares_identity_schema_descriptor_v2(py)?,))?;
     Ok(d)
 }
-fn sha<'p>(d: &Obj<'p>) -> PyResult<Obj<'p>> {
-    d.py()
-        .import("hiob_contracts.factory")?
-        .call_method1("sha256_digest", (d,))
-}
+
 #[pyfunction]
 fn ares_create_script_request_schema_digest(py: Python<'_>) -> PyResult<Obj<'_>> {
     sha(ares_create_script_request_schema_descriptor_v2(py)?.as_any())

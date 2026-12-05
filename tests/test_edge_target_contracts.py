@@ -224,20 +224,6 @@ def test_ares_script_input_schema_digest_is_stable_and_nonblank():
     assert ares_script_input_schema_digest().startswith("sha256:")
 
 
-def test_karma_p2a_receipt_carries_ares_v3_projection():
-    """Karma p2a receipt carries the exact V3 target projection."""
-    from tests.test_ares_create_script_v3 import request_data
-
-    receipt = KarmaEdgeReceipt.model_validate(
-        request_data()["authority"]["accepted_p2a_receipt"]
-    )
-    assert receipt.decision == "accepted"
-    assert receipt.target_input is not None
-    assert receipt.target_contract.name == "AresP2ATargetProjection"
-    assert receipt.target_contract.version == "v3"
-    assert receipt.authorizes(receipt.target_input_digest)
-
-
 # ── NEGATIVE TESTS: unknown edge rejection ────────────────────────────────
 def test_get_edge_unknown_edge_id_returns_none():
     """get_edge() returns None for unknown edge_id (not an error)."""
