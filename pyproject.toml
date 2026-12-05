@@ -446,6 +446,13 @@ binding = "PyO3"
 features = ["planet_envelopes"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.story_script_review_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["story_script_review_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

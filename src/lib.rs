@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "story_script_review_v1",
     feature = "planet_envelopes",
     feature = "parzifal_identity_authority_v1",
     feature = "orpheus_voice_materialization_v1",
@@ -443,6 +444,7 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "story_script_review_v1",
     feature = "parzifal_identity_authority_v1",
     feature = "orpheus_voice_materialization_v1",
     feature = "element_lock_v3",
@@ -582,4 +584,13 @@ pub mod envelopes;
 #[pymodule(name = "planet_envelopes")]
 fn populate_planet_envelopes(m: &Bound<'_, PyModule>) -> PyResult<()> {
     envelopes::install(m)
+}
+
+#[cfg(any(test, feature = "story_script_review_v1"))]
+pub mod story_review;
+
+#[cfg(feature = "story_script_review_v1")]
+#[pymodule(name = "story_script_review_v1")]
+fn populate_story_script_review_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    story_review::install(m)
 }

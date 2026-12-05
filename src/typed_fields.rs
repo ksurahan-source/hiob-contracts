@@ -38,8 +38,13 @@ fn field_type<'p>(m: &Bound<'p, PyModule>, node: &Obj<'p>) -> PyResult<Obj<'p>> 
         return Ok(value);
     }
     if let Some(name) = d.get_item("constraint")? {
-        return reference(m, &name.extract::<String>()?)?
-            .call((), Some(node.get_item("kwargs")?.cast::<PyDict>()?));
+        let kwargs = node.get_item("kwargs")?.cast_into::<PyDict>()?.copy()?;
+        if let Some(refs) = d.get_item("refs")? {
+            for (key, name) in refs.cast::<PyDict>()? {
+                kwargs.set_item(key, reference(m, &name.extract::<String>()?)?)?;
+            }
+        }
+        return reference(m, &name.extract::<String>()?)?.call((), Some(&kwargs));
     }
     if let Some(union) = d.get_item("union")? {
         return field_type(m, &union.get_item(0)?)?

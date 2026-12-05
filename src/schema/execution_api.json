@@ -1654,5 +1654,134 @@
         "doc": null
       }
     }
+  },
+  "StoryIntake13QV1": {
+    "methods": {}
+  },
+  "StoryScriptPaidCallsV1": {
+    "methods": {}
+  },
+  "StoryScriptRequestV1": {
+    "methods": {
+      "from_intake": {
+        "receiver": "cls",
+        "annotations": {
+          "intake": "StoryIntake13QV1 | Mapping[str, Any]",
+          "target_duration_sec": "int",
+          "return": "'StoryScriptRequestV1'"
+        },
+        "doc": null
+      },
+      "_bind_intake": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryScriptRequestV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryProductCardV1": {
+    "methods": {
+      "from_intake": {
+        "receiver": "cls",
+        "annotations": {
+          "intake": "StoryIntake13QV1",
+          "return": "'StoryProductCardV1'"
+        },
+        "doc": null
+      },
+      "_bind_card": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryProductCardV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryCharacterCardV1": {
+    "methods": {
+      "from_intake": {
+        "receiver": "cls",
+        "annotations": {
+          "intake": "StoryIntake13QV1",
+          "card_id": "str",
+          "role": "Literal['lead', 'support']",
+          "name": "str",
+          "age_range": "str",
+          "appearance": "str",
+          "wardrobe": "str",
+          "visual_traits": "tuple[str, ...]",
+          "return": "'StoryCharacterCardV1'"
+        },
+        "doc": null
+      },
+      "_traits_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_unique_traits": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "tuple[str, ...]",
+          "return": "tuple[str, ...]"
+        },
+        "doc": null
+      },
+      "_bind_card": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryCharacterCardV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryScriptBeatV1": {
+    "methods": {
+      "_bind_speech_rate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryScriptBeatV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryScriptReviewBundleV1": {
+    "methods": {
+      "_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "request": "StoryScriptRequestV1",
+          "hook": "str",
+          "product_card": "StoryProductCardV1",
+          "character_cards": "tuple[StoryCharacterCardV1, ...]",
+          "beats": "list[StoryScriptBeatV1] | tuple[StoryScriptBeatV1, ...]",
+          "return": "'StoryScriptReviewBundleV1'"
+        },
+        "doc": null
+      },
+      "_bind_review": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryScriptReviewBundleV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }
