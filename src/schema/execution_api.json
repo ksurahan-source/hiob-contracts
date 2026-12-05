@@ -4154,5 +4154,287 @@
         "doc": null
       }
     }
+  },
+  "_FrozenMapping": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__getitem__": {
+        "receiver": "self",
+        "annotations": {
+          "key": "str",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "__iter__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "Iterator[str]"
+        },
+        "doc": null
+      },
+      "__len__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "int"
+        },
+        "doc": null
+      },
+      "__repr__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      },
+      "__setattr__": {
+        "receiver": "self",
+        "annotations": {
+          "name": "str",
+          "value": "Any",
+          "return": "None"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresScriptSegmentV1": {
+    "methods": {}
+  },
+  "AresSceneDirectionV1": {
+    "methods": {}
+  },
+  "AresBeatV1": {
+    "methods": {}
+  },
+  "ScriptPackageV1": {
+    "methods": {
+      "_segments_to_tuples": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_validate_and_freeze_master": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "Mapping[str, Any]"
+        },
+        "doc": null
+      },
+      "_reject_normalized_pronunciation_key_collisions": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_freeze_pronunciation_overrides": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, str]",
+          "return": "Mapping[str, str]"
+        },
+        "doc": null
+      },
+      "_serialize_frozen_mappings": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ScriptPackageV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatPlanV1": {
+    "methods": {
+      "_beats_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_validate_and_freeze_production_plan": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "Mapping[str, Any]"
+        },
+        "doc": null
+      },
+      "_serialize_production_plan": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'BeatPlanV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresScriptRevisionV1": {
+    "methods": {
+      "_bind_artifact": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresScriptRevisionV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresBeatPlanRevisionV1": {
+    "methods": {
+      "_bind_artifact": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresBeatPlanRevisionV1'"
+        },
+        "doc": null
+      },
+      "binds_script_revision": {
+        "receiver": "self",
+        "annotations": {
+          "revision": "AresScriptRevisionV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresApprovalCommandV1": {
+    "methods": {
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresApprovalCommandV1'"
+        },
+        "doc": null
+      },
+      "binds_revision": {
+        "receiver": "self",
+        "annotations": {
+          "revision": "AresScriptRevisionV1 | AresBeatPlanRevisionV1",
+          "approved_script_revision": "AresScriptRevisionV1 | None",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresApprovalBeginCommandV1": {
+    "methods": {
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresApprovalBeginCommandV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresApprovalResolverV1": {
+    "methods": {
+      "is_current_approval": {
+        "receiver": "self",
+        "annotations": {
+          "receipt_id": "str",
+          "command_id": "str",
+          "workspace_id": "str",
+          "factory_revision": "int",
+          "state_revision": "int",
+          "policy_version": "str",
+          "receipt_digest": "str",
+          "command_digest": "str",
+          "run_id": "str",
+          "revision_id": "str",
+          "approval_kind": "ApprovalKind",
+          "artifact_digest": "str",
+          "approver_account_id": "str",
+          "target_profile_digest": "str",
+          "identity_lock_digest": "str",
+          "script_package_digest": "str",
+          "beat_plan_digest": "str | None",
+          "g1_subject_digest": "str | None",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresApprovalReceiptV1": {
+    "methods": {
+      "_assert_artifact_binding": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_approval_window": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresApprovalReceiptV1'"
+        },
+        "doc": null
+      },
+      "structurally_binds": {
+        "receiver": "self",
+        "annotations": {
+          "command": "AresApprovalCommandV1",
+          "revision": "AresScriptRevisionV1 | AresBeatPlanRevisionV1",
+          "approved_script_revision": "AresScriptRevisionV1 | None",
+          "return": "bool"
+        },
+        "doc": "Check immutable fields only; this does NOT authorize use."
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "command": "AresApprovalCommandV1",
+          "revision": "AresScriptRevisionV1 | AresBeatPlanRevisionV1",
+          "at_utc": "str",
+          "resolver": "AresApprovalResolverV1",
+          "approved_script_revision": "AresScriptRevisionV1 | None",
+          "return": "bool"
+        },
+        "doc": "Authorize only after resolving current durable state.\n\n        The receipt value alone is never sufficient authority. Resolver errors\n        intentionally propagate so callers cannot mistake an unavailable\n        authority for approval.\n        "
+      }
+    }
   }
 }

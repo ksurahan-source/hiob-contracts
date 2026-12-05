@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "ares_script_revision_v1",
     feature = "artemis_product_lock_v1",
     feature = "all_beat_video",
     feature = "overnight_first_customer_v2",
@@ -463,6 +464,7 @@ pub mod reels_receipts;
     feature = "overnight_first_customer_v2",
     feature = "all_beat_video",
     feature = "artemis_product_lock_v1",
+    feature = "ares_script_revision_v1",
     feature = "ares_create_script_v3",
     feature = "ares_create_script_v2",
     feature = "ares_create_story_v4",
@@ -777,4 +779,13 @@ pub mod artemis_lock;
 #[pymodule(name = "artemis_product_lock_v1")]
 fn populate_artemis_product_lock_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     artemis_lock::install(m)
+}
+
+#[cfg(any(test, feature = "ares_script_revision_v1"))]
+pub mod ares_revision;
+
+#[cfg(feature = "ares_script_revision_v1")]
+#[pymodule(name = "ares_script_revision_v1")]
+fn populate_ares_script_revision_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    ares_revision::install(m)
 }

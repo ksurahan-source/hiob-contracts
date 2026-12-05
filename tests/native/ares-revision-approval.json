@@ -1,0 +1,244 @@
+{
+  "revision": {
+    "contract_version": "AresScriptRevision.v1",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "revision_id": "00000000-0000-4000-8000-000000000003",
+    "candidate_id": "00000000-0000-4000-8000-000000000004",
+    "factory_revision": 7,
+    "script_package": {
+      "contract_version": "AresScriptPackage.v1",
+      "workspace_id": "00000000-0000-4000-8000-000000000001",
+      "run_id": "00000000-0000-4000-8000-000000000002",
+      "revision_id": "00000000-0000-4000-8000-000000000003",
+      "candidate_id": "00000000-0000-4000-8000-000000000004",
+      "factory_revision": 7,
+      "master_sales_script": {
+        "title": "엄마를 위한 XL",
+        "positioning": "한 번에 이해되는 제품",
+        "hook": {
+          "line": "엄마, 이건 꼭 보세요.",
+          "register": "가십"
+        },
+        "cta": {
+          "line": "지금 확인해 보세요.",
+          "action": "확인"
+        },
+        "persona_cast": [
+          {
+            "role": "lead",
+            "subject_id": "mom"
+          }
+        ],
+        "beats": [
+          {
+            "beat_index": 0,
+            "text": "엄마, 이건 꼭 보세요.",
+            "direction": {
+              "shot": "MCU",
+              "subject": "엄마",
+              "setting": "주방",
+              "overlay": "꼭 보세요"
+            }
+          },
+          {
+            "beat_index": 1,
+            "text": "지금 확인해 보세요.",
+            "direction": {
+              "shot": "CU",
+              "subject": "제품",
+              "setting": "테이블",
+              "overlay": "지금 확인"
+            }
+          }
+        ],
+        "meta_copy": {
+          "headline": "HIOB XL 👩‍👧"
+        }
+      },
+      "voice_script": [
+        {
+          "beat_index": 0,
+          "text": "엄마, 이건 꼭 보세요."
+        },
+        {
+          "beat_index": 1,
+          "text": "지금 확인해 보세요."
+        }
+      ],
+      "caption_script": [
+        {
+          "beat_index": 0,
+          "text": "엄마, 이건 꼭 보세요."
+        },
+        {
+          "beat_index": 1,
+          "text": "지금 확인"
+        }
+      ],
+      "pronunciation_overrides": {
+        "HIOB": "하이옵",
+        "XL": "엑스엘"
+      },
+      "package_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf"
+    },
+    "revision_digest": "sha256:4f49dc5b80f1f243a4d6239b5b428e8c776a2b8346e4529db03cb4958144e4ed"
+  },
+  "beat_plan_revision": {
+    "contract_version": "AresBeatPlanRevision.v1",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "revision_id": "00000000-0000-4000-8000-000000000005",
+    "script_revision_id": "00000000-0000-4000-8000-000000000003",
+    "factory_revision": 7,
+    "approved_script_package_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+    "beat_plan": {
+      "contract_version": "AresBeatPlan.v1",
+      "workspace_id": "00000000-0000-4000-8000-000000000001",
+      "run_id": "00000000-0000-4000-8000-000000000002",
+      "revision_id": "00000000-0000-4000-8000-000000000005",
+      "script_revision_id": "00000000-0000-4000-8000-000000000003",
+      "factory_revision": 7,
+      "script_package_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+      "beats": [
+        {
+          "beat_index": 0,
+          "text": "엄마, 이건 꼭 보세요.",
+          "caption": "엄마, 이건 꼭 보세요.",
+          "scene_direction": {
+            "shot": "MCU",
+            "subject": "엄마",
+            "setting": "주방",
+            "overlay": "꼭 보세요"
+          }
+        },
+        {
+          "beat_index": 1,
+          "text": "지금 확인해 보세요.",
+          "caption": "지금 확인",
+          "scene_direction": {
+            "shot": "CU",
+            "subject": "제품",
+            "setting": "테이블",
+            "overlay": "지금 확인"
+          }
+        }
+      ],
+      "production_plan": {
+        "visual": {
+          "approved": true
+        },
+        "sound": {
+          "music_vibe": "warm"
+        }
+      },
+      "plan_digest": "sha256:55af05b50381f9bdd3635fd98950a4047a66fad0e9b679ae664f7471987784d3"
+    },
+    "revision_digest": "sha256:18e253e8eb493b67c6f7a23bb1c436267088c1e0911510fcd8205b3617e510e3"
+  },
+  "approval_begin_command": {
+    "contract_version": "AresApprovalBeginCommand.v1",
+    "command_id": "command-begin-script",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "candidate_id": "00000000-0000-4000-8000-000000000004",
+    "requester_account_id": "account-1",
+    "policy_version": "ares-approval.v1",
+    "factory_revision": 7,
+    "expected_state_revision": 0,
+    "issued_at_utc": "2026-07-23T01:02:02Z",
+    "command_digest": "sha256:6bd123c8be716cd99eddb4a4a95e11f294b0e7c3f03f4477060cfe51701fd3b0"
+  },
+  "approval_command_script": {
+    "contract_version": "AresApprovalCommand.v1",
+    "command_id": "command-script",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "revision_id": "00000000-0000-4000-8000-000000000003",
+    "approval_kind": "script",
+    "artifact_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+    "target_profile_digest": "sha256:afb85839e5c1e241c77dfb4738066e2e7be19ae16fd7b3025178ee99e6c3e4c7",
+    "identity_lock_digest": "sha256:293ca8fc370055184843563e0c3c95ab7281c57e0f42bb451a205a0fa3faa05a",
+    "script_package_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+    "beat_plan_digest": null,
+    "g1_subject_digest": null,
+    "approver_account_id": "account-1",
+    "policy_version": "ares-approval.v1",
+    "factory_revision": 7,
+    "expected_state_revision": 10,
+    "issued_at_utc": "2026-07-23T01:02:03Z",
+    "command_digest": "sha256:fd6c3661bcc63b4d541b77514a2d2bf8577245db9de1d465bc27bcae87166925"
+  },
+  "approval_command_production_plan": {
+    "contract_version": "AresApprovalCommand.v1",
+    "command_id": "command-production_plan",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "revision_id": "00000000-0000-4000-8000-000000000005",
+    "approval_kind": "production_plan",
+    "artifact_digest": "sha256:b5e00fd8b06fe21a705ec9dbd11d23f11567301b1830c395048bfef53407b128",
+    "target_profile_digest": "sha256:afb85839e5c1e241c77dfb4738066e2e7be19ae16fd7b3025178ee99e6c3e4c7",
+    "identity_lock_digest": "sha256:293ca8fc370055184843563e0c3c95ab7281c57e0f42bb451a205a0fa3faa05a",
+    "script_package_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+    "beat_plan_digest": "sha256:55af05b50381f9bdd3635fd98950a4047a66fad0e9b679ae664f7471987784d3",
+    "g1_subject_digest": "sha256:b5e00fd8b06fe21a705ec9dbd11d23f11567301b1830c395048bfef53407b128",
+    "approver_account_id": "account-1",
+    "policy_version": "ares-approval.v1",
+    "factory_revision": 7,
+    "expected_state_revision": 10,
+    "issued_at_utc": "2026-07-23T01:02:03Z",
+    "command_digest": "sha256:f9ddd756a5abcafc9b5d787d175b38c217ef6614de50c6b53a81f8eb3d5d2db3"
+  },
+  "approval_receipt_script": {
+    "contract_version": "AresApprovalReceipt.v1",
+    "receipt_id": "receipt-script",
+    "command_id": "command-script",
+    "command_digest": "sha256:fd6c3661bcc63b4d541b77514a2d2bf8577245db9de1d465bc27bcae87166925",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "revision_id": "00000000-0000-4000-8000-000000000003",
+    "approval_kind": "script",
+    "artifact_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+    "target_profile_digest": "sha256:afb85839e5c1e241c77dfb4738066e2e7be19ae16fd7b3025178ee99e6c3e4c7",
+    "identity_lock_digest": "sha256:293ca8fc370055184843563e0c3c95ab7281c57e0f42bb451a205a0fa3faa05a",
+    "script_package_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+    "beat_plan_digest": null,
+    "g1_subject_digest": null,
+    "approver_account_id": "account-1",
+    "decision": "approved",
+    "policy_version": "ares-approval.v1",
+    "factory_revision": 7,
+    "state_revision": 11,
+    "approved_at_utc": "2026-07-23T01:02:04Z",
+    "expires_at_utc": "2026-07-23T02:02:04Z",
+    "revoked_at_utc": null,
+    "transaction_audit_id": "receipt-script",
+    "receipt_digest": "sha256:64156cc4a48413bd95c4a975315e7a77c90aac6cb1e9b797b7acf1d969b48d92"
+  },
+  "approval_receipt_production_plan": {
+    "contract_version": "AresApprovalReceipt.v1",
+    "receipt_id": "receipt-production_plan",
+    "command_id": "command-production_plan",
+    "command_digest": "sha256:f9ddd756a5abcafc9b5d787d175b38c217ef6614de50c6b53a81f8eb3d5d2db3",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "revision_id": "00000000-0000-4000-8000-000000000005",
+    "approval_kind": "production_plan",
+    "artifact_digest": "sha256:b5e00fd8b06fe21a705ec9dbd11d23f11567301b1830c395048bfef53407b128",
+    "target_profile_digest": "sha256:afb85839e5c1e241c77dfb4738066e2e7be19ae16fd7b3025178ee99e6c3e4c7",
+    "identity_lock_digest": "sha256:293ca8fc370055184843563e0c3c95ab7281c57e0f42bb451a205a0fa3faa05a",
+    "script_package_digest": "sha256:8c0be4e08ea3065be5552473e5edad1751d4eef5536ee03413a41d95b9d52ebf",
+    "beat_plan_digest": "sha256:55af05b50381f9bdd3635fd98950a4047a66fad0e9b679ae664f7471987784d3",
+    "g1_subject_digest": "sha256:b5e00fd8b06fe21a705ec9dbd11d23f11567301b1830c395048bfef53407b128",
+    "approver_account_id": "account-1",
+    "decision": "approved",
+    "policy_version": "ares-approval.v1",
+    "factory_revision": 7,
+    "state_revision": 11,
+    "approved_at_utc": "2026-07-23T01:02:04Z",
+    "expires_at_utc": "2026-07-23T02:02:04Z",
+    "revoked_at_utc": null,
+    "transaction_audit_id": "receipt-production_plan",
+    "receipt_digest": "sha256:c585bccc21dd12fef4793daede832bf824b42f31ce0b2b79f19ee82d417b2aab"
+  }
+}
