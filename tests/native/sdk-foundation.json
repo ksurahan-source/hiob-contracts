@@ -7146,6 +7146,56 @@
         "approved_final_render": 223,
         "approval_receipt_ref": 835
       }
+    ],
+    [
+      "tuple",
+      [
+        629
+      ]
+    ],
+    [
+      "tuple",
+      [
+        623,
+        624,
+        625,
+        626,
+        627,
+        630
+      ]
+    ],
+    [
+      "dataclass",
+      "hiob_contracts.gate",
+      "RenderReadiness",
+      {
+        "ok": 351,
+        "violations": 938,
+        "warnings": 937
+      }
+    ],
+    [
+      "tuple",
+      [
+        629
+      ]
+    ],
+    [
+      "tuple",
+      [
+        638,
+        630
+      ]
+    ],
+    [
+      "dataclass",
+      "hiob_contracts.gate",
+      "RenderReadiness",
+      {
+        "ok": 351,
+        "violations": 941,
+        "warnings": 940
+      }
     ]
   ],
   "cases": [
@@ -8060,7 +8110,8 @@
       "property": false,
       "args": [],
       "kwargs": {},
-      "result": 370
+      "result": 370,
+      "digest_override": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     {
       "module": "hiob_contracts.ares_script_revision_v1",
@@ -8815,7 +8866,7 @@
         "require_voice_per_beat": 223,
         "require_caption_per_beat": 223
       },
-      "result": 632
+      "result": 939
     },
     {
       "module": "hiob_contracts.gate",
@@ -8830,7 +8881,7 @@
         "require_voice_per_beat": 223,
         "require_caption_per_beat": 223
       },
-      "result": 640
+      "result": 942
     },
     {
       "module": "hiob_contracts.gate",

@@ -158,6 +158,18 @@ fn sdk_foundation_public_calls() {
             } else {
                 module.getattr(owner)?
             };
+            let digest_patch = if let Some(value) = entry.get_item("digest_override")? {
+                let kw = PyDict::new(py);
+                kw.set_item("return_value", value)?;
+                let patch = py.import("unittest.mock")?.getattr("patch")?.call(
+                    ("hiob_contracts.ares_create_script_v2.canonical_contract_digest_v1",),
+                    Some(&kw),
+                )?;
+                patch.call_method0("start")?;
+                Some(patch)
+            } else {
+                None
+            };
             let result = if entry
                 .get_item("property")?
                 .is_some_and(|p| p.is_truthy().unwrap_or(false))
@@ -174,6 +186,9 @@ fn sdk_foundation_public_calls() {
                 }
                 target.call(PyTuple::new(py, args)?, Some(&kw))
             };
+            if let Some(patch) = digest_patch {
+                patch.call_method0("stop")?;
+            }
             if let Some(error) = entry.get_item("error")? {
                 let err = result.expect_err(&desc);
                 assert_eq!(

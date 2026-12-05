@@ -2394,7 +2394,7 @@ fn unique_fields(items: &Obj<'_>, fields: &[&str], prefix: &str) -> PyResult<()>
 #[pyfunction]
 fn unique_scenes(_obj: &Obj<'_>, scene_receipts: &Obj<'_>) -> PyResult<()> {
     unique_fields(
-        &field_values(scene_receipts, "request")?,
+        field_values(scene_receipts, "request")?.as_any(),
         &[
             "scene_id",
             "scene_digest",
@@ -2411,7 +2411,7 @@ fn unique_scenes(_obj: &Obj<'_>, scene_receipts: &Obj<'_>) -> PyResult<()> {
         "scene video",
     )?;
     unique_fields(
-        &field_values(scene_receipts, "artifact")?,
+        field_values(scene_receipts, "artifact")?.as_any(),
         &["artifact_id", "storage_key"],
         "scene video artifact",
     )
