@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "envelope_validation",
     feature = "parzifal_master_sheet",
     feature = "element_locks",
     feature = "story_script_review_v1",
@@ -461,19 +462,22 @@ pub mod typed_fields;
 #[cfg(feature = "ares_narration_document_v1")]
 #[pymodule(name = "ares_narration_document_v1")]
 fn populate_ares_narration_document_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    reels_receipts::narration(m)
+    reels_receipts::narration(m)?;
+    typed_fields::finish_exports(m, include_str!("schema/ares_narration_document_v1.json"))
 }
 
 #[cfg(feature = "reels_factory_progress_v1")]
 #[pymodule(name = "reels_factory_progress_v1")]
 fn populate_reels_factory_progress_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    reels_receipts::progress(m)
+    reels_receipts::progress(m)?;
+    typed_fields::finish_exports(m, include_str!("schema/reels_factory_progress_v1.json"))
 }
 
 #[cfg(feature = "reels_factory_failure_v1")]
 #[pymodule(name = "reels_factory_failure_v1")]
 fn populate_reels_factory_failure_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    reels_receipts::failure(m)
+    reels_receipts::failure(m)?;
+    typed_fields::finish_exports(m, include_str!("schema/reels_factory_failure_v1.json"))
 }
 
 #[cfg(feature = "provenance")]
@@ -525,13 +529,15 @@ pub mod evidence;
 #[cfg(feature = "element_lock_v3")]
 #[pymodule(name = "element_lock_v3")]
 fn populate_element_lock_v3(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    evidence::element(m)
+    evidence::element(m)?;
+    typed_fields::finish_exports(m, include_str!("schema/element_lock_v3.json"))
 }
 
 #[cfg(feature = "janus_story_product_record_v4")]
 #[pymodule(name = "janus_story_product_record_v4")]
 fn populate_janus_story_product_record_v4(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    evidence::record(m)
+    evidence::record(m)?;
+    typed_fields::finish_exports(m, include_str!("schema/janus_story_product_record_v4.json"))
 }
 
 #[cfg(any(test, feature = "service_jwt"))]
@@ -567,7 +573,11 @@ pub mod voice;
 #[cfg(feature = "orpheus_voice_materialization_v1")]
 #[pymodule(name = "orpheus_voice_materialization_v1")]
 fn populate_orpheus_voice_materialization_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    voice::install(m)
+    voice::install(m)?;
+    typed_fields::finish_exports(
+        m,
+        include_str!("schema/orpheus_voice_materialization_v1.json"),
+    )
 }
 
 #[cfg(any(test, feature = "parzifal_identity_authority_v1"))]
@@ -576,7 +586,11 @@ pub mod parzifal;
 #[cfg(feature = "parzifal_identity_authority_v1")]
 #[pymodule(name = "parzifal_identity_authority_v1")]
 fn populate_parzifal_identity_authority_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    parzifal::install(m)
+    parzifal::install(m)?;
+    typed_fields::finish_exports(
+        m,
+        include_str!("schema/parzifal_identity_authority_v1.json"),
+    )
 }
 
 #[cfg(any(test, feature = "planet_envelopes"))]
@@ -594,7 +608,8 @@ pub mod story_review;
 #[cfg(feature = "story_script_review_v1")]
 #[pymodule(name = "story_script_review_v1")]
 fn populate_story_script_review_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    story_review::install(m)
+    story_review::install(m)?;
+    typed_fields::finish_exports(m, include_str!("schema/story_script_review_v1.json"))
 }
 
 #[cfg(any(test, feature = "element_locks"))]
@@ -613,4 +628,13 @@ pub mod sheets;
 #[pymodule(name = "parzifal_master_sheet")]
 fn populate_parzifal_master_sheet(m: &Bound<'_, PyModule>) -> PyResult<()> {
     sheets::install(m)
+}
+
+#[cfg(any(test, feature = "envelope_validation"))]
+pub mod validation;
+
+#[cfg(feature = "envelope_validation")]
+#[pymodule(name = "envelope_validation")]
+fn populate_envelope_validation(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    validation::install(m)
 }

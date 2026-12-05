@@ -1,0 +1,26 @@
+{
+  "ValidationResult": {
+    "fields": [
+      [
+        "ok",
+        "bool"
+      ],
+      [
+        "contract",
+        "str"
+      ],
+      [
+        "errors",
+        "tuple[str, ...]",
+        []
+      ],
+      [
+        "obj",
+        "Any",
+        null
+      ]
+    ],
+    "doc": null,
+    "frozen": true
+  }
+}

@@ -467,6 +467,13 @@ binding = "PyO3"
 features = ["parzifal_master_sheet"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.envelope_validation"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["envelope_validation"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

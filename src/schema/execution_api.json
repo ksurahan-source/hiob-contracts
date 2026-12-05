@@ -2090,5 +2090,20 @@
         "doc": null
       }
     }
+  },
+  "ContractViolation": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "contract": "str",
+          "errors": "list[str]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ValidationResult": {
+    "methods": {}
   }
 }

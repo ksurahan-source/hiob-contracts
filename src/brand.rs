@@ -86,15 +86,21 @@ fn __getattr__<'py>(py: Python<'py>, name: &str) -> PyResult<Bound<'py, PyAny>> 
         .import("typing")?
         .getattr("Annotated")?
         .get_item((&nonblank, rule))?;
-    m.add("NonBlankStr", nonblank)?;
-    m.add("CanonicalBrandSlug", brand)?;
+    m.setattr("NonBlankStr", nonblank)?;
+    m.setattr("CanonicalBrandSlug", brand)?;
     m.getattr(name)
 }
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     let chars: Vec<_> = SPACE.chars().map(|c| c.to_string()).collect();
     m.add("_CONTRACT_WHITESPACE", PyFrozenSet::new(m.py(), &chars)?)?;
     m.add("_INVALID_UNICODE_SCALARS", INVALID)?;
-    m.add(
+
+    m.add_function(wrap_pyfunction!(has_surrounding_contract_whitespace, m)?)?;
+    m.add_function(wrap_pyfunction!(is_contract_blank, m)?)?;
+    m.add_function(wrap_pyfunction!(normalize_unicode_scalars, m)?)?;
+    m.add_function(wrap_pyfunction!(canonical_brand_slug, m)?)?;
+    m.add_function(wrap_pyfunction!(__getattr__, m)?)?;
+    m.setattr(
         "__all__",
         vec![
             "CanonicalBrandSlug",
@@ -104,10 +110,5 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
             "normalize_unicode_scalars",
         ],
     )?;
-    m.add_function(wrap_pyfunction!(has_surrounding_contract_whitespace, m)?)?;
-    m.add_function(wrap_pyfunction!(is_contract_blank, m)?)?;
-    m.add_function(wrap_pyfunction!(normalize_unicode_scalars, m)?)?;
-    m.add_function(wrap_pyfunction!(canonical_brand_slug, m)?)?;
-    m.add_function(wrap_pyfunction!(__getattr__, m)?)?;
     Ok(())
 }

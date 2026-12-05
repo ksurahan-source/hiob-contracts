@@ -130,3 +130,26 @@ mod tests {
         .unwrap();
     }
 }
+#[cfg(test)]
+#[test]
+fn native_leaf_modules_preserve_ordered_public_exports_after_lazy_loading() {
+    Python::attach(|py| -> PyResult<()> {
+        let entries = py
+            .import("json")?
+            .call_method1(
+                "loads",
+                (include_str!("../tests/native/ordered-module-exports.json"),),
+            )?
+            .cast_into::<pyo3::types::PyDict>()?;
+        for (name, names) in entries.iter() {
+            let name = name.extract::<String>()?;
+            let m = py.import(&name)?;
+            for n in names.try_iter()? {
+                m.getattr(n?.extract::<String>()?)?;
+            }
+            assert!(m.getattr("__all__")?.eq(names)?, "{name}");
+        }
+        Ok(())
+    })
+    .unwrap();
+}
