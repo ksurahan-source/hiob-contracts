@@ -52,7 +52,7 @@ fn append(value: &Value, output: &mut String) -> Result<(), NonFiniteNumber> {
         Value::Object(object) => {
             output.push('{');
             let mut entries = object.iter().collect::<Vec<_>>();
-            entries.sort_unstable_by(|(a, _), (b, _)| a.cmp(b));
+            entries.sort_unstable_by_key(|(key, _)| *key);
             for (i, (key, item)) in entries.into_iter().enumerate() {
                 if i > 0 {
                     output.push(',');
