@@ -40,6 +40,27 @@ binding = "PyO3"
 features = ["overnight"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.execution_backend"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["execution_backend"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.defect_signal_provider"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["defect_signal_provider"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.reel_kpi_provider"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["reel_kpi_provider"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

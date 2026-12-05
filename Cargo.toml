@@ -9,6 +9,9 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+reel_kpi_provider = []
+defect_signal_provider = []
+execution_backend = []
 digest = []
 identity = []
 brand = []

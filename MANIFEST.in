@@ -1,3 +1,3 @@
 include Cargo.toml Cargo.lock
-recursive-include src *.rs
+recursive-include src *.rs *.json
 recursive-include tests/native *.json
