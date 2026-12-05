@@ -537,6 +537,13 @@ binding = "PyO3"
 features = ["factory_paid_budget_authority_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.overnight_first_customer_v2"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["overnight_first_customer_v2"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

@@ -3513,5 +3513,115 @@
         "doc": null
       }
     }
+  },
+  "CreativeOrderV2": {
+    "methods": {
+      "_bind_identity": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'CreativeOrderV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ScriptApprovalReceiptV2": {
+    "methods": {
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "order": "CreativeOrderV2",
+          "script_digest": "str",
+          "policy_digest": "str",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "EditorApprovalReceiptV2": {
+    "methods": {
+      "_bind_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'EditorApprovalReceiptV2'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "script_receipt": "ScriptApprovalReceiptV2",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "PaidEffectIntentV2": {
+    "methods": {
+      "_bind_effect_key": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'PaidEffectIntentV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "PaidEffectAttemptV2": {
+    "methods": {
+      "_bind_and_check_state": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'PaidEffectAttemptV2'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "intent": "PaidEffectIntentV2",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "allows_new_attempt": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": "Whether prior provider state proves another attempt is safe to start.\n\n        Reconciliation is deliberately not retriable: a timeout can conceal a\n        provider-side paid job even when no job id was returned.  Only pristine\n        work or an explicitly terminal no/failed start may create an attempt.\n        "
+      }
+    }
+  },
+  "VerifiedRenderReceiptV2": {
+    "methods": {
+      "_non_empty_revisions": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, str]",
+          "info": "Any",
+          "return": "Mapping[str, str]"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "editor_receipt": "EditorApprovalReceiptV2",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "matches_output_bytes": {
+        "receiver": "self",
+        "annotations": {
+          "data": "bytes",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
   }
 }
