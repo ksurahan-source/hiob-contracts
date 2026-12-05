@@ -22,6 +22,7 @@ L1 (built) â†’ L2 (property-tested), NOT L4. Wiring Planets to them is Phases 2â
 """
 from __future__ import annotations
 
+from .._native import digest
 from .approval import ApprovalDecision, ApprovalKind, ApprovalReceipt
 from .degradation import DegradationReceipt
 from .digest import (

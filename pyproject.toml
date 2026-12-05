@@ -9,15 +9,13 @@ dependencies = [
 ]
 
 [build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["hiob_contracts*"]
-
-[tool.setuptools.package-data]
-hiob_contracts = ["runtime_node_manifest.json"]
+[tool.maturin]
+module-name = "hiob_contracts._native"
+python-source = "."
+features = ["extension-module"]
 
 [dependency-groups]
 dev = [

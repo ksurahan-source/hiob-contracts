@@ -16,6 +16,7 @@
 - audio 클립은 beat_index 결박 필수 = P1(음소거 슬라이드쇼) 구조 봉쇄.
 """
 
+from ._native import brand_scope, character_identity_v1, overnight_first_customer_v1
 from .execution_backend import (
     ExecutionBackend,
     OperationRef,

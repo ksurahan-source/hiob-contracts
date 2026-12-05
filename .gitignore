@@ -10,3 +10,5 @@ coverage.xml
 coverage.json
 ts/coverage/
 ts/node_modules/
+/target/
+*.so
