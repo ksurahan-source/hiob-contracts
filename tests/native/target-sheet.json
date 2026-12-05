@@ -1,0 +1,2975 @@
+{
+  "pool": [
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "",
+            "blocker": "",
+            "blocker_source": "",
+            "children": "",
+            "demographics": "",
+            "interest": "",
+            "jtbd": "물놀이를 편하게",
+            "jtbd_source": "catalog",
+            "pain_points": "물안경 김서림",
+            "pain_points_source": "naver_review",
+            "voc_evidence": ""
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": 34,
+            "age_band": "30-40",
+            "background": "",
+            "confidence": "approved",
+            "gender": "female",
+            "id": "heroine",
+            "language": "ko",
+            "name": "김수아",
+            "region": "서울"
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "",
+            "backstory": "",
+            "gaze_mode": "",
+            "gender_axis": "female_led",
+            "logic_structure": "",
+            "narrative_arc": "여정의 시작",
+            "protagonist_role": "heroine",
+            "speaking_style": "",
+            "tone_and_manner": "",
+            "voice_concept": "",
+            "voice_persona": "female1"
+          }
+        },
+        "persona_id": "heroine",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "qwen-image",
+                  "label": "front",
+                  "slot": "angle",
+                  "storage_key": "k.png",
+                  "url": null
+                }
+              }
+            ],
+            "expressions": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "",
+                  "label": "smile",
+                  "slot": "expression",
+                  "storage_key": "s.png",
+                  "url": null
+                }
+              }
+            ],
+            "identity": {
+              "name": "김수아"
+            },
+            "kind": "",
+            "narrow_target": {
+              "activity_context": "야외 물놀이"
+            },
+            "persona_id": "heroine",
+            "role": "",
+            "wardrobe": {
+              "forbidden": [
+                "로고"
+              ],
+              "outfit": "버건디 폴로"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$cls": "IdentityLayer",
+      "$fields": {
+        "age": 34,
+        "age_band": "30-40",
+        "background": "",
+        "confidence": "approved",
+        "gender": "female",
+        "id": "heroine",
+        "language": "ko",
+        "name": "김수아",
+        "region": "서울"
+      }
+    },
+    {
+      "age": 34,
+      "age_band": "30-40",
+      "background": "",
+      "confidence": "approved",
+      "gender": "female",
+      "id": "heroine",
+      "language": "ko",
+      "name": "김수아",
+      "region": "서울"
+    },
+    {
+      "$cls": "GroundingLayer",
+      "$fields": {
+        "activity_context": "",
+        "blocker": "",
+        "blocker_source": "",
+        "children": "",
+        "demographics": "",
+        "interest": "",
+        "jtbd": "물놀이를 편하게",
+        "jtbd_source": "catalog",
+        "pain_points": "물안경 김서림",
+        "pain_points_source": "naver_review",
+        "voc_evidence": ""
+      }
+    },
+    {
+      "activity_context": "",
+      "blocker": "",
+      "blocker_source": "",
+      "children": "",
+      "demographics": "",
+      "interest": "",
+      "jtbd": "물놀이를 편하게",
+      "jtbd_source": "catalog",
+      "pain_points": "물안경 김서림",
+      "pain_points_source": "naver_review",
+      "voc_evidence": ""
+    },
+    {
+      "$cls": "PersonaLayer",
+      "$fields": {
+        "actor_archetype": "",
+        "backstory": "",
+        "gaze_mode": "",
+        "gender_axis": "female_led",
+        "logic_structure": "",
+        "narrative_arc": "여정의 시작",
+        "protagonist_role": "heroine",
+        "speaking_style": "",
+        "tone_and_manner": "",
+        "voice_concept": "",
+        "voice_persona": "female1"
+      }
+    },
+    {
+      "actor_archetype": "",
+      "backstory": "",
+      "gaze_mode": "",
+      "gender_axis": "female_led",
+      "logic_structure": "",
+      "narrative_arc": "여정의 시작",
+      "protagonist_role": "heroine",
+      "speaking_style": "",
+      "tone_and_manner": "",
+      "voice_concept": "",
+      "voice_persona": "female1"
+    },
+    {
+      "grounding": {
+        "activity_context": "",
+        "blocker": "",
+        "blocker_source": "",
+        "children": "",
+        "demographics": "",
+        "interest": "",
+        "jtbd": "물놀이를 편하게",
+        "jtbd_source": "catalog",
+        "pain_points": "물안경 김서림",
+        "pain_points_source": "naver_review",
+        "voc_evidence": ""
+      },
+      "identity": {
+        "age": 34,
+        "age_band": "30-40",
+        "background": "",
+        "confidence": "approved",
+        "gender": "female",
+        "id": "heroine",
+        "language": "ko",
+        "name": "김수아",
+        "region": "서울"
+      },
+      "persona": {
+        "actor_archetype": "",
+        "backstory": "",
+        "gaze_mode": "",
+        "gender_axis": "female_led",
+        "logic_structure": "",
+        "narrative_arc": "여정의 시작",
+        "protagonist_role": "heroine",
+        "speaking_style": "",
+        "tone_and_manner": "",
+        "voice_concept": "",
+        "voice_persona": "female1"
+      },
+      "persona_id": "heroine",
+      "visual": {
+        "angles": [
+          {
+            "derived_from": "",
+            "engine": "qwen-image",
+            "label": "front",
+            "slot": "angle",
+            "storage_key": "k.png",
+            "url": null
+          }
+        ],
+        "expressions": [
+          {
+            "derived_from": "",
+            "engine": "",
+            "label": "smile",
+            "slot": "expression",
+            "storage_key": "s.png",
+            "url": null
+          }
+        ],
+        "identity": {
+          "name": "김수아"
+        },
+        "narrow_target": {
+          "activity_context": "야외 물놀이"
+        },
+        "persona_id": "heroine",
+        "wardrobe": {
+          "forbidden": [
+            "로고"
+          ],
+          "outfit": "버건디 폴로"
+        }
+      }
+    },
+    [],
+    null,
+    {
+      "$cls": "IdentityLayer",
+      "$fields": {
+        "age": null,
+        "age_band": "",
+        "background": "",
+        "confidence": "approved",
+        "gender": "",
+        "id": "",
+        "language": "ko",
+        "name": "",
+        "region": ""
+      }
+    },
+    {
+      "$cls": "GroundingLayer",
+      "$fields": {
+        "activity_context": "",
+        "blocker": "",
+        "blocker_source": "",
+        "children": "",
+        "demographics": "",
+        "interest": "",
+        "jtbd": "",
+        "jtbd_source": "",
+        "pain_points": "",
+        "pain_points_source": "",
+        "voc_evidence": ""
+      }
+    },
+    {
+      "$cls": "PersonaLayer",
+      "$fields": {
+        "actor_archetype": "",
+        "backstory": "",
+        "gaze_mode": "",
+        "gender_axis": "",
+        "logic_structure": "",
+        "narrative_arc": "",
+        "protagonist_role": "",
+        "speaking_style": "",
+        "tone_and_manner": "",
+        "voice_concept": "",
+        "voice_persona": ""
+      }
+    },
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "",
+            "blocker": "",
+            "blocker_source": "",
+            "children": "",
+            "demographics": "",
+            "interest": "",
+            "jtbd": "",
+            "jtbd_source": "",
+            "pain_points": "",
+            "pain_points_source": "",
+            "voc_evidence": ""
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": null,
+            "age_band": "",
+            "background": "",
+            "confidence": "approved",
+            "gender": "",
+            "id": "",
+            "language": "ko",
+            "name": "",
+            "region": ""
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "",
+            "backstory": "",
+            "gaze_mode": "",
+            "gender_axis": "",
+            "logic_structure": "",
+            "narrative_arc": "",
+            "protagonist_role": "",
+            "speaking_style": "",
+            "tone_and_manner": "",
+            "voice_concept": "",
+            "voice_persona": ""
+          }
+        },
+        "persona_id": "",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [],
+            "expressions": [],
+            "identity": {},
+            "kind": "",
+            "narrow_target": {},
+            "persona_id": "",
+            "role": "",
+            "wardrobe": {}
+          }
+        }
+      }
+    },
+    [
+      "IdentityLayer.id 없음",
+      "IdentityLayer.name 없음"
+    ],
+    [
+      "TargetSheet.persona_id 없음",
+      "IdentityLayer.id 없음",
+      "IdentityLayer.name 없음",
+      "CharacterMasterSheet.persona_id 없음"
+    ],
+    {
+      "$cls": "IdentityLayer",
+      "$fields": {
+        "age": 36,
+        "age_band": "30-40",
+        "background": "swimmer",
+        "confidence": "approved",
+        "gender": "female",
+        "id": "persona",
+        "language": "ko",
+        "name": "Jin",
+        "region": "Seoul"
+      }
+    },
+    {
+      "age": 36,
+      "age_band": "30-40",
+      "background": "swimmer",
+      "confidence": "approved",
+      "gender": "female",
+      "id": "persona",
+      "language": "ko",
+      "name": "Jin",
+      "region": "Seoul"
+    },
+    {
+      "$cls": "IdentityLayer",
+      "$fields": {
+        "age": null,
+        "age_band": "",
+        "background": "",
+        "confidence": "invalid",
+        "gender": "invalid",
+        "id": "",
+        "language": "ko",
+        "name": "",
+        "region": ""
+      }
+    },
+    [
+      "IdentityLayer.id 없음",
+      "IdentityLayer.name 없음",
+      "IdentityLayer.gender 미지원: invalid",
+      "IdentityLayer.confidence 미지원: invalid"
+    ],
+    {
+      "$cls": "GroundingLayer",
+      "$fields": {
+        "activity_context": "training",
+        "blocker": "visibility",
+        "blocker_source": "catalog",
+        "children": "none",
+        "demographics": "beginner",
+        "interest": "swimming",
+        "jtbd": "finish the lane",
+        "jtbd_source": "invented",
+        "pain_points": "fog",
+        "pain_points_source": "naver_review",
+        "voc_evidence": "I cannot see"
+      }
+    },
+    {
+      "activity_context": "training",
+      "blocker": "visibility",
+      "blocker_source": "catalog",
+      "children": "none",
+      "demographics": "beginner",
+      "interest": "swimming",
+      "jtbd": "finish the lane",
+      "jtbd_source": "invented",
+      "pain_points": "fog",
+      "pain_points_source": "naver_review",
+      "voc_evidence": "I cannot see"
+    },
+    {
+      "$cls": "GroundingLayer",
+      "$fields": {
+        "activity_context": "",
+        "blocker": "",
+        "blocker_source": "bad",
+        "children": "",
+        "demographics": "",
+        "interest": "",
+        "jtbd": "",
+        "jtbd_source": "bad",
+        "pain_points": "",
+        "pain_points_source": "bad",
+        "voc_evidence": ""
+      }
+    },
+    [
+      "GroundingLayer.pain_points_source 미지원: bad",
+      "GroundingLayer.blocker_source 미지원: bad",
+      "GroundingLayer.jtbd_source 미지원: bad"
+    ],
+    {
+      "$cls": "PersonaLayer",
+      "$fields": {
+        "actor_archetype": "beginner swimmer",
+        "backstory": "race day",
+        "gaze_mode": "female_gaze",
+        "gender_axis": "female_led",
+        "logic_structure": "problem-solution",
+        "narrative_arc": "clear finish",
+        "protagonist_role": "heroine",
+        "speaking_style": "direct",
+        "tone_and_manner": "warm",
+        "voice_concept": "friendly",
+        "voice_persona": "female1"
+      }
+    },
+    {
+      "actor_archetype": "beginner swimmer",
+      "backstory": "race day",
+      "gaze_mode": "female_gaze",
+      "gender_axis": "female_led",
+      "logic_structure": "problem-solution",
+      "narrative_arc": "clear finish",
+      "protagonist_role": "heroine",
+      "speaking_style": "direct",
+      "tone_and_manner": "warm",
+      "voice_concept": "friendly",
+      "voice_persona": "female1"
+    },
+    {
+      "$cls": "PersonaLayer",
+      "$fields": {
+        "actor_archetype": "",
+        "backstory": "",
+        "gaze_mode": "bad",
+        "gender_axis": "bad",
+        "logic_structure": "",
+        "narrative_arc": "",
+        "protagonist_role": "bad",
+        "speaking_style": "",
+        "tone_and_manner": "",
+        "voice_concept": "",
+        "voice_persona": ""
+      }
+    },
+    [
+      "PersonaLayer.protagonist_role 미지원: bad",
+      "PersonaLayer.gender_axis 미지원: bad",
+      "PersonaLayer.gaze_mode 미지원: bad"
+    ],
+    {
+      "$cls": "ElementLocksProfile",
+      "$fields": {
+        "angles": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "front",
+              "slot": "angle",
+              "storage_key": "front.png",
+              "url": null
+            }
+          },
+          {
+            "label": "side",
+            "slot": "angle"
+          }
+        ],
+        "expressions": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "front",
+              "slot": "angle",
+              "storage_key": "front.png",
+              "url": null
+            }
+          }
+        ],
+        "gaze_mode": "female_gaze",
+        "gender_axis": "female_led",
+        "narrative_context": "race day",
+        "persona_id": "persona",
+        "protagonist_role": "heroine",
+        "voice_persona": "female1",
+        "wardrobe": [
+          {
+            "outfit": "swimsuit"
+          }
+        ]
+      }
+    },
+    {
+      "angles": [
+        {
+          "derived_from": "",
+          "engine": "",
+          "label": "front",
+          "slot": "angle",
+          "storage_key": "front.png",
+          "url": null
+        },
+        {
+          "label": "side",
+          "slot": "angle"
+        }
+      ],
+      "expressions": [
+        {
+          "derived_from": "",
+          "engine": "",
+          "label": "front",
+          "slot": "angle",
+          "storage_key": "front.png",
+          "url": null
+        }
+      ],
+      "gaze_mode": "female_gaze",
+      "gender_axis": "female_led",
+      "narrative_context": "race day",
+      "persona_id": "persona",
+      "protagonist_role": "heroine",
+      "voice_persona": "female1",
+      "wardrobe": [
+        {
+          "outfit": "swimsuit"
+        }
+      ]
+    },
+    {
+      "$cls": "ElementLocksProfile",
+      "$fields": {
+        "angles": [
+          {
+            "derived_from": "",
+            "engine": "",
+            "label": "front",
+            "slot": "angle",
+            "storage_key": "front.png",
+            "url": null
+          },
+          {
+            "label": "side",
+            "slot": "angle"
+          }
+        ],
+        "expressions": [
+          {
+            "derived_from": "",
+            "engine": "",
+            "label": "front",
+            "slot": "angle",
+            "storage_key": "front.png",
+            "url": null
+          }
+        ],
+        "gaze_mode": "female_gaze",
+        "gender_axis": "female_led",
+        "narrative_context": "race day",
+        "persona_id": "persona",
+        "protagonist_role": "heroine",
+        "voice_persona": "female1",
+        "wardrobe": [
+          {
+            "outfit": "swimsuit"
+          }
+        ]
+      }
+    },
+    {
+      "$cls": "ElementLocksProfile",
+      "$fields": {
+        "angles": [],
+        "expressions": [],
+        "gaze_mode": "",
+        "gender_axis": "",
+        "narrative_context": "",
+        "persona_id": "",
+        "protagonist_role": "",
+        "voice_persona": "",
+        "wardrobe": []
+      }
+    },
+    {
+      "$cls": "ElementLocksProfile",
+      "$fields": {
+        "angles": [],
+        "expressions": [],
+        "gaze_mode": "bad",
+        "gender_axis": "bad",
+        "narrative_context": "",
+        "persona_id": "",
+        "protagonist_role": "bad",
+        "voice_persona": "",
+        "wardrobe": []
+      }
+    },
+    [
+      "ElementLocksProfile.protagonist_role 미지원: bad",
+      "ElementLocksProfile.gender_axis 미지원: bad",
+      "ElementLocksProfile.gaze_mode 미지원: bad"
+    ],
+    {
+      "$cls": "SourceTag",
+      "$fields": {
+        "evidence": "proof",
+        "field_name": "pain_points",
+        "source_type": "catalog"
+      }
+    },
+    {
+      "evidence": "proof",
+      "field_name": "pain_points",
+      "source_type": "catalog"
+    },
+    {
+      "$cls": "SourceTag",
+      "$fields": {
+        "evidence": "",
+        "field_name": "",
+        "source_type": ""
+      }
+    },
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": null,
+        "age_band": "",
+        "approval_status": "approved",
+        "blocker": "",
+        "gender": "",
+        "gender_axis": "",
+        "jtbd": "",
+        "name": "",
+        "narrative_arc": "",
+        "pain_points": "",
+        "persona_id": "",
+        "profile_image_placeholder": "",
+        "region": "",
+        "source_tags": [],
+        "speaking_style": "",
+        "voice_persona": ""
+      }
+    },
+    "",
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": null,
+        "age_band": "30-40",
+        "approval_status": "approved",
+        "blocker": "",
+        "gender": "",
+        "gender_axis": "",
+        "jtbd": "",
+        "name": "Jin",
+        "narrative_arc": "",
+        "pain_points": "",
+        "persona_id": "",
+        "profile_image_placeholder": "",
+        "region": "",
+        "source_tags": [],
+        "speaking_style": "",
+        "voice_persona": ""
+      }
+    },
+    "Jin, 30-40",
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": null,
+        "age_band": "",
+        "approval_status": "approved",
+        "blocker": "",
+        "gender": "",
+        "gender_axis": "",
+        "jtbd": "",
+        "name": "",
+        "narrative_arc": "",
+        "pain_points": "fog",
+        "persona_id": "",
+        "profile_image_placeholder": "",
+        "region": "",
+        "source_tags": [],
+        "speaking_style": "",
+        "voice_persona": ""
+      }
+    },
+    "fog",
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": 36,
+        "age_band": "30-40",
+        "approval_status": "ear_test_pending",
+        "blocker": "cannot see",
+        "gender": "female",
+        "gender_axis": "female_led",
+        "jtbd": "finish safely",
+        "name": "Jin",
+        "narrative_arc": "clear finish",
+        "pain_points": "fog",
+        "persona_id": "persona",
+        "profile_image_placeholder": "avatar/female/30-40/cute",
+        "region": "Seoul",
+        "source_tags": [
+          {
+            "$cls": "SourceTag",
+            "$fields": {
+              "evidence": "fog",
+              "field_name": "pain_points",
+              "source_type": "catalog"
+            }
+          }
+        ],
+        "speaking_style": "direct",
+        "voice_persona": "female1"
+      }
+    },
+    "Jin, 36세 / Seoul / fog (cannot see) → finish safely",
+    {
+      "$cls": "SourceTag",
+      "$fields": {
+        "evidence": "fog",
+        "field_name": "pain_points",
+        "source_type": "catalog"
+      }
+    },
+    {
+      "evidence": "fog",
+      "field_name": "pain_points",
+      "source_type": "catalog"
+    },
+    {
+      "age": 36,
+      "age_band": "30-40",
+      "approval_status": "ear_test_pending",
+      "blocker": "cannot see",
+      "gender": "female",
+      "gender_axis": "female_led",
+      "jtbd": "finish safely",
+      "name": "Jin",
+      "narrative_arc": "clear finish",
+      "pain_points": "fog",
+      "persona_id": "persona",
+      "profile_image_placeholder": "avatar/female/30-40/cute",
+      "region": "Seoul",
+      "source_tags": [
+        {
+          "evidence": "fog",
+          "field_name": "pain_points",
+          "source_type": "catalog"
+        }
+      ],
+      "speaking_style": "direct",
+      "voice_persona": "female1"
+    },
+    "persona_id",
+    "persona",
+    "name",
+    "Jin",
+    "age_band",
+    "30-40",
+    "gender",
+    "female",
+    "region",
+    "Seoul",
+    "profile_image_placeholder",
+    "avatar/female/30-40/cute",
+    "pain_points",
+    "blocker",
+    "cannot see",
+    "jtbd",
+    "finish safely",
+    "narrative_arc",
+    "clear finish",
+    "voice_persona",
+    "female1",
+    "speaking_style",
+    "direct",
+    "gender_axis",
+    "female_led",
+    "approval_status",
+    "approved",
+    "ear_test_pending",
+    {},
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "",
+            "blocker": "cannot see",
+            "blocker_source": "catalog",
+            "children": "",
+            "demographics": "",
+            "interest": "",
+            "jtbd": "finish safely",
+            "jtbd_source": "",
+            "pain_points": "fog",
+            "pain_points_source": "naver_review",
+            "voc_evidence": ""
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": 36,
+            "age_band": "30-40",
+            "background": "",
+            "confidence": "approved",
+            "gender": "female",
+            "id": "persona",
+            "language": "ko",
+            "name": "Jin",
+            "region": "Seoul"
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "",
+            "backstory": "training",
+            "gaze_mode": "female_gaze",
+            "gender_axis": "female_led",
+            "logic_structure": "",
+            "narrative_arc": "race",
+            "protagonist_role": "heroine",
+            "speaking_style": "direct",
+            "tone_and_manner": "",
+            "voice_concept": "",
+            "voice_persona": "female1"
+          }
+        },
+        "persona_id": "persona",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "",
+                  "label": "front",
+                  "slot": "angle",
+                  "storage_key": "front.png",
+                  "url": null
+                }
+              }
+            ],
+            "expressions": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "",
+                  "label": "smile",
+                  "slot": "expression",
+                  "storage_key": "smile.png",
+                  "url": null
+                }
+              }
+            ],
+            "identity": {
+              "name": "old"
+            },
+            "kind": "",
+            "narrow_target": {
+              "pain_points": "old"
+            },
+            "persona_id": "visual-persona",
+            "role": "",
+            "wardrobe": {
+              "outfit": "swimsuit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$cls": "IdentityLayer",
+      "$fields": {
+        "age": 36,
+        "age_band": "30-40",
+        "background": "",
+        "confidence": "approved",
+        "gender": "female",
+        "id": "persona",
+        "language": "ko",
+        "name": "Jin",
+        "region": "Seoul"
+      }
+    },
+    {
+      "$cls": "GroundingLayer",
+      "$fields": {
+        "activity_context": "",
+        "blocker": "cannot see",
+        "blocker_source": "catalog",
+        "children": "",
+        "demographics": "",
+        "interest": "",
+        "jtbd": "finish safely",
+        "jtbd_source": "",
+        "pain_points": "fog",
+        "pain_points_source": "naver_review",
+        "voc_evidence": ""
+      }
+    },
+    {
+      "$cls": "PersonaLayer",
+      "$fields": {
+        "actor_archetype": "",
+        "backstory": "training",
+        "gaze_mode": "female_gaze",
+        "gender_axis": "female_led",
+        "logic_structure": "",
+        "narrative_arc": "race",
+        "protagonist_role": "heroine",
+        "speaking_style": "direct",
+        "tone_and_manner": "",
+        "voice_concept": "",
+        "voice_persona": "female1"
+      }
+    },
+    {
+      "$cls": "ElementLocksProfile",
+      "$fields": {
+        "angles": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "front",
+              "slot": "angle",
+              "storage_key": "front.png",
+              "url": null
+            }
+          }
+        ],
+        "expressions": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "smile",
+              "slot": "expression",
+              "storage_key": "smile.png",
+              "url": null
+            }
+          }
+        ],
+        "gaze_mode": "female_gaze",
+        "gender_axis": "female_led",
+        "narrative_context": "race → training",
+        "persona_id": "persona",
+        "protagonist_role": "heroine",
+        "voice_persona": "female1",
+        "wardrobe": {
+          "outfit": "swimsuit"
+        }
+      }
+    },
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": 36,
+        "age_band": "30-40",
+        "approval_status": "approved",
+        "blocker": "cannot see",
+        "gender": "female",
+        "gender_axis": "female_led",
+        "jtbd": "finish safely",
+        "name": "Jin",
+        "narrative_arc": "race",
+        "pain_points": "fog",
+        "persona_id": "persona",
+        "profile_image_placeholder": "avatar/female/30-40/cute",
+        "region": "Seoul",
+        "source_tags": [
+          {
+            "$cls": "SourceTag",
+            "$fields": {
+              "evidence": "fog",
+              "field_name": "pain_points",
+              "source_type": "naver_review"
+            }
+          },
+          {
+            "$cls": "SourceTag",
+            "$fields": {
+              "evidence": "cannot see",
+              "field_name": "blocker",
+              "source_type": "catalog"
+            }
+          },
+          {
+            "$cls": "SourceTag",
+            "$fields": {
+              "evidence": "finish safely",
+              "field_name": "jtbd",
+              "source_type": "invented"
+            }
+          }
+        ],
+        "speaking_style": "direct",
+        "voice_persona": "female1"
+      }
+    },
+    {
+      "age": 36,
+      "age_band": "30-40",
+      "background": "",
+      "confidence": "approved",
+      "gender": "female",
+      "id": "persona",
+      "language": "ko",
+      "name": "Jin",
+      "region": "Seoul"
+    },
+    {
+      "activity_context": "",
+      "blocker": "cannot see",
+      "blocker_source": "catalog",
+      "children": "",
+      "demographics": "",
+      "interest": "",
+      "jtbd": "finish safely",
+      "jtbd_source": "",
+      "pain_points": "fog",
+      "pain_points_source": "naver_review",
+      "voc_evidence": ""
+    },
+    {
+      "$cls": "CharacterMasterSheet",
+      "$fields": {
+        "angles": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "front",
+              "slot": "angle",
+              "storage_key": "front.png",
+              "url": null
+            }
+          }
+        ],
+        "expressions": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "smile",
+              "slot": "expression",
+              "storage_key": "smile.png",
+              "url": null
+            }
+          }
+        ],
+        "identity": {
+          "age": 36,
+          "age_band": "30-40",
+          "background": "",
+          "confidence": "approved",
+          "gender": "female",
+          "id": "persona",
+          "language": "ko",
+          "name": "Jin",
+          "region": "Seoul"
+        },
+        "kind": "",
+        "narrow_target": {
+          "activity_context": "",
+          "blocker": "cannot see",
+          "blocker_source": "catalog",
+          "children": "",
+          "demographics": "",
+          "interest": "",
+          "jtbd": "finish safely",
+          "jtbd_source": "",
+          "pain_points": "fog",
+          "pain_points_source": "naver_review",
+          "voc_evidence": ""
+        },
+        "persona_id": "visual-persona",
+        "role": "",
+        "wardrobe": {
+          "outfit": "swimsuit"
+        }
+      }
+    },
+    {
+      "actor_archetype": "",
+      "backstory": "training",
+      "gaze_mode": "female_gaze",
+      "gender_axis": "female_led",
+      "logic_structure": "",
+      "narrative_arc": "race",
+      "protagonist_role": "heroine",
+      "speaking_style": "direct",
+      "tone_and_manner": "",
+      "voice_concept": "",
+      "voice_persona": "female1"
+    },
+    {
+      "grounding": {
+        "activity_context": "",
+        "blocker": "cannot see",
+        "blocker_source": "catalog",
+        "children": "",
+        "demographics": "",
+        "interest": "",
+        "jtbd": "finish safely",
+        "jtbd_source": "",
+        "pain_points": "fog",
+        "pain_points_source": "naver_review",
+        "voc_evidence": ""
+      },
+      "identity": {
+        "age": 36,
+        "age_band": "30-40",
+        "background": "",
+        "confidence": "approved",
+        "gender": "female",
+        "id": "persona",
+        "language": "ko",
+        "name": "Jin",
+        "region": "Seoul"
+      },
+      "persona": {
+        "actor_archetype": "",
+        "backstory": "training",
+        "gaze_mode": "female_gaze",
+        "gender_axis": "female_led",
+        "logic_structure": "",
+        "narrative_arc": "race",
+        "protagonist_role": "heroine",
+        "speaking_style": "direct",
+        "tone_and_manner": "",
+        "voice_concept": "",
+        "voice_persona": "female1"
+      },
+      "persona_id": "persona",
+      "visual": {
+        "angles": [
+          {
+            "derived_from": "",
+            "engine": "",
+            "label": "front",
+            "slot": "angle",
+            "storage_key": "front.png",
+            "url": null
+          }
+        ],
+        "expressions": [
+          {
+            "derived_from": "",
+            "engine": "",
+            "label": "smile",
+            "slot": "expression",
+            "storage_key": "smile.png",
+            "url": null
+          }
+        ],
+        "identity": {
+          "name": "old"
+        },
+        "narrow_target": {
+          "pain_points": "old"
+        },
+        "persona_id": "visual-persona",
+        "wardrobe": {
+          "outfit": "swimsuit"
+        }
+      }
+    },
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "",
+            "blocker": "cannot see",
+            "blocker_source": "catalog",
+            "children": "",
+            "demographics": "",
+            "interest": "",
+            "jtbd": "finish safely",
+            "jtbd_source": "",
+            "pain_points": "fog",
+            "pain_points_source": "naver_review",
+            "voc_evidence": ""
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": 36,
+            "age_band": "30-40",
+            "background": "",
+            "confidence": "approved",
+            "gender": "female",
+            "id": "persona",
+            "language": "ko",
+            "name": "Jin",
+            "region": "Seoul"
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "",
+            "backstory": "",
+            "gaze_mode": "",
+            "gender_axis": "",
+            "logic_structure": "",
+            "narrative_arc": "",
+            "protagonist_role": "",
+            "speaking_style": "",
+            "tone_and_manner": "",
+            "voice_concept": "",
+            "voice_persona": ""
+          }
+        },
+        "persona_id": "visual-persona",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "",
+                  "label": "front",
+                  "slot": "angle",
+                  "storage_key": "front.png",
+                  "url": null
+                }
+              }
+            ],
+            "expressions": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "",
+                  "label": "smile",
+                  "slot": "expression",
+                  "storage_key": "smile.png",
+                  "url": null
+                }
+              }
+            ],
+            "identity": {
+              "age": 36,
+              "age_band": "30-40",
+              "background": "",
+              "confidence": "approved",
+              "gender": "female",
+              "id": "persona",
+              "language": "ko",
+              "name": "Jin",
+              "region": "Seoul"
+            },
+            "kind": "",
+            "narrow_target": {
+              "activity_context": "",
+              "blocker": "cannot see",
+              "blocker_source": "catalog",
+              "children": "",
+              "demographics": "",
+              "interest": "",
+              "jtbd": "finish safely",
+              "jtbd_source": "",
+              "pain_points": "fog",
+              "pain_points_source": "naver_review",
+              "voc_evidence": ""
+            },
+            "persona_id": "visual-persona",
+            "role": "",
+            "wardrobe": {
+              "outfit": "swimsuit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "",
+            "blocker": "",
+            "blocker_source": "",
+            "children": "",
+            "demographics": "",
+            "interest": "",
+            "jtbd": "",
+            "jtbd_source": "",
+            "pain_points": "",
+            "pain_points_source": "",
+            "voc_evidence": ""
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": 36,
+            "age_band": "30-40",
+            "background": "",
+            "confidence": "approved",
+            "gender": "여성",
+            "id": "persona",
+            "language": "ko",
+            "name": "Jin",
+            "region": "Seoul"
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "",
+            "backstory": "",
+            "gaze_mode": "",
+            "gender_axis": "",
+            "logic_structure": "",
+            "narrative_arc": "",
+            "protagonist_role": "",
+            "speaking_style": "",
+            "tone_and_manner": "",
+            "voice_concept": "",
+            "voice_persona": ""
+          }
+        },
+        "persona_id": "persona",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "",
+                  "label": "front",
+                  "slot": "angle",
+                  "storage_key": "front.png",
+                  "url": null
+                }
+              }
+            ],
+            "expressions": [
+              {
+                "$cls": "SheetPanel",
+                "$fields": {
+                  "content_digest": null,
+                  "derived_from": "",
+                  "engine": "",
+                  "label": "smile",
+                  "slot": "expression",
+                  "storage_key": "smile.png",
+                  "url": null
+                }
+              }
+            ],
+            "identity": {
+              "name": "old"
+            },
+            "kind": "",
+            "narrow_target": {
+              "pain_points": "old"
+            },
+            "persona_id": "visual-persona",
+            "role": "",
+            "wardrobe": {
+              "outfit": "swimsuit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": 36,
+        "age_band": "30-40",
+        "approval_status": "approved",
+        "blocker": "",
+        "gender": "여성",
+        "gender_axis": "female_led",
+        "jtbd": "",
+        "name": "Jin",
+        "narrative_arc": "",
+        "pain_points": "",
+        "persona_id": "persona",
+        "profile_image_placeholder": "avatar/여성/30-40/cute",
+        "region": "Seoul",
+        "source_tags": [],
+        "speaking_style": "",
+        "voice_persona": ""
+      }
+    },
+    {
+      "$cls": "ElementLocksProfile",
+      "$fields": {
+        "angles": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "front",
+              "slot": "angle",
+              "storage_key": "front.png",
+              "url": null
+            }
+          }
+        ],
+        "expressions": [
+          {
+            "$cls": "SheetPanel",
+            "$fields": {
+              "content_digest": null,
+              "derived_from": "",
+              "engine": "",
+              "label": "smile",
+              "slot": "expression",
+              "storage_key": "smile.png",
+              "url": null
+            }
+          }
+        ],
+        "gaze_mode": "",
+        "gender_axis": "",
+        "narrative_context": "",
+        "persona_id": "persona",
+        "protagonist_role": "",
+        "voice_persona": "",
+        "wardrobe": {
+          "outfit": "swimsuit"
+        }
+      }
+    },
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "",
+            "blocker": "",
+            "blocker_source": "",
+            "children": "",
+            "demographics": "",
+            "interest": "",
+            "jtbd": "",
+            "jtbd_source": "",
+            "pain_points": "",
+            "pain_points_source": "",
+            "voc_evidence": ""
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": null,
+            "age_band": "",
+            "background": "",
+            "confidence": "approved",
+            "gender": "남성",
+            "id": "male",
+            "language": "ko",
+            "name": "Min",
+            "region": ""
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "",
+            "backstory": "",
+            "gaze_mode": "",
+            "gender_axis": "",
+            "logic_structure": "",
+            "narrative_arc": "",
+            "protagonist_role": "",
+            "speaking_style": "",
+            "tone_and_manner": "",
+            "voice_concept": "",
+            "voice_persona": ""
+          }
+        },
+        "persona_id": "male",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [],
+            "expressions": [],
+            "identity": {},
+            "kind": "",
+            "narrow_target": {},
+            "persona_id": "",
+            "role": "",
+            "wardrobe": {}
+          }
+        }
+      }
+    },
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": null,
+        "age_band": "",
+        "approval_status": "approved",
+        "blocker": "",
+        "gender": "남성",
+        "gender_axis": "male_led",
+        "jtbd": "",
+        "name": "Min",
+        "narrative_arc": "",
+        "pain_points": "",
+        "persona_id": "male",
+        "profile_image_placeholder": "avatar/남성/unknown/cute",
+        "region": "",
+        "source_tags": [],
+        "speaking_style": "",
+        "voice_persona": ""
+      }
+    },
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "",
+            "blocker": "",
+            "blocker_source": "",
+            "children": "",
+            "demographics": "",
+            "interest": "",
+            "jtbd": "",
+            "jtbd_source": "",
+            "pain_points": "",
+            "pain_points_source": "",
+            "voc_evidence": ""
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": null,
+            "age_band": "",
+            "background": "",
+            "confidence": "approved",
+            "gender": "neutral",
+            "id": "neutral",
+            "language": "ko",
+            "name": "N",
+            "region": ""
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "",
+            "backstory": "",
+            "gaze_mode": "",
+            "gender_axis": "",
+            "logic_structure": "",
+            "narrative_arc": "",
+            "protagonist_role": "",
+            "speaking_style": "",
+            "tone_and_manner": "",
+            "voice_concept": "",
+            "voice_persona": ""
+          }
+        },
+        "persona_id": "neutral",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [],
+            "expressions": [],
+            "identity": {},
+            "kind": "",
+            "narrow_target": {},
+            "persona_id": "",
+            "role": "",
+            "wardrobe": {}
+          }
+        }
+      }
+    },
+    {
+      "$cls": "TargetProfile",
+      "$fields": {
+        "age": null,
+        "age_band": "",
+        "approval_status": "approved",
+        "blocker": "",
+        "gender": "neutral",
+        "gender_axis": "",
+        "jtbd": "",
+        "name": "N",
+        "narrative_arc": "",
+        "pain_points": "",
+        "persona_id": "neutral",
+        "profile_image_placeholder": "avatar/neutral/unknown/cute",
+        "region": "",
+        "source_tags": [],
+        "speaking_style": "",
+        "voice_persona": ""
+      }
+    },
+    {
+      "age": "36",
+      "age_band": "30-40",
+      "background": "swimmer",
+      "confidence": "ear_test_pending",
+      "gender": "female",
+      "id": "persona",
+      "language": "en",
+      "name": "Jin",
+      "region": "Seoul"
+    },
+    {
+      "$cls": "IdentityLayer",
+      "$fields": {
+        "age": 36,
+        "age_band": "30-40",
+        "background": "swimmer",
+        "confidence": "ear_test_pending",
+        "gender": "female",
+        "id": "persona",
+        "language": "en",
+        "name": "Jin",
+        "region": "Seoul"
+      }
+    },
+    {
+      "activity_context": "race",
+      "blocker": "visibility",
+      "blocker_source": "catalog",
+      "children": "none",
+      "demographics": "beginner",
+      "interest": "swimming",
+      "jtbd": "finish",
+      "jtbd_source": "catalog",
+      "pain_points": "fog",
+      "pain_points_source": "catalog",
+      "voc_evidence": "quote"
+    },
+    {
+      "$cls": "GroundingLayer",
+      "$fields": {
+        "activity_context": "race",
+        "blocker": "visibility",
+        "blocker_source": "catalog",
+        "children": "none",
+        "demographics": "beginner",
+        "interest": "swimming",
+        "jtbd": "finish",
+        "jtbd_source": "catalog",
+        "pain_points": "fog",
+        "pain_points_source": "catalog",
+        "voc_evidence": "quote"
+      }
+    },
+    {
+      "actor_archetype": "coach",
+      "backstory": "trainer",
+      "logic_structure": "proof",
+      "narrative_arc": "guide",
+      "protagonist_role": "narrator",
+      "speaking_style": "direct",
+      "tone_and_manner": "warm",
+      "voice_concept": "calm",
+      "voice_persona": "male1"
+    },
+    "hero",
+    {
+      "$cls": "PersonaLayer",
+      "$fields": {
+        "actor_archetype": "coach",
+        "backstory": "trainer",
+        "gaze_mode": "neutral",
+        "gender_axis": "hero",
+        "logic_structure": "proof",
+        "narrative_arc": "guide",
+        "protagonist_role": "narrator",
+        "speaking_style": "direct",
+        "tone_and_manner": "warm",
+        "voice_concept": "calm",
+        "voice_persona": "male1"
+      }
+    },
+    {
+      "gaze_mode": "female_gaze",
+      "protagonist_role": "opponent"
+    },
+    {
+      "$cls": "PersonaLayer",
+      "$fields": {
+        "actor_archetype": "",
+        "backstory": "",
+        "gaze_mode": "female_gaze",
+        "gender_axis": "",
+        "logic_structure": "",
+        "narrative_arc": "",
+        "protagonist_role": "opponent",
+        "speaking_style": "",
+        "tone_and_manner": "",
+        "voice_concept": "",
+        "voice_persona": ""
+      }
+    },
+    {
+      "$cls": "TargetSheet",
+      "$fields": {
+        "grounding": {
+          "$cls": "GroundingLayer",
+          "$fields": {
+            "activity_context": "race",
+            "blocker": "visibility",
+            "blocker_source": "catalog",
+            "children": "none",
+            "demographics": "beginner",
+            "interest": "swimming",
+            "jtbd": "finish",
+            "jtbd_source": "catalog",
+            "pain_points": "fog",
+            "pain_points_source": "catalog",
+            "voc_evidence": "quote"
+          }
+        },
+        "identity": {
+          "$cls": "IdentityLayer",
+          "$fields": {
+            "age": 36,
+            "age_band": "30-40",
+            "background": "swimmer",
+            "confidence": "ear_test_pending",
+            "gender": "female",
+            "id": "persona",
+            "language": "en",
+            "name": "Jin",
+            "region": "Seoul"
+          }
+        },
+        "persona": {
+          "$cls": "PersonaLayer",
+          "$fields": {
+            "actor_archetype": "coach",
+            "backstory": "trainer",
+            "gaze_mode": "neutral",
+            "gender_axis": "hero",
+            "logic_structure": "proof",
+            "narrative_arc": "guide",
+            "protagonist_role": "narrator",
+            "speaking_style": "direct",
+            "tone_and_manner": "warm",
+            "voice_concept": "calm",
+            "voice_persona": "male1"
+          }
+        },
+        "persona_id": "persona",
+        "visual": {
+          "$cls": "CharacterMasterSheet",
+          "$fields": {
+            "angles": [],
+            "expressions": [],
+            "identity": {},
+            "kind": "",
+            "narrow_target": {},
+            "persona_id": "",
+            "role": "",
+            "wardrobe": {}
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "IdentityLayer",
+      "result": 2
+    },
+    {
+      "args": [
+        3
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "GroundingLayer",
+      "result": 4
+    },
+    {
+      "args": [
+        5
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "PersonaLayer",
+      "result": 6
+    },
+    {
+      "args": [
+        0
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "TargetSheet",
+      "result": 7
+    },
+    {
+      "args": [
+        2
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "IdentityLayer",
+      "result": 1
+    },
+    {
+      "args": [
+        4
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "GroundingLayer",
+      "result": 3
+    },
+    {
+      "args": [
+        6
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "PersonaLayer",
+      "result": 5
+    },
+    {
+      "args": [
+        7
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "TargetSheet",
+      "result": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "IdentityLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        3
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "GroundingLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        5
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "PersonaLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        0
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "TargetSheet",
+      "result": 8
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "IdentityLayer",
+      "result": 10
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "GroundingLayer",
+      "result": 11
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "PersonaLayer",
+      "result": 12
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "TargetSheet",
+      "result": 13
+    },
+    {
+      "args": [
+        10
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "IdentityLayer",
+      "result": 14
+    },
+    {
+      "args": [
+        11
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "GroundingLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        12
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "PersonaLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        13
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "TargetSheet",
+      "result": 15
+    },
+    {
+      "args": [
+        16
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "IdentityLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        16
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "IdentityLayer",
+      "result": 17
+    },
+    {
+      "args": [
+        17
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "IdentityLayer",
+      "result": 16
+    },
+    {
+      "args": [
+        18
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "IdentityLayer",
+      "result": 19
+    },
+    {
+      "args": [
+        20
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "GroundingLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        20
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "GroundingLayer",
+      "result": 21
+    },
+    {
+      "args": [
+        21
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "GroundingLayer",
+      "result": 20
+    },
+    {
+      "args": [
+        22
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "GroundingLayer",
+      "result": 23
+    },
+    {
+      "args": [
+        24
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "PersonaLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        24
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "PersonaLayer",
+      "result": 25
+    },
+    {
+      "args": [
+        25
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "PersonaLayer",
+      "result": 24
+    },
+    {
+      "args": [
+        26
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "PersonaLayer",
+      "result": 27
+    },
+    {
+      "args": [
+        28
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "ElementLocksProfile",
+      "result": 8
+    },
+    {
+      "args": [
+        28
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "ElementLocksProfile",
+      "result": 29
+    },
+    {
+      "args": [
+        29
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "ElementLocksProfile",
+      "result": 30
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "ElementLocksProfile",
+      "result": 31
+    },
+    {
+      "args": [
+        32
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "ElementLocksProfile",
+      "result": 33
+    },
+    {
+      "args": [
+        34
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "SourceTag",
+      "result": 35
+    },
+    {
+      "args": [
+        35
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "SourceTag",
+      "result": 34
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "SourceTag",
+      "result": 36
+    },
+    {
+      "args": [
+        37
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "vivid_summary",
+      "owner": "TargetProfile",
+      "result": 38
+    },
+    {
+      "args": [
+        39
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "vivid_summary",
+      "owner": "TargetProfile",
+      "result": 40
+    },
+    {
+      "args": [
+        41
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "vivid_summary",
+      "owner": "TargetProfile",
+      "result": 42
+    },
+    {
+      "args": [
+        43
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "vivid_summary",
+      "owner": "TargetProfile",
+      "result": 44
+    },
+    {
+      "args": [
+        45
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "SourceTag",
+      "result": 46
+    },
+    {
+      "args": [
+        43
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "TargetProfile",
+      "result": 47
+    },
+    {
+      "args": [
+        47,
+        48
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 49
+    },
+    {
+      "args": [
+        47,
+        50
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 51
+    },
+    {
+      "args": [
+        47,
+        52
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 53
+    },
+    {
+      "args": [
+        47,
+        54
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 55
+    },
+    {
+      "args": [
+        47,
+        56
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 57
+    },
+    {
+      "args": [
+        47,
+        58
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 59
+    },
+    {
+      "args": [
+        47,
+        60
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 42
+    },
+    {
+      "args": [
+        47,
+        61
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 62
+    },
+    {
+      "args": [
+        47,
+        63
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 64
+    },
+    {
+      "args": [
+        47,
+        65
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 66
+    },
+    {
+      "args": [
+        47,
+        67
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 68
+    },
+    {
+      "args": [
+        47,
+        69
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 70
+    },
+    {
+      "args": [
+        47,
+        71
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 72
+    },
+    {
+      "args": [
+        46
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "SourceTag",
+      "result": 45
+    },
+    {
+      "args": [
+        47,
+        73,
+        74
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 75
+    },
+    {
+      "args": [
+        47
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "TargetProfile",
+      "result": 43
+    },
+    {
+      "args": [
+        76,
+        48
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        50
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        52
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        54
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        56
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        58
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        60
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        61
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        63
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        65
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        67
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        69
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        71
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 38
+    },
+    {
+      "args": [
+        76,
+        73,
+        74
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "_text_value",
+      "owner": "",
+      "result": 74
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "TargetProfile",
+      "result": 37
+    },
+    {
+      "args": [
+        78
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "IdentityLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        79
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "GroundingLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        80
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "PersonaLayer",
+      "result": 8
+    },
+    {
+      "args": [
+        77
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "validate",
+      "owner": "TargetSheet",
+      "result": 8
+    },
+    {
+      "args": [
+        77
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "element_locks_profile",
+      "owner": "TargetSheet",
+      "result": 81
+    },
+    {
+      "args": [
+        77
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "as_target_profile",
+      "owner": "TargetSheet",
+      "result": 82
+    },
+    {
+      "args": [
+        78
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "IdentityLayer",
+      "result": 83
+    },
+    {
+      "args": [
+        79
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "GroundingLayer",
+      "result": 84
+    },
+    {
+      "args": [
+        77
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "as_master_sheet",
+      "owner": "TargetSheet",
+      "result": 85
+    },
+    {
+      "args": [
+        80
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "PersonaLayer",
+      "result": 86
+    },
+    {
+      "args": [
+        77
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "to_dict",
+      "owner": "TargetSheet",
+      "result": 87
+    },
+    {
+      "args": [
+        83
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "IdentityLayer",
+      "result": 78
+    },
+    {
+      "args": [
+        84
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "GroundingLayer",
+      "result": 79
+    },
+    {
+      "args": [
+        86
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "PersonaLayer",
+      "result": 80
+    },
+    {
+      "args": [
+        87
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_dict",
+      "owner": "TargetSheet",
+      "result": 77
+    },
+    {
+      "args": [
+        85
+      ],
+      "kind": "class",
+      "kwargs": {},
+      "method": "from_master_sheet",
+      "owner": "TargetSheet",
+      "result": 88
+    },
+    {
+      "args": [
+        89
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "as_target_profile",
+      "owner": "TargetSheet",
+      "result": 90
+    },
+    {
+      "args": [
+        89
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "element_locks_profile",
+      "owner": "TargetSheet",
+      "result": 91
+    },
+    {
+      "args": [
+        92
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "as_target_profile",
+      "owner": "TargetSheet",
+      "result": 93
+    },
+    {
+      "args": [
+        94
+      ],
+      "kind": "instance",
+      "kwargs": {},
+      "method": "as_target_profile",
+      "owner": "TargetSheet",
+      "result": 95
+    },
+    {
+      "args": [
+        96
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "identity_from_janus_narrow",
+      "owner": "",
+      "result": 97
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "identity_from_janus_narrow",
+      "owner": "",
+      "result": 10
+    },
+    {
+      "args": [
+        98
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "grounding_from_janus_narrow",
+      "owner": "",
+      "result": 99
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "grounding_from_janus_narrow",
+      "owner": "",
+      "result": 11
+    },
+    {
+      "args": [
+        100,
+        101
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "persona_from_ares_character",
+      "owner": "",
+      "result": 102
+    },
+    {
+      "args": [
+        103
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "persona_from_ares_character",
+      "owner": "",
+      "result": 104
+    },
+    {
+      "args": [
+        9
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "persona_from_ares_character",
+      "owner": "",
+      "result": 12
+    },
+    {
+      "args": [
+        49,
+        97,
+        99,
+        102
+      ],
+      "kind": "function",
+      "kwargs": {},
+      "method": "build_target_sheet",
+      "owner": "",
+      "result": 105
+    }
+  ]
+}

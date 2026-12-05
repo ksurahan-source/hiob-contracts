@@ -2715,5 +2715,209 @@
         "doc": null
       }
     }
+  },
+  "IdentityLayer": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'IdentityLayer'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "GroundingLayer": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'GroundingLayer'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "PersonaLayer": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'PersonaLayer'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ElementLocksProfile": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "ElementLocksProfile 계약 검증 — gender_axis, gaze_mode, protagonist_role vocab."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "JSON 직렬화 (Athena adapter 소비용)."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'ElementLocksProfile'"
+        },
+        "doc": "JSON 역직렬화."
+      }
+    }
+  },
+  "SourceTag": {
+    "methods": {
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'SourceTag'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "TargetProfile": {
+    "methods": {
+      "vivid_summary": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": "카드 텍스트 표현 (Studio UI용).\n\n        예: \"정수진, 36세, 서울 / 수영 강습 8개월 / 수경이 뿌예져서 진도를 못 따라감 / 안전하고 자극 없이 수영을 즐기고 싶다\"\n        "
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "JSON 직렬화."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'TargetProfile'"
+        },
+        "doc": "JSON 역직렬화."
+      }
+    }
+  },
+  "TargetSheet": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "모든 계층 검증."
+      },
+      "element_locks_profile": {
+        "receiver": "self",
+        "annotations": {
+          "return": "ElementLocksProfile"
+        },
+        "doc": "Athena Element Locks 브릿지 생성 (L3 Persona + L4 Visual).\n\n        parzifal_adapter.element_locks_from_parzifal() 소비.\n        beat_personas 직접 의존성 제거, TargetSheet 단일 진실 확립.\n\n        narrative_context = L3 Persona.narrative_arc + backstory 병합\n        (element_lock_consumer.py가 visual element 선택 시 참조)\n        "
+      },
+      "as_target_profile": {
+        "receiver": "self",
+        "annotations": {
+          "return": "TargetProfile"
+        },
+        "doc": "Studio UX용 생생한 TargetProfile 카드 생성.\n\n        BrandUnderstanding에서 brand_understanding.jsx 표시용.\n        L1 Identity + L2 Grounding (sources) + L3 Persona + 플레이스홀더 이미지.\n\n        TargetProfile은 승인 상태(identity.confidence)를 반영하며,\n        source_tags는 L2 Grounding 각 필드의 출처 기록.\n        "
+      },
+      "as_master_sheet": {
+        "receiver": "self",
+        "annotations": {
+          "return": "CharacterMasterSheet"
+        },
+        "doc": "CharacterMasterSheet로 변환(Athena 하위호환).\n\n        visual (L4) 재사용 + identity (L1) + narrow_target (L2) 통합.\n        L3 Persona는 visual.wardrobe 등에 간접 영향(직접 저장 0).\n        "
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "JSON 직렬화."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'TargetSheet'"
+        },
+        "doc": "JSON 역직렬화."
+      },
+      "from_master_sheet": {
+        "receiver": "cls",
+        "annotations": {
+          "ms": "CharacterMasterSheet",
+          "return": "'TargetSheet'"
+        },
+        "doc": "CharacterMasterSheet에서 역추출(마이그레이션용).\n\n        identity + narrow_target을 L1, L2로 분해.\n        L3 Persona는 기본값(빈 PersonaLayer).\n        L4 visual은 CharacterMasterSheet 그대로 재사용.\n        "
+      }
+    }
   }
 }
