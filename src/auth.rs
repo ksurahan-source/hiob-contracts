@@ -677,12 +677,15 @@ mod legacy_verification {
             }
             for (field, value, message) in [
                 ("iss", "wrong", "issuer mismatch"),
-                ("kid", "another-id", "kid mismatch"),
+                ("kid", "another-id", "key id mismatch"),
             ] {
                 let data = base.copy()?;
                 data.set_item(field, value)?;
                 let err = verify(&encode(data)?.unbind()).unwrap_err();
-                assert!(err.to_string().contains(message));
+                assert!(
+                    err.to_string().contains(message),
+                    "unexpected {field} error: {err}"
+                );
             }
             let expired = base.copy()?;
             expired.set_item("exp", now - 60)?;
