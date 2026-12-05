@@ -1,0 +1,573 @@
+{
+  "ContractRef": {
+    "fields": [
+      {
+        "name": "name",
+        "type": "str"
+      },
+      {
+        "name": "version",
+        "type": "str"
+      },
+      {
+        "name": "schema_digest",
+        "type": "Digest"
+      }
+    ],
+    "doc": "Reference to a versioned contract schema (name + version + schema digest)."
+  },
+  "ArtifactRef": {
+    "fields": [
+      {
+        "name": "artifact_id",
+        "type": "str"
+      },
+      {
+        "name": "kind",
+        "type": "str"
+      },
+      {
+        "name": "uri",
+        "type": "str"
+      },
+      {
+        "name": "sha256",
+        "type": "Digest"
+      },
+      {
+        "name": "mime",
+        "type": "str"
+      },
+      {
+        "name": "bytes_len",
+        "type": "int",
+        "field": {
+          "ge": 0
+        }
+      },
+      {
+        "name": "duration_ms",
+        "type": [
+          "optional",
+          "int"
+        ],
+        "field": {
+          "default": null,
+          "ge": 0
+        }
+      },
+      {
+        "name": "width",
+        "type": [
+          "optional",
+          "int"
+        ],
+        "field": {
+          "default": null,
+          "ge": 0
+        }
+      },
+      {
+        "name": "height",
+        "type": [
+          "optional",
+          "int"
+        ],
+        "field": {
+          "default": null,
+          "ge": 0
+        }
+      },
+      {
+        "name": "beat_index",
+        "type": [
+          "optional",
+          "int"
+        ],
+        "field": {
+          "default": null,
+          "ge": 0
+        }
+      },
+      {
+        "name": "producer_planet",
+        "type": "str"
+      },
+      {
+        "name": "producer_node_id",
+        "type": "str"
+      },
+      {
+        "name": "execution_id",
+        "type": "str"
+      },
+      {
+        "name": "producer_revision",
+        "type": "str"
+      },
+      {
+        "name": "image_digest",
+        "type": [
+          "optional",
+          "Digest"
+        ],
+        "default": null
+      },
+      {
+        "name": "source_output_digests",
+        "type": [
+          "tuple",
+          "Digest",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "edge_receipt_digests",
+        "type": [
+          "tuple",
+          "Digest",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "provenance_refs",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "consent_refs",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      }
+    ],
+    "doc": "Immutable reference to one produced binary artifact (§6.4).\n\n    JSON carries this reference; the bytes live at `uri` and are bound by `sha256`.\n    Lineage is explicit: `source_output_digests` and `edge_receipt_digests` record\n    which upstream outputs and Karma edges produced this artifact.\n    "
+  },
+  "PlanetOutput": {
+    "fields": [
+      {
+        "name": "schema_",
+        "type": "str",
+        "field": {
+          "default": "hiob.planet-output.v1",
+          "alias": "schema"
+        }
+      },
+      {
+        "name": "output_id",
+        "type": "str"
+      },
+      {
+        "name": "run_id",
+        "type": "str"
+      },
+      {
+        "name": "factory_revision",
+        "type": "int",
+        "field": {
+          "ge": 0
+        }
+      },
+      {
+        "name": "workspace_id",
+        "type": "str"
+      },
+      {
+        "name": "trace_id",
+        "type": "str"
+      },
+      {
+        "name": "execution_id",
+        "type": "str"
+      },
+      {
+        "name": "attempt_no",
+        "type": "int",
+        "field": {
+          "ge": 1
+        }
+      },
+      {
+        "name": "producer",
+        "type": [
+          "dict",
+          "str",
+          "str"
+        ]
+      },
+      {
+        "name": "contract",
+        "type": "ContractRef"
+      },
+      {
+        "name": "payload",
+        "type": [
+          "dict",
+          "str",
+          "Any"
+        ]
+      },
+      {
+        "name": "payload_digest",
+        "type": "Digest"
+      },
+      {
+        "name": "artifacts",
+        "type": [
+          "tuple",
+          "ArtifactRef",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "output_digest",
+        "type": "Digest"
+      },
+      {
+        "name": "prior_edge_receipt_id",
+        "type": [
+          "optional",
+          "str"
+        ],
+        "default": null
+      },
+      {
+        "name": "emitted_at",
+        "type": "str"
+      }
+    ],
+    "doc": "Immutable typed output a Planet returns over HTTP (§6.1).\n\n    `payload` is a canonical JSON object already validated against `contract`.\n    `payload_digest` binds the payload; `output_digest` binds the whole envelope\n    (every field except `output_digest` itself). Use `finalize()` to compute both\n    deterministically and `verify()` to reject tampering downstream.\n    "
+  },
+  "StageError": {
+    "fields": [
+      {
+        "name": "code",
+        "type": "str"
+      },
+      {
+        "name": "retryable",
+        "type": "bool"
+      },
+      {
+        "name": "details",
+        "type": "str",
+        "default": ""
+      }
+    ],
+    "doc": "Structured stage failure — `retryable` drives Star's retry policy (§9.3)."
+  },
+  "StageReceipt": {
+    "fields": [
+      {
+        "name": "operation_id",
+        "type": "str"
+      },
+      {
+        "name": "stage_id",
+        "type": "str"
+      },
+      {
+        "name": "planet",
+        "type": "str"
+      },
+      {
+        "name": "node_id",
+        "type": "str"
+      },
+      {
+        "name": "producer_revision",
+        "type": "str"
+      },
+      {
+        "name": "image_digest",
+        "type": [
+          "optional",
+          "Digest"
+        ],
+        "default": null
+      },
+      {
+        "name": "contract_version",
+        "type": "str"
+      },
+      {
+        "name": "input_digests",
+        "type": [
+          "tuple",
+          "Digest",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "output_digests",
+        "type": [
+          "tuple",
+          "Digest",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "status",
+        "type": "StageStatus"
+      },
+      {
+        "name": "attempt_no",
+        "type": "int",
+        "field": {
+          "ge": 1
+        }
+      },
+      {
+        "name": "started_at",
+        "type": "str"
+      },
+      {
+        "name": "completed_at",
+        "type": [
+          "optional",
+          "str"
+        ],
+        "default": null
+      },
+      {
+        "name": "cost",
+        "type": [
+          "optional",
+          "dict"
+        ],
+        "default": null
+      },
+      {
+        "name": "warnings",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "error",
+        "type": [
+          "optional",
+          "StageError"
+        ],
+        "default": null
+      }
+    ],
+    "doc": "Terminal (or in-flight) record of a Planet stage under one operation id (§6.5)."
+  },
+  "ApprovalReceipt": {
+    "fields": [
+      {
+        "name": "approval_id",
+        "type": "str"
+      },
+      {
+        "name": "kind",
+        "type": "ApprovalKind"
+      },
+      {
+        "name": "run_id",
+        "type": "str"
+      },
+      {
+        "name": "factory_revision",
+        "type": "int",
+        "field": {
+          "ge": 0
+        }
+      },
+      {
+        "name": "target_id",
+        "type": "str"
+      },
+      {
+        "name": "target_digest",
+        "type": "Digest"
+      },
+      {
+        "name": "decision",
+        "type": "ApprovalDecision"
+      },
+      {
+        "name": "approved_by",
+        "type": "str"
+      },
+      {
+        "name": "approved_at",
+        "type": "str"
+      },
+      {
+        "name": "policy_version",
+        "type": "str"
+      },
+      {
+        "name": "expires_at",
+        "type": [
+          "optional",
+          "str"
+        ],
+        "default": null
+      },
+      {
+        "name": "revoked_at",
+        "type": [
+          "optional",
+          "str"
+        ],
+        "default": null
+      }
+    ],
+    "doc": "Immutable human decision bound to `target_digest` (§6.6).\n\n    Star mints this from an authenticated human command. It is the only thing that\n    authorizes a gate to open — G1 (script+identity), G2 (plan), G3 (final snapshot).\n    Hephaestus independently resolves the G3 receipt and re-verifies it (FR-8).\n    "
+  },
+  "DegradationReceipt": {
+    "fields": [
+      {
+        "name": "degradation_id",
+        "type": "str"
+      },
+      {
+        "name": "run_id",
+        "type": "str"
+      },
+      {
+        "name": "factory_revision",
+        "type": "int",
+        "field": {
+          "ge": 0
+        }
+      },
+      {
+        "name": "omitted_stage",
+        "type": "str"
+      },
+      {
+        "name": "omitted_artifact_kind",
+        "type": "str"
+      },
+      {
+        "name": "source_digests",
+        "type": [
+          "tuple",
+          "Digest",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "plan_digest",
+        "type": "Digest"
+      },
+      {
+        "name": "user_impact",
+        "type": "str"
+      },
+      {
+        "name": "authorized_by",
+        "type": "str"
+      },
+      {
+        "name": "policy_authority",
+        "type": "str",
+        "default": ""
+      },
+      {
+        "name": "expires_at",
+        "type": [
+          "optional",
+          "str"
+        ],
+        "default": null
+      },
+      {
+        "name": "recovery_action",
+        "type": "str"
+      },
+      {
+        "name": "created_at",
+        "type": "str"
+      }
+    ],
+    "doc": "Explicit, auditable waiver for one omitted optional stage/artifact (§6.7)."
+  },
+  "LockEntry": {
+    "fields": [
+      {
+        "name": "lock_key",
+        "type": "str",
+        "field": {
+          "min_length": 1,
+          "description": "Stable lock id e.g. environment_lock"
+        }
+      },
+      {
+        "name": "owner",
+        "type": "str",
+        "field": {
+          "min_length": 1,
+          "description": "Planet or service that owns the lock"
+        }
+      },
+      {
+        "name": "force_level",
+        "type": "ForceLevel",
+        "field": {
+          "default": "advisory"
+        }
+      },
+      {
+        "name": "value",
+        "type": "Any",
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": [
+          "dict",
+          "str",
+          "Any"
+        ],
+        "field": {},
+        "factory": "dict"
+      }
+    ],
+    "doc": "Single production lock row."
+  },
+  "LockRegistry": {
+    "fields": [
+      {
+        "name": "run_id",
+        "type": "str",
+        "default": ""
+      },
+      {
+        "name": "workspace_id",
+        "type": "str",
+        "default": ""
+      },
+      {
+        "name": "locks",
+        "type": [
+          "list",
+          "LockEntry"
+        ],
+        "field": {},
+        "factory": "list"
+      }
+    ],
+    "doc": "Registry of locks for a run/workspace.\n\n    Intended consumer: karma enforce (BFA-3 sibling — not co-committed).\n    "
+  }
+}

@@ -9,6 +9,11 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+lock_registry=[]
+degradation=[]
+approval=[]
+stage_receipt=[]
+planet_output=[]
 dossier_contract=[]
 six_realm=[]
 decision_callable=[]

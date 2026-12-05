@@ -243,6 +243,41 @@ binding = "PyO3"
 features = ["dossier_contract"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.planet_output"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["planet_output"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.stage_receipt"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["stage_receipt"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.approval"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["approval"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.degradation"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["degradation"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.lock_registry"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["lock_registry"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]
