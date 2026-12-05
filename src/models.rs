@@ -838,3 +838,26 @@ pub fn voice_spec(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     Ok(())
 }
+
+#[cfg(test)]
+mod character_lock_tests {
+    use super::*;
+    #[test]
+    fn sealed_version_binds_scope_unicode_and_rejects_extra_fields() {
+        Python::attach(|py|->PyResult<()>{
+            let sdk=py.import("hiob_contracts")?;let class=sdk.getattr("CharacterLockV1")?;
+            let payload=py.import("json")?.call_method1("loads",(r#"{"contract_version":"CharacterLock.v1","workspace_id":"3c8102c6-ec84-4530-9606-1c977b090edc","brand_slug":"viewok","subject_id":"lead","version":1,"face_id":"face-1","voice_id":"voice-1","source_receipt_ref":"parzifal-receipt-1","source_record_version":1}"#,))?.cast_into::<PyDict>()?;
+            payload.set_item("source_receipt_digest",format!("sha256:{}","1".repeat(64)))?;
+            let digest=sdk.call_method1("derive_character_lock_digest_v1",(&payload,))?;assert!(digest.eq("sha256:56ce7a58420f437d3e3a61c53a4fb2137d19c4528981f35f23e97a29d28f77ed")?);payload.set_item("digest",&digest)?;
+            for k in ["workspace_id","brand_slug","face_id","voice_id","source_record_version"]{let d=payload.copy()?;if k=="source_record_version"{d.set_item(k,2)?}else if k=="workspace_id"{d.set_item(k,"1cc18cfb-147d-4ad7-a4a1-f28e36ac2704")?}else{d.set_item(k,"changed")?;}
+                assert!(class.call_method1("model_validate",(d,)).unwrap_err().to_string().contains("digest does not match"));}
+            for k in ["face_id","voice_id","digest"]{let d=payload.copy()?;d.del_item(k)?;assert!(class.call_method1("model_validate",(d,)).is_err());}
+            for (key,text) in [("provider","seedream"),("brand_id","2a86daca-f5f2-4a3d-a868-f283a0a57d84"),("brand_slug"," ")]{let d=payload.copy()?;d.set_item(key,text)?;assert!(class.call_method1("model_validate",(d,)).unwrap_err().to_string().contains(key));}
+            for version in [0_i64,9_007_199_254_740_992]{let d=payload.copy()?;d.set_item("version",version)?;assert!(class.call_method1("model_validate",(d,)).unwrap_err().to_string().contains("version"));}
+            let valid=payload.copy()?;valid.set_item("brand_slug","히옵-마케팅")?;valid.set_item("digest",sdk.call_method1("derive_character_lock_digest_v1",(&valid,))?)?;assert!(class.call_method1("model_validate",(valid,))?.getattr("brand_slug")?.eq("히옵-마케팅")?);
+            let chr=py.import("builtins")?.getattr("chr")?;payload.set_item("subject_id",chr.call1((0xd800,))?)?;assert!(class.call_method1("model_validate",(&payload,)).unwrap_err().to_string().contains("valid Unicode scalar"));
+            let parts=py.import("builtins")?.getattr("str")?.call1(("lead-",))?.call_method1("__add__",(chr.call1((0xd83d,))?,))?.call_method1("__add__",(chr.call1((0xde00,))?,))?;payload.set_item("subject_id",parts)?;payload.del_item("digest")?;
+            assert!(sdk.call_method1("derive_character_lock_digest_v1",(&payload,))?.eq("sha256:c4254b3b72b36051dc1a18d7ddbd6b9dab25e178a265e9a252e638437f83c351")?);Ok(())
+        }).unwrap()
+    }
+}
