@@ -1,0 +1,43 @@
+{
+  "DefectSignal": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "metric",
+        "str"
+      ],
+      [
+        "value",
+        "float"
+      ],
+      [
+        "arc_pct",
+        "float",
+        0.0
+      ],
+      [
+        "treatment",
+        "str",
+        ""
+      ],
+      [
+        "hint",
+        "str",
+        ""
+      ],
+      [
+        "confidence",
+        "float",
+        0.0
+      ]
+    ],
+    "doc": "per-beat 편집 결함/성과 신호. Artemis editorial_hint의 입력."
+  }
+}

@@ -9,6 +9,10 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+feedback_signal = []
+composition_snapshot = []
+defect_signal = []
+reel_metric = []
 klingvideo = []
 heroine = []
 media_artifact = []

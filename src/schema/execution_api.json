@@ -211,5 +211,139 @@
         "doc": "KlingVideo → dict."
       }
     }
+  },
+  "ReelMetric": {
+    "methods": {
+      "roas": {
+        "receiver": "self",
+        "annotations": {
+          "return": "Optional[float]"
+        },
+        "doc": null
+      },
+      "ctr": {
+        "receiver": "self",
+        "annotations": {
+          "return": "Optional[float]"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_row": {
+        "receiver": "cls",
+        "annotations": {
+          "row": "dict",
+          "return": "'ReelMetric'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'ReelMetric'"
+        },
+        "doc": "dict → ReelMetric (envelope_validation alias of from_row)."
+      }
+    }
+  },
+  "DefectSignal": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "actionable": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": "학습 루프에 반영할 만큼 신뢰도 충분한가(잡음 방지 게이트)."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict",
+          "return": "'DefectSignal'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "CompositionSnapshot": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_row": {
+        "receiver": "cls",
+        "annotations": {
+          "row": "dict",
+          "return": "'CompositionSnapshot'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict | None",
+          "return": "'CompositionSnapshot'"
+        },
+        "doc": "dict → CompositionSnapshot (envelope_validation path)."
+      }
+    }
+  },
+  "FeedbackSignal": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "FeedbackSignal 완전성 검증."
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict",
+          "return": "'FeedbackSignal'"
+        },
+        "doc": "dict → FeedbackSignal."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "FeedbackSignal → dict."
+      }
+    }
   }
 }

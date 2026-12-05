@@ -103,6 +103,34 @@ binding = "PyO3"
 features = ["klingvideo"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.reel_metric"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["reel_metric"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.defect_signal"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["defect_signal"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.composition_snapshot"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["composition_snapshot"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.feedback_signal"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["feedback_signal"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

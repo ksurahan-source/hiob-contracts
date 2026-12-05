@@ -1,0 +1,65 @@
+{
+  "ReelMetric": {
+    "fields": [
+      [
+        "brand_slug",
+        "str"
+      ],
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "source",
+        "str",
+        "meta"
+      ],
+      [
+        "metric_date",
+        "Optional[str]",
+        null
+      ],
+      [
+        "utm_content",
+        "Optional[str]",
+        null
+      ],
+      [
+        "impressions",
+        "int",
+        0
+      ],
+      [
+        "clicks",
+        "int",
+        0
+      ],
+      [
+        "spend_krw",
+        "float",
+        0.0
+      ],
+      [
+        "thruplays",
+        "int",
+        0
+      ],
+      [
+        "leads",
+        "int",
+        0
+      ],
+      [
+        "purchases",
+        "int",
+        0
+      ],
+      [
+        "revenue_krw",
+        "float",
+        0.0
+      ]
+    ],
+    "doc": null
+  }
+}
