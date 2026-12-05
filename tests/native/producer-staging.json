@@ -1,0 +1,1028 @@
+{
+  "roots": {
+    "janus": {
+      "contract_version": "StoryProducerSealCandidate.v4",
+      "payload": {
+        "contract_version": "StoryProducerSealPayload.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "janus",
+        "artifact_type": "product_truth",
+        "artifact_digest": "sha256:63268f762aa3be619352805ff3434b1fd830f7a6f5ed239ba30c62757c51d043",
+        "source_output_digest": "sha256:daa8543d2e9fe3d2654e9af43f59043c124e8e784f4c04bcbb2f9e2535980da4",
+        "upstream_output_digests": [],
+        "canonical_payload": {
+          "contract_version": "JanusProductTruth.v4",
+          "product_name": "진정 세럼",
+          "facts": [
+            "흡수가 빠른 제형"
+          ]
+        },
+        "canonical_payload_digest": "sha256:9c31ea4393c1343f299ff2b84516b27a721e62d0048553b57e2f7b7de588f9ae",
+        "payload_digest": "sha256:49d217149bb681260dd2eb12663cb59be245a4827e53715e648f4b1a2cf5fa5e"
+      },
+      "staged_ref": {
+        "contract_version": "StoryProducerStagedRef.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "janus",
+        "artifact_type": "product_truth",
+        "issuer": "janus",
+        "status": "sealed",
+        "artifact_digest": "sha256:63268f762aa3be619352805ff3434b1fd830f7a6f5ed239ba30c62757c51d043",
+        "source_output_digest": "sha256:daa8543d2e9fe3d2654e9af43f59043c124e8e784f4c04bcbb2f9e2535980da4",
+        "upstream_output_digests": [],
+        "canonical_payload_digest": "sha256:9c31ea4393c1343f299ff2b84516b27a721e62d0048553b57e2f7b7de588f9ae",
+        "payload_digest": "sha256:49d217149bb681260dd2eb12663cb59be245a4827e53715e648f4b1a2cf5fa5e",
+        "candidate_id": "janus-product_truth-candidate-v4",
+        "candidate_digest": "sha256:2705374ef578cceef90c10f3087fded45c81ee52f51acfbbc20ce4091cf3d703"
+      }
+    },
+    "karma": {
+      "contract_version": "StoryProducerSealCandidate.v4",
+      "payload": {
+        "contract_version": "StoryProducerSealPayload.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "karma",
+        "artifact_type": "story_brief",
+        "artifact_digest": "sha256:fdea29de0a5777bfd917cc7c8f4402de9dc3e46cb3a8585610b68a648edf7b7f",
+        "source_output_digest": "sha256:255b4b74812d00a40ee2ec095062dd43443929e39c71e9148453b156852e7381",
+        "upstream_output_digests": [
+          "sha256:7c596d41b2079de191098900dae91654a8a0325430d9725f31204eb14ec67fae"
+        ],
+        "canonical_payload": {
+          "contract_version": "AresStoryNarrativeBrief.v4",
+          "mode": "info_short",
+          "beats": [
+            {
+              "beat_index": 0,
+              "arc_stage": "scene",
+              "story_function": "scene",
+              "scene_intent": "scene를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 1,
+              "arc_stage": "tension",
+              "story_function": "tension",
+              "scene_intent": "tension를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 2,
+              "arc_stage": "bad_alternative",
+              "story_function": "bad_alternative",
+              "scene_intent": "bad_alternative를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 3,
+              "arc_stage": "urgent_moment",
+              "story_function": "urgent_moment",
+              "scene_intent": "urgent_moment를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 4,
+              "arc_stage": "proof",
+              "story_function": "proof",
+              "scene_intent": "proof를 고객 장면으로 보여준다",
+              "used_claim_ids": [
+                "claim-fast"
+              ],
+              "addresses_anchor_ids": [
+                "evidence-fast"
+              ]
+            },
+            {
+              "beat_index": 5,
+              "arc_stage": "proof",
+              "story_function": "proof",
+              "scene_intent": "proof를 고객 장면으로 보여준다",
+              "used_claim_ids": [
+                "claim-fast"
+              ],
+              "addresses_anchor_ids": [
+                "evidence-fast"
+              ]
+            },
+            {
+              "beat_index": 6,
+              "arc_stage": "objection",
+              "story_function": "objection",
+              "scene_intent": "objection를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": [
+                "objection-price"
+              ]
+            },
+            {
+              "beat_index": 7,
+              "arc_stage": "objection",
+              "story_function": "objection",
+              "scene_intent": "objection를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": [
+                "objection-price"
+              ]
+            },
+            {
+              "beat_index": 8,
+              "arc_stage": "transformation",
+              "story_function": "transformation",
+              "scene_intent": "transformation를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 9,
+              "arc_stage": "transformation",
+              "story_function": "transformation",
+              "scene_intent": "transformation를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 10,
+              "arc_stage": "offer",
+              "story_function": "offer",
+              "scene_intent": "offer를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 11,
+              "arc_stage": "cta",
+              "story_function": "cta",
+              "scene_intent": "cta를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            }
+          ],
+          "karma_objection_anchors": [
+            {
+              "anchor_id": "objection-price",
+              "objection": "가격이 부담스럽다"
+            }
+          ],
+          "story_brief_digest": "sha256:fdea29de0a5777bfd917cc7c8f4402de9dc3e46cb3a8585610b68a648edf7b7f"
+        },
+        "canonical_payload_digest": "sha256:ccd754d036255992113d82ac71d4a4aef754d03706026d8f4c1b9b11a70aa0b6",
+        "payload_digest": "sha256:e8ce079459c7637db419a93500585128cda2933bf8248b33b305fa8a770a1406"
+      },
+      "staged_ref": {
+        "contract_version": "StoryProducerStagedRef.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "karma",
+        "artifact_type": "story_brief",
+        "issuer": "karma",
+        "status": "sealed",
+        "artifact_digest": "sha256:fdea29de0a5777bfd917cc7c8f4402de9dc3e46cb3a8585610b68a648edf7b7f",
+        "source_output_digest": "sha256:255b4b74812d00a40ee2ec095062dd43443929e39c71e9148453b156852e7381",
+        "upstream_output_digests": [
+          "sha256:7c596d41b2079de191098900dae91654a8a0325430d9725f31204eb14ec67fae"
+        ],
+        "canonical_payload_digest": "sha256:ccd754d036255992113d82ac71d4a4aef754d03706026d8f4c1b9b11a70aa0b6",
+        "payload_digest": "sha256:e8ce079459c7637db419a93500585128cda2933bf8248b33b305fa8a770a1406",
+        "candidate_id": "karma-story_brief-candidate-v4",
+        "candidate_digest": "sha256:07ffd7b0bfa3aae4735c66400e8540fc5f7712f94925a8934dc023a639004019"
+      }
+    },
+    "parzifal": {
+      "contract_version": "StoryProducerSealCandidate.v4",
+      "payload": {
+        "contract_version": "StoryProducerSealPayload.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "parzifal",
+        "artifact_type": "identity_lock",
+        "artifact_digest": "sha256:282ed42b8f88d7c1c6bf7fde000d16291d6d14e62e997a82fe630f0e6f8e2347",
+        "source_output_digest": "sha256:8799ee79386302a5fc80d95f080952ffa03d01fe3f2f995741f253f75f95b90e",
+        "upstream_output_digests": [
+          "sha256:dff242a2779672c233a68d3c02a297a514995aaac20ea8c018e082527ba82bf4"
+        ],
+        "canonical_payload": {
+          "contract_version": "ParzifalIdentityLock.v4",
+          "persona_id": "lead-expert",
+          "voice_id": "voice-lead-v1"
+        },
+        "canonical_payload_digest": "sha256:f6dde1b0165b6a3fb3e0f8b58e9616ff099a287d069904b60441c19b51ee6e77",
+        "payload_digest": "sha256:c7459ac7650a6d7d21b48e5897463ee1b311d0a2070c9f1e02a4424f3c45325e"
+      },
+      "staged_ref": {
+        "contract_version": "StoryProducerStagedRef.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "parzifal",
+        "artifact_type": "identity_lock",
+        "issuer": "parzifal",
+        "status": "sealed",
+        "artifact_digest": "sha256:282ed42b8f88d7c1c6bf7fde000d16291d6d14e62e997a82fe630f0e6f8e2347",
+        "source_output_digest": "sha256:8799ee79386302a5fc80d95f080952ffa03d01fe3f2f995741f253f75f95b90e",
+        "upstream_output_digests": [
+          "sha256:dff242a2779672c233a68d3c02a297a514995aaac20ea8c018e082527ba82bf4"
+        ],
+        "canonical_payload_digest": "sha256:f6dde1b0165b6a3fb3e0f8b58e9616ff099a287d069904b60441c19b51ee6e77",
+        "payload_digest": "sha256:c7459ac7650a6d7d21b48e5897463ee1b311d0a2070c9f1e02a4424f3c45325e",
+        "candidate_id": "parzifal-identity_lock-candidate-v4",
+        "candidate_digest": "sha256:7a1fad3b002148c3ac48fd44ae61d644394a354cbed7281055bd13ef637ad66e"
+      }
+    },
+    "artemis": {
+      "contract_version": "StoryProducerSealCandidate.v4",
+      "payload": {
+        "contract_version": "StoryProducerSealPayload.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "artemis",
+        "artifact_type": "evidence_bundle",
+        "artifact_digest": "sha256:33d0cba3525d0fa8d8e8e1bec515a8d3068ca1a6fcaa28ac71ae6720e9266315",
+        "source_output_digest": "sha256:570626ade9db37d1330cf0bd0717f000d2f76ee04286370d7c26e85cf8837d9f",
+        "upstream_output_digests": [],
+        "canonical_payload": {
+          "contract_version": "AresStoryEvidenceBundle.v4",
+          "evidence_bundle_digest": "sha256:33d0cba3525d0fa8d8e8e1bec515a8d3068ca1a6fcaa28ac71ae6720e9266315",
+          "anchors": [
+            {
+              "anchor_id": "evidence-fast",
+              "claim_id": "claim-fast",
+              "statement": "검증된 제품 사실"
+            }
+          ]
+        },
+        "canonical_payload_digest": "sha256:88feb6f2b9395d42f40b07d955365c07e6efc72359c9d54e615dcb326d87e0e8",
+        "payload_digest": "sha256:46b7a9d877e45f064058d19fbe527ab36d1cf8da20dbb83d9d05828b1ea64e77"
+      },
+      "staged_ref": {
+        "contract_version": "StoryProducerStagedRef.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "artemis",
+        "artifact_type": "evidence_bundle",
+        "issuer": "artemis",
+        "status": "sealed",
+        "artifact_digest": "sha256:33d0cba3525d0fa8d8e8e1bec515a8d3068ca1a6fcaa28ac71ae6720e9266315",
+        "source_output_digest": "sha256:570626ade9db37d1330cf0bd0717f000d2f76ee04286370d7c26e85cf8837d9f",
+        "upstream_output_digests": [],
+        "canonical_payload_digest": "sha256:88feb6f2b9395d42f40b07d955365c07e6efc72359c9d54e615dcb326d87e0e8",
+        "payload_digest": "sha256:46b7a9d877e45f064058d19fbe527ab36d1cf8da20dbb83d9d05828b1ea64e77",
+        "candidate_id": "artemis-evidence_bundle-candidate-v4",
+        "candidate_digest": "sha256:ef16811d2add92643674e92acf671878af9142d4276de87070495a64d01b5a3f"
+      }
+    },
+    "metis": {
+      "contract_version": "StoryProducerSealCandidate.v4",
+      "payload": {
+        "contract_version": "StoryProducerSealPayload.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "metis",
+        "artifact_type": "hook_directive",
+        "artifact_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543",
+        "source_output_digest": "sha256:d4b76ab5487913d7543b5d875beacf7d3e147aadaa72df42c81231b5f7ba4347",
+        "upstream_output_digests": [],
+        "canonical_payload": {
+          "contract_version": "AresStoryHookDirective.v4",
+          "hook_line": "피부가 급할 때, 이 순서부터 바꿨어요.",
+          "directive_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543"
+        },
+        "canonical_payload_digest": "sha256:05340032a5f746b2bb605d456f1cd710720f1e87e187d12f275e844d3823a22a",
+        "payload_digest": "sha256:c885916688c29af477e4ee072421fefb85f215c66762623dea19b44bffd4b4b2"
+      },
+      "staged_ref": {
+        "contract_version": "StoryProducerStagedRef.v4",
+        "scope": {
+          "workspace_id": "ws-story-seal-v4",
+          "run_id": "run-story-seal-v4"
+        },
+        "producer": "metis",
+        "artifact_type": "hook_directive",
+        "issuer": "metis",
+        "status": "sealed",
+        "artifact_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543",
+        "source_output_digest": "sha256:d4b76ab5487913d7543b5d875beacf7d3e147aadaa72df42c81231b5f7ba4347",
+        "upstream_output_digests": [],
+        "canonical_payload_digest": "sha256:05340032a5f746b2bb605d456f1cd710720f1e87e187d12f275e844d3823a22a",
+        "payload_digest": "sha256:c885916688c29af477e4ee072421fefb85f215c66762623dea19b44bffd4b4b2",
+        "candidate_id": "metis-hook_directive-candidate-v4",
+        "candidate_digest": "sha256:24494439b7b8c81c7db8a80c25ed01c257c7a597b93b466874c079aeae5eaf34"
+      }
+    }
+  },
+  "cases": [
+    {
+      "producer": "janus",
+      "edits": [],
+      "messages": []
+    },
+    {
+      "producer": "karma",
+      "edits": [],
+      "messages": []
+    },
+    {
+      "producer": "parzifal",
+      "edits": [],
+      "messages": []
+    },
+    {
+      "producer": "artemis",
+      "edits": [],
+      "messages": []
+    },
+    {
+      "producer": "metis",
+      "edits": [],
+      "messages": []
+    },
+    {
+      "producer": "janus",
+      "edits": [
+        [
+          [
+            "payload",
+            "upstream_output_digests"
+          ],
+          [
+            "sha256:5b70d83ac1af1b9a64f65e781dcfc0f88836b1a93751ecc30e38a0f8cd9c7eae"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:acd8f24437ed373d3454e16650e58067cfa7105c61237c43ef74f98af094ff99"
+        ],
+        [
+          [
+            "staged_ref",
+            "upstream_output_digests"
+          ],
+          [
+            "sha256:5b70d83ac1af1b9a64f65e781dcfc0f88836b1a93751ecc30e38a0f8cd9c7eae"
+          ]
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:acd8f24437ed373d3454e16650e58067cfa7105c61237c43ef74f98af094ff99"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:ea3e2b242a50d6afb797667e7b8d448fe66f392438188f4d518f54884b745f33"
+        ]
+      ],
+      "messages": [
+        "Value error, Janus staged candidate must be the root with no upstream digest",
+        "Value error, Janus staged candidate must be the root with no upstream digest"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "payload",
+            "upstream_output_digests"
+          ],
+          []
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:9879b6b918cf83c8b52e04626e76ea2c6e07bd5134060a1a28ba8c3b5ebc0f76"
+        ],
+        [
+          [
+            "staged_ref",
+            "upstream_output_digests"
+          ],
+          []
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:9879b6b918cf83c8b52e04626e76ea2c6e07bd5134060a1a28ba8c3b5ebc0f76"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:93c0c3b42e935fd9481807e1c2c891c1b9fac7304460edbaa6f5f9de33c923f7"
+        ]
+      ],
+      "messages": [
+        "Value error, Karma staged candidate must name exactly one Janus output",
+        "Value error, Karma staged candidate must name exactly one Janus output"
+      ]
+    },
+    {
+      "producer": "parzifal",
+      "edits": [
+        [
+          [
+            "payload",
+            "upstream_output_digests"
+          ],
+          []
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:643ab8f3e3282020e14f77f2f4f2766f2f08b65e9f86105fa54705d64bc812bb"
+        ],
+        [
+          [
+            "staged_ref",
+            "upstream_output_digests"
+          ],
+          []
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:643ab8f3e3282020e14f77f2f4f2766f2f08b65e9f86105fa54705d64bc812bb"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:88becb098ce8fc08beb9c8c08d49061700235c65b273c2792b2769c115f8dbf5"
+        ]
+      ],
+      "messages": [
+        "Value error, Parzifal staged candidate must name exactly one Karma output",
+        "Value error, Parzifal staged candidate must name exactly one Karma output"
+      ]
+    },
+    {
+      "producer": "artemis",
+      "edits": [
+        [
+          [
+            "payload",
+            "upstream_output_digests"
+          ],
+          [
+            "sha256:f1f37249a4ffca675d80632d54d476e4f2262c21d65e99789dd7038ffff73479"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:140027051b7bb92d4513ad3d877a6cbf48fbaa66c2969bcca627fc0419ffaa6e"
+        ],
+        [
+          [
+            "staged_ref",
+            "upstream_output_digests"
+          ],
+          [
+            "sha256:f1f37249a4ffca675d80632d54d476e4f2262c21d65e99789dd7038ffff73479"
+          ]
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:140027051b7bb92d4513ad3d877a6cbf48fbaa66c2969bcca627fc0419ffaa6e"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:224a7f08c08a37e9c043f17ad99ce14ef15d6c526674f64e7a6fb162969f2a23"
+        ]
+      ],
+      "messages": [
+        "Value error, Artemis staged candidate must leave trusted-run lineage to Star DB",
+        "Value error, Artemis staged candidate must leave trusted-run lineage to Star DB"
+      ]
+    },
+    {
+      "producer": "metis",
+      "edits": [
+        [
+          [
+            "payload",
+            "upstream_output_digests"
+          ],
+          [
+            "sha256:f1f37249a4ffca675d80632d54d476e4f2262c21d65e99789dd7038ffff73479"
+          ]
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:74f4dd0e8fccbbe19d2f1c995fc982d9f266b390ccae402b3ab70db8b77d1c73"
+        ],
+        [
+          [
+            "staged_ref",
+            "upstream_output_digests"
+          ],
+          [
+            "sha256:f1f37249a4ffca675d80632d54d476e4f2262c21d65e99789dd7038ffff73479"
+          ]
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:74f4dd0e8fccbbe19d2f1c995fc982d9f266b390ccae402b3ab70db8b77d1c73"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:584d1a83a3368e065c8a6819c4cdf87be39084527a98a2376eed2cc2cbf75985"
+        ]
+      ],
+      "messages": [
+        "Value error, Metis staged candidate must leave trusted-run lineage to Star DB",
+        "Value error, Metis staged candidate must leave trusted-run lineage to Star DB"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "payload",
+            "artifact_type"
+          ],
+          "product_truth"
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:b4735c185bc90d2a234d10b6dc0c363383e15ba64cebccc4c604e4365e9ad9aa"
+        ],
+        [
+          [
+            "staged_ref",
+            "artifact_type"
+          ],
+          "product_truth"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:b4735c185bc90d2a234d10b6dc0c363383e15ba64cebccc4c604e4365e9ad9aa"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:5c4f52f0439ccc2762c438f3f2b83cacf90531b83c761c411a7b357f61f6dc36"
+        ]
+      ],
+      "messages": [
+        "Value error, producer/artifact_type is not an allowed V4 seal pair",
+        "Value error, producer/artifact_type is not an allowed V4 seal pair"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "staged_ref",
+            "issuer"
+          ],
+          "janus"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:8e546ef592855de88ffe45c4447390cbff55ee57c1884c4834d4e0555bbfd8ea"
+        ]
+      ],
+      "messages": [
+        "Value error, issuer must equal the producer that owns this staged pair"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "verified"
+          ],
+          true
+        ]
+      ],
+      "messages": [
+        "Extra inputs are not permitted"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "payload",
+            "canonical_payload",
+            "verified"
+          ],
+          true
+        ],
+        [
+          [
+            "payload",
+            "canonical_payload_digest"
+          ],
+          "sha256:1dbae94de7791b272983656c5048fe787e8b5b19b03eacf846fb2acbd8a72aec"
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:5bc73a1ce5a6579dbb438a49c2874df75b70d1e061dd7169b2e122ac1e9073ce"
+        ],
+        [
+          [
+            "staged_ref",
+            "canonical_payload_digest"
+          ],
+          "sha256:1dbae94de7791b272983656c5048fe787e8b5b19b03eacf846fb2acbd8a72aec"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:5bc73a1ce5a6579dbb438a49c2874df75b70d1e061dd7169b2e122ac1e9073ce"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:b357d25b925d4681be5d501d891cba3aaeb01f57f33b945938f00feda98df95e"
+        ]
+      ],
+      "messages": [
+        "Value error, caller-provided verified/trusted flags are forbidden in a producer seal"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:7f1842d327764b018ee5d54dda0a7a0d17288aa1caab37ac35c6bf60498c1edf"
+        ],
+        [
+          [
+            "payload",
+            "trusted_run_output_digest"
+          ],
+          "sha256:9c19f1e4e7f29b975bdd59c800df7bb2f52043157e79f709a032872037b33fcb"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:7f1842d327764b018ee5d54dda0a7a0d17288aa1caab37ac35c6bf60498c1edf"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:c9a0323dd58ce8a7b6da16e0604274c8608d8b93edae613eff090afea9e497c0"
+        ]
+      ],
+      "messages": [
+        "Extra inputs are not permitted"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "payload",
+            "source_output_digest"
+          ],
+          "sha256:BAD"
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:4c6e9da39f0fdb8876a7a462f0e225f0157d45dfd7a000d4e17e857ec15415e5"
+        ],
+        [
+          [
+            "staged_ref",
+            "source_output_digest"
+          ],
+          "sha256:BAD"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:4c6e9da39f0fdb8876a7a462f0e225f0157d45dfd7a000d4e17e857ec15415e5"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:dd928f36116bf8405b707e50739cd0792a5fb5a3c72984d45a2b1e39cc1ec07a"
+        ]
+      ],
+      "messages": [
+        "Value error, digest must be sha256:<64 lowercase hex>",
+        "Value error, digest must be sha256:<64 lowercase hex>"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "payload",
+            "upstream_output_digests",
+            0
+          ],
+          "sha256:255b4b74812d00a40ee2ec095062dd43443929e39c71e9148453b156852e7381"
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:87df65eb04063f2d6cc43320c8d306ddb7cf9d253cb2fa627371828005333c49"
+        ],
+        [
+          [
+            "staged_ref",
+            "upstream_output_digests",
+            0
+          ],
+          "sha256:255b4b74812d00a40ee2ec095062dd43443929e39c71e9148453b156852e7381"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:87df65eb04063f2d6cc43320c8d306ddb7cf9d253cb2fa627371828005333c49"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:0176b8187d3ef65eb5b112a94a08f64910d339bfe434f175613f5bed67a0c0cf"
+        ]
+      ],
+      "messages": [
+        "Value error, source_output_digest must not appear in upstream lineage",
+        "Value error, source_output_digest must not appear in upstream lineage"
+      ]
+    },
+    {
+      "producer": "janus",
+      "edits": [
+        [
+          [
+            "payload",
+            "canonical_payload",
+            "thirteen_questions"
+          ],
+          {
+            "q1": "원문 13Q는 producer seal로 넘길 수 없다"
+          }
+        ],
+        [
+          [
+            "payload",
+            "canonical_payload_digest"
+          ],
+          "sha256:20b4f1f3de37a82e39647cdfe3c5dde3605838e231081b58d833f0d81d26f202"
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:a956286bd6fa72648a7c352833488a696e1b29eab1680a33f039e678300a85fb"
+        ],
+        [
+          [
+            "staged_ref",
+            "canonical_payload_digest"
+          ],
+          "sha256:20b4f1f3de37a82e39647cdfe3c5dde3605838e231081b58d833f0d81d26f202"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:a956286bd6fa72648a7c352833488a696e1b29eab1680a33f039e678300a85fb"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:a9b4db01d87924e615d7133692db3b69fed642f1f1fff3033f642514a844210f"
+        ]
+      ],
+      "messages": [
+        "Value error, raw 13Q is forbidden in a producer seal"
+      ]
+    },
+    {
+      "producer": "janus",
+      "edits": [
+        [
+          [
+            "payload",
+            "canonical_payload",
+            "beats"
+          ],
+          [
+            {
+              "beat_index": 0
+            }
+          ]
+        ],
+        [
+          [
+            "payload",
+            "canonical_payload_digest"
+          ],
+          "sha256:a6526ed1ec1d65e06a9619a4275f7d9f85ad249de4b17188f7a97c6a4e72f954"
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:e90d124fc715074432474db638372d53a9530b0f67d80d3838417e9701840423"
+        ],
+        [
+          [
+            "staged_ref",
+            "canonical_payload_digest"
+          ],
+          "sha256:a6526ed1ec1d65e06a9619a4275f7d9f85ad249de4b17188f7a97c6a4e72f954"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:e90d124fc715074432474db638372d53a9530b0f67d80d3838417e9701840423"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:fb7377db1000c06448c3fcdc513ddd3bee9d9ed93b75d91dfe81246a53691854"
+        ]
+      ],
+      "messages": [
+        "Value error, raw story beat/count shortcut is forbidden outside Karma story_brief"
+      ]
+    },
+    {
+      "producer": "karma",
+      "edits": [
+        [
+          [
+            "payload",
+            "canonical_payload",
+            "beats"
+          ],
+          [
+            {
+              "beat_index": 0,
+              "arc_stage": "scene",
+              "story_function": "scene",
+              "scene_intent": "scene를 고객 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            }
+          ]
+        ],
+        [
+          [
+            "payload",
+            "canonical_payload",
+            "story_brief_digest"
+          ],
+          "sha256:7f9fd7c40be7d89f3d83988536a9a2a638203b185e616d8b84d88d02cc7ba627"
+        ],
+        [
+          [
+            "payload",
+            "canonical_payload_digest"
+          ],
+          "sha256:9fa82a98d7593f45536c61d26f017f099c3f9b75c79238f9cbdcce70a67da809"
+        ],
+        [
+          [
+            "payload",
+            "payload_digest"
+          ],
+          "sha256:b5478a4248ad64548980a931fd4f506dbf8729bc801da94374a0ac08ec1530b5"
+        ],
+        [
+          [
+            "staged_ref",
+            "canonical_payload_digest"
+          ],
+          "sha256:9fa82a98d7593f45536c61d26f017f099c3f9b75c79238f9cbdcce70a67da809"
+        ],
+        [
+          [
+            "staged_ref",
+            "payload_digest"
+          ],
+          "sha256:b5478a4248ad64548980a931fd4f506dbf8729bc801da94374a0ac08ec1530b5"
+        ],
+        [
+          [
+            "staged_ref",
+            "candidate_digest"
+          ],
+          "sha256:6495e97bf9afcfacc60ad76842010bff9c1d99cdee0a2887041fac7e48fa7f61"
+        ]
+      ],
+      "messages": [
+        "Value error, info_short requires exactly 12 story beats"
+      ]
+    }
+  ]
+}
