@@ -58,7 +58,7 @@ pub(crate) fn check(module: &Bound<'_, PyModule>, fixture: &str) -> PyResult<()>
         let how = row.as_any().get_item("method")?.extract::<String>()?;
         let kw = item("kw")?.cast_into::<PyDict>()?;
         let class = row.as_any().get_item("class")?.extract::<String>()?;
-        let actual = if how == "model_validate" {
+        let actual = if how == "model_validate" || row.contains("base_method")? {
             module.getattr(&class)?.call_method(&how, (arg,), Some(&kw))
         } else {
             if row.contains("args")? {

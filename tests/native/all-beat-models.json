@@ -1,0 +1,5977 @@
+{
+  "pool": [
+    [
+      "value",
+      "FactoryBeatManifest.v1"
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000001"
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000002"
+    ],
+    [
+      "value",
+      11
+    ],
+    [
+      "value",
+      "sha256:4bd78014079aff44b6828d805691105414f824a9c50c33017db0073725375755"
+    ],
+    [
+      "value",
+      "sha256:4ab3cafdfba0d3cd146fcccf7f72c691501567bb1459e260e9e7502f28e3c029"
+    ],
+    [
+      "value",
+      0
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000010"
+    ],
+    [
+      "value",
+      "sealed prompt 0"
+    ],
+    [
+      "value",
+      5000
+    ],
+    [
+      "value",
+      30
+    ],
+    [
+      "value",
+      1080
+    ],
+    [
+      "value",
+      1920
+    ],
+    [
+      "value",
+      "image-0.png"
+    ],
+    [
+      "value",
+      "image"
+    ],
+    [
+      "value",
+      "factory-artifacts/image-0.png"
+    ],
+    [
+      "value",
+      "sha256:0d37f10f5a61e86f7b552be50744c34693f92a39dbf24e912370561ef6b4f4fe"
+    ],
+    [
+      "value",
+      "image/png"
+    ],
+    [
+      "value",
+      2048
+    ],
+    [
+      "value",
+      null
+    ],
+    [
+      "value",
+      "athena"
+    ],
+    [
+      "value",
+      "image.materialize"
+    ],
+    [
+      "value",
+      "exec-image-0.png"
+    ],
+    [
+      "value",
+      "rev-1"
+    ],
+    [
+      "list",
+      []
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        25
+      ]
+    ],
+    [
+      "value",
+      "fal"
+    ],
+    [
+      "value",
+      "kling-video-v2.1-master"
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 6,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 26,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      1
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000011"
+    ],
+    [
+      "value",
+      "sealed prompt 1"
+    ],
+    [
+      "value",
+      "image-1.png"
+    ],
+    [
+      "value",
+      "factory-artifacts/image-1.png"
+    ],
+    [
+      "value",
+      "sha256:8aeaafcd42b07c09355fe405889f9f604c6548b5eef55f37675afc98e90db867"
+    ],
+    [
+      "value",
+      "exec-image-1.png"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 33,
+        "kind": 14,
+        "uri": 34,
+        "sha256": 35,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 30,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 36,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        37
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 30,
+        "generation_nonce": 31,
+        "prompt": 32,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 38,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "list",
+      [
+        29,
+        39
+      ]
+    ],
+    [
+      "value",
+      "sha256:3274da8558b33af726504a80b684d199760a4a3a6009fd7830b9a3cfdcfc2904"
+    ],
+    [
+      "value",
+      "sha256:9afbef2bb2fe6ef1ecb8d168e0a5c3441c90ad73f9a69cc5f4bee74d2c3b1acd"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 40,
+        "idempotency_key": 41,
+        "manifest_digest": 42
+      }
+    ],
+    [
+      "dict",
+      {}
+    ],
+    [
+      "tuple",
+      []
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        46
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatSpecV1",
+      {
+        "beat_index": 6,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 47,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 33,
+        "kind": 14,
+        "uri": 34,
+        "sha256": 35,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 30,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 36,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        49
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatSpecV1",
+      {
+        "beat_index": 30,
+        "generation_nonce": 31,
+        "prompt": 32,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 50,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "tuple",
+      [
+        48,
+        51
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatManifestV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 52,
+        "idempotency_key": 41,
+        "manifest_digest": 42
+      }
+    ],
+    [
+      "value",
+      "BeatVideoRequest.v1"
+    ],
+    [
+      "value",
+      "sha256:5639e98003207f1e75eab8c439889a80147fdd705775f8400eb6e76a9fad821a"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 26,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 55
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoRequestV1",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 47,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 55
+      }
+    ],
+    [
+      "value",
+      "sha256:ce7d83092497e742738e3c2172f29bdbae7e866388b92fc940fe3af488b24a22"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 30,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 31,
+        "prompt": 32,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 38,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 58
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoRequestV1",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 30,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 31,
+        "prompt": 32,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 50,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 58
+      }
+    ],
+    [
+      "value",
+      "BeatVideoReceipt.v1"
+    ],
+    [
+      "value",
+      "provider-job-0"
+    ],
+    [
+      "value",
+      "succeeded"
+    ],
+    [
+      "value",
+      "beat-0.mp4"
+    ],
+    [
+      "value",
+      "video"
+    ],
+    [
+      "value",
+      "factory-artifacts/beat-0.mp4"
+    ],
+    [
+      "value",
+      "sha256:a53af460c0bf0e6e40a991a702c79f2adea58ade25b3dd5a5486b4257d0cffc9"
+    ],
+    [
+      "value",
+      "video/mp4"
+    ],
+    [
+      "value",
+      "hephaestus"
+    ],
+    [
+      "value",
+      "video.materialize"
+    ],
+    [
+      "value",
+      "exec-beat-0.mp4"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 64,
+        "kind": 65,
+        "uri": 66,
+        "sha256": 67,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 71,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "value",
+      "sha256:0efdd7c142dcd3035170bc4e401f09e5272375607ee504b1036458e8f97ead52"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "request_digest": 55,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 62,
+        "status": 63,
+        "artifact": 72,
+        "receipt_digest": 73
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 64,
+        "kind": 65,
+        "uri": 66,
+        "sha256": 67,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 71,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoReceiptV1",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "request_digest": 55,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 62,
+        "status": 63,
+        "artifact": 75,
+        "receipt_digest": 73
+      }
+    ],
+    [
+      "value",
+      "provider-job-1"
+    ],
+    [
+      "value",
+      "beat-1.mp4"
+    ],
+    [
+      "value",
+      "factory-artifacts/beat-1.mp4"
+    ],
+    [
+      "value",
+      "sha256:a7fa76a2e7cb297c280c65e9c818fe93709f7fd361809c9a63bc54a935c4ffe7"
+    ],
+    [
+      "value",
+      "exec-beat-1.mp4"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 78,
+        "kind": 65,
+        "uri": 79,
+        "sha256": 80,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 11,
+        "height": 12,
+        "beat_index": 30,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 81,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "value",
+      "sha256:7306e362aabaff9f9cb45b5694ead1ad3e5cc332f66c6da1ced15510c58c84ed"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 30,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 31,
+        "request_digest": 58,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 77,
+        "status": 63,
+        "artifact": 82,
+        "receipt_digest": 83
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 78,
+        "kind": 65,
+        "uri": 79,
+        "sha256": 80,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 11,
+        "height": 12,
+        "beat_index": 30,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 81,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoReceiptV1",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 30,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 31,
+        "request_digest": 58,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 77,
+        "status": 63,
+        "artifact": 85,
+        "receipt_digest": 83
+      }
+    ],
+    [
+      "value",
+      "BeatArtifactSetReceipt.v1"
+    ],
+    [
+      "value",
+      2
+    ],
+    [
+      "list",
+      [
+        74,
+        84
+      ]
+    ],
+    [
+      "value",
+      "sha256:6a5b083d3478dae4eef000d46bce45d25b5de1ceb04071f0edfd6efca0b10013"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 87,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 89,
+        "receipt_digest": 90
+      }
+    ],
+    [
+      "tuple",
+      [
+        76,
+        86
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatArtifactSetReceiptV1",
+      {
+        "contract_version": 87,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 92,
+        "receipt_digest": 90
+      }
+    ],
+    [
+      "value",
+      "AtroposFanInManifest.v3"
+    ],
+    [
+      "list",
+      [
+        72,
+        82
+      ]
+    ],
+    [
+      "value",
+      "voice-0.mp3"
+    ],
+    [
+      "value",
+      "audio"
+    ],
+    [
+      "value",
+      "factory-artifacts/voice-0.mp3"
+    ],
+    [
+      "value",
+      "sha256:58a4867247cae3ce0221f3460b2cfc86fd4824f07fc56cd6d3859f9c7f14eb68"
+    ],
+    [
+      "value",
+      "audio/mpeg"
+    ],
+    [
+      "value",
+      "orpheus"
+    ],
+    [
+      "value",
+      "voice.materialize"
+    ],
+    [
+      "value",
+      "exec-voice-0.mp3"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "value",
+      "voice-1.mp3"
+    ],
+    [
+      "value",
+      "factory-artifacts/voice-1.mp3"
+    ],
+    [
+      "value",
+      "sha256:fd525d782910c909400824384c063b622a5846e32fa473e89e0bfaa50373497e"
+    ],
+    [
+      "value",
+      "exec-voice-1.mp3"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        104,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:e92bd84ef5c3d433e0837a9da509e494135b35b7ba258d513ed0da845b8a569d"
+    ],
+    [
+      "value",
+      "sha256:e99f01c4823a277ab0c50e00ebee5aa185ddf3e1e9d05e2fed9029ac30f57a7c"
+    ],
+    [
+      "value",
+      "sha256:b25413b0e9b60af193dee927ebdfb475745e96d7f6afad48b728b9b34d78aad1"
+    ],
+    [
+      "value",
+      "sha256:6a357ae4a74ef5f7290dfbb93e7a20ce365d58a34ab7fdb4e32ef5d6e469a6ae"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 110,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 114
+      }
+    ],
+    [
+      "tuple",
+      [
+        75,
+        85
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        117,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 114,
+        "audio_artifacts": 119
+      }
+    ],
+    [
+      "value",
+      "HephaestusFinalRenderReceipt.v2"
+    ],
+    [
+      "value",
+      "ready"
+    ],
+    [
+      "value",
+      "final-reel.mp4"
+    ],
+    [
+      "value",
+      "factory-artifacts/final-reel.mp4"
+    ],
+    [
+      "value",
+      "sha256:50e876df84ba86c427e7a645f051155bab439dda5c5235894b1b97d54c191424"
+    ],
+    [
+      "value",
+      10000
+    ],
+    [
+      "value",
+      "exec-final-reel.mp4"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 123,
+        "kind": 65,
+        "uri": 124,
+        "sha256": 125,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 126,
+        "width": 11,
+        "height": 12,
+        "beat_index": 19,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 127,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "value",
+      "https://cdn.example/final-reel.mp4"
+    ],
+    [
+      "value",
+      true
+    ],
+    [
+      "value",
+      "2026-08-01T08:00:00Z"
+    ],
+    [
+      "value",
+      "sha256:ba1d41588c11ee123ec3d32aca72ec448ced672ab524a0b2d6b58057498924c9"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 128,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 132
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 123,
+        "kind": 65,
+        "uri": 124,
+        "sha256": 125,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 126,
+        "width": 11,
+        "height": 12,
+        "beat_index": 19,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 127,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "HephaestusFinalRenderReceiptV2",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 134,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 132
+      }
+    ],
+    [
+      "value",
+      "ReelsFactoryReceipt.v2"
+    ],
+    [
+      "value",
+      "sha256:02811fe85bebbef85965088d8361527579c8d0eb6b8100c1601be3f6c142db6d"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 114,
+        "final_render_receipt": 133,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 125,
+        "receipt_digest": 137
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "ReelsFactoryReceiptV2",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 114,
+        "final_render_receipt": 135,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 125,
+        "receipt_digest": 137
+      }
+    ],
+    [
+      "value",
+      "AtroposFanInManifest.v2"
+    ],
+    [
+      "value",
+      "sha256:daa97ce9c59d57ab125ead75bf1607d581b382e142fab4e4a1be2c9c02ab5ea2"
+    ],
+    [
+      "value",
+      "sha256:5898d7f56f6cf323fc099e3a3bc1181caf4adf203927541a0ec0a2784417b268"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 140,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "timeline_digest": 111,
+        "audio_mix_digest": 141,
+        "render_policy_digest": 113,
+        "manifest_digest": 142
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV2",
+      {
+        "contract_version": 140,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 141,
+        "render_policy_digest": 113,
+        "manifest_digest": 142
+      }
+    ],
+    [
+      "value",
+      "sha256:c798dc92f3d4942da6893f20a1063b4988e898cd98cda965c42183181dd53e65"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 142,
+        "status": 122,
+        "output_artifact": 128,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 145
+      }
+    ],
+    [
+      "value",
+      "sha256:8aaa8f391e121cffe978c0c2026ef3b10b0ebd06fefd520da440c437447bbd6f"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 142,
+        "final_render_receipt": 146,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 125,
+        "receipt_digest": 147
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "HephaestusFinalRenderReceiptV2",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 142,
+        "status": 122,
+        "output_artifact": 134,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 145
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "ReelsFactoryReceiptV2",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 142,
+        "final_render_receipt": 149,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 125,
+        "receipt_digest": 147
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 140,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "timeline_digest": 111,
+        "audio_mix_digest": 141,
+        "render_policy_digest": 113,
+        "manifest_digest": 142,
+        "audio_artifacts": 110
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 30,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        152
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 30,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 153,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 33,
+        "kind": 14,
+        "uri": 34,
+        "sha256": 35,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 36,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        155
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 6,
+        "generation_nonce": 31,
+        "prompt": 32,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 156,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "list",
+      [
+        154,
+        157
+      ]
+    ],
+    [
+      "value",
+      "sha256:29312d8f069333fd9a43ff6836b4e1f19a08195ce6e948925ea0bc76ee472755"
+    ],
+    [
+      "value",
+      "sha256:e605fc02f5bc44a6aa857b108f887f4e215d4a2ffd6c910dad4342267d80cc47"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 158,
+        "idempotency_key": 159,
+        "manifest_digest": 160
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 33,
+        "kind": 14,
+        "uri": 34,
+        "sha256": 35,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 88,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 36,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        162
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 88,
+        "generation_nonce": 31,
+        "prompt": 32,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 163,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "list",
+      [
+        29,
+        164
+      ]
+    ],
+    [
+      "value",
+      "sha256:0ff2f53caae2ed2a08587f69e0112fbd6a3b446251d2ce94072242d68204bce0"
+    ],
+    [
+      "value",
+      "sha256:afee7780585f0d1e58808022863d2e7df6385e1d0c9da4b747e4324ed196045a"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 165,
+        "idempotency_key": 166,
+        "manifest_digest": 167
+      }
+    ],
+    [
+      "list",
+      [
+        29,
+        157
+      ]
+    ],
+    [
+      "value",
+      "sha256:de8595fd10bac2ed891ef7750475fb92f16442479293ab25749e50b109e0682f"
+    ],
+    [
+      "value",
+      "sha256:3a2119f15b0d40e30e8d943b40a81a745f6ea25e99ef14cbe62fd7f8348e1686"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 169,
+        "idempotency_key": 170,
+        "manifest_digest": 171
+      }
+    ],
+    [
+      "value",
+      "tampered"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 173,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 26,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 55
+      }
+    ],
+    [
+      "value",
+      "sha256:46aa40833d8f399422bf5532f74eaa3476e1365428dc8443533bf80a86c5ce96"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 153,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 175
+      }
+    ],
+    [
+      "value",
+      "https://cdn.example/image.png"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 177,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        178
+      ]
+    ],
+    [
+      "value",
+      "sha256:17762e84681c42f21be3f2f8085d24eb8c2cf1e594729a51ce7493a9861364ef"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 179,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 180
+      }
+    ],
+    [
+      "value",
+      "independently valid but unauthorized prompt"
+    ],
+    [
+      "value",
+      "sha256:fe2923a574ef9c1d044ce7b6acb6eb591e59a33aaceeb868820b2ba6842dd46a"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 182,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 26,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 183
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoRequestV1",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 182,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 47,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 183
+      }
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000000"
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 6,
+        "generation_nonce": 186,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 26,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 30,
+        "generation_nonce": 1,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 153,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 88,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        189
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 88,
+        "generation_nonce": 2,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 190,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      3
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000003"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 192,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        194
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 192,
+        "generation_nonce": 193,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 195,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      4
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000004"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 197,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        199
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 197,
+        "generation_nonce": 198,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 200,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      5
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000005"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 202,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        204
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 202,
+        "generation_nonce": 203,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 205,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      6
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000006"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 207,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        209
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 207,
+        "generation_nonce": 208,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 210,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      7
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000007"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 212,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        214
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 212,
+        "generation_nonce": 213,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 215,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      8
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000008"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 217,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        219
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 217,
+        "generation_nonce": 218,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 220,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      9
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000009"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 222,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        224
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 222,
+        "generation_nonce": 223,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 225,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      10
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 227,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        228
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 227,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 229,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 3,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        231
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 3,
+        "generation_nonce": 31,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 232,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      12
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000012"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 234,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        236
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 234,
+        "generation_nonce": 235,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 237,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      13
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000013"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 239,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        241
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 239,
+        "generation_nonce": 240,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 242,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      14
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000014"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 244,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        246
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 244,
+        "generation_nonce": 245,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 247,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      15
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000015"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 249,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        251
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 249,
+        "generation_nonce": 250,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 252,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "value",
+      16
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000016"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 254,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        256
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 254,
+        "generation_nonce": 255,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 257,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "list",
+      [
+        187,
+        188,
+        191,
+        196,
+        201,
+        206,
+        211,
+        216,
+        221,
+        226,
+        230,
+        233,
+        238,
+        243,
+        248,
+        253,
+        258
+      ]
+    ],
+    [
+      "value",
+      "sha256:59d444be02c868c11ed8dc3b245eed217bc905900cde6ed32acd9e1a5471a88d"
+    ],
+    [
+      "value",
+      "sha256:3ba243d2bed08f513f563efc7b3612960e0ff4f39afbc87f642f68d0abb6abfc"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 6,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 259,
+        "idempotency_key": 260,
+        "manifest_digest": 261
+      }
+    ],
+    [
+      "value",
+      "sha256:0fdb4e193b99ce507fde219286688fbcdc6f4f0f44d80269ca081bef87ac0875"
+    ],
+    [
+      "value",
+      "sha256:d68a847cc05f87f5189f439b65dd568658551ebd1ec6738855f074062702661a"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 6,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 40,
+        "idempotency_key": 263,
+        "manifest_digest": 264
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatManifestV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 6,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 52,
+        "idempotency_key": 263,
+        "manifest_digest": 264
+      }
+    ],
+    [
+      "value",
+      "sha256:407369e88ea8582c16c8fc6ae189b0081911b673c92ef92c4b91059384284b7c"
+    ],
+    [
+      "value",
+      "sha256:4e5d3b1a9db8648062760cd71a7b7947e8c42defb3109865c40c28cb98a03fa3"
+    ],
+    [
+      "value",
+      "sha256:d9d52528e09a1ff636fa8b4b5c108b8c50058e96a63676e1c34ffc86ade5fb01"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 267,
+        "paid_budget_authority_digest": 5,
+        "beats": 40,
+        "idempotency_key": 268,
+        "manifest_digest": 269
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatManifestV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 267,
+        "paid_budget_authority_digest": 5,
+        "beats": 52,
+        "idempotency_key": 268,
+        "manifest_digest": 269
+      }
+    ],
+    [
+      "value",
+      "https:///missing-host.mp4"
+    ],
+    [
+      "value",
+      "sha256:8e5fc8c8f5458c6686365c15f866a8ec715ad2c80e75ffee3d18a5adb8e8c5f9"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 128,
+        "output_url": 272,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 273
+      }
+    ],
+    [
+      "value",
+      "https://user:pass@cdn.example/out.mp4"
+    ],
+    [
+      "value",
+      "sha256:06d5db3e473754b057991f1d0abbb7b01ca62ad79cf7a47a504fc797c3f05528"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 128,
+        "output_url": 275,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 276
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 130,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        278
+      ]
+    ],
+    [
+      "value",
+      "sha256:1428463d4230ca59d01c753487116db610cfbecad164cdba70a9f456c7f38b65"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 279,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 280
+      }
+    ],
+    [
+      "value",
+      "2048"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 13,
+        "kind": 14,
+        "uri": 15,
+        "sha256": 16,
+        "mime": 17,
+        "bytes_len": 282,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 22,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        283
+      ]
+    ],
+    [
+      "value",
+      "sha256:b48ba4cc5b44f55b33c5522c5feed55e48d609d6af06466f85502ce9df0f038b"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 54,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "prompt": 8,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 284,
+        "provider": 27,
+        "model": 28,
+        "request_digest": 285
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 64,
+        "kind": 65,
+        "uri": 66,
+        "sha256": 67,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 11,
+        "height": 12,
+        "beat_index": 30,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 71,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "value",
+      "sha256:7c02adb3e5d8dc0a2c37377d786a3d20c51f9d8fe1393a4b8c55bc65f226e4ab"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "request_digest": 55,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 62,
+        "status": 63,
+        "artifact": 287,
+        "receipt_digest": 288
+      }
+    ],
+    [
+      "value",
+      "/absolute/beat-0.mp4"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 64,
+        "kind": 65,
+        "uri": 290,
+        "sha256": 67,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 71,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "value",
+      "sha256:a07eed3c93164081c1727c6cea9e916e2386f61b40ce635830bc532a3201c524"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "request_digest": 55,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 62,
+        "status": 63,
+        "artifact": 291,
+        "receipt_digest": 292
+      }
+    ],
+    [
+      "list",
+      [
+        74
+      ]
+    ],
+    [
+      "value",
+      "sha256:490649079798b60a15c112ca6480ebdd9b70ece0858cefdb883009ea4cb8e9c2"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 87,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 294,
+        "receipt_digest": 295
+      }
+    ],
+    [
+      "value",
+      "sha256:0f424081f94b3cfd41289fd2ee2b77b6294c4c53d330941ef2326f50424a4de2"
+    ],
+    [
+      "value",
+      "sha256:d1b581d8bed9ddcc869a669807a609151695e7c380de3795d73ac066ed66e35b"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 30,
+        "factory_revision": 3,
+        "plan_digest": 297,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 31,
+        "request_digest": 58,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 77,
+        "status": 63,
+        "artifact": 82,
+        "receipt_digest": 298
+      }
+    ],
+    [
+      "list",
+      [
+        74,
+        299
+      ]
+    ],
+    [
+      "value",
+      "sha256:3c400b10a6e08879f2dd151668c2bf38d199812cbca4aea2907aa2972e9c6144"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 87,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 300,
+        "receipt_digest": 301
+      }
+    ],
+    [
+      "list",
+      [
+        72,
+        72
+      ]
+    ],
+    [
+      "value",
+      "sha256:33119c82c98579f02856f0e35da34611c32aafd8c01bbc0106304201d7481641"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 140,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 303,
+        "timeline_digest": 111,
+        "audio_mix_digest": 141,
+        "render_policy_digest": 113,
+        "manifest_digest": 304
+      }
+    ],
+    [
+      "value",
+      "sha256:14ff521a897fb72450f6108638bea4ec75ffc24dbeaa43bbafa23628ee5b9d4e"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 306
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 65,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        308,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:9203a57967eb13e5f21d40424397fda7b21807652c02b616e734789fb0399847"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 309,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 310
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 65,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        312,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 310,
+        "audio_artifacts": 313
+      }
+    ],
+    [
+      "value",
+      "application/octet-stream"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 315,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        316,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:7b3b32e455e4500d20c281997d4a7a42d8502e1ce7d63b7f6e1b9e7102477308"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 317,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 318
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 315,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        320,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 318,
+        "audio_artifacts": 321
+      }
+    ],
+    [
+      "value",
+      "audio/"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 323,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        324,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:47c7a3d638d1e9d3dbdceb5feaec21ea26165ddc2ff39a9066fb17f1398d66f2"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 325,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 326
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 323,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        328,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 326,
+        "audio_artifacts": 329
+      }
+    ],
+    [
+      "value",
+      "audio/ "
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 331,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        332,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:2a58359fb3e2e111f22fb45132a98da1e071d8ebcf9320bb3341bf6a8b8a798f"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 333,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 334
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 331,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        336,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 334,
+        "audio_artifacts": 337
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 6,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        339,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:6b5d187c18815e6faee0ffddea261bccd28df17627ee31e0ea644b8f25df0c9f"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 340,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 341
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 6,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        343,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 341,
+        "audio_artifacts": 344
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 6,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        346,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:bf284b71d2fdd01d068dea8d69db486adc8a01e0e04ef8c763959b2de95ffdf0"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 347,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 348
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 6,
+        "width": 19,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        350,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 348,
+        "audio_artifacts": 351
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 30,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        353,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:6c31d5cbf86f2cb67689cb528a424b83143869e316cd156f179cae5cd4ad1ebb"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 354,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 355
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 30,
+        "height": 19,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        357,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 355,
+        "audio_artifacts": 358
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 30,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        360,
+        109
+      ]
+    ],
+    [
+      "value",
+      "sha256:83a604291ea1fbf6730d63142a44ebe6fa826d30ab269f89692426abf42ee935"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 361,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 362
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 30,
+        "beat_index": 6,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 103,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        364,
+        118
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 362,
+        "audio_artifacts": 365
+      }
+    ],
+    [
+      "list",
+      [
+        109,
+        104
+      ]
+    ],
+    [
+      "value",
+      "sha256:7a72b8f8a00d8892540e7e71cd89a7856dd2275c5f7bb8791c31852a60faa0a7"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 367,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 368
+      }
+    ],
+    [
+      "tuple",
+      [
+        118,
+        117
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 368,
+        "audio_artifacts": 370
+      }
+    ],
+    [
+      "list",
+      [
+        104,
+        104
+      ]
+    ],
+    [
+      "value",
+      "sha256:2e6d80d9958e3cf5a5c7bc12920008c172b8727ba3289927749c45403b8f05c5"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 372,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 373
+      }
+    ],
+    [
+      "tuple",
+      [
+        117,
+        117
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 373,
+        "audio_artifacts": 375
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        104,
+        377
+      ]
+    ],
+    [
+      "value",
+      "sha256:cd6ded35627343a811fcabeec5ba97bbda85af74988f0f483ea18841f7ae6775"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 378,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 379
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 96,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        117,
+        381
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 379,
+        "audio_artifacts": 382
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        104,
+        384
+      ]
+    ],
+    [
+      "value",
+      "sha256:cd4318c51077808662d08c9234c915743c25459fc7e65ac9abc8a315cfe6bef1"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 385,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 386
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 99,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        117,
+        388
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 386,
+        "audio_artifacts": 389
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        104,
+        391
+      ]
+    ],
+    [
+      "value",
+      "sha256:c8074b8947d4e42ce0daba61e0f6c9e04034912eb2155d9f04dddec021736553"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 392,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 393
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 98,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 30,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        117,
+        395
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 393,
+        "audio_artifacts": 396
+      }
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 88,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "list",
+      [
+        104,
+        398
+      ]
+    ],
+    [
+      "value",
+      "sha256:45a52ed3caaca3cc6ab3bf3be5b8dc9148cc9d3d6fef3714775e02cc4853a55f"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 399,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 400
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 105,
+        "kind": 97,
+        "uri": 106,
+        "sha256": 107,
+        "mime": 100,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 19,
+        "height": 19,
+        "beat_index": 88,
+        "producer_planet": 101,
+        "producer_node_id": 102,
+        "execution_id": 108,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "tuple",
+      [
+        117,
+        402
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 112,
+        "render_policy_digest": 113,
+        "manifest_digest": 400,
+        "audio_artifacts": 403
+      }
+    ],
+    [
+      "value",
+      "sha256:b201ec90ea9e550bb53c62aa0356ff7021936bde3f86e7a24616e86a66062a72"
+    ],
+    [
+      "value",
+      "sha256:d708866c38fb6ad51090ce5dbc0f87dc2bb13cc530c69b92030d66cc4cccff47"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 91,
+        "video_artifacts": 95,
+        "audio_artifacts": 110,
+        "timeline_digest": 111,
+        "audio_mix_digest": 405,
+        "render_policy_digest": 113,
+        "manifest_digest": 406
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV3",
+      {
+        "contract_version": 94,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 405,
+        "render_policy_digest": 113,
+        "manifest_digest": 406,
+        "audio_artifacts": 119
+      }
+    ],
+    [
+      "value",
+      false
+    ],
+    [
+      "value",
+      "sha256:420ab3c7263482c7a70c36a84cca01bdeb3314460ffb82d339c358d78c563b21"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 128,
+        "output_url": 129,
+        "mechanical_qa_passed": 409,
+        "rendered_at_utc": 131,
+        "receipt_digest": 410
+      }
+    ],
+    [
+      "value",
+      "failed"
+    ],
+    [
+      "value",
+      "sha256:f5c8d7de77922453db106994c217f464a6508893294d78e45a3c7c39828f8a58"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 412,
+        "output_artifact": 128,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 413
+      }
+    ],
+    [
+      "value",
+      "2026-08-01T08:00:00+00:00"
+    ],
+    [
+      "value",
+      "sha256:2de990f8f8159859927cf851708025a17bde5dd5b815ad42030c72fdde127007"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 128,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 415,
+        "receipt_digest": 416
+      }
+    ],
+    [
+      "value",
+      "https://cdn.example/substituted.mp4"
+    ],
+    [
+      "value",
+      "sha256:728f5fe484fa27a3328b224257266c7b9b48f6a55f19dc8dbddac57a8ebf7312"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 114,
+        "final_render_receipt": 133,
+        "status": 63,
+        "output_url": 418,
+        "output_sha256": 125,
+        "receipt_digest": 419
+      }
+    ],
+    [
+      "value",
+      "sha256:8bab441404c70b1f9e4c30f06b3e1d685aab7687d857c8efe1aac0eb8373b19a"
+    ],
+    [
+      "value",
+      "sha256:f9f85a5e372ca033552458a28f3faee45667e2b8f38ab66178e69f747d3501c2"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 421,
+        "final_render_receipt": 133,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 125,
+        "receipt_digest": 422
+      }
+    ],
+    [
+      "value",
+      "reference.png"
+    ],
+    [
+      "value",
+      "factory-artifacts/reference.png"
+    ],
+    [
+      "value",
+      "sha256:a8918aa423075b0abf15bdbc318101a2ac557c2a2c6fc094737de8774f3aa06d"
+    ],
+    [
+      "value",
+      "exec-reference.png"
+    ],
+    [
+      "dict",
+      {
+        "artifact_id": 424,
+        "kind": 14,
+        "uri": 425,
+        "sha256": 426,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 427,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 24,
+        "edge_receipt_digests": 24,
+        "provenance_refs": 24,
+        "consent_refs": 24
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 424,
+        "kind": 14,
+        "uri": 425,
+        "sha256": 426,
+        "mime": 17,
+        "bytes_len": 18,
+        "duration_ms": 19,
+        "width": 11,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 20,
+        "producer_node_id": 21,
+        "execution_id": 427,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatSpecV1",
+      {
+        "beat_index": 30,
+        "generation_nonce": 7,
+        "prompt": 32,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "reference_artifacts": 50,
+        "provider": 27,
+        "model": 28
+      }
+    ],
+    [
+      "tuple",
+      [
+        48,
+        430
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatManifestV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 431,
+        "idempotency_key": 41,
+        "manifest_digest": 42
+      }
+    ],
+    [
+      "value",
+      "sha256:febf6eaa52dadd8f2df89ba07627ab2b6b3a9484a611af7ab18f2fd8b5c00014"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatManifestV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 52,
+        "idempotency_key": 433,
+        "manifest_digest": 42
+      }
+    ],
+    [
+      "value",
+      "sha256:eaea078f6d38413a749036784d26212be7a7a079e77dc558e7629c7717fcfcf4"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "FactoryBeatManifestV1",
+      {
+        "contract_version": 0,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "beats": 52,
+        "idempotency_key": 41,
+        "manifest_digest": 435
+      }
+    ],
+    [
+      "value",
+      720
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 64,
+        "kind": 65,
+        "uri": 66,
+        "sha256": 67,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 437,
+        "height": 12,
+        "beat_index": 6,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 71,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoReceiptV1",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "request_digest": 55,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 62,
+        "status": 63,
+        "artifact": 438,
+        "receipt_digest": 73
+      }
+    ],
+    [
+      "value",
+      "sha256:b62be0a0451e48f397dd225757f60eb289e3fc4fcc90ac0e390e3f4da560620f"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoReceiptV1",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 6,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 7,
+        "request_digest": 55,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 62,
+        "status": 63,
+        "artifact": 75,
+        "receipt_digest": 440
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoReceiptV1",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 30,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 31,
+        "request_digest": 58,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 77,
+        "status": 63,
+        "artifact": 85,
+        "receipt_digest": 73
+      }
+    ],
+    [
+      "tuple",
+      [
+        76,
+        442
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatArtifactSetReceiptV1",
+      {
+        "contract_version": 87,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 443,
+        "receipt_digest": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "StrictAllBeatArtifactRefV1",
+      {
+        "artifact_id": 78,
+        "kind": 65,
+        "uri": 79,
+        "sha256": 67,
+        "mime": 68,
+        "bytes_len": 18,
+        "duration_ms": 9,
+        "width": 11,
+        "height": 12,
+        "beat_index": 30,
+        "producer_planet": 69,
+        "producer_node_id": 70,
+        "execution_id": 81,
+        "producer_revision": 23,
+        "image_digest": 19,
+        "source_output_digests": 45,
+        "edge_receipt_digests": 45,
+        "provenance_refs": 45,
+        "consent_refs": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatVideoReceiptV1",
+      {
+        "contract_version": 61,
+        "workspace_id": 1,
+        "run_id": 2,
+        "beat_index": 30,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "generation_nonce": 31,
+        "request_digest": 58,
+        "duration_ms": 9,
+        "fps": 10,
+        "width": 11,
+        "height": 12,
+        "provider": 27,
+        "model": 28,
+        "provider_job_id": 77,
+        "status": 63,
+        "artifact": 445,
+        "receipt_digest": 83
+      }
+    ],
+    [
+      "tuple",
+      [
+        76,
+        446
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatArtifactSetReceiptV1",
+      {
+        "contract_version": 87,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 447,
+        "receipt_digest": 90
+      }
+    ],
+    [
+      "value",
+      "sha256:7b828007b56473dba12557fc8bd8f293a47c9c21853c543d61c8bc80d7acb026"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatArtifactSetReceiptV1",
+      {
+        "contract_version": 87,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 92,
+        "receipt_digest": 449
+      }
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000099"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "BeatArtifactSetReceiptV1",
+      {
+        "contract_version": 87,
+        "workspace_id": 451,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "expected_beat_count": 88,
+        "video_receipts": 92,
+        "receipt_digest": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV2",
+      {
+        "contract_version": 140,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 452,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 141,
+        "render_policy_digest": 113,
+        "manifest_digest": 142
+      }
+    ],
+    [
+      "value",
+      "sha256:680921cbc365167af31a266e4756df8f34a9a5377ea1689ae0b9e139153378f6"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "AtroposFanInManifestV2",
+      {
+        "contract_version": 140,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt": 93,
+        "video_artifacts": 116,
+        "timeline_digest": 111,
+        "audio_mix_digest": 141,
+        "render_policy_digest": 113,
+        "manifest_digest": 454
+      }
+    ],
+    [
+      "value",
+      "sha256:52a118a9907ee41226e8b172592d44e5a453da0ac39b658fdd0f0a8a9966d090"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "HephaestusFinalRenderReceiptV2",
+      {
+        "contract_version": 121,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 134,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 456
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "HephaestusFinalRenderReceiptV2",
+      {
+        "contract_version": 121,
+        "workspace_id": 451,
+        "run_id": 2,
+        "factory_revision": 3,
+        "fan_in_manifest_digest": 114,
+        "status": 122,
+        "output_artifact": 134,
+        "output_url": 129,
+        "mechanical_qa_passed": 130,
+        "rendered_at_utc": 131,
+        "receipt_digest": 132
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "ReelsFactoryReceiptV2",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 114,
+        "final_render_receipt": 458,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 125,
+        "receipt_digest": 137
+      }
+    ],
+    [
+      "value",
+      "sha256:0988ba358ea1535159a7a379c39111608c804065b3214c5052e45a7e2e04ad7d"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "ReelsFactoryReceiptV2",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 114,
+        "final_render_receipt": 135,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 460,
+        "receipt_digest": 137
+      }
+    ],
+    [
+      "value",
+      "sha256:b2bb956eac21f9461cdce5fab0b8d99d9a609b957a3b32616decb769faadce42"
+    ],
+    [
+      "model",
+      "hiob_contracts.all_beat_video",
+      "ReelsFactoryReceiptV2",
+      {
+        "contract_version": 136,
+        "workspace_id": 1,
+        "run_id": 2,
+        "factory_revision": 3,
+        "plan_digest": 4,
+        "paid_budget_authority_digest": 5,
+        "factory_manifest_digest": 42,
+        "beat_artifact_set_receipt_digest": 90,
+        "fan_in_manifest_digest": 114,
+        "final_render_receipt": 135,
+        "status": 63,
+        "output_url": 129,
+        "output_sha256": 125,
+        "receipt_digest": 462
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "arg": 43,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 53
+    },
+    {
+      "arg": 56,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 57
+    },
+    {
+      "arg": 59,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 60
+    },
+    {
+      "arg": 74,
+      "args": 45,
+      "class": "BeatVideoReceiptV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 76
+    },
+    {
+      "arg": 84,
+      "args": 45,
+      "class": "BeatVideoReceiptV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 86
+    },
+    {
+      "arg": 91,
+      "args": 45,
+      "class": "BeatArtifactSetReceiptV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 93
+    },
+    {
+      "arg": 120,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 120,
+      "base_method": true
+    },
+    {
+      "arg": 115,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 120
+    },
+    {
+      "arg": 133,
+      "args": 45,
+      "class": "HephaestusFinalRenderReceiptV2",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 135
+    },
+    {
+      "arg": 138,
+      "args": 45,
+      "class": "ReelsFactoryReceiptV2",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 139
+    },
+    {
+      "arg": 143,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 144
+    },
+    {
+      "arg": 148,
+      "args": 45,
+      "class": "ReelsFactoryReceiptV2",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 150
+    },
+    {
+      "arg": 151,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "error": "Extra inputs are not permitted",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 161,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "error": "Value error, manifest beat indices must be exactly 0..N-1",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 168,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "error": "Value error, manifest beat indices must be exactly 0..N-1",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 172,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "error": "Value error, manifest beat indices must be exactly 0..N-1",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 174,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "error": "Value error, request_digest does not match beat video request",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 176,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "error": "Value error, reference artifact beat_index must be absent or match request beat",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 181,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "error": "Value error, reference artifact uri must be a durable relative storage key",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 184,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 185
+    },
+    {
+      "arg": 262,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "error": "Tuple should have at most 16 items after validation, not 17",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 265,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 266
+    },
+    {
+      "arg": 270,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 271
+    },
+    {
+      "arg": 274,
+      "args": 45,
+      "class": "HephaestusFinalRenderReceiptV2",
+      "error": "Value error, output_url must be credential-free HTTPS with a valid host",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 277,
+      "args": 45,
+      "class": "HephaestusFinalRenderReceiptV2",
+      "error": "Value error, output_url must be credential-free HTTPS with a valid host",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 281,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "error": "Input should be a valid integer",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 286,
+      "args": 45,
+      "class": "BeatVideoRequestV1",
+      "error": "Input should be a valid integer",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 289,
+      "args": 45,
+      "class": "BeatVideoReceiptV1",
+      "error": "Value error, artifact beat_index does not match receipt",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 293,
+      "args": 45,
+      "class": "BeatVideoReceiptV1",
+      "error": "Value error, artifact uri must be a durable relative storage key",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 296,
+      "args": 45,
+      "class": "BeatArtifactSetReceiptV1",
+      "error": "Value error, video receipts must cover exactly 0..N-1",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 302,
+      "args": 45,
+      "class": "BeatArtifactSetReceiptV1",
+      "error": "Value error, video receipt scope or digest does not match set",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 305,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "error": "Value error, video_artifacts must exactly match ordered video receipts",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 307,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Field required",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 314,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 314,
+      "base_method": true
+    },
+    {
+      "arg": 311,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact must have kind audio and an audio/* MIME",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 322,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 322,
+      "base_method": true
+    },
+    {
+      "arg": 319,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact must have kind audio and an audio/* MIME",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 330,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 330,
+      "base_method": true
+    },
+    {
+      "arg": 327,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact must have kind audio and an audio/* MIME",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 338,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 338,
+      "base_method": true
+    },
+    {
+      "arg": 335,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact must have kind audio and an audio/* MIME",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 345,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 345,
+      "base_method": true
+    },
+    {
+      "arg": 342,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact bytes_len must be positive",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 352,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 352,
+      "base_method": true
+    },
+    {
+      "arg": 349,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact duration_ms must be positive",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 359,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 359,
+      "base_method": true
+    },
+    {
+      "arg": 356,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact width and height must be null",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 366,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 366,
+      "base_method": true
+    },
+    {
+      "arg": 363,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio artifact width and height must be null",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 371,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 371,
+      "base_method": true
+    },
+    {
+      "arg": 369,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio_artifacts must uniquely match ordered video artifact beats",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 376,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 376,
+      "base_method": true
+    },
+    {
+      "arg": 374,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio_artifacts must uniquely match ordered video artifact beats",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 383,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 383,
+      "base_method": true
+    },
+    {
+      "arg": 380,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio_artifacts must uniquely match ordered video artifact beats",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 390,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 390,
+      "base_method": true
+    },
+    {
+      "arg": 387,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio_artifacts must uniquely match ordered video artifact beats",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 397,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 397,
+      "base_method": true
+    },
+    {
+      "arg": 394,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio_artifacts must uniquely match ordered video artifact beats",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 404,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 404,
+      "base_method": true
+    },
+    {
+      "arg": 401,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio_artifacts must uniquely match ordered video artifact beats",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 408,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "kw": 44,
+      "method": "_bind_fan_in",
+      "result": 408,
+      "base_method": true
+    },
+    {
+      "arg": 407,
+      "args": 45,
+      "class": "AtroposFanInManifestV3",
+      "error": "Value error, audio_mix_digest must exactly bind ordered audio_artifacts",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 411,
+      "args": 45,
+      "class": "HephaestusFinalRenderReceiptV2",
+      "error": "Input should be True",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 414,
+      "args": 45,
+      "class": "HephaestusFinalRenderReceiptV2",
+      "error": "Input should be 'ready'",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 417,
+      "args": 45,
+      "class": "HephaestusFinalRenderReceiptV2",
+      "error": "Value error, timestamp must be an ISO-8601 UTC value ending in Z",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 420,
+      "args": 45,
+      "class": "ReelsFactoryReceiptV2",
+      "error": "Value error, output_url does not match final render receipt",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 423,
+      "args": 45,
+      "class": "ReelsFactoryReceiptV2",
+      "error": "Value error, fan_in_manifest_digest does not match final render receipt",
+      "kw": 44,
+      "method": "model_validate"
+    },
+    {
+      "arg": 428,
+      "args": 45,
+      "class": "StrictAllBeatArtifactRefV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 429
+    },
+    {
+      "arg": 104,
+      "args": 45,
+      "class": "StrictAllBeatArtifactRefV1",
+      "kw": 44,
+      "method": "model_validate",
+      "result": 117
+    },
+    {
+      "arg": 432,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "error": "generation_nonce must be unique per beat",
+      "kw": 44,
+      "method": "_bind_all_beats"
+    },
+    {
+      "arg": 434,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "error": "idempotency_key does not match factory beat manifest",
+      "kw": 44,
+      "method": "_bind_all_beats"
+    },
+    {
+      "arg": 436,
+      "args": 45,
+      "class": "FactoryBeatManifestV1",
+      "error": "manifest_digest does not match factory beat manifest",
+      "kw": 44,
+      "method": "_bind_all_beats"
+    },
+    {
+      "arg": 439,
+      "args": 45,
+      "class": "BeatVideoReceiptV1",
+      "error": "artifact dimensions or duration do not match request",
+      "kw": 44,
+      "method": "_bind_success_artifact"
+    },
+    {
+      "arg": 441,
+      "args": 45,
+      "class": "BeatVideoReceiptV1",
+      "error": "receipt_digest does not match beat video receipt",
+      "kw": 44,
+      "method": "_bind_success_artifact"
+    },
+    {
+      "arg": 444,
+      "args": 45,
+      "class": "BeatArtifactSetReceiptV1",
+      "error": "video receipt digests must be unique",
+      "kw": 44,
+      "method": "_bind_complete_set"
+    },
+    {
+      "arg": 448,
+      "args": 45,
+      "class": "BeatArtifactSetReceiptV1",
+      "error": "video artifact digests must be unique",
+      "kw": 44,
+      "method": "_bind_complete_set"
+    },
+    {
+      "arg": 450,
+      "args": 45,
+      "class": "BeatArtifactSetReceiptV1",
+      "error": "receipt_digest does not match beat artifact set",
+      "kw": 44,
+      "method": "_bind_complete_set"
+    },
+    {
+      "arg": 453,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "error": "beat artifact set scope or digest does not match fan-in",
+      "kw": 44,
+      "method": "_bind_fan_in"
+    },
+    {
+      "arg": 455,
+      "args": 45,
+      "class": "AtroposFanInManifestV2",
+      "error": "manifest_digest does not match Atropos fan-in",
+      "kw": 44,
+      "method": "_bind_fan_in"
+    },
+    {
+      "arg": 457,
+      "args": 45,
+      "class": "HephaestusFinalRenderReceiptV2",
+      "error": "receipt_digest does not match final render receipt",
+      "kw": 44,
+      "method": "_bind_final_render"
+    },
+    {
+      "arg": 459,
+      "args": 45,
+      "class": "ReelsFactoryReceiptV2",
+      "error": "final render receipt scope does not match factory",
+      "kw": 44,
+      "method": "_bind_terminal_success"
+    },
+    {
+      "arg": 461,
+      "args": 45,
+      "class": "ReelsFactoryReceiptV2",
+      "error": "output_sha256 does not match final render artifact",
+      "kw": 44,
+      "method": "_bind_terminal_success"
+    },
+    {
+      "arg": 463,
+      "args": 45,
+      "class": "ReelsFactoryReceiptV2",
+      "error": "receipt_digest does not match reels factory receipt",
+      "kw": 44,
+      "method": "_bind_terminal_success"
+    }
+  ]
+}
