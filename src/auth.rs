@@ -623,3 +623,156 @@ mod tests {
         .unwrap();
     }
 }
+
+#[cfg(test)]
+mod legacy_verification {
+    use super::*;
+
+    #[test]
+    fn verifies_legacy_claim_defaults_and_rejects_invalid_credentials() {
+        Python::attach(|py| -> PyResult<()> {
+            let m = py.import(MODULE)?;
+            let jwt = py.import("jwt")?;
+            let secret = py.import("secrets")?.call_method1("token_hex", (32,))?;
+            let now = py.import("time")?.call_method0("time")?.extract::<f64>()? as i64;
+            let base = PyDict::new(py);
+            for (key, value) in [
+                ("iss", "hiob-control-plane"),
+                ("sub", "hiob-star"),
+                ("aud", "hiob-ares"),
+                ("scope", "node:*:execute node:ares:execute"),
+                ("workspace_id", "ws-1"),
+                ("jti", "fixture"),
+            ] {
+                base.set_item(key, value)?;
+            }
+            base.set_item("iat", now - 120)?;
+            base.set_item("exp", now + 60)?;
+            let opts = PyDict::new(py);
+            opts.set_item("expected_audience", "hiob-ares")?;
+            opts.set_item("secret", &secret)?;
+            opts.set_item("leeway_s", 0)?;
+            let encode = |data: Bound<'_, PyDict>| {
+                jwt.call_method1("encode", (data.unbind(), &secret, "HS256"))
+            };
+            let verify =
+                |token: &Py<PyAny>| m.call_method("verify_service_token", (token,), Some(&opts));
+            let token = encode(base.clone())?.unbind();
+            let claims = verify(&token)?;
+            let dump = m.call_method1("claims_to_dict", (&claims,))?;
+            for key in EXTRA {
+                assert!(claims.getattr(key)?.eq("")? && dump.get_item(key)?.eq("")?);
+            }
+            assert!(claims
+                .getattr("scope")?
+                .eq(PyTuple::new(py, ["node:*:execute", "node:ares:execute"])?)?);
+            for (raw, message) in [
+                ("not-a-token", "missing or malformed"),
+                ("a.b.c", "invalid service JWT header"),
+            ] {
+                assert!(verify(&PyString::new(py, raw).into_any().unbind())
+                    .unwrap_err()
+                    .to_string()
+                    .contains(message));
+            }
+            for (field, value, message) in [
+                ("iss", "wrong", "issuer mismatch"),
+                ("kid", "another-id", "key id mismatch"),
+            ] {
+                let data = base.copy()?;
+                data.set_item(field, value)?;
+                let err = verify(&encode(data)?.unbind()).unwrap_err();
+                assert!(
+                    err.to_string().contains(message),
+                    "unexpected {field} error: {err}"
+                );
+            }
+            let expired = base.copy()?;
+            expired.set_item("exp", now - 60)?;
+            assert!(verify(&encode(expired)?.unbind())
+                .unwrap_err()
+                .to_string()
+                .contains("expired"));
+            opts.set_item(
+                "secret",
+                py.import("secrets")?.call_method1("token_hex", (32,))?,
+            )?;
+            assert!(verify(&token)
+                .unwrap_err()
+                .to_string()
+                .contains("invalid service JWT"));
+            opts.set_item("secret", &secret)?;
+            opts.set_item("workspace_id", "different")?;
+            assert!(verify(&token)
+                .unwrap_err()
+                .to_string()
+                .contains("workspace_id claim mismatch"));
+            opts.del_item("workspace_id")?;
+            for (key, message) in [
+                ("secret", "secret not configured"),
+                ("public_key", "public key not configured"),
+            ] {
+                opts.set_item(key, "")?;
+                assert!(verify(&token).unwrap_err().to_string().contains(message));
+            }
+            for (key, message) in [
+                ("secret", "secret not configured"),
+                ("private_key", "private key not configured"),
+            ] {
+                let mint = PyDict::new(py);
+                mint.set_item("audience", "hiob-ares")?;
+                mint.set_item("workspace_id", "ws")?;
+                mint.set_item("scopes", ["node:read"])?;
+                mint.set_item(key, "")?;
+                assert!(m
+                    .call_method("mint_service_token", (), Some(&mint))
+                    .unwrap_err()
+                    .to_string()
+                    .contains(message));
+            }
+            for (alg, kid) in [("HS256", "hs256-v1"), ("EdDSA", "eddsa-v1")] {
+                assert!(_assert_expected_kid(py, "another-id", alg, kid)
+                    .unwrap_err()
+                    .value(py)
+                    .getattr("code")?
+                    .eq(UNAUTHORIZED)?);
+                let different = if alg == "HS256" { "EdDSA" } else { "HS256" };
+                let headers = PyDict::new(py);
+                headers.set_item("alg", different)?;
+                let stub = py.import("unittest.mock")?.getattr("Mock")?.call0()?;
+                stub.getattr("get_unverified_header")?
+                    .setattr("return_value", headers)?;
+                let err = _verified_header(&stub, token.bind(py), alg, kid).unwrap_err();
+                assert!(err.to_string().contains("algorithm mismatch"));
+            }
+            let err = py.import("jwt")?.getattr("PyJWTError")?;
+            let stub = py.import("unittest.mock")?.getattr("Mock")?.call0()?;
+            stub.setattr("PyJWTError", &err)?;
+            stub.getattr("encode")?
+                .setattr("side_effect", err.call1(("simulated",))?)?;
+            let actual =
+                _encode_service_payload(&stub, base.as_any(), &secret, "HS256", "hs256-v1")
+                    .unwrap_err()
+                    .to_string();
+            assert!(
+                actual.contains("invalid service JWT HS256 signing key")
+                    && !actual.contains(&secret.extract::<String>()?)
+            );
+            // Patch this module's os reference alone while verifying key precedence.
+            let fake = py.import("types")?.getattr("SimpleNamespace")?.call0()?;
+            let environment = PyDict::new(py);
+            environment.set_item("HIOB_PLANET_NODE_SECRET", &secret)?;
+            fake.setattr("environ", environment)?;
+            let patcher = py
+                .import("unittest.mock")?
+                .getattr("patch")?
+                .call_method1("object", (&m, "os", fake))?;
+            patcher.call_method0("start")?;
+            let recovered = signing_secret(py);
+            patcher.call_method0("stop")?;
+            assert!(recovered?.eq(&secret)?);
+            Ok(())
+        })
+        .unwrap()
+    }
+}

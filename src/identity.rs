@@ -102,3 +102,89 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn face_and_voice_bind_the_same_subject_for_element_locks_and_ares() {
+        Python::attach(|py| -> PyResult<()> {
+            let sdk = py.import("hiob_contracts")?;
+            let binding = PyDict::new(py);
+            binding.set_item("subject_id", "mom")?;
+            binding.set_item("face_id", "face-mom-1")?;
+            binding.set_item("voice_id", "tc_voice_mom_1")?;
+            let digest = sdk.call_method(
+                "derive_character_identity_binding_digest_v1",
+                (),
+                Some(&binding),
+            )?;
+            let subject = binding.call_method1("pop", ("subject_id",))?;
+            binding.set_item("identity_binding_digest", &digest)?;
+            let chars = PyDict::new(py);
+            chars.set_item(&subject, &binding)?;
+            let payload = PyDict::new(py);
+            payload.set_item("characters", chars)?;
+            let locks = sdk
+                .getattr("ElementLocks")?
+                .call_method1("from_dict", (&payload,))?;
+            let serialized = locks
+                .call_method0("to_dict")?
+                .get_item("characters")?
+                .get_item(&subject)?;
+            let expected = binding.copy()?;
+            for k in ["hero_cut", "voice_persona"] {
+                expected.set_item(k, py.None())?;
+            }
+            for k in ["sheet", "wardrobe"] {
+                expected.set_item(k, PyDict::new(py))?;
+            }
+            assert!(serialized.eq(expected)?);
+            let slot = sdk.getattr("AresSpeakerSlotV2")?;
+            let lock = sdk.getattr("CharacterLock")?;
+            for primary in [true, false] {
+                let schema = if primary { &slot } else { &lock };
+                let full = binding.copy()?;
+                if primary {
+                    full.set_item("role", "lead")?;
+                    full.set_item("display_name", "수영하는 엄마")?;
+                    full.set_item("subject_id", &subject)?;
+                } else {
+                    full.set_item("persona_id", &subject)?;
+                }
+                let good = schema.call((), Some(&full))?;
+                assert!(good.getattr("identity_binding_digest")?.eq(&digest)?);
+                if !primary {
+                    assert!(good.call_method0("validate")?.is_empty()?);
+                    assert!(good.eq(locks.call_method1("character", (&subject,))?)?);
+                }
+                for missing in [
+                    vec!["voice_id", "identity_binding_digest"],
+                    vec!["face_id", "identity_binding_digest"],
+                    vec!["identity_binding_digest"],
+                    vec![],
+                ] {
+                    let changed = full.copy()?;
+                    if missing.is_empty() {
+                        changed.set_item(
+                            "identity_binding_digest",
+                            format!("sha256:{}", "0".repeat(64)),
+                        )?;
+                    } else {
+                        for k in missing {
+                            changed.del_item(k)?;
+                        }
+                    }
+                    let result = schema.call((), Some(&changed));
+                    if primary {
+                        assert!(result.is_err())
+                    } else {
+                        assert!(!result?.call_method0("validate")?.is_empty()?);
+                    }
+                }
+            }
+            Ok(())
+        })
+        .unwrap()
+    }
+}

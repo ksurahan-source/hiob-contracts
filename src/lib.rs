@@ -28,6 +28,8 @@ pub mod brand;
     feature = "feedback_signal",
     feature = "audio_clip",
     feature = "visual_materialization",
+    feature = "star_reels_view_v1",
+    feature = "storyboard_wire",
     feature = "beat_coverage",
     feature = "ares_script_revision_v1",
     feature = "artemis_product_lock_v1",
@@ -462,6 +464,8 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "star_reels_view_v1",
+    feature = "storyboard_wire",
     feature = "factory_paid_budget_authority_v1",
     feature = "overnight_first_customer_v2",
     feature = "all_beat_video",
@@ -809,3 +813,44 @@ pub mod visual_materialization;
 fn populate_visual_materialization(m: &Bound<'_, PyModule>) -> PyResult<()> {
     visual_materialization::install(m)
 }
+
+#[cfg(any(test, feature = "star_reels_view_v1"))]
+pub mod star_view;
+#[cfg(feature = "star_reels_view_v1")]
+#[pymodule(name = "star_reels_view_v1")]
+fn populate_star_view(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    star_view::install(m)
+}
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/digests.rs"]
+pub mod storyboard_digests;
+#[cfg(feature = "storyboard_wire")]
+#[pymodule(name = "storyboard_two_stage_v1")]
+fn populate_storyboard(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    storyboard_module::install(m)
+}
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/models.rs"]
+mod storyboard_models;
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/budget.rs"]
+mod storyboard_budget;
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/evidence.rs"]
+mod storyboard_evidence;
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/capabilities.rs"]
+mod storyboard_capabilities;
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/module.rs"]
+mod storyboard_module;
+
+#[cfg(test)]
+#[path = "storyboard/tests.rs"]
+mod storyboard_tests;

@@ -1,0 +1,2177 @@
+{
+  "aliases": {
+    "_STRICT_FROZEN": {
+      "constraint": "ConfigDict",
+      "kwargs": {
+        "extra": "forbid",
+        "frozen": true,
+        "strict": true,
+        "revalidate_instances": "always"
+      },
+      "refs": {}
+    },
+    "_STAR_REELS_PURPOSE_LABELS_V3": {
+      "mapping": {
+        "storyboard_draft": "스토리보드 이미지와 음성 16개",
+        "storyboard_regen": "선택 이미지 재생성",
+        "final_production": "최종 영상 제작"
+      }
+    }
+  },
+  "classes": {
+    "_StarReelsBudgetV1": {
+      "doc": null,
+      "fields": {
+        "script": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "image": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "render": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "retries": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "fallbacks": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "character_lock": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_StarReelsBudgetMultiBeatV1": {
+      "doc": "Structural all-beat budget fragment used before the V2 view is sealed.",
+      "fields": {
+        "script": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "image": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "voice": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "render": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "retries": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "fallbacks": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "character_lock": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_StarReelsBudgetV2": {
+      "doc": null,
+      "fields": {
+        "script": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "image": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "video": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "voice": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "render": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "retries": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "fallbacks": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "character_lock": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "all_beat_count": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "paid_budget_authority_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_artifact_set_receipt": [
+          {
+            "union": [
+              {
+                "name": "BeatArtifactSetReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_AtroposRenderArtifactV1": {
+      "doc": null,
+      "fields": {
+        "storage_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_sha256": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "mime": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "video/mp4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "bytes_len": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "gt": 0
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_AtroposRenderReceiptV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AtroposRenderReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "snapshot_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_url": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact": [
+          {
+            "name": "_AtroposRenderArtifactV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_ZeroProviderReplaysV1": {
+      "doc": null,
+      "fields": {
+        "script": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "image": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "render": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_ReelsFactoryReadyReceiptV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ReelsFactoryReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            },
+            "refs": {}
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_plan_revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "athena_receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_review": [
+          {
+            "generic": "dict",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "media_receipt_digests": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "DigestStr"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ],
+        "audio_receipt_digests": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "DigestStr"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ],
+        "sfx_receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "snapshot": [
+          {
+            "generic": "dict",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "render_receipt": [
+          {
+            "name": "_AtroposRenderReceiptV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_attempts": [
+          {
+            "name": "ReelsFactoryProviderAttemptsV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_replays": [
+          {
+            "name": "_ZeroProviderReplaysV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "fallback_calls": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_StarReelsViewReceiptsV1": {
+      "doc": null,
+      "fields": {
+        "factory": [
+          {
+            "union": [
+              {
+                "union": [
+                  {
+                    "union": [
+                      {
+                        "name": "ReelsFactoryProgressReceiptV1"
+                      },
+                      {
+                        "name": "ReelsFactoryFailureReceiptV1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "_ReelsFactoryReadyReceiptV1"
+                  }
+                ]
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_approval": [
+          {
+            "union": [
+              {
+                "name": "AresApprovalReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "plan_approval": [
+          {
+            "union": [
+              {
+                "name": "AresApprovalReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_StarReelsViewReceiptsV2": {
+      "doc": null,
+      "fields": {
+        "factory": [
+          {
+            "union": [
+              {
+                "union": [
+                  {
+                    "union": [
+                      {
+                        "name": "ReelsFactoryProgressReceiptV2"
+                      },
+                      {
+                        "name": "ReelsFactoryFailureReceiptV2"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ReelsFactoryReceiptV2"
+                  }
+                ]
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_approval": [
+          {
+            "union": [
+              {
+                "name": "AresApprovalReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "plan_approval": [
+          {
+            "union": [
+              {
+                "name": "AresApprovalReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "_StarReelsViewReceiptsV3": {
+      "doc": null,
+      "fields": {
+        "factory": [
+          {
+            "union": [
+              {
+                "union": [
+                  {
+                    "union": [
+                      {
+                        "name": "ReelsFactoryProgressReceiptV3"
+                      },
+                      {
+                        "name": "ReelsFactoryFailureReceiptV3"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ReelsFactoryCompletionSummaryV3"
+                  }
+                ]
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_approval": [
+          {
+            "union": [
+              {
+                "name": "AresApprovalReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "plan_approval": [
+          {
+            "union": [
+              {
+                "name": "AresApprovalReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_budget_approval_receipt": [
+          {
+            "union": [
+              {
+                "name": "FactoryPaidBudgetApprovalReceiptV2"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_budget_authority": [
+          {
+            "union": [
+              {
+                "name": "FactoryPaidBudgetAuthorityV2"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "storyboard_phase_a_completion_summary": [
+          {
+            "union": [
+              {
+                "name": "StoryboardPhaseACompletionSummaryV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "StarReelsViewV1": {
+      "doc": "Refresh-safe projection of every durable factory state.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StarReelsView.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "section": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "LockGate"
+              },
+              {
+                "value": "ScriptReview"
+              },
+              {
+                "value": "PlanReview"
+              },
+              {
+                "value": "RunStatus"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "status": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "missing"
+              },
+              {
+                "value": "awaiting_product_approval"
+              },
+              {
+                "value": "revoked"
+              },
+              {
+                "value": "digest_drift"
+              },
+              {
+                "value": "awaiting_script_approval"
+              },
+              {
+                "value": "awaiting_plan_approval"
+              },
+              {
+                "value": "pending"
+              },
+              {
+                "value": "rendering"
+              },
+              {
+                "value": "ready"
+              },
+              {
+                "value": "failed"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            },
+            "refs": {}
+          }
+        ],
+        "stage_output": [
+          {
+            "union": [
+              {
+                "union": [
+                  {
+                    "name": "ProductElementLockDraftV1"
+                  },
+                  {
+                    "generic": "dict",
+                    "args": [
+                      {
+                        "name": "str"
+                      },
+                      {
+                        "name": "Any"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "budget": [
+          {
+            "name": "_StarReelsBudgetV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "review_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipts": [
+          {
+            "name": "_StarReelsViewReceiptsV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_call": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "none"
+              },
+              {
+                "value": "confirmed"
+              },
+              {
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "error": [
+          {
+            "union": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "StarReelsViewV2": {
+      "doc": "All-beat projection with explicit video cost and V2 receipts.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StarReelsView.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "budget": [
+          {
+            "name": "_StarReelsBudgetV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipts": [
+          {
+            "name": "_StarReelsViewReceiptsV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StarReelsViewV1"
+    },
+    "FactoryStoryboardCarrierV1": {
+      "doc": "Digest-only storyboard pointer safe for a Star read projection.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "FactoryStoryboardCarrier.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "storyboard_revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1
+            },
+            "refs": {}
+          }
+        ],
+        "storyboard_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "image_set_receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_receipt_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "execution_manifest_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "StoryboardPhaseACompletionReceiptV1": {
+      "doc": "Server-only proof of the complete paid still phase and draft output.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StoryboardPhaseACompletionReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "purpose": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "storyboard_draft"
+              },
+              {
+                "value": "storyboard_regen"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "plan_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "ares_script_revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "ares_beat_plan_revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "ares_script_revision": [
+          {
+            "name": "AresScriptRevisionV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "ares_beat_plan_revision": [
+          {
+            "name": "AresBeatPlanRevisionV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_budget_approval_receipt": [
+          {
+            "name": "FactoryPaidBudgetApprovalReceiptV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_budget_authority": [
+          {
+            "name": "FactoryPaidBudgetAuthorityV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_budget_authority_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_source_beat_indices": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "int"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1,
+              "max_length": 16
+            },
+            "refs": {}
+          }
+        ],
+        "input_storyboard_draft": [
+          {
+            "union": [
+              {
+                "name": "StoryboardDraftV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "input_image_set_receipt": [
+          {
+            "union": [
+              {
+                "name": "StoryboardImageSetReceiptV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_image_provider_receipt_digests": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1,
+              "max_length": 16
+            },
+            "refs": {}
+          }
+        ],
+        "output_image_set_receipt": [
+          {
+            "name": "StoryboardImageSetReceiptV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_storyboard_draft": [
+          {
+            "name": "StoryboardDraftV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_storyboard_carrier": [
+          {
+            "name": "FactoryStoryboardCarrierV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "completed_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "StoryboardPhaseACompletionSummaryV1": {
+      "doc": "Browser-safe digest projection of the server-only Phase-A proof.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StoryboardPhaseACompletionSummary.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "purpose": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "storyboard_draft"
+              },
+              {
+                "value": "storyboard_regen"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "plan_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_budget_authority_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "max_total_cost_microunits": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "gt": 0
+            },
+            "refs": {}
+          }
+        ],
+        "currency": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "USD"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_storyboard_revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1
+            },
+            "refs": {}
+          }
+        ],
+        "output_storyboard_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_image_set_receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_storyboard_carrier_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "image_count": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 16
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "completed_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "completion_receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "summary_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "StarReelsBudgetV3": {
+      "doc": "Purpose-discriminated zero-capable paid-call projection.",
+      "fields": {
+        "purpose": [
+          {
+            "name": "FactoryPaidBudgetPurposeV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "purpose_label": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "스토리보드 이미지와 음성 16개"
+              },
+              {
+                "value": "선택 이미지 재생성"
+              },
+              {
+                "value": "최종 영상 제작"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "le": 1
+            },
+            "refs": {}
+          }
+        ],
+        "image": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "video": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "voice": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "render": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "le": 1
+            },
+            "refs": {}
+          }
+        ],
+        "retries": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "fallbacks": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "character_lock": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "all_beat_count": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 16
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "storyboard_scene_count": [
+          {
+            "union": [
+              {
+                "name": "int"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 16
+            },
+            "refs": {}
+          }
+        ],
+        "paid_budget_authority_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "storyboard_scene_video_set_summary": [
+          {
+            "union": [
+              {
+                "name": "StoryboardSceneVideoSetSummaryV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "StarReelsViewV3": {
+      "doc": "Two-stage storyboard projection; V2 replay semantics remain untouched.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StarReelsView.v3"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "section": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "LockGate"
+              },
+              {
+                "value": "ScriptReview"
+              },
+              {
+                "value": "PlanReview"
+              },
+              {
+                "value": "StoryboardReview"
+              },
+              {
+                "value": "ProductionBudgetApproval"
+              },
+              {
+                "value": "RunStatus"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "status": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "missing"
+              },
+              {
+                "value": "awaiting_product_approval"
+              },
+              {
+                "value": "revoked"
+              },
+              {
+                "value": "digest_drift"
+              },
+              {
+                "value": "awaiting_script_approval"
+              },
+              {
+                "value": "awaiting_plan_approval"
+              },
+              {
+                "value": "storyboard_generating"
+              },
+              {
+                "value": "awaiting_storyboard_review"
+              },
+              {
+                "value": "awaiting_production_budget_approval"
+              },
+              {
+                "value": "pending"
+              },
+              {
+                "value": "rendering"
+              },
+              {
+                "value": "ready"
+              },
+              {
+                "value": "failed"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            },
+            "refs": {}
+          }
+        ],
+        "stage_output": [
+          {
+            "union": [
+              {
+                "union": [
+                  {
+                    "union": [
+                      {
+                        "name": "ProductElementLockDraftV1"
+                      },
+                      {
+                        "name": "FactoryStoryboardCarrierV1"
+                      }
+                    ]
+                  },
+                  {
+                    "generic": "dict",
+                    "args": [
+                      {
+                        "name": "str"
+                      },
+                      {
+                        "name": "Any"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "budget": [
+          {
+            "name": "StarReelsBudgetV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "review_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipts": [
+          {
+            "name": "_StarReelsViewReceiptsV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_call": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "none"
+              },
+              {
+                "value": "confirmed"
+              },
+              {
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "error": [
+          {
+            "union": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "storyboard": [
+          {
+            "union": [
+              {
+                "name": "FactoryStoryboardCarrierV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "FactoryStoryboardCarrierV1",
+    "StoryboardPhaseACompletionReceiptV1",
+    "StoryboardPhaseACompletionSummaryV1",
+    "StarReelsBudgetV3",
+    "StarReelsViewV1",
+    "StarReelsViewV2",
+    "StarReelsViewV3",
+    "_StarReelsBudgetMultiBeatV1",
+    "derive_factory_storyboard_carrier_digest_v1",
+    "derive_storyboard_phase_a_completion_receipt_digest_v1",
+    "derive_storyboard_phase_a_completion_summary_digest_v1",
+    "derive_star_product_lock_review_digest_v1"
+  ]
+}

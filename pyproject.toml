@@ -579,15 +579,23 @@ binding = "PyO3"
 features = ["visual_materialization"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.star_reels_view_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["star_reels_view_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.storyboard_two_stage_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["storyboard_wire"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]
 
 [tool.setuptools.package-data]
 hiob_contracts = ["runtime_node_manifest.json"]
-
-[dependency-groups]
-dev = [
-    "pytest==9.0.2",
-    "pytest-cov>=7.0,<8",
-]

@@ -428,3 +428,22 @@ mod tests {
         .unwrap();
     }
 }
+
+#[cfg(test)]
+mod defect_contract_test {
+    use super::*;
+    #[test]
+    fn registered_defects_preserve_numeric_bounds_and_confidence_gate() {
+        Python::attach(|py|->PyResult<()>{
+            let sdk=py.import("hiob_contracts")?;let cls=sdk.getattr("DefectSignal")?;
+            let json=py.import("json")?;let good=json.call_method1("loads",(r#"{"run_id":"run_x","beat_index":2,"metric":"ctr","value":0.012,"confidence":0.8}"#,))?.cast_into::<PyDict>()?;
+            let obj=cls.call_method1("from_dict",(&good,))?;assert!(obj.call_method0("validate")?.is_empty()?);assert!(obj.getattr("actionable")?.is_truthy()?);for f in ["run_id","beat_index","metric"]{assert!(obj.getattr(f)?.eq(good.as_any().get_item(f)?)?);}
+            let row=good.copy()?;row.set_item("confidence",0.5)?;assert!(!cls.call_method1("from_dict",(row,))?.getattr("actionable")?.is_truthy()?);
+            for(key,raw)in[("confidence","1.7"),("arc_pct","2"),("beat_index","-1"),("metric",r#""vibes""#),("run_id",r#""""#)]{let row=good.copy()?;row.set_item(key,json.call_method1("loads",(raw,))?)?;let errors=cls.call_method1("from_dict",(row,))?.call_method0("validate")?.extract::<Vec<String>>()?;assert!(errors.iter().any(|e|e.contains(key)));}
+            let row=json.call_method1("loads",(r#"{"run_id":"r","beat_index":"3","metric":"roas","value":"1.5"}"#,))?;let o=cls.call_method1("from_dict",(row,))?;assert!(o.getattr("beat_index")?.eq(3)?&&o.getattr("value")?.eq(1.5)?&&o.getattr("arc_pct")?.eq(0.0)?&&o.getattr("confidence")?.eq(0.0)?&&!o.getattr("actionable")?.is_truthy()?);
+            assert!(sdk.call_method0("registered_contracts")?.contains("DefectSignal")?);
+            let result=sdk.call_method1("validate_payload",("DefectSignal",&good))?;assert!(result.getattr("ok")?.is_truthy()?&&result.getattr("obj")?.is_instance(&cls)?);
+            good.set_item("metric","bad")?;good.set_item("confidence",3.0)?;let error=sdk.call_method1("ensure_valid",("DefectSignal",good)).unwrap_err();assert!(error.value(py).is_instance(&sdk.getattr("ContractViolation")?)?);Ok(())
+        }).unwrap()
+    }
+}
