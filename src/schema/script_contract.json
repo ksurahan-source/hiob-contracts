@@ -1,0 +1,122 @@
+{
+  "AnchorVocPost": {
+    "fields": [
+      [
+        "quote",
+        "str",
+        ""
+      ],
+      [
+        "source",
+        "str",
+        ""
+      ],
+      [
+        "why",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "단 하나의 아픈 글 — 릴 전체가 편드는 실제 VoC 원문.",
+    "frozen": false
+  },
+  "TargetGrounding": {
+    "fields": [
+      [
+        "who",
+        "str",
+        ""
+      ],
+      [
+        "where",
+        "str",
+        ""
+      ],
+      [
+        "moment",
+        "str",
+        ""
+      ],
+      [
+        "failure",
+        "str",
+        ""
+      ],
+      [
+        "why",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "타겟 실체화 — 앵커 글쓴이의 상황(신상 특정 금지, 상황만).",
+    "frozen": false
+  },
+  "HookLogic": {
+    "fields": [
+      [
+        "stop_reason",
+        "str",
+        ""
+      ],
+      [
+        "pain_mirror",
+        "str",
+        ""
+      ],
+      [
+        "trauma_grade",
+        "str",
+        ""
+      ],
+      [
+        "register",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "첫 장면 후킹 논리 — 만든 사람이 움찔해야 A.",
+    "frozen": false
+  },
+  "BeatDirection": {
+    "fields": [
+      [
+        "setting",
+        "str",
+        ""
+      ],
+      [
+        "shot",
+        "str",
+        ""
+      ],
+      [
+        "subject",
+        "str",
+        ""
+      ],
+      [
+        "overlay",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "연출컷 — 아트디렉터·편집자가 이것만 보고 같은 장면을 만들 수 있게.",
+    "frozen": false
+  },
+  "TrustSlots": {
+    "fields": [
+      [
+        "brand_why",
+        "str",
+        ""
+      ],
+      [
+        "b2b_proof",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "신뢰 비트 필수 슬롯 — 13Q identity/history/proof에서만.",
+    "frozen": false
+  }
+}

@@ -362,6 +362,34 @@ binding = "PyO3"
 features = ["provenance"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.script_contract"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["script_contract"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.beat_personas"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["beat_personas"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.shot_list"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["shot_list"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.ares_script_input"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["ares_script_input"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

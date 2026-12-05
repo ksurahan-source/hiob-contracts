@@ -9,6 +9,10 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+ares_script_input=[]
+shot_list=[]
+beat_personas=[]
+script_contract=[]
 provenance=[]
 reels_factory_failure_v1=[]
 reels_factory_progress_v1=[]

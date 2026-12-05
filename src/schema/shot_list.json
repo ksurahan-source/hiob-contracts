@@ -1,0 +1,113 @@
+{
+  "ShotMetadata": {
+    "fields": [
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "beat_character",
+        "Optional[str]",
+        null
+      ],
+      [
+        "emotion",
+        "Optional[str]",
+        null
+      ],
+      [
+        "render_mode",
+        "Optional[str]",
+        null
+      ],
+      [
+        "kind",
+        "Optional[ShotKind]",
+        null
+      ],
+      [
+        "shot_size",
+        "Optional[ShotSize]",
+        null
+      ],
+      [
+        "angle",
+        "Optional[ShotAngle]",
+        null
+      ],
+      [
+        "lens",
+        "Optional[ShotLens]",
+        null
+      ],
+      [
+        "lighting",
+        "Optional[ShotLighting]",
+        null
+      ],
+      [
+        "composition",
+        "Optional[ShotComposition]",
+        null
+      ],
+      [
+        "direction",
+        "Optional[FrameDirection]",
+        null
+      ],
+      [
+        "gesture",
+        "Optional[GestureIntent]",
+        null
+      ],
+      [
+        "product_intent",
+        "Optional[ProductIntent]",
+        null
+      ],
+      [
+        "camera_move",
+        "Optional[CameraMove]",
+        null
+      ],
+      [
+        "camera_clause",
+        "Optional[str]",
+        null
+      ],
+      [
+        "continuity_cue",
+        "Optional[str]",
+        null
+      ],
+      [
+        "duration_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "social_proof_style",
+        "Optional[str]",
+        null
+      ],
+      [
+        "policy_flags",
+        "tuple[str, ...]",
+        []
+      ]
+    ],
+    "doc": "단일 비트의 촬영 메타 — 렌더링 방향을 beat_index로 결박.",
+    "frozen": true
+  },
+  "ShotList": {
+    "fields": [
+      [
+        "shots",
+        "tuple[ShotMetadata, ...]",
+        []
+      ]
+    ],
+    "doc": "비트별 타입 샷 시퀀스 — BeatPlan과 beat_index로 1:1 정렬.\n\nAthena director.plan의 유일한 산출. 모든 downstream이 여기서 render_mode/camera/duration을 읽는다.",
+    "frozen": true
+  }
+}

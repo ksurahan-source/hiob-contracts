@@ -1022,5 +1022,255 @@
         "doc": null
       }
     }
+  },
+  "AnchorVocPost": {
+    "methods": {
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'AnchorVocPost'"
+        },
+        "doc": null
+      },
+      "is_grounded": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "TargetGrounding": {
+    "methods": {
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'TargetGrounding'"
+        },
+        "doc": null
+      },
+      "missing_fields": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "HookLogic": {
+    "methods": {
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'HookLogic'"
+        },
+        "doc": null
+      },
+      "grade": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      },
+      "register_name": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatDirection": {
+    "methods": {
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'BeatDirection'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "TrustSlots": {
+    "methods": {
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'TrustSlots'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatPersona": {
+    "methods": {
+      "is_social_proof": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "normalized_render_mode": {
+        "receiver": "self",
+        "annotations": {
+          "return": "Optional[str]"
+        },
+        "doc": "render_mode를 정규 어휘로(미지값은 원문 보존)."
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "beat_index": "Optional[int]",
+          "return": "'BeatPersona'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatPersonas": {
+    "methods": {
+      "__len__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "int"
+        },
+        "doc": null
+      },
+      "__iter__": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      },
+      "by_beat": {
+        "receiver": "self",
+        "annotations": {
+          "beat_index": "int",
+          "return": "Optional[BeatPersona]"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_list": {
+        "receiver": "cls",
+        "annotations": {
+          "items": "Optional[list]",
+          "return": "'BeatPersonas'"
+        },
+        "doc": "Ares 산출 beat_personas(list[dict]) → 타입 시퀀스. 인덱스=beat_index 폴백."
+      },
+      "to_list": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[dict]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ShotMetadata": {
+    "methods": {}
+  },
+  "ShotList": {
+    "methods": {
+      "__len__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "int"
+        },
+        "doc": null
+      },
+      "__iter__": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      },
+      "shot_for_beat": {
+        "receiver": "self",
+        "annotations": {
+          "beat_index": "int",
+          "return": "Optional[ShotMetadata]"
+        },
+        "doc": "beat_index에 해당하는 샷 조회."
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "완정성 검증."
+      },
+      "from_list": {
+        "receiver": "cls",
+        "annotations": {
+          "shots_list": "Optional[list]",
+          "return": "'ShotList'"
+        },
+        "doc": "list[dict] → ShotList 구성."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresScriptInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "Completeness check. Ares expects brand_slug + protagonist_name + at least one VoC fact."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'AresScriptInput'"
+        },
+        "doc": "Construct from a dict (e.g., Karma's target_input JSON)."
+      }
+    }
   }
 }
