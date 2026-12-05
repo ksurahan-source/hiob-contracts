@@ -778,3 +778,70 @@ mod tests {
         .unwrap();
     }
 }
+
+#[cfg(test)]
+mod legacy_input_tests {
+    use super::*;
+    #[test]
+    fn missing_indices_versions_and_zero_length_render_results() {
+        Python::attach(|py| -> PyResult<()> {
+            let json = py.import("json")?;
+            let beats = py.import("hiob_contracts.beat_personas")?;
+            let class = beats.getattr("BeatPersona")?;
+            for (raw, index, expected) in [(r#""abc""#, 3, 3), (r#""5""#, 0, 5), ("2.0", 0, 2)] {
+                let row = PyDict::new(py);
+                row.set_item("beat_index", json.call_method1("loads", (raw,))?)?;
+                let kw = PyDict::new(py);
+                kw.set_item("beat_index", index)?;
+                assert!(class
+                    .call_method("from_dict", (row,), Some(&kw))?
+                    .getattr("beat_index")?
+                    .eq(expected)?);
+            }
+            let rows =
+                json.call_method1("loads", (r#"[{"beat_index":"bad","id":"a"},{"id":"b"}]"#,))?;
+            let mut actual = Vec::new();
+            for b in beats
+                .getattr("BeatPersonas")?
+                .call_method1("from_list", (rows,))?
+                .try_iter()?
+            {
+                actual.push(b?.getattr("beat_index")?.extract::<i32>()?);
+            }
+            assert_eq!(actual, [0, 1]);
+            let locks = py
+                .import("hiob_contracts.element_locks")?
+                .getattr("ElementLocks")?;
+            for (raw, expected) in [
+                (r#""2.5""#, 2),
+                (r#""not_an_int""#, 0),
+                ("null", 0),
+                ("3", 3),
+                ("true", 0),
+            ] {
+                let data = PyDict::new(py);
+                data.set_item("version", json.call_method1("loads", (raw,))?)?;
+                assert!(locks
+                    .call_method1("from_dict", (data,))?
+                    .getattr("version")?
+                    .eq(expected)?);
+            }
+            let render = py.import(NAME)?.getattr("RenderJobResponse")?;
+            for (raw, expected) in [
+                (
+                    r#"{"success":true,"outputUrl":"u","duration_s":0.0,"durationS":5.0}"#,
+                    0.0,
+                ),
+                (r#"{"success":true,"durationS":5.0}"#, 5.0),
+            ] {
+                let row = json.call_method1("loads", (raw,))?;
+                assert!(render
+                    .call_method1("from_render_result", ("job", row))?
+                    .getattr("duration_s")?
+                    .eq(expected)?);
+            }
+            Ok(())
+        })
+        .unwrap()
+    }
+}
