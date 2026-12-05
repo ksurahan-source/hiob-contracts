@@ -411,6 +411,13 @@ binding = "PyO3"
 features = ["service_jwt"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.timeline_v2_payload"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["timeline_v2_payload"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

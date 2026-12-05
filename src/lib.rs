@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "timeline_v2_payload",
     feature = "service_jwt",
     feature = "element_lock_v3",
     feature = "janus_story_product_record_v4",
@@ -530,4 +531,13 @@ pub mod auth;
 #[pymodule(name = "service_jwt")]
 fn populate_service_jwt(m: &Bound<'_, PyModule>) -> PyResult<()> {
     auth::register(m)
+}
+
+#[cfg(any(test, feature = "timeline_v2_payload"))]
+pub mod timeline;
+
+#[cfg(feature = "timeline_v2_payload")]
+#[pymodule(name = "timeline_v2_payload")]
+fn populate_timeline_v2_payload(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    timeline::install(m)
 }
