@@ -488,6 +488,13 @@ binding = "PyO3"
 features = ["ensemble_story_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.planets.ares.script_generation_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["script_generation_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

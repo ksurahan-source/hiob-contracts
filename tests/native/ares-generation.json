@@ -1,0 +1,316 @@
+{
+  "payload": {
+    "contract_version": "AresScriptGenerationInput.v1",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "script_revision_id": "00000000-0000-4000-8000-000000000003",
+    "plan_revision_id": "00000000-0000-4000-8000-000000000004",
+    "factory_revision": 7,
+    "character_lock": {
+      "persona_id": "lead",
+      "face_id": "face-lead-v1",
+      "voice_id": "voice-lead-v1",
+      "identity_binding_digest": "sha256:dd8f20b2e6db55c78674fec7bf01b720b61658d40e3653cabd54392258b07cd6"
+    },
+    "voice_spec": {
+      "contract_version": "VoiceSpec.v1",
+      "subject_id": "lead",
+      "rhythm": "짧고 단정하게",
+      "vocabulary": [
+        "진짜"
+      ],
+      "forbidden_phrases": [
+        "무조건"
+      ],
+      "approved_examples": [
+        "먼저 확인해 보세요.",
+        "필요한 것만 담았습니다.",
+        "지금 비교해 보세요."
+      ],
+      "voice_spec_digest": "sha256:03c5d043ae36ea359e07e61f6aab7d31561addd41a2aac8320488bba09061a12"
+    },
+    "current_character": "차분하고 정확한 전문가",
+    "conflict": "과장 없이 차이를 증명한다",
+    "adjacent_beat_summaries": [
+      "문제를 짧게 제시"
+    ],
+    "memories": [
+      {
+        "text": "과장된 말투를 싫어함",
+        "provenance": "approved_edit:rev-1"
+      }
+    ],
+    "generation_input_digest": "sha256:43b376a18dbdb3fda7035ce06bd36188dff58191a2f9cdb6edf1078a6aa21f3f"
+  },
+  "schema": {
+    "$defs": {
+      "AresCharacterIdentityProjectionV1": {
+        "additionalProperties": false,
+        "description": "The face and voice identity projection Ares is allowed to consume.",
+        "properties": {
+          "persona_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "[^\t-\r    -     　﻿]",
+            "title": "Persona Id",
+            "type": "string"
+          },
+          "face_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "[^\t-\r    -     　﻿]",
+            "title": "Face Id",
+            "type": "string"
+          },
+          "voice_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "[^\t-\r    -     　﻿]",
+            "title": "Voice Id",
+            "type": "string"
+          },
+          "identity_binding_digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "title": "Identity Binding Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "persona_id",
+          "face_id",
+          "voice_id",
+          "identity_binding_digest"
+        ],
+        "title": "AresCharacterIdentityProjectionV1",
+        "type": "object",
+        "x-hiob-semantic-invariants": [
+          "character_identity_binding_digest",
+          "valid_unicode_scalars"
+        ],
+        "x-hiob-validation": "pydantic-runtime-required"
+      },
+      "AresProvenanceMemoryV1": {
+        "additionalProperties": false,
+        "description": "One bounded memory whose source remains visible.",
+        "properties": {
+          "text": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "[^\t-\r    -     　﻿]",
+            "title": "Text",
+            "type": "string"
+          },
+          "provenance": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "[^\t-\r    -     　﻿]",
+            "title": "Provenance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "provenance"
+        ],
+        "title": "AresProvenanceMemoryV1",
+        "type": "object",
+        "x-hiob-semantic-invariants": [
+          "valid_unicode_scalars"
+        ],
+        "x-hiob-validation": "pydantic-runtime-required"
+      },
+      "AresVoiceSpecProjectionV1": {
+        "additionalProperties": false,
+        "description": "The exact VoiceSpec fields Ares passes to its provider.",
+        "properties": {
+          "contract_version": {
+            "const": "VoiceSpec.v1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "subject_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "[^\t-\r    -     　﻿]",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "rhythm": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "[^\t-\r    -     　﻿]",
+            "title": "Rhythm",
+            "type": "string"
+          },
+          "vocabulary": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "[^\t-\r    -     　﻿]",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Vocabulary",
+            "type": "array"
+          },
+          "forbidden_phrases": {
+            "items": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "[^\t-\r    -     　﻿]",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Forbidden Phrases",
+            "type": "array"
+          },
+          "approved_examples": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "[^\t-\r    -     　﻿]",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 3,
+            "title": "Approved Examples",
+            "type": "array"
+          },
+          "voice_spec_digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "title": "Voice Spec Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_version",
+          "subject_id",
+          "rhythm",
+          "vocabulary",
+          "forbidden_phrases",
+          "approved_examples",
+          "voice_spec_digest"
+        ],
+        "title": "AresVoiceSpecProjectionV1",
+        "type": "object",
+        "x-hiob-semantic-invariants": [
+          "voice_spec_digest",
+          "valid_unicode_scalars"
+        ],
+        "x-hiob-validation": "pydantic-runtime-required"
+      }
+    },
+    "additionalProperties": false,
+    "description": "The only payload Ares permits the script provider to receive.",
+    "properties": {
+      "contract_version": {
+        "const": "AresScriptGenerationInput.v1",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "workspace_id": {
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "[^\t-\r    -     　﻿]",
+        "title": "Workspace Id",
+        "type": "string"
+      },
+      "run_id": {
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "[^\t-\r    -     　﻿]",
+        "title": "Run Id",
+        "type": "string"
+      },
+      "script_revision_id": {
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "[^\t-\r    -     　﻿]",
+        "title": "Script Revision Id",
+        "type": "string"
+      },
+      "plan_revision_id": {
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "[^\t-\r    -     　﻿]",
+        "title": "Plan Revision Id",
+        "type": "string"
+      },
+      "factory_revision": {
+        "maximum": 2147483647,
+        "minimum": 0,
+        "title": "Factory Revision",
+        "type": "integer"
+      },
+      "character_lock": {
+        "$ref": "#/$defs/AresCharacterIdentityProjectionV1"
+      },
+      "voice_spec": {
+        "$ref": "#/$defs/AresVoiceSpecProjectionV1"
+      },
+      "current_character": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "[^\t-\r    -     　﻿]",
+        "title": "Current Character",
+        "type": "string"
+      },
+      "conflict": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "[^\t-\r    -     　﻿]",
+        "title": "Conflict",
+        "type": "string"
+      },
+      "adjacent_beat_summaries": {
+        "items": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "[^\t-\r    -     　﻿]",
+          "type": "string"
+        },
+        "maxItems": 2,
+        "title": "Adjacent Beat Summaries",
+        "type": "array"
+      },
+      "memories": {
+        "items": {
+          "$ref": "#/$defs/AresProvenanceMemoryV1"
+        },
+        "maxItems": 3,
+        "title": "Memories",
+        "type": "array"
+      },
+      "generation_input_digest": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "title": "Generation Input Digest",
+        "type": "string"
+      }
+    },
+    "required": [
+      "contract_version",
+      "workspace_id",
+      "run_id",
+      "script_revision_id",
+      "plan_revision_id",
+      "factory_revision",
+      "character_lock",
+      "voice_spec",
+      "current_character",
+      "conflict",
+      "adjacent_beat_summaries",
+      "memories",
+      "generation_input_digest"
+    ],
+    "title": "AresScriptGenerationInputV1",
+    "type": "object",
+    "x-hiob-semantic-invariants": [
+      "character_identity_binding_digest",
+      "voice_spec_subject_matches_character",
+      "voice_spec_digest",
+      "generation_input_digest",
+      "valid_unicode_scalars"
+    ],
+    "x-hiob-validation": "pydantic-runtime-required"
+  }
+}

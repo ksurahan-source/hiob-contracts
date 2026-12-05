@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "script_generation_v1",
     feature = "ensemble_story_v1",
     feature = "edge_target_inputs",
     feature = "envelope_validation",
@@ -449,6 +450,7 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "script_generation_v1",
     feature = "ensemble_story_v1",
     feature = "story_script_review_v1",
     feature = "parzifal_identity_authority_v1",
@@ -658,4 +660,13 @@ pub mod ensemble;
 #[pymodule(name = "ensemble_story_v1")]
 fn populate_ensemble_story_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     ensemble::install(m)
+}
+
+#[cfg(any(test, feature = "script_generation_v1"))]
+pub mod generation;
+
+#[cfg(feature = "script_generation_v1")]
+#[pymodule(name = "script_generation_v1")]
+fn populate_script_generation_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    generation::install(m)
 }
