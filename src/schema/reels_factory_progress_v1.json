@@ -1,0 +1,312 @@
+{
+  "aliases": {
+    "_STRICT_FROZEN": {
+      "constraint": "ConfigDict",
+      "kwargs": {
+        "extra": "forbid",
+        "frozen": true,
+        "strict": true,
+        "revalidate_instances": "always"
+      }
+    }
+  },
+  "classes": {
+    "ReelsFactoryProviderAttemptsV1": {
+      "doc": "Exact paid-attempt ledger; retries and fallback have no field.",
+      "fields": {
+        "script": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ],
+        "image": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ],
+        "voice": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ],
+        "render": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      }
+    },
+    "ReelsFactoryProviderAttemptsV2": {
+      "doc": "All-beat paid-attempt ledger including the video leaf.",
+      "fields": {
+        "script": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ],
+        "image": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ],
+        "video": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ],
+        "voice": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ],
+        "render": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0
+            }
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      }
+    },
+    "ReelsFactoryProgressReceiptV1": {
+      "doc": "Persisted proof that work is queued or running, never final success.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ReelsFactoryProgressReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1
+            }
+          }
+        ],
+        "stage": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "script"
+              },
+              {
+                "value": "image"
+              },
+              {
+                "value": "voice"
+              },
+              {
+                "value": "render"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_attempts": [
+          {
+            "name": "ReelsFactoryProviderAttemptsV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      }
+    },
+    "ReelsFactoryProgressReceiptV2": {
+      "doc": "All-beat non-terminal proof with an explicit video attempt lane.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ReelsFactoryProgressReceipt.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1
+            }
+          }
+        ],
+        "stage": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "script"
+              },
+              {
+                "value": "image"
+              },
+              {
+                "value": "video"
+              },
+              {
+                "value": "voice"
+              },
+              {
+                "value": "render"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_attempts": [
+          {
+            "name": "ReelsFactoryProviderAttemptsV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      }
+    }
+  },
+  "exports": [
+    "ReelsFactoryProgressReceiptV1",
+    "ReelsFactoryProgressReceiptV2",
+    "ReelsFactoryProviderAttemptsV1",
+    "ReelsFactoryProviderAttemptsV2",
+    "derive_reels_factory_progress_receipt_digest_v1"
+  ]
+}

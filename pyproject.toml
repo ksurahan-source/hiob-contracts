@@ -334,6 +334,34 @@ binding = "PyO3"
 features = ["parzifal_target_input"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.ares_narration_document_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["ares_narration_document_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.reels_factory_progress_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["reels_factory_progress_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.reels_factory_failure_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["reels_factory_failure_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.provenance"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["provenance"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

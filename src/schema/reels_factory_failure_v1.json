@@ -1,0 +1,263 @@
+{
+  "aliases": {},
+  "classes": {
+    "ReelsFactoryFailureReceiptV1": {
+      "doc": "Terminal state with explicit paid-side-effect certainty.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ReelsFactoryFailureReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision": [
+          {
+            "name": "int"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "stage": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "authority"
+              },
+              {
+                "value": "script"
+              },
+              {
+                "value": "project_script"
+              },
+              {
+                "value": "plan"
+              },
+              {
+                "value": "project_plan"
+              },
+              {
+                "value": "scheduler"
+              },
+              {
+                "value": "image"
+              },
+              {
+                "value": "voice"
+              },
+              {
+                "value": "render"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "code": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_call": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "none"
+              },
+              {
+                "value": "confirmed"
+              },
+              {
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_attempts": [
+          {
+            "name": "ReelsFactoryProviderAttemptsV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      }
+    },
+    "ReelsFactoryFailureReceiptV2": {
+      "doc": "All-beat terminal failure proof including the video attempt lane.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ReelsFactoryFailureReceipt.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revision": [
+          {
+            "name": "int"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "stage": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "authority"
+              },
+              {
+                "value": "script"
+              },
+              {
+                "value": "project_script"
+              },
+              {
+                "value": "plan"
+              },
+              {
+                "value": "project_plan"
+              },
+              {
+                "value": "scheduler"
+              },
+              {
+                "value": "image"
+              },
+              {
+                "value": "video"
+              },
+              {
+                "value": "voice"
+              },
+              {
+                "value": "render"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "code": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_call": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "none"
+              },
+              {
+                "value": "confirmed"
+              },
+              {
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_attempts": [
+          {
+            "name": "ReelsFactoryProviderAttemptsV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT_FROZEN"
+      }
+    }
+  },
+  "exports": [
+    "ReelsFactoryFailureReceiptV1",
+    "ReelsFactoryFailureReceiptV2",
+    "derive_reels_factory_failure_receipt_digest_v1"
+  ]
+}

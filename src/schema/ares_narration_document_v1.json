@@ -1,0 +1,253 @@
+{
+  "aliases": {
+    "_STRICT": {
+      "constraint": "ConfigDict",
+      "kwargs": {
+        "frozen": true,
+        "extra": "forbid",
+        "strict": true,
+        "revalidate_instances": "always"
+      }
+    },
+    "Text": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "min_length": 1,
+            "max_length": 2000,
+            "pattern": "\\S"
+          }
+        }
+      ]
+    },
+    "Index": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 0,
+            "le": 63
+          }
+        }
+      ]
+    }
+  },
+  "classes": {
+    "AresNarrationSegmentV1": {
+      "doc": null,
+      "fields": {
+        "segment_index": [
+          {
+            "name": "Index"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_beat_index": [
+          {
+            "name": "Index"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_atom_id": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "min_length": 1,
+                  "max_length": 256,
+                  "pattern": "^\\S+$"
+                }
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT"
+      }
+    },
+    "AresNarrationDocumentV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresNarrationDocument.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_script_revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_script_package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_catalog_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "policy_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "locale": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ko"
+              },
+              {
+                "value": "en"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_id": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "min_length": 1,
+                  "max_length": 256,
+                  "pattern": "^\\S+$"
+                }
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "segments": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "generic": "tuple",
+                "args": [
+                  {
+                    "name": "AresNarrationSegmentV1"
+                  },
+                  {
+                    "ellipsis": true
+                  }
+                ]
+              },
+              {
+                "constraint": "Field",
+                "kwargs": {
+                  "min_length": 2,
+                  "max_length": 64
+                }
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "document_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_STRICT"
+      }
+    }
+  },
+  "exports": [
+    "AresNarrationDocumentV1",
+    "AresNarrationSegmentV1"
+  ]
+}

@@ -941,5 +941,86 @@
         "doc": "Construct from a dict (e.g., Karma's target_input JSON)."
       }
     }
+  },
+  "AresNarrationSegmentV1": {
+    "methods": {}
+  },
+  "AresNarrationDocumentV1": {
+    "methods": {
+      "freeze_segments": {
+        "receiver": "cls",
+        "annotations": {},
+        "doc": null
+      },
+      "bind_selection": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryProviderAttemptsV1": {
+    "methods": {}
+  },
+  "ReelsFactoryProviderAttemptsV2": {
+    "methods": {}
+  },
+  "ReelsFactoryProgressReceiptV1": {
+    "methods": {
+      "_digest_matches_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryProgressReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryProgressReceiptV2": {
+    "methods": {
+      "_digest_matches_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryProgressReceiptV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryFailureReceiptV1": {
+    "methods": {
+      "_bind_terminal_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryFailureReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryFailureReceiptV2": {
+    "methods": {
+      "_bind_terminal_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryFailureReceiptV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ClaimProvenance": {
+    "methods": {}
+  },
+  "ProvenancedClaim": {
+    "methods": {
+      "is_verified": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
   }
 }

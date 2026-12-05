@@ -1,0 +1,86 @@
+{
+  "aliases": {},
+  "classes": {
+    "ClaimProvenance": {
+      "doc": "Provenance attached to one claim / evidence item.",
+      "fields": {
+        "source_url": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "default": "",
+              "description": "Grounded page URL for the claim"
+            }
+          }
+        ],
+        "quote_span": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "default": "",
+              "description": "Exact quote span supporting the claim"
+            }
+          }
+        ],
+        "observed_at": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "default": "",
+              "description": "ISO-8601 observation timestamp (UTC recommended)"
+            }
+          }
+        ]
+      },
+      "config": {
+        "mapping": {
+          "extra": "forbid"
+        }
+      }
+    },
+    "ProvenancedClaim": {
+      "doc": "A claim string plus optional provenance (missing ⇒ unverified).",
+      "fields": {
+        "claim": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 0,
+              "description": "Claim text"
+            }
+          }
+        ],
+        "provenance": [
+          {
+            "generic": "Optional",
+            "args": [
+              {
+                "name": "ClaimProvenance"
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": {
+        "mapping": {
+          "extra": "forbid"
+        }
+      }
+    }
+  }
+}

@@ -461,9 +461,8 @@ mod tests {
             media.set_item("beat_index", 0)?;
             media.set_item("storage_key", "image.png")?;
             let image = gate.getattr("MediaArtifact")?.call((), Some(&media))?;
-            let check = |audio| {
-                gate.call_method1("assert_render_ready", (&plan, audio, [image.clone()]))
-            };
+            let check =
+                |audio| gate.call_method1("assert_render_ready", (&plan, audio, [image.clone()]));
             let missing = check(vec![voice.clone()])?;
             assert!(!missing.getattr("ok")?.is_truthy()?);
             assert!(missing.getattr("violations")?.contains("음악 트랙 없음")?);
