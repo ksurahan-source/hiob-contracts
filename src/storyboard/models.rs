@@ -2380,7 +2380,7 @@ fn verify_resolution<'p>(obj: &Obj<'p>, at_utc: &Obj<'p>, resolver: &Obj<'p>) ->
         .is_truthy()?,
         "authority requires current durable approval",
     )?;
-    crate::storyboard_capabilities::mint_authority(&canonical)
+    crate::storyboard_capabilities::mint(crate::storyboard_capabilities::AUTH,&canonical)
 }
 
 #[pyfunction]

@@ -6645,5 +6645,165 @@
         "doc": null
       }
     }
+  },
+  "VerifiedStoryboardImageProviderRequestV1": {
+    "doc": "Non-serializable single-process capability required before Seedream.",
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "request": "object",
+          "_token": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__setattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "_value": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__reduce_ex__": {
+        "receiver": "self",
+        "annotations": {
+          "_protocol": "int",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__repr__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VerifiedStoryboardSceneVideoRequestV1": {
+    "doc": "Non-serializable provider-call capability for one exact scene request.",
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "request": "StoryboardSceneVideoRequestV1",
+          "_token": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__setattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "_value": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__delattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__copy__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__deepcopy__": {
+        "receiver": "self",
+        "annotations": {
+          "_memo": "dict[int, object]",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__reduce_ex__": {
+        "receiver": "self",
+        "annotations": {
+          "_protocol": "int",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__repr__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VerifiedFactoryPaidOperationHistoricalEvidenceV2": {
+    "doc": "Opaque terminal-only proof; it never authorizes a provider call.",
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "evidence": "object",
+          "_token": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__setattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "_value": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__delattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__copy__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__deepcopy__": {
+        "receiver": "self",
+        "annotations": {
+          "_memo": "dict[int, object]",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__reduce_ex__": {
+        "receiver": "self",
+        "annotations": {
+          "_protocol": "int",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__repr__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      }
+    }
   }
 }

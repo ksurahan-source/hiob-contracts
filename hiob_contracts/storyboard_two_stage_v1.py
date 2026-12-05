@@ -1156,7 +1156,7 @@ FactoryPaidCallCardinalityV2 = _native_storyboard_model(sys.modules[__name__], "
 FactoryPaidBudgetAuthorityV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidBudgetAuthorityV2")
 
 
-_install_authority_capability(sys.modules[__name__])
+_install_authority_capability(sys.modules[__name__], "VerifiedFactoryPaidBudgetAuthorityV2")
 
 FactoryPaidBudgetApprovalReceiptV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidBudgetApprovalReceiptV2")
 
