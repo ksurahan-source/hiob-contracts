@@ -1,0 +1,2764 @@
+{
+  "pool": [
+    [
+      "value",
+      "sha256:293ca8fc370055184843563e0c3c95ab7281c57e0f42bb451a205a0fa3faa05a"
+    ],
+    [
+      "value",
+      "sha256:08a9ac9eb2b6c0038b16477864be0e2955880d1fc9483f60d7e4b571fa4ca4ea"
+    ],
+    [
+      "value",
+      "lead"
+    ],
+    [
+      "value",
+      "mom"
+    ],
+    [
+      "value",
+      "정원이"
+    ],
+    [
+      "value",
+      "tc_voice_1"
+    ],
+    [
+      "value",
+      "face_mom_1"
+    ],
+    [
+      "value",
+      "sha256:fc9ceb73929882afca2609edd61dfc622260c4ec23278e2f2ad7514572acdc62"
+    ],
+    [
+      "dict",
+      {
+        "role": 2,
+        "subject_id": 3,
+        "display_name": 4,
+        "voice_id": 5,
+        "face_id": 6,
+        "identity_binding_digest": 7
+      }
+    ],
+    [
+      "list",
+      [
+        8
+      ]
+    ],
+    [
+      "value",
+      "ko"
+    ],
+    [
+      "value",
+      "30대 엄마"
+    ],
+    [
+      "value",
+      "VoiceSpec.v1"
+    ],
+    [
+      "value",
+      "short, quick, context-aware"
+    ],
+    [
+      "value",
+      "근데"
+    ],
+    [
+      "value",
+      "솔직히"
+    ],
+    [
+      "list",
+      [
+        14,
+        15
+      ]
+    ],
+    [
+      "value",
+      "혁신적인"
+    ],
+    [
+      "list",
+      [
+        17
+      ]
+    ],
+    [
+      "value",
+      "첫 문장"
+    ],
+    [
+      "value",
+      "둘째 문장"
+    ],
+    [
+      "value",
+      "셋째 문장"
+    ],
+    [
+      "list",
+      [
+        19,
+        20,
+        21
+      ]
+    ],
+    [
+      "value",
+      "sha256:e9c9eea32e7918f4d784c7acc00989da3d65950f5f5defd6a21f0d852a992c2b"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 12,
+        "subject_id": 3,
+        "rhythm": 13,
+        "vocabulary": 16,
+        "forbidden_phrases": 18,
+        "approved_examples": 22,
+        "voice_spec_digest": 23
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 9,
+        "locale": 10,
+        "audience_lock": 11,
+        "voice_spec": 24
+      }
+    ],
+    [
+      "dict",
+      {}
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresSpeakerSlotV2",
+      {
+        "role": 2,
+        "subject_id": 3,
+        "display_name": 4,
+        "voice_id": 5,
+        "face_id": 6,
+        "identity_binding_digest": 7
+      }
+    ],
+    [
+      "tuple",
+      [
+        27
+      ]
+    ],
+    [
+      "tuple",
+      [
+        14,
+        15
+      ]
+    ],
+    [
+      "tuple",
+      [
+        17
+      ]
+    ],
+    [
+      "tuple",
+      [
+        19,
+        20,
+        21
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.voice_spec_v1",
+      "VoiceSpecV1",
+      {
+        "contract_version": 12,
+        "subject_id": 3,
+        "rhythm": 13,
+        "vocabulary": 29,
+        "forbidden_phrases": 30,
+        "approved_examples": 31,
+        "voice_spec_digest": 23
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresIdentitySealedV2",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 28,
+        "voice_spec": 32,
+        "locale": 10,
+        "audience_lock": 11
+      }
+    ],
+    [
+      "value",
+      "other"
+    ],
+    [
+      "value",
+      "sha256:e9845d3fcb1e7c52ce0124a4720e4be197e3d00d7cb90b38420c217766a2eed6"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 12,
+        "subject_id": 34,
+        "rhythm": 13,
+        "vocabulary": 16,
+        "forbidden_phrases": 18,
+        "approved_examples": 22,
+        "voice_spec_digest": 35
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 9,
+        "locale": 10,
+        "audience_lock": 11,
+        "voice_spec": 36
+      }
+    ],
+    [
+      "value",
+      "AresCreateScriptRequest.v2"
+    ],
+    [
+      "value",
+      "rcpt-p2a-v2-1"
+    ],
+    [
+      "value",
+      "p2a"
+    ],
+    [
+      "value",
+      "run-v2-1"
+    ],
+    [
+      "value",
+      1
+    ],
+    [
+      "value",
+      "ws-v2-1"
+    ],
+    [
+      "tuple",
+      [
+        0
+      ]
+    ],
+    [
+      "value",
+      "AresScriptInput"
+    ],
+    [
+      "value",
+      "v1"
+    ],
+    [
+      "value",
+      "sha256:41979bd9d68ff8d70b94ed9a2bb9655f81f429acabe257d9a9a2e65f427ea5ae"
+    ],
+    [
+      "dict",
+      {
+        "name": 45,
+        "version": 46,
+        "schema_digest": 47
+      }
+    ],
+    [
+      "value",
+      "accepted"
+    ],
+    [
+      "value",
+      "karma"
+    ],
+    [
+      "value",
+      "karma.edge.refine"
+    ],
+    [
+      "value",
+      "r1"
+    ],
+    [
+      "value",
+      "sha256:0e5216647436703b50bb8dfc931e0e64af440c2a7613486ece9011dd71781d6e"
+    ],
+    [
+      "dict",
+      {
+        "planet": 50,
+        "node_id": 51,
+        "revision": 52,
+        "policy_digest": 53
+      }
+    ],
+    [
+      "value",
+      "2026-07-25T00:00:00Z"
+    ],
+    [
+      "value",
+      "viewok"
+    ],
+    [
+      "value",
+      "수영 공포"
+    ],
+    [
+      "dict",
+      {
+        "brand_slug": 56,
+        "protagonist_name": 4,
+        "target_pain": 57
+      }
+    ],
+    [
+      "value",
+      "sha256:8e50c00b51c0ca67aadf716410ab8ecd374605fea2ae45038780e71ab2225267"
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 39,
+        "edge_id": 40,
+        "run_id": 41,
+        "factory_revision": 42,
+        "workspace_id": 43,
+        "source_output_digests": 44,
+        "target_contract": 48,
+        "decision": 49,
+        "mapper": 54,
+        "created_at": 55,
+        "target_input": 58,
+        "target_input_digest": 59
+      }
+    ],
+    [
+      "value",
+      "sha256:574bfa66951b41af7c22f6ee8e916a388ebb76855a0753c839ddb1db9d460825"
+    ],
+    [
+      "dict",
+      {
+        "accepted_p2a_receipt": 60,
+        "identity_lock_digest": 0,
+        "product_truth_digest": 61
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 9,
+        "locale": 10,
+        "audience_lock": 11
+      }
+    ],
+    [
+      "value",
+      "뷰옥"
+    ],
+    [
+      "value",
+      "XL 세럼"
+    ],
+    [
+      "value",
+      "xl-serum"
+    ],
+    [
+      "value",
+      "한 번에 이해되는 세럼"
+    ],
+    [
+      "value",
+      "39,000원"
+    ],
+    [
+      "value",
+      "빠른 흡수"
+    ],
+    [
+      "value",
+      "비건 포뮬러"
+    ],
+    [
+      "list",
+      [
+        69,
+        70
+      ]
+    ],
+    [
+      "value",
+      "XL-01"
+    ],
+    [
+      "dict",
+      {
+        "sku": 72
+      }
+    ],
+    [
+      "dict",
+      {
+        "product_truth_digest": 61,
+        "brand_slug": 56,
+        "brand_display_name": 64,
+        "product_name": 65,
+        "listing_slug": 66,
+        "listing_pitch": 67,
+        "price_text": 68,
+        "usp_lines": 71,
+        "facts_block": 73
+      }
+    ],
+    [
+      "value",
+      "sha256:54c8c2f6cae247f137d14605f099da62936e3ea184be16c7b6c883d7f9e06e33"
+    ],
+    [
+      "value",
+      "c1"
+    ],
+    [
+      "value",
+      "product_fact"
+    ],
+    [
+      "value",
+      "https://example.com/pdp"
+    ],
+    [
+      "value",
+      "빠르게 흡수됩니다"
+    ],
+    [
+      "dict",
+      {
+        "source_url": 78,
+        "quote_span": 79,
+        "observed_at": 55
+      }
+    ],
+    [
+      "dict",
+      {
+        "claim_id": 76,
+        "text": 69,
+        "claim_kind": 77,
+        "provenance": 80
+      }
+    ],
+    [
+      "list",
+      [
+        81
+      ]
+    ],
+    [
+      "value",
+      "물에 들어가면 무서워요"
+    ],
+    [
+      "list",
+      [
+        83
+      ]
+    ],
+    [
+      "list",
+      [
+        76
+      ]
+    ],
+    [
+      "dict",
+      {
+        "evidence_bundle_digest": 75,
+        "claims": 82,
+        "voc_quotes": 84,
+        "allowed_claim_ids": 85
+      }
+    ],
+    [
+      "value",
+      "sha256:7857fb24578d3a08e42b571236e9a9e37364ff6ed53454ecf67707fda4bfe283"
+    ],
+    [
+      "value",
+      "gossip_reveal"
+    ],
+    [
+      "value",
+      "엄마, 이건 꼭 보세요."
+    ],
+    [
+      "value",
+      "가십"
+    ],
+    [
+      "dict",
+      {
+        "directive_digest": 87,
+        "archetype_id": 88,
+        "hook_line": 89,
+        "hook_register": 90
+      }
+    ],
+    [
+      "value",
+      2
+    ],
+    [
+      "value",
+      "ugc"
+    ],
+    [
+      "value",
+      "photoreal"
+    ],
+    [
+      "value",
+      "conversion"
+    ],
+    [
+      "value",
+      ""
+    ],
+    [
+      "value",
+      "100% 완치"
+    ],
+    [
+      "list",
+      [
+        97
+      ]
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 92,
+        "format_mode": 93,
+        "style_mode": 94,
+        "goal": 95,
+        "human_instruction": 96,
+        "banned_phrases": 98
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 62,
+        "identity": 63,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.planet_output",
+      "ContractRef",
+      {
+        "name": 45,
+        "version": 46,
+        "schema_digest": 47
+      }
+    ],
+    [
+      "tuple",
+      []
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "MapperRef",
+      {
+        "planet": 50,
+        "node_id": 51,
+        "revision": 52,
+        "policy_digest": 53
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 39,
+        "edge_id": 40,
+        "run_id": 41,
+        "factory_revision": 42,
+        "workspace_id": 43,
+        "source_output_digests": 44,
+        "target_contract": 101,
+        "decision": 49,
+        "target_input": 58,
+        "target_input_digest": 59,
+        "transform_log": 102,
+        "violations": 102,
+        "waiver_receipt_refs": 102,
+        "mapper": 103,
+        "created_at": 55
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresAuthorityV2",
+      {
+        "accepted_p2a_receipt": 104,
+        "identity_lock_digest": 0,
+        "product_truth_digest": 61
+      }
+    ],
+    [
+      "value",
+      null
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresIdentitySealedV2",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 28,
+        "voice_spec": 106,
+        "locale": 10,
+        "audience_lock": 11
+      }
+    ],
+    [
+      "tuple",
+      [
+        69,
+        70
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresProductFactsSealedV2",
+      {
+        "product_truth_digest": 61,
+        "brand_slug": 56,
+        "brand_display_name": 64,
+        "product_name": 65,
+        "listing_slug": 66,
+        "listing_pitch": 67,
+        "price_text": 68,
+        "refund_policy_text": 106,
+        "usp_lines": 108,
+        "regulation_notes": 106,
+        "facts_block": 73
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.provenance",
+      "ClaimProvenance",
+      {
+        "source_url": 78,
+        "quote_span": 79,
+        "observed_at": 55
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresClaimRefV2",
+      {
+        "claim_id": 76,
+        "text": 69,
+        "claim_kind": 77,
+        "provenance": 110,
+        "evidence_ref": 106
+      }
+    ],
+    [
+      "tuple",
+      [
+        111
+      ]
+    ],
+    [
+      "tuple",
+      [
+        83
+      ]
+    ],
+    [
+      "tuple",
+      [
+        76
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresEvidenceAndClaimsSealedV2",
+      {
+        "evidence_bundle_digest": 75,
+        "claims": 112,
+        "voc_quotes": 113,
+        "allowed_claim_ids": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresHookDirectiveV2",
+      {
+        "directive_digest": 87,
+        "archetype_id": 88,
+        "hook_line": 89,
+        "hook_register": 90,
+        "experiment_id": 106,
+        "rationale": 106
+      }
+    ],
+    [
+      "tuple",
+      [
+        97
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreativeConstraintsV2",
+      {
+        "n_beats": 92,
+        "target_duration_sec": 106,
+        "format_mode": 93,
+        "style_mode": 94,
+        "vertical_mode": 106,
+        "goal": 95,
+        "fixed_hook": 106,
+        "human_instruction": 96,
+        "prior_script_package_digest": 106,
+        "banned_phrases": 117,
+        "required_phrases": 102
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreateScriptRequestV2",
+      {
+        "contract_version": 38,
+        "authority": 105,
+        "identity": 107,
+        "product_facts": 109,
+        "evidence_and_claims": 115,
+        "hook_directive": 116,
+        "creative_constraints": 118
+      }
+    ],
+    [
+      "value",
+      "running"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 62,
+        "identity": 63,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99,
+        "job_status": 120
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "identity": 63,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "value",
+      "blocked"
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 39,
+        "edge_id": 40,
+        "run_id": 41,
+        "factory_revision": 42,
+        "workspace_id": 43,
+        "source_output_digests": 44,
+        "target_contract": 48,
+        "decision": 123,
+        "mapper": 54,
+        "created_at": 55
+      }
+    ],
+    [
+      "dict",
+      {
+        "accepted_p2a_receipt": 124,
+        "identity_lock_digest": 0,
+        "product_truth_digest": 61
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 125,
+        "identity": 63,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "value",
+      "j2a"
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 39,
+        "edge_id": 127,
+        "run_id": 41,
+        "factory_revision": 42,
+        "workspace_id": 43,
+        "source_output_digests": 44,
+        "target_contract": 48,
+        "decision": 49,
+        "mapper": 54,
+        "created_at": 55,
+        "target_input": 58,
+        "target_input_digest": 59
+      }
+    ],
+    [
+      "dict",
+      {
+        "accepted_p2a_receipt": 128,
+        "identity_lock_digest": 0,
+        "product_truth_digest": 61
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 129,
+        "identity": 63,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "value",
+      "sha256:dbcbb05208bbb6cc1181867c1498e0e60dcbe6e4097bbada64fe1408114fa81b"
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 131,
+        "cast_sheet_digest": 1,
+        "speakers": 9,
+        "locale": 10,
+        "audience_lock": 11
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 62,
+        "identity": 132,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "dict",
+      {
+        "product_truth_digest": 131,
+        "brand_slug": 56,
+        "brand_display_name": 64,
+        "product_name": 65,
+        "listing_slug": 66,
+        "listing_pitch": 67,
+        "price_text": 68,
+        "usp_lines": 71,
+        "facts_block": 73
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 62,
+        "identity": 63,
+        "product_facts": 134,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "value",
+      "sha256:25ad1e2d84f38f131fc4e532970e8d4aa003cd0b0456ff846aa6600e89752060"
+    ],
+    [
+      "dict",
+      {
+        "accepted_p2a_receipt": 60,
+        "identity_lock_digest": 136,
+        "product_truth_digest": 61
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 136,
+        "cast_sheet_digest": 1,
+        "speakers": 9,
+        "locale": 10,
+        "audience_lock": 11
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 137,
+        "identity": 138,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "list",
+      []
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 140,
+        "locale": 10,
+        "audience_lock": 11
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 62,
+        "identity": 141,
+        "product_facts": 74,
+        "evidence_and_claims": 86,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "list",
+      [
+        34
+      ]
+    ],
+    [
+      "dict",
+      {
+        "evidence_bundle_digest": 75,
+        "claims": 82,
+        "voc_quotes": 84,
+        "allowed_claim_ids": 143
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 38,
+        "authority": 62,
+        "identity": 63,
+        "product_facts": 74,
+        "evidence_and_claims": 144,
+        "hook_directive": 91,
+        "creative_constraints": 99
+      }
+    ],
+    [
+      "value",
+      "AresScriptPackage.v2"
+    ],
+    [
+      "value",
+      "엄마를 위한 XL"
+    ],
+    [
+      "dict",
+      {
+        "line": 89
+      }
+    ],
+    [
+      "value",
+      "지금 확인해 보세요."
+    ],
+    [
+      "dict",
+      {
+        "line": 149
+      }
+    ],
+    [
+      "value",
+      0
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 151,
+        "text": 89
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 42,
+        "text": 149
+      }
+    ],
+    [
+      "list",
+      [
+        152,
+        153
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 147,
+        "hook": 148,
+        "cta": 150,
+        "beats": 154
+      }
+    ],
+    [
+      "value",
+      "지금 확인"
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 42,
+        "text": 156
+      }
+    ],
+    [
+      "list",
+      [
+        152,
+        157
+      ]
+    ],
+    [
+      "value",
+      "엑스엘"
+    ],
+    [
+      "dict",
+      {
+        "XL": 159
+      }
+    ],
+    [
+      "value",
+      "sha256:7818ab749d54cfeec7c450a3ed56ab5f87cbeb6c3873a9794721afb73d2d486b"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 146,
+        "master_sales_script": 155,
+        "voice_script": 154,
+        "caption_script": 158,
+        "pronunciation_overrides": 160,
+        "package_digest": 161
+      }
+    ],
+    [
+      "tuple",
+      [
+        152,
+        153
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 147,
+        "hook": 148,
+        "cta": 150,
+        "beats": 163
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 151,
+        "text": 89
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 42,
+        "text": 149
+      }
+    ],
+    [
+      "tuple",
+      [
+        165,
+        166
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 42,
+        "text": 156
+      }
+    ],
+    [
+      "tuple",
+      [
+        165,
+        168
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "ScriptPackageV2",
+      {
+        "contract_version": 146,
+        "master_sales_script": 164,
+        "voice_script": 167,
+        "caption_script": 169,
+        "pronunciation_overrides": 160,
+        "package_digest": 161
+      }
+    ],
+    [
+      "value",
+      "sha256:94c09080b629d72e04a6ae19317d3b38934fbb9c52bafe76e9986a26f4c544b5"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 146,
+        "master_sales_script": 155,
+        "voice_script": 154,
+        "caption_script": 158,
+        "pronunciation_overrides": 160,
+        "package_digest": 171
+      }
+    ],
+    [
+      "value",
+      "AresBeatPlan.v2"
+    ],
+    [
+      "value",
+      "MCU"
+    ],
+    [
+      "value",
+      "엄마"
+    ],
+    [
+      "value",
+      "주방"
+    ],
+    [
+      "value",
+      "꼭 보세요"
+    ],
+    [
+      "dict",
+      {
+        "shot": 174,
+        "subject": 175,
+        "setting": 176,
+        "overlay": 177
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 151,
+        "text": 89,
+        "caption": 89,
+        "scene_direction": 178
+      }
+    ],
+    [
+      "value",
+      "CU"
+    ],
+    [
+      "value",
+      "제품"
+    ],
+    [
+      "value",
+      "테이블"
+    ],
+    [
+      "dict",
+      {
+        "shot": 180,
+        "subject": 181,
+        "setting": 182,
+        "overlay": 156
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 42,
+        "text": 149,
+        "caption": 156,
+        "scene_direction": 183
+      }
+    ],
+    [
+      "list",
+      [
+        179,
+        184
+      ]
+    ],
+    [
+      "list",
+      [
+        2
+      ]
+    ],
+    [
+      "value",
+      true
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 151,
+        "roles": 186,
+        "on_camera": 187,
+        "notes": 96
+      }
+    ],
+    [
+      "value",
+      "product"
+    ],
+    [
+      "list",
+      [
+        189
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 42,
+        "roles": 190,
+        "on_camera": 187,
+        "notes": 96
+      }
+    ],
+    [
+      "list",
+      [
+        188,
+        191
+      ]
+    ],
+    [
+      "value",
+      "sha256:961d935f68b4683f873ed14cf84a5d728ebc7aade25bf391f1867c9f0dfd6559"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 185,
+        "beat_role_intents": 192,
+        "plan_digest": 193
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresSceneDirectionV1",
+      {
+        "shot": 174,
+        "subject": 175,
+        "setting": 176,
+        "overlay": 177
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresBeatV1",
+      {
+        "beat_index": 151,
+        "text": 89,
+        "caption": 89,
+        "scene_direction": 195
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresSceneDirectionV1",
+      {
+        "shot": 180,
+        "subject": 181,
+        "setting": 182,
+        "overlay": 156
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresBeatV1",
+      {
+        "beat_index": 42,
+        "text": 149,
+        "caption": 156,
+        "scene_direction": 197
+      }
+    ],
+    [
+      "tuple",
+      [
+        196,
+        198
+      ]
+    ],
+    [
+      "tuple",
+      [
+        2
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresBeatRoleIntentV2",
+      {
+        "beat_index": 151,
+        "roles": 200,
+        "on_camera": 187,
+        "notes": 96
+      }
+    ],
+    [
+      "tuple",
+      [
+        189
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresBeatRoleIntentV2",
+      {
+        "beat_index": 42,
+        "roles": 202,
+        "on_camera": 187,
+        "notes": 96
+      }
+    ],
+    [
+      "tuple",
+      [
+        201,
+        203
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "BeatPlanV2",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 199,
+        "beat_role_intents": 204,
+        "plan_digest": 193
+      }
+    ],
+    [
+      "value",
+      "handheld"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 185,
+        "beat_role_intents": 192,
+        "plan_digest": 193,
+        "camera_mode": 206
+      }
+    ],
+    [
+      "value",
+      "audience_lock_ok"
+    ],
+    [
+      "value",
+      "info"
+    ],
+    [
+      "value",
+      "audience lock present"
+    ],
+    [
+      "value",
+      "audience_lock"
+    ],
+    [
+      "dict",
+      {
+        "code": 208,
+        "severity": 209,
+        "message": 210,
+        "gate": 211
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresQualityFindingV2",
+      {
+        "code": 208,
+        "severity": 209,
+        "message": 210,
+        "beat_index": 106,
+        "gate": 211
+      }
+    ],
+    [
+      "value",
+      "ares"
+    ],
+    [
+      "value",
+      "AresCreateScriptResult.v2"
+    ],
+    [
+      "value",
+      "sha256:9044545fa96d593b933e8dcbc51026912e764a1d776e3bf7055e7423d8743a13"
+    ],
+    [
+      "value",
+      "qwen3.6-flash"
+    ],
+    [
+      "value",
+      "2026-07-25T12:00:00Z"
+    ],
+    [
+      "dict",
+      {
+        "producer": 214,
+        "contract_version": 215,
+        "request_content_digest": 216,
+        "model_id": 217,
+        "produced_at": 218
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresGenerateProvenanceV2",
+      {
+        "producer": 214,
+        "contract_version": 215,
+        "request_content_digest": 216,
+        "model_id": 217,
+        "prompt_digest": 106,
+        "produced_at": 218
+      }
+    ],
+    [
+      "value",
+      100
+    ],
+    [
+      "value",
+      200
+    ],
+    [
+      "value",
+      300
+    ],
+    [
+      "dict",
+      {
+        "input_tokens": 221,
+        "output_tokens": 222,
+        "total_tokens": 223,
+        "cost_cents": 42,
+        "model_id": 217
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresGenerateUsageV2",
+      {
+        "input_tokens": 221,
+        "output_tokens": 222,
+        "total_tokens": 223,
+        "cost_cents": 42,
+        "model_id": 217
+      }
+    ],
+    [
+      "value",
+      "ok"
+    ],
+    [
+      "dict",
+      {
+        "code": 208,
+        "severity": 209,
+        "message": 210,
+        "beat_index": 106,
+        "gate": 211
+      }
+    ],
+    [
+      "list",
+      [
+        227
+      ]
+    ],
+    [
+      "dict",
+      {
+        "producer": 214,
+        "contract_version": 215,
+        "request_content_digest": 216,
+        "model_id": 217,
+        "prompt_digest": 106,
+        "produced_at": 218
+      }
+    ],
+    [
+      "value",
+      "sha256:81f8d856869044972450c32d3c78a6f7f27fa9d9b3cc5410f3718cdab5a7a7e1"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 215,
+        "status": 226,
+        "script_package": 162,
+        "beat_plan": 194,
+        "quality_findings": 228,
+        "provenance": 229,
+        "usage": 224,
+        "content_digest": 230,
+        "block_reason": 106
+      }
+    ],
+    [
+      "tuple",
+      [
+        213
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreateScriptResultV2",
+      {
+        "contract_version": 215,
+        "status": 226,
+        "script_package": 170,
+        "beat_plan": 205,
+        "quality_findings": 232,
+        "provenance": 220,
+        "usage": 225,
+        "content_digest": 230,
+        "block_reason": 106
+      }
+    ],
+    [
+      "value",
+      "다른 대사입니다."
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 151,
+        "text": 234
+      }
+    ],
+    [
+      "list",
+      [
+        235,
+        153
+      ]
+    ],
+    [
+      "value",
+      "sha256:6b5b8ea8fbb0f23a6ae89bc69156a8b10bfdec3fc074c5f7904d5ccb72fee4d9"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 146,
+        "master_sales_script": 155,
+        "voice_script": 236,
+        "caption_script": 158,
+        "pronunciation_overrides": 160,
+        "package_digest": 237
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 151,
+        "text": 234
+      }
+    ],
+    [
+      "tuple",
+      [
+        239,
+        166
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "ScriptPackageV2",
+      {
+        "contract_version": 146,
+        "master_sales_script": 164,
+        "voice_script": 240,
+        "caption_script": 169,
+        "pronunciation_overrides": 160,
+        "package_digest": 237
+      }
+    ],
+    [
+      "value",
+      "sha256:0f8618d3debe3578030153a98fd33a93893ae20ad33718d1b16b90f7ed928122"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 215,
+        "status": 226,
+        "script_package": 238,
+        "beat_plan": 194,
+        "quality_findings": 228,
+        "provenance": 229,
+        "usage": 224,
+        "content_digest": 242,
+        "block_reason": 106
+      }
+    ],
+    [
+      "value",
+      "authority_missing_claim"
+    ],
+    [
+      "value",
+      "error"
+    ],
+    [
+      "value",
+      "required claim missing"
+    ],
+    [
+      "dict",
+      {
+        "code": 244,
+        "severity": 245,
+        "message": 246
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresQualityFindingV2",
+      {
+        "code": 244,
+        "severity": 245,
+        "message": 246,
+        "beat_index": 106,
+        "gate": 106
+      }
+    ],
+    [
+      "dict",
+      {
+        "producer": 214,
+        "request_content_digest": 216
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresGenerateProvenanceV2",
+      {
+        "producer": 214,
+        "contract_version": 215,
+        "request_content_digest": 216,
+        "model_id": 106,
+        "prompt_digest": 106,
+        "produced_at": 106
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresGenerateUsageV2",
+      {
+        "input_tokens": 151,
+        "output_tokens": 151,
+        "total_tokens": 151,
+        "cost_cents": 151,
+        "model_id": 106
+      }
+    ],
+    [
+      "dict",
+      {
+        "code": 244,
+        "severity": 245,
+        "message": 246,
+        "beat_index": 106,
+        "gate": 106
+      }
+    ],
+    [
+      "list",
+      [
+        252
+      ]
+    ],
+    [
+      "dict",
+      {
+        "producer": 214,
+        "contract_version": 215,
+        "request_content_digest": 216,
+        "model_id": 106,
+        "prompt_digest": 106,
+        "produced_at": 106
+      }
+    ],
+    [
+      "dict",
+      {
+        "input_tokens": 151,
+        "output_tokens": 151,
+        "total_tokens": 151,
+        "cost_cents": 151,
+        "model_id": 106
+      }
+    ],
+    [
+      "value",
+      "sha256:d33380ab1641dd3b64a52f217fbe9f10113ce932e78541f735d665d9948e7102"
+    ],
+    [
+      "value",
+      "evidence_and_claims incomplete"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 215,
+        "status": 123,
+        "script_package": 106,
+        "beat_plan": 106,
+        "quality_findings": 253,
+        "provenance": 254,
+        "usage": 255,
+        "content_digest": 256,
+        "block_reason": 257
+      }
+    ],
+    [
+      "tuple",
+      [
+        248
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreateScriptResultV2",
+      {
+        "contract_version": 215,
+        "status": 123,
+        "script_package": 106,
+        "beat_plan": 106,
+        "quality_findings": 259,
+        "provenance": 250,
+        "usage": 251,
+        "content_digest": 256,
+        "block_reason": 257
+      }
+    ],
+    [
+      "value",
+      "sha256:d377359abc2a47ea7f3e0b68e8685a0404a613761f2b6f240a32809822f1b06b"
+    ],
+    [
+      "value",
+      "should not include package"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 215,
+        "status": 123,
+        "script_package": 162,
+        "beat_plan": 194,
+        "quality_findings": 140,
+        "provenance": 254,
+        "usage": 255,
+        "content_digest": 261,
+        "block_reason": 262
+      }
+    ],
+    [
+      "value",
+      "succeeded"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 215,
+        "status": 226,
+        "script_package": 162,
+        "beat_plan": 194,
+        "quality_findings": 228,
+        "provenance": 229,
+        "usage": 224,
+        "content_digest": 230,
+        "block_reason": 106,
+        "job_status": 264
+      }
+    ],
+    [
+      "dict",
+      {
+        "request_content_digest": 0
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresGenerateProvenanceV2",
+      {
+        "producer": 214,
+        "contract_version": 215,
+        "request_content_digest": 0,
+        "model_id": 106,
+        "prompt_digest": 106,
+        "produced_at": 106
+      }
+    ],
+    [
+      "value",
+      "OtherContract"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.planet_output",
+      "ContractRef",
+      {
+        "name": 268,
+        "version": 46,
+        "schema_digest": 47
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 39,
+        "edge_id": 40,
+        "run_id": 41,
+        "factory_revision": 42,
+        "workspace_id": 43,
+        "source_output_digests": 44,
+        "target_contract": 269,
+        "decision": 49,
+        "target_input": 58,
+        "target_input_digest": 59,
+        "transform_log": 102,
+        "violations": 102,
+        "waiver_receipt_refs": 102,
+        "mapper": 103,
+        "created_at": 55
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresAuthorityV2",
+      {
+        "accepted_p2a_receipt": 270,
+        "identity_lock_digest": 0,
+        "product_truth_digest": 61
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresSpeakerSlotV2",
+      {
+        "role": 2,
+        "subject_id": 3,
+        "display_name": 4,
+        "voice_id": 106,
+        "face_id": 6,
+        "identity_binding_digest": 7
+      }
+    ],
+    [
+      "list",
+      [
+        8,
+        8
+      ]
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 273,
+        "locale": 10,
+        "audience_lock": 11
+      }
+    ],
+    [
+      "value",
+      "narrator"
+    ],
+    [
+      "dict",
+      {
+        "role": 275,
+        "subject_id": 3,
+        "display_name": 4,
+        "voice_id": 5,
+        "face_id": 6,
+        "identity_binding_digest": 7
+      }
+    ],
+    [
+      "list",
+      [
+        8,
+        276
+      ]
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 0,
+        "cast_sheet_digest": 1,
+        "speakers": 277,
+        "locale": 10,
+        "audience_lock": 11,
+        "voice_spec": 24
+      }
+    ],
+    [
+      "list",
+      [
+        81,
+        81
+      ]
+    ],
+    [
+      "dict",
+      {
+        "evidence_bundle_digest": 75,
+        "claims": 279,
+        "voc_quotes": 84,
+        "allowed_claim_ids": 85
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "ScriptPackageV2",
+      {
+        "contract_version": 146,
+        "master_sales_script": 164,
+        "voice_script": 102,
+        "caption_script": 102,
+        "pronunciation_overrides": 160,
+        "package_digest": 161
+      }
+    ],
+    [
+      "tuple",
+      [
+        165
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "ScriptPackageV2",
+      {
+        "contract_version": 146,
+        "master_sales_script": 164,
+        "voice_script": 167,
+        "caption_script": 282,
+        "pronunciation_overrides": 160,
+        "package_digest": 161
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 42,
+        "text": 89
+      }
+    ],
+    [
+      "tuple",
+      [
+        284,
+        166
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "ScriptPackageV2",
+      {
+        "contract_version": 146,
+        "master_sales_script": 164,
+        "voice_script": 285,
+        "caption_script": 169,
+        "pronunciation_overrides": 160,
+        "package_digest": 161
+      }
+    ],
+    [
+      "tuple",
+      [
+        284,
+        168
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "ScriptPackageV2",
+      {
+        "contract_version": 146,
+        "master_sales_script": 164,
+        "voice_script": 167,
+        "caption_script": 287,
+        "pronunciation_overrides": 160,
+        "package_digest": 161
+      }
+    ],
+    [
+      "value",
+      " "
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 151,
+        "text": 289
+      }
+    ],
+    [
+      "tuple",
+      [
+        290,
+        166
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "ScriptPackageV2",
+      {
+        "contract_version": 146,
+        "master_sales_script": 164,
+        "voice_script": 291,
+        "caption_script": 169,
+        "pronunciation_overrides": 160,
+        "package_digest": 161
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "BeatPlanV2",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 102,
+        "beat_role_intents": 204,
+        "plan_digest": 193
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresBeatV1",
+      {
+        "beat_index": 42,
+        "text": 89,
+        "caption": 89,
+        "scene_direction": 195
+      }
+    ],
+    [
+      "tuple",
+      [
+        294,
+        198
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "BeatPlanV2",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 295,
+        "beat_role_intents": 204,
+        "plan_digest": 193
+      }
+    ],
+    [
+      "tuple",
+      [
+        203,
+        201
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "BeatPlanV2",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 199,
+        "beat_role_intents": 297,
+        "plan_digest": 193
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresBeatRoleIntentV2",
+      {
+        "beat_index": 92,
+        "roles": 200,
+        "on_camera": 187,
+        "notes": 96
+      }
+    ],
+    [
+      "tuple",
+      [
+        299
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "BeatPlanV2",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 199,
+        "beat_role_intents": 300,
+        "plan_digest": 193
+      }
+    ],
+    [
+      "value",
+      "sha256:2117a413a5e02879001d9d1273b07b159e609cf7e659668e2cde555a10bae07a"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "BeatPlanV2",
+      {
+        "contract_version": 173,
+        "script_package_digest": 161,
+        "beats": 199,
+        "beat_role_intents": 204,
+        "plan_digest": 302
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreateScriptResultV2",
+      {
+        "contract_version": 215,
+        "status": 226,
+        "script_package": 106,
+        "beat_plan": 205,
+        "quality_findings": 232,
+        "provenance": 220,
+        "usage": 225,
+        "content_digest": 230,
+        "block_reason": 106
+      }
+    ],
+    [
+      "value",
+      "unexpected"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreateScriptResultV2",
+      {
+        "contract_version": 215,
+        "status": 226,
+        "script_package": 170,
+        "beat_plan": 205,
+        "quality_findings": 232,
+        "provenance": 220,
+        "usage": 225,
+        "content_digest": 230,
+        "block_reason": 305
+      }
+    ],
+    [
+      "tuple",
+      [
+        227
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreateScriptResultV2",
+      {
+        "contract_version": 215,
+        "status": 123,
+        "script_package": 106,
+        "beat_plan": 106,
+        "quality_findings": 307,
+        "provenance": 229,
+        "usage": 224,
+        "content_digest": 230,
+        "block_reason": 106
+      }
+    ],
+    [
+      "value",
+      "sha256:700c3c55a4d0a7d03bd7dce1ee35c1b97e7c88bf83dce8ed1f97b15aa2f78893"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreateScriptResultV2",
+      {
+        "contract_version": 215,
+        "status": 226,
+        "script_package": 170,
+        "beat_plan": 205,
+        "quality_findings": 232,
+        "provenance": 220,
+        "usage": 225,
+        "content_digest": 309,
+        "block_reason": 106
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "arg": 25,
+      "class": "AresIdentitySealedV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 33
+    },
+    {
+      "arg": 37,
+      "class": "AresIdentitySealedV2",
+      "error": "Value error, voice_spec.subject_id must match the sealed speaker",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 100,
+      "class": "AresCreateScriptRequestV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 119
+    },
+    {
+      "arg": 121,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Extra inputs are not permitted",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 122,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Field required",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 126,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Value error, accepted_p2a_receipt.decision must be 'accepted' (got 'blocked')",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 130,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Value error, accepted_p2a_receipt.edge_id must be 'p2a'",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 133,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Value error, identity.identity_lock_digest must equal authority.identity_lock_digest",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 135,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Value error, product_facts.product_truth_digest must equal authority.product_truth_digest",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 139,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Value error, identity_lock_digest must appear in accepted_p2a_receipt.source_output_digests",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 142,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Tuple should have at least 1 item after validation, not 0",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 145,
+      "class": "AresCreateScriptRequestV2",
+      "error": "Value error, claims not in allowed_claim_ids: ['c1']",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 162,
+      "class": "ScriptPackageV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 170
+    },
+    {
+      "arg": 172,
+      "class": "ScriptPackageV2",
+      "error": "Value error, package_digest does not match ScriptPackageV2 payload",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 194,
+      "class": "BeatPlanV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 205
+    },
+    {
+      "arg": 207,
+      "class": "BeatPlanV2",
+      "error": "Extra inputs are not permitted",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 212,
+      "class": "AresQualityFindingV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 213
+    },
+    {
+      "arg": 219,
+      "class": "AresGenerateProvenanceV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 220
+    },
+    {
+      "arg": 224,
+      "class": "AresGenerateUsageV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 225
+    },
+    {
+      "arg": 231,
+      "class": "AresCreateScriptResultV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 233
+    },
+    {
+      "arg": 238,
+      "class": "ScriptPackageV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 241
+    },
+    {
+      "arg": 227,
+      "class": "AresQualityFindingV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 213
+    },
+    {
+      "arg": 229,
+      "class": "AresGenerateProvenanceV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 220
+    },
+    {
+      "arg": 243,
+      "class": "AresCreateScriptResultV2",
+      "error": "Value error, beat_plan.script_package_digest must match script_package.package_digest",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 247,
+      "class": "AresQualityFindingV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 248
+    },
+    {
+      "arg": 249,
+      "class": "AresGenerateProvenanceV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 250
+    },
+    {
+      "arg": 26,
+      "class": "AresGenerateUsageV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 251
+    },
+    {
+      "arg": 258,
+      "class": "AresCreateScriptResultV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 260
+    },
+    {
+      "arg": 263,
+      "class": "AresCreateScriptResultV2",
+      "error": "Value error, blocked result must not carry script_package/beat_plan",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 265,
+      "class": "AresCreateScriptResultV2",
+      "error": "Extra inputs are not permitted",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 62,
+      "class": "AresAuthorityV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 105
+    },
+    {
+      "arg": 63,
+      "class": "AresIdentitySealedV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 107
+    },
+    {
+      "arg": 74,
+      "class": "AresProductFactsSealedV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 109
+    },
+    {
+      "arg": 86,
+      "class": "AresEvidenceAndClaimsSealedV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 115
+    },
+    {
+      "arg": 91,
+      "class": "AresHookDirectiveV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 116
+    },
+    {
+      "arg": 99,
+      "class": "AresCreativeConstraintsV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 118
+    },
+    {
+      "arg": 266,
+      "class": "AresGenerateProvenanceV2",
+      "kw": 26,
+      "method": "model_validate",
+      "result": 267
+    },
+    {
+      "arg": 271,
+      "class": "AresAuthorityV2",
+      "error": "accepted_p2a_receipt.target_contract.name must be 'AresScriptInput'",
+      "kw": 26,
+      "method": "_require_accepted_p2a"
+    },
+    {
+      "arg": 272,
+      "class": "AresSpeakerSlotV2",
+      "error": "face_id and voice_id must be sealed together",
+      "kw": 26,
+      "method": "_atomic_face_and_voice"
+    },
+    {
+      "arg": 274,
+      "class": "AresIdentitySealedV2",
+      "error": "Value error, speakers roles must be unique",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 278,
+      "class": "AresIdentitySealedV2",
+      "error": "Value error, voice_spec requires exactly one sealed speaker",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 280,
+      "class": "AresEvidenceAndClaimsSealedV2",
+      "error": "Value error, claims claim_id values must be unique",
+      "kw": 26,
+      "method": "model_validate"
+    },
+    {
+      "arg": 281,
+      "class": "ScriptPackageV2",
+      "error": "voice_script must contain at least one segment",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 283,
+      "class": "ScriptPackageV2",
+      "error": "voice_script and caption_script must have equal length",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 286,
+      "class": "ScriptPackageV2",
+      "error": "voice_script beat indices must be exactly 0..N-1",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 288,
+      "class": "ScriptPackageV2",
+      "error": "caption_script beat indices must be exactly 0..N-1",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 292,
+      "class": "ScriptPackageV2",
+      "error": "voice_script segments must contain non-empty dialogue",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 293,
+      "class": "BeatPlanV2",
+      "error": "beats must contain at least one beat",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 296,
+      "class": "BeatPlanV2",
+      "error": "beat indices must be exactly 0..N-1 in array order",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 298,
+      "class": "BeatPlanV2",
+      "error": "beat_role_intents must be ordered by beat_index",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 301,
+      "class": "BeatPlanV2",
+      "error": "beat_role_intents beat_index out of range",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 303,
+      "class": "BeatPlanV2",
+      "error": "plan_digest does not match BeatPlanV2 payload",
+      "kw": 26,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 304,
+      "class": "AresCreateScriptResultV2",
+      "error": "ok result requires script_package and beat_plan",
+      "kw": 26,
+      "method": "_status_payload_rules"
+    },
+    {
+      "arg": 306,
+      "class": "AresCreateScriptResultV2",
+      "error": "ok result must not carry block_reason",
+      "kw": 26,
+      "method": "_status_payload_rules"
+    },
+    {
+      "arg": 308,
+      "class": "AresCreateScriptResultV2",
+      "error": "blocked result requires block_reason",
+      "kw": 26,
+      "method": "_status_payload_rules"
+    },
+    {
+      "arg": 310,
+      "class": "AresCreateScriptResultV2",
+      "error": "content_digest does not match AresCreateScriptResultV2 payload",
+      "kw": 26,
+      "method": "_status_payload_rules"
+    }
+  ]
+}

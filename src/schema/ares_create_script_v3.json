@@ -1,0 +1,964 @@
+{
+  "aliases": {},
+  "classes": {
+    "AresRequestScopeV3": {
+      "doc": "Caller-owned execution scope; all authority refs must share it.",
+      "fields": {
+        "workspace_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "operation_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresAuthorityArtifactRefV3": {
+      "doc": "Opaque producer receipt plus digests binding one authority artifact.",
+      "fields": {
+        "producer": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "parzifal"
+              },
+              {
+                "value": "janus"
+              },
+              {
+                "value": "artemis"
+              },
+              {
+                "value": "metis"
+              },
+              {
+                "value": "karma"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_type": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "identity_lock"
+              },
+              {
+                "value": "product_truth"
+              },
+              {
+                "value": "evidence_bundle"
+              },
+              {
+                "value": "hook_directive"
+              },
+              {
+                "value": "p2a_receipt"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_output_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "payload_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresP2ATargetProjectionV3": {
+      "doc": "Canonical Karma target projection authorizing one scoped V3 request.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresP2ATargetProjection.v3"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scope": [
+          {
+            "name": "AresRequestScopeV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "command_source_output_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "identity_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "evidence_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hook_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "creative_constraints": [
+          {
+            "name": "AresCreativeConstraintsV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresAuthorityBundleV3": {
+      "doc": "Five explicit upstream authorities. Star is intentionally not a producer.",
+      "fields": {
+        "identity_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "evidence_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hook_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "p2a_ref": [
+          {
+            "name": "AresAuthorityArtifactRefV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "accepted_p2a_receipt": [
+          {
+            "name": "KarmaEdgeReceipt"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresCreateScriptRequestV3": {
+      "doc": "Scoped generate request with externally issued, byte-bound authority.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresCreateScriptRequest.v3"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scope": [
+          {
+            "name": "AresRequestScopeV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "authority": [
+          {
+            "name": "AresAuthorityBundleV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "identity": [
+          {
+            "name": "AresIdentitySealedV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_facts": [
+          {
+            "name": "AresProductFactsSealedV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "evidence_and_claims": [
+          {
+            "name": "AresEvidenceAndClaimsSealedV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hook_directive": [
+          {
+            "name": "AresHookDirectiveV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "creative_constraints": [
+          {
+            "name": "AresCreativeConstraintsV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "ScriptPackageV3": {
+      "doc": "Pure script content without persistence, approval, or job identifiers.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresScriptPackage.v3"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "master_sales_script": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_script": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresScriptSegmentV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "caption_script": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresScriptSegmentV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "pronunciation_overrides": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "NonEmptyStr"
+              },
+              {
+                "name": "NonEmptyStr"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {},
+            "refs": {
+              "default_factory": "dict"
+            }
+          }
+        ],
+        "package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresSemanticBeatV3": {
+      "doc": "One semantic beat; Athena remains sole owner of visual grammar.",
+      "fields": {
+        "beat_index": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "caption": [
+          {
+            "name": "str"
+          },
+          {
+            "value": ""
+          }
+        ],
+        "scene_intent": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "role_intents": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "SemanticBeatPlanV3": {
+      "doc": "Semantic beat order bound to a script package, with no visual plan.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresSemanticBeatPlan.v3"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_package_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beats": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresSemanticBeatV3"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ],
+        "plan_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresQualityFindingV3": {
+      "doc": null,
+      "fields": {
+        "code": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "severity": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "info"
+              },
+              {
+                "value": "warn"
+              },
+              {
+                "value": "error"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "message": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_index": [
+          {
+            "union": [
+              {
+                "name": "NonNegativeInt"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "gate": [
+          {
+            "union": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresGenerateProvenanceV3": {
+      "doc": null,
+      "fields": {
+        "producer": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ares"
+              }
+            ]
+          },
+          {
+            "value": "ares"
+          }
+        ],
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresCreateScriptResult.v3"
+              }
+            ]
+          },
+          {
+            "value": "AresCreateScriptResult.v3"
+          }
+        ],
+        "request_content_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "model_id": [
+          {
+            "union": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "prompt_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "produced_at": [
+          {
+            "union": [
+              {
+                "name": "UtcTimestamp"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresGenerateUsageV3": {
+      "doc": null,
+      "fields": {
+        "input_tokens": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "value": 0
+          }
+        ],
+        "output_tokens": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "value": 0
+          }
+        ],
+        "total_tokens": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "value": 0
+          }
+        ],
+        "cost_cents": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "value": 0
+          }
+        ],
+        "model_id": [
+          {
+            "union": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresCreateScriptResultV3": {
+      "doc": "Ares result: script package plus semantic plan, never a render plan.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresCreateScriptResult.v3"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "status": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ok"
+              },
+              {
+                "value": "blocked"
+              },
+              {
+                "value": "needs_human"
+              }
+            ]
+          },
+          {
+            "value": "ok"
+          }
+        ],
+        "script_package": [
+          {
+            "union": [
+              {
+                "name": "ScriptPackageV3"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "semantic_beat_plan": [
+          {
+            "union": [
+              {
+                "name": "SemanticBeatPlanV3"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "quality_findings": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresQualityFindingV3"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "tuple": []
+          }
+        ],
+        "provenance": [
+          {
+            "name": "AresGenerateProvenanceV3"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "usage": [
+          {
+            "name": "AresGenerateUsageV3"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {},
+            "refs": {
+              "default_factory": "AresGenerateUsageV3"
+            }
+          }
+        ],
+        "content_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "block_reason": [
+          {
+            "union": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "AresRequestScopeV3",
+    "AresV3MakeContextV1",
+    "derive_ares_v3_make_context_digest_v1",
+    "authority_ref_receipt_digest_v3",
+    "AresAuthorityArtifactRefV3",
+    "AresP2ATargetProjectionV3",
+    "ares_p2a_target_projection_v3",
+    "ares_p2a_target_projection_v3_schema_descriptor",
+    "ares_p2a_target_projection_v3_schema_digest",
+    "karma_receipt_digest_v3",
+    "AresAuthorityBundleV3",
+    "AresCreateScriptRequestV3",
+    "ScriptPackageV3",
+    "AresSemanticBeatV3",
+    "SemanticBeatPlanV3",
+    "AresQualityFindingV3",
+    "AresGenerateProvenanceV3",
+    "AresGenerateUsageV3",
+    "AresCreateScriptResultV3",
+    "ares_create_script_request_v3_schema_digest",
+    "ares_create_script_request_v3_schema_descriptor",
+    "ares_create_script_result_v3_schema_digest",
+    "request_content_digest_v3"
+  ]
+}

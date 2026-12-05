@@ -1,0 +1,6736 @@
+{
+  "pool": [
+    [
+      "value",
+      "AresP2ATargetProjection.v3"
+    ],
+    [
+      "value",
+      "ws-v3-1"
+    ],
+    [
+      "value",
+      "run-v3-1"
+    ],
+    [
+      "value",
+      "op-script-v3-1"
+    ],
+    [
+      "value",
+      "ares-script-v3:ws-v3-1:run-v3-1:op-script-v3-1"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 1,
+        "run_id": 2,
+        "operation_id": 3,
+        "idempotency_key": 4
+      }
+    ],
+    [
+      "value",
+      "sha256:870cd802451adca81bd45e44b38d3e98f24614bf6374402e536b23c4495fafd1"
+    ],
+    [
+      "value",
+      "parzifal"
+    ],
+    [
+      "value",
+      "identity_lock"
+    ],
+    [
+      "value",
+      "sha256:7ee9922f9e152b1a3ff6c76d4c1c1ca46daa679f8e8b3729c0e4af880a4de241"
+    ],
+    [
+      "value",
+      "sha256:2946b0dc0015e7c313f58a2f8399cf0072d668583b8842efd52174d73f1344aa"
+    ],
+    [
+      "value",
+      "sha256:d7b1a1e050016c02e06f3ea999da02bed2f16d938bfcdd8ac81cbde573a6f8c9"
+    ],
+    [
+      "value",
+      "parzifal-identity_lock-receipt-1"
+    ],
+    [
+      "value",
+      "sha256:bb604dbcffe6a226f7f59ccccf45127a5a61a73acdfc00819f94495418b8e6a8"
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 13
+      }
+    ],
+    [
+      "value",
+      "janus"
+    ],
+    [
+      "value",
+      "product_truth"
+    ],
+    [
+      "value",
+      "sha256:9cb24d216f8573a6618dde829fc29e417c245cbea28202bd60f4a6a36c9f216a"
+    ],
+    [
+      "value",
+      "sha256:bafdcf035177e74e37b14b7b4229924cdbb64957cd1076119c9ba29b042cb176"
+    ],
+    [
+      "value",
+      "sha256:e21424bfc13e043ee493b1e6d76f243ab34e11a5f2729abec72d711cb8f83010"
+    ],
+    [
+      "value",
+      "janus-product_truth-receipt-1"
+    ],
+    [
+      "value",
+      "sha256:43ed8b9a6f4c3922f68ce70a2cea7d9c991e4803a03712d348fd24e21e781753"
+    ],
+    [
+      "dict",
+      {
+        "producer": 15,
+        "artifact_type": 16,
+        "artifact_digest": 17,
+        "source_output_digest": 18,
+        "payload_digest": 19,
+        "receipt_id": 20,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 21
+      }
+    ],
+    [
+      "value",
+      "artemis"
+    ],
+    [
+      "value",
+      "evidence_bundle"
+    ],
+    [
+      "value",
+      "sha256:a7f3d30b10ca63a3c58cfac3062c09873b050266e204346b4a25c39f78e7e90d"
+    ],
+    [
+      "value",
+      "sha256:420f400518c2440048d68b8c2fb3f85054c88f4865fee56ddfd43112800f7687"
+    ],
+    [
+      "value",
+      "sha256:ac084516c94549df2df3ced0c7d9737bf56a60b0fba0cc23deab057c5f0fc759"
+    ],
+    [
+      "value",
+      "artemis-evidence_bundle-receipt-1"
+    ],
+    [
+      "value",
+      "sha256:527d15e63195579fb781ab74c255d93db89ee6ce51047e99071d2bb83ef03325"
+    ],
+    [
+      "dict",
+      {
+        "producer": 23,
+        "artifact_type": 24,
+        "artifact_digest": 25,
+        "source_output_digest": 26,
+        "payload_digest": 27,
+        "receipt_id": 28,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 29
+      }
+    ],
+    [
+      "value",
+      "metis"
+    ],
+    [
+      "value",
+      "hook_directive"
+    ],
+    [
+      "value",
+      "sha256:d5bbb951c10b284e0e1a328d2040cda8e30ff6e979c30d2d23dcdf7275db0929"
+    ],
+    [
+      "value",
+      "sha256:ebba888a01cef9f6835425fc8284cbe3395acc4b968aa52c030dbe330ca86da0"
+    ],
+    [
+      "value",
+      "sha256:97d863a1b02ce8244e8fff3126dfb6166367150f3a82c83923223197d6a918c5"
+    ],
+    [
+      "value",
+      "metis-hook_directive-receipt-1"
+    ],
+    [
+      "value",
+      "sha256:269fd8497ee19cd71b15af4ad2275ea735126edadd79396731a17f962dfddb0f"
+    ],
+    [
+      "dict",
+      {
+        "producer": 31,
+        "artifact_type": 32,
+        "artifact_digest": 33,
+        "source_output_digest": 34,
+        "payload_digest": 35,
+        "receipt_id": 36,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 37
+      }
+    ],
+    [
+      "value",
+      2
+    ],
+    [
+      "value",
+      null
+    ],
+    [
+      "value",
+      ""
+    ],
+    [
+      "list",
+      []
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 42,
+        "required_phrases": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 43
+      }
+    ],
+    [
+      "dict",
+      {}
+    ],
+    [
+      "tuple",
+      []
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresRequestScopeV3",
+      {
+        "workspace_id": 1,
+        "run_id": 2,
+        "operation_id": 3,
+        "idempotency_key": 4
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "receipt_digest": 13,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 15,
+        "artifact_type": 16,
+        "artifact_digest": 17,
+        "source_output_digest": 18,
+        "payload_digest": 19,
+        "receipt_id": 20,
+        "receipt_digest": 21,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 23,
+        "artifact_type": 24,
+        "artifact_digest": 25,
+        "source_output_digest": 26,
+        "payload_digest": 27,
+        "receipt_id": 28,
+        "receipt_digest": 29,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 31,
+        "artifact_type": 32,
+        "artifact_digest": 33,
+        "source_output_digest": 34,
+        "payload_digest": 35,
+        "receipt_id": 36,
+        "receipt_digest": 37,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreativeConstraintsV2",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 40,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 46,
+        "required_phrases": 46
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresP2ATargetProjectionV3",
+      {
+        "contract_version": 0,
+        "scope": 47,
+        "command_source_output_digest": 6,
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "sha256:bea438f1b6ce086c2727c9f36517c258afecb86dd4afc884390b8e00a8fb9ade"
+    ],
+    [
+      "value",
+      "ws-other"
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "receipt_digest": 54,
+        "workspace_id": 55,
+        "run_id": 2
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 40,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 42,
+        "required_phrases": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 56,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 57
+      }
+    ],
+    [
+      "value",
+      "sha256:9a1234cc50ebc3b1f58f0ed93b8f6f9fef409855c3ba274ffb20966727e4c792"
+    ],
+    [
+      "value",
+      "run-other"
+    ],
+    [
+      "dict",
+      {
+        "producer": 15,
+        "artifact_type": 16,
+        "artifact_digest": 17,
+        "source_output_digest": 18,
+        "payload_digest": 19,
+        "receipt_id": 20,
+        "receipt_digest": 59,
+        "workspace_id": 1,
+        "run_id": 60
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 61,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 57
+      }
+    ],
+    [
+      "value",
+      "sha256:7d857e4bfeca63c9f421e06b6393dfd5df9c0187578fd49904a164151163877b"
+    ],
+    [
+      "dict",
+      {
+        "producer": 15,
+        "artifact_type": 24,
+        "artifact_digest": 25,
+        "source_output_digest": 26,
+        "payload_digest": 27,
+        "receipt_id": 28,
+        "receipt_digest": 63,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 64,
+        "hook_ref": 38,
+        "creative_constraints": 57
+      }
+    ],
+    [
+      "value",
+      "sha256:60f0f7533a24dc70386e2968905826bf16d57a28cf5ab686bc185c9ef7da4e42"
+    ],
+    [
+      "dict",
+      {
+        "producer": 31,
+        "artifact_type": 16,
+        "artifact_digest": 33,
+        "source_output_digest": 34,
+        "payload_digest": 35,
+        "receipt_id": 36,
+        "receipt_digest": 66,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 67,
+        "creative_constraints": 57
+      }
+    ],
+    [
+      "value",
+      "AresCreateScriptRequest.v3"
+    ],
+    [
+      "value",
+      "karma"
+    ],
+    [
+      "value",
+      "p2a_receipt"
+    ],
+    [
+      "value",
+      "sha256:096e7f449d1c9adac91b8f5e02685f1459af80cd265bb8651f023780363b7d79"
+    ],
+    [
+      "value",
+      "sha256:d630d332557ce9ea69c864987b1e79cd66ecdcf0c6ab672b064f631d41a75e6e"
+    ],
+    [
+      "value",
+      "karma-p2a-rcpt-1"
+    ],
+    [
+      "value",
+      "sha256:3b97d6f7706cfeaf0db6d747b182bdd7bcacb58a1ac2f2fbb1979cd4da3fbb89"
+    ],
+    [
+      "dict",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 73,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 75
+      }
+    ],
+    [
+      "value",
+      "p2a"
+    ],
+    [
+      "value",
+      3
+    ],
+    [
+      "list",
+      [
+        10,
+        18,
+        26,
+        34,
+        6
+      ]
+    ],
+    [
+      "value",
+      "AresP2ATargetProjection"
+    ],
+    [
+      "value",
+      "v3"
+    ],
+    [
+      "value",
+      "sha256:3f535adb7c18e0bafd9a48adfb79e3bd4d33236fc711fcf3f6d5583c457b5510"
+    ],
+    [
+      "dict",
+      {
+        "name": 80,
+        "version": 81,
+        "schema_digest": 82
+      }
+    ],
+    [
+      "value",
+      "accepted"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 57
+      }
+    ],
+    [
+      "value",
+      "karma.edge.refine"
+    ],
+    [
+      "value",
+      "r3"
+    ],
+    [
+      "value",
+      "sha256:8340500616fb25892cd0a611a84a855de80af2f1f2489fdaece0f37182756dbe"
+    ],
+    [
+      "dict",
+      {
+        "planet": 70,
+        "node_id": 86,
+        "revision": 87,
+        "policy_digest": 88
+      }
+    ],
+    [
+      "value",
+      "2026-07-26T00:00:00Z"
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 79,
+        "target_contract": 83,
+        "decision": 84,
+        "target_input": 85,
+        "target_input_digest": 72,
+        "transform_log": 42,
+        "violations": 42,
+        "waiver_receipt_refs": 42,
+        "mapper": 89,
+        "created_at": 90
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "value",
+      "sha256:08a9ac9eb2b6c0038b16477864be0e2955880d1fc9483f60d7e4b571fa4ca4ea"
+    ],
+    [
+      "value",
+      "lead"
+    ],
+    [
+      "value",
+      "mom"
+    ],
+    [
+      "value",
+      "정원이"
+    ],
+    [
+      "dict",
+      {
+        "role": 94,
+        "subject_id": 95,
+        "display_name": 96,
+        "voice_id": 40,
+        "face_id": 40,
+        "identity_binding_digest": 40
+      }
+    ],
+    [
+      "list",
+      [
+        97
+      ]
+    ],
+    [
+      "value",
+      "ko"
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 9,
+        "cast_sheet_digest": 93,
+        "speakers": 98,
+        "voice_spec": 40,
+        "locale": 99,
+        "audience_lock": 40
+      }
+    ],
+    [
+      "value",
+      "viewok"
+    ],
+    [
+      "value",
+      "뷰옥"
+    ],
+    [
+      "value",
+      "XL 세럼"
+    ],
+    [
+      "dict",
+      {
+        "product_truth_digest": 17,
+        "brand_slug": 101,
+        "brand_display_name": 102,
+        "product_name": 103,
+        "listing_slug": 40,
+        "listing_pitch": 40,
+        "price_text": 40,
+        "refund_policy_text": 40,
+        "usp_lines": 42,
+        "regulation_notes": 40,
+        "facts_block": 45
+      }
+    ],
+    [
+      "value",
+      "c1"
+    ],
+    [
+      "value",
+      "빠른 흡수"
+    ],
+    [
+      "value",
+      "product_fact"
+    ],
+    [
+      "dict",
+      {
+        "claim_id": 105,
+        "text": 106,
+        "claim_kind": 107,
+        "provenance": 40,
+        "evidence_ref": 40
+      }
+    ],
+    [
+      "list",
+      [
+        108
+      ]
+    ],
+    [
+      "list",
+      [
+        105
+      ]
+    ],
+    [
+      "dict",
+      {
+        "evidence_bundle_digest": 25,
+        "claims": 109,
+        "voc_quotes": 42,
+        "allowed_claim_ids": 110
+      }
+    ],
+    [
+      "value",
+      "gossip_reveal"
+    ],
+    [
+      "dict",
+      {
+        "directive_digest": 33,
+        "archetype_id": 112,
+        "hook_line": 40,
+        "hook_register": 40,
+        "experiment_id": 40,
+        "rationale": 40
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 73,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "receipt_digest": 75,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "tuple",
+      [
+        10,
+        18,
+        26,
+        34,
+        6
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.planet_output",
+      "ContractRef",
+      {
+        "name": 80,
+        "version": 81,
+        "schema_digest": 82
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 40,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 46,
+        "required_phrases": 46
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 119
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "MapperRef",
+      {
+        "planet": 70,
+        "node_id": 86,
+        "revision": 87,
+        "policy_digest": 88
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresSpeakerSlotV2",
+      {
+        "role": 94,
+        "subject_id": 95,
+        "display_name": 96,
+        "voice_id": 40,
+        "face_id": 40,
+        "identity_binding_digest": 40
+      }
+    ],
+    [
+      "tuple",
+      [
+        124
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresIdentitySealedV2",
+      {
+        "identity_lock_digest": 9,
+        "cast_sheet_digest": 93,
+        "speakers": 125,
+        "voice_spec": 40,
+        "locale": 99,
+        "audience_lock": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresProductFactsSealedV2",
+      {
+        "product_truth_digest": 17,
+        "brand_slug": 101,
+        "brand_display_name": 102,
+        "product_name": 103,
+        "listing_slug": 40,
+        "listing_pitch": 40,
+        "price_text": 40,
+        "refund_policy_text": 40,
+        "usp_lines": 46,
+        "regulation_notes": 40,
+        "facts_block": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresClaimRefV2",
+      {
+        "claim_id": 105,
+        "text": 106,
+        "claim_kind": 107,
+        "provenance": 40,
+        "evidence_ref": 40
+      }
+    ],
+    [
+      "tuple",
+      [
+        128
+      ]
+    ],
+    [
+      "tuple",
+      [
+        105
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresEvidenceAndClaimsSealedV2",
+      {
+        "evidence_bundle_digest": 25,
+        "claims": 129,
+        "voc_quotes": 46,
+        "allowed_claim_ids": 130
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresHookDirectiveV2",
+      {
+        "directive_digest": 33,
+        "archetype_id": 112,
+        "hook_line": 40,
+        "hook_register": 40,
+        "experiment_id": 40,
+        "rationale": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 123,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "tuple",
+      [
+        53,
+        85,
+        72
+      ]
+    ],
+    [
+      "tuple",
+      [
+        85,
+        72
+      ]
+    ],
+    [
+      "tuple",
+      [
+        53
+      ]
+    ],
+    [
+      "value",
+      "sha256:78e1f17ed97bde10eb49e373089c5f9807f80ca96b578686a781f3096ff80776"
+    ],
+    [
+      "value",
+      "sha256:d9af83afefd758d4d2c3df2a109240832ce216afbc76b0af974c09e4728b2827"
+    ],
+    [
+      "dict",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 137,
+        "source_output_digest": 73,
+        "payload_digest": 137,
+        "receipt_id": 74,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 138
+      }
+    ],
+    [
+      "value",
+      4
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 140,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 42,
+        "required_phrases": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 141
+      }
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 79,
+        "target_contract": 83,
+        "decision": 84,
+        "target_input": 142,
+        "target_input_digest": 137,
+        "transform_log": 42,
+        "violations": 42,
+        "waiver_receipt_refs": 42,
+        "mapper": 89,
+        "created_at": 90
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 139,
+        "accepted_p2a_receipt": 143
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 140
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 144,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 145
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 137,
+        "source_output_digest": 73,
+        "payload_digest": 137,
+        "receipt_id": 74,
+        "receipt_digest": 138,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 140,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 46,
+        "required_phrases": 46
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 148
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 149,
+        "target_input_digest": 137,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 147,
+        "accepted_p2a_receipt": 150
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreativeConstraintsV2",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 140,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 46,
+        "required_phrases": 46
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 151,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 152
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresP2ATargetProjectionV3",
+      {
+        "contract_version": 0,
+        "scope": 47,
+        "command_source_output_digest": 6,
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "creative_constraints": 152
+      }
+    ],
+    [
+      "tuple",
+      [
+        154,
+        142,
+        137
+      ]
+    ],
+    [
+      "tuple",
+      [
+        142,
+        137
+      ]
+    ],
+    [
+      "tuple",
+      [
+        154
+      ]
+    ],
+    [
+      "dict",
+      {
+        "producer": 15,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 13
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 158,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 159,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 16,
+        "artifact_digest": 17,
+        "source_output_digest": 18,
+        "payload_digest": 19,
+        "receipt_id": 20,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 21
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 161,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 162,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "dict",
+      {
+        "producer": 31,
+        "artifact_type": 24,
+        "artifact_digest": 25,
+        "source_output_digest": 26,
+        "payload_digest": 27,
+        "receipt_id": 28,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 29
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 164,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 165,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "dict",
+      {
+        "producer": 23,
+        "artifact_type": 32,
+        "artifact_digest": 33,
+        "source_output_digest": 34,
+        "payload_digest": 35,
+        "receipt_id": 36,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 37
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 167,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 168,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "star"
+    ],
+    [
+      "dict",
+      {
+        "producer": 170,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 73,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 75
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 171,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 172,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "other-workspace_id"
+    ],
+    [
+      "dict",
+      {
+        "producer": 15,
+        "artifact_type": 16,
+        "artifact_digest": 17,
+        "source_output_digest": 18,
+        "payload_digest": 19,
+        "receipt_id": 20,
+        "workspace_id": 174,
+        "run_id": 2,
+        "receipt_digest": 21
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 175,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 176,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "other-run_id"
+    ],
+    [
+      "dict",
+      {
+        "producer": 15,
+        "artifact_type": 16,
+        "artifact_digest": 17,
+        "source_output_digest": 18,
+        "payload_digest": 19,
+        "receipt_id": 20,
+        "workspace_id": 1,
+        "run_id": 178,
+        "receipt_digest": 21
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 179,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 180,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "other-workspace"
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 182,
+        "source_output_digests": 79,
+        "target_contract": 83,
+        "decision": 84,
+        "target_input": 85,
+        "target_input_digest": 72,
+        "transform_log": 42,
+        "violations": 42,
+        "waiver_receipt_refs": 42,
+        "mapper": 89,
+        "created_at": 90
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 183
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 184,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "다른 고객"
+    ],
+    [
+      "dict",
+      {
+        "identity_lock_digest": 9,
+        "cast_sheet_digest": 93,
+        "speakers": 98,
+        "voice_spec": 40,
+        "locale": 99,
+        "audience_lock": 186
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 92,
+        "identity": 187,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresIdentitySealedV2",
+      {
+        "identity_lock_digest": 9,
+        "cast_sheet_digest": 93,
+        "speakers": 125,
+        "voice_spec": 40,
+        "locale": 99,
+        "audience_lock": 186
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 123,
+        "identity": 189,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "다른 제품"
+    ],
+    [
+      "dict",
+      {
+        "product_truth_digest": 17,
+        "brand_slug": 101,
+        "brand_display_name": 102,
+        "product_name": 191,
+        "listing_slug": 40,
+        "listing_pitch": 40,
+        "price_text": 40,
+        "refund_policy_text": 40,
+        "usp_lines": 42,
+        "regulation_notes": 40,
+        "facts_block": 45
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 192,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresProductFactsSealedV2",
+      {
+        "product_truth_digest": 17,
+        "brand_slug": 101,
+        "brand_display_name": 102,
+        "product_name": 191,
+        "listing_slug": 40,
+        "listing_pitch": 40,
+        "price_text": 40,
+        "refund_policy_text": 40,
+        "usp_lines": 46,
+        "regulation_notes": 40,
+        "facts_block": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 123,
+        "identity": 126,
+        "product_facts": 194,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "새 VOC"
+    ],
+    [
+      "list",
+      [
+        196
+      ]
+    ],
+    [
+      "dict",
+      {
+        "evidence_bundle_digest": 25,
+        "claims": 109,
+        "voc_quotes": 197,
+        "allowed_claim_ids": 110
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 198,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "tuple",
+      [
+        196
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresEvidenceAndClaimsSealedV2",
+      {
+        "evidence_bundle_digest": 25,
+        "claims": 129,
+        "voc_quotes": 200,
+        "allowed_claim_ids": 130
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 123,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 201,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "새 훅"
+    ],
+    [
+      "dict",
+      {
+        "directive_digest": 33,
+        "archetype_id": 112,
+        "hook_line": 203,
+        "hook_register": 40,
+        "experiment_id": 40,
+        "rationale": 40
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 204,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresHookDirectiveV2",
+      {
+        "directive_digest": 33,
+        "archetype_id": 112,
+        "hook_line": 203,
+        "hook_register": 40,
+        "experiment_id": 40,
+        "rationale": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 123,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 206,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "sha256:ceb580f4d63718b82f70ca7c300c55f97ab86b18bc10d5427742457dc30ef7fb"
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 208,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 13
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 209,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 210,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "sha256:390a2a372b20517d59d2423d7b830dbff05e05fd4a61d20ee7d97f76ec61a23c"
+    ],
+    [
+      "dict",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 212,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 212
+      }
+    ],
+    [
+      "list",
+      [
+        9,
+        17,
+        25,
+        33,
+        6
+      ]
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 214,
+        "target_contract": 83,
+        "decision": 84,
+        "target_input": 85,
+        "target_input_digest": 72,
+        "transform_log": 42,
+        "violations": 42,
+        "waiver_receipt_refs": 42,
+        "mapper": 89,
+        "created_at": 90
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 213,
+        "accepted_p2a_receipt": 215
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 216,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 212,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "receipt_digest": 212,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "tuple",
+      [
+        9,
+        17,
+        25,
+        33,
+        6
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 219,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 218,
+        "accepted_p2a_receipt": 220
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 221,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "sha256:2f0a686b6ad26dbb76dff8c937ef1bef845b6ede12169f7edf749c12b378c372"
+    ],
+    [
+      "dict",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 223,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 223
+      }
+    ],
+    [
+      "list",
+      [
+        10,
+        18,
+        26,
+        34
+      ]
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 225,
+        "target_contract": 83,
+        "decision": 84,
+        "target_input": 85,
+        "target_input_digest": 72,
+        "transform_log": 42,
+        "violations": 42,
+        "waiver_receipt_refs": 42,
+        "mapper": 89,
+        "created_at": 90
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 224,
+        "accepted_p2a_receipt": 226
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 227,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 223,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "receipt_digest": 223,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "tuple",
+      [
+        10,
+        18,
+        26,
+        34
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 230,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 229,
+        "accepted_p2a_receipt": 231
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 232,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "sha256:ae8fb62dd15a64fd56860cfe31600449521927d61a646a51d70915fa8dff1109"
+    ],
+    [
+      "dict",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 73,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 234
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 235,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 236,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "different-receipt-id"
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 238,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 13
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 239,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 240,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "sha256:0e8b240193be92c7223023728c0f1145344bfdf8f73d46fb06e537f4347ce338"
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 242,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 13
+      }
+    ],
+    [
+      "value",
+      "op-script-v3-replayed"
+    ],
+    [
+      "value",
+      "ares-script-v3:replayed"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 1,
+        "run_id": 2,
+        "operation_id": 244,
+        "idempotency_key": 245
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 246,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresRequestScopeV3",
+      {
+        "workspace_id": 1,
+        "run_id": 2,
+        "operation_id": 244,
+        "idempotency_key": 245
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 248,
+        "authority": 123,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresP2ATargetProjectionV3",
+      {
+        "contract_version": 0,
+        "scope": 248,
+        "command_source_output_digest": 6,
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 246,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 57
+      }
+    ],
+    [
+      "value",
+      "sha256:a1f7a27b2dad119244f4f5ec253d3a2aaf56cf6dc1dcb6fa3053eedeb12f7d7f"
+    ],
+    [
+      "tuple",
+      [
+        250,
+        251,
+        252
+      ]
+    ],
+    [
+      "tuple",
+      [
+        251,
+        252
+      ]
+    ],
+    [
+      "value",
+      "sha256:8d4eb79ed52f8a9c7c9f57dfda39664b5c3607f64c494a4edbb24a584f0b44cc"
+    ],
+    [
+      "value",
+      "sha256:b28311986520bc87db86bb7a58f6f881b81f5e4e723b68afcf1b70c0655761a7"
+    ],
+    [
+      "dict",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 255,
+        "source_output_digest": 256,
+        "payload_digest": 255,
+        "receipt_id": 74,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 256
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "creative_constraints": 57
+      }
+    ],
+    [
+      "dict",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 79,
+        "target_contract": 83,
+        "decision": 84,
+        "target_input": 258,
+        "target_input_digest": 255,
+        "transform_log": 42,
+        "violations": 42,
+        "waiver_receipt_refs": 42,
+        "mapper": 89,
+        "created_at": 90
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 257,
+        "accepted_p2a_receipt": 259
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 260,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 255,
+        "source_output_digest": 256,
+        "payload_digest": 255,
+        "receipt_id": 74,
+        "receipt_digest": 256,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "creative_constraints": 119
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 263,
+        "target_input_digest": 255,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 262,
+        "accepted_p2a_receipt": 264
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 265,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 78
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 267
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreativeConstraintsV2",
+      {
+        "n_beats": 78,
+        "target_duration_sec": 40,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 46,
+        "required_phrases": 46
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 123,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 269
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresP2ATargetProjectionV3",
+      {
+        "contract_version": 0,
+        "scope": 47,
+        "command_source_output_digest": 6,
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "creative_constraints": 269
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 78,
+        "target_duration_sec": 40,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 41,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 42,
+        "required_phrases": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 272
+      }
+    ],
+    [
+      "value",
+      "sha256:b56a747ce888bcf862a650e6eafb5499407ae237c940d0ad678f097a501f001a"
+    ],
+    [
+      "tuple",
+      [
+        271,
+        273,
+        274
+      ]
+    ],
+    [
+      "tuple",
+      [
+        273,
+        274
+      ]
+    ],
+    [
+      "value",
+      "다른 지시"
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "human_instruction": 277
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 278
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v2",
+      "AresCreativeConstraintsV2",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 40,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 277,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 46,
+        "required_phrases": 46
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 123,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 280
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresP2ATargetProjectionV3",
+      {
+        "contract_version": 0,
+        "scope": 47,
+        "command_source_output_digest": 6,
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "creative_constraints": 280
+      }
+    ],
+    [
+      "dict",
+      {
+        "n_beats": 39,
+        "target_duration_sec": 40,
+        "format_mode": 40,
+        "style_mode": 40,
+        "vertical_mode": 40,
+        "goal": 40,
+        "fixed_hook": 40,
+        "human_instruction": 277,
+        "prior_script_package_digest": 40,
+        "banned_phrases": 42,
+        "required_phrases": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "scope": 5,
+        "command_source_output_digest": 6,
+        "identity_ref": 14,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "creative_constraints": 283
+      }
+    ],
+    [
+      "value",
+      "sha256:db097aa5be8b48b748ab0dc42ca640c09a74b8b8326cbdd6e5a248b490a1def6"
+    ],
+    [
+      "tuple",
+      [
+        282,
+        284,
+        285
+      ]
+    ],
+    [
+      "tuple",
+      [
+        284,
+        285
+      ]
+    ],
+    [
+      "value",
+      "  "
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 288,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 13
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 289,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 290,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 1,
+        "run_id": 2,
+        "operation_id": 288,
+        "idempotency_key": 4
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 292,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 1,
+        "run_id": 2,
+        "operation_id": 3,
+        "idempotency_key": 288
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 294,
+        "authority": 92,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      true
+    ],
+    [
+      "dict",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "workspace_id": 1,
+        "run_id": 2,
+        "receipt_digest": 13,
+        "minted_by_star": 296
+      }
+    ],
+    [
+      "dict",
+      {
+        "identity_ref": 297,
+        "product_ref": 22,
+        "evidence_ref": 30,
+        "hook_ref": 38,
+        "p2a_ref": 76,
+        "accepted_p2a_receipt": 91
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 69,
+        "scope": 5,
+        "authority": 298,
+        "identity": 100,
+        "product_facts": 104,
+        "evidence_and_claims": 111,
+        "hook_directive": 113,
+        "creative_constraints": 114
+      }
+    ],
+    [
+      "value",
+      "AresScriptPackage.v3"
+    ],
+    [
+      "value",
+      "XL"
+    ],
+    [
+      "value",
+      "확인해 보세요."
+    ],
+    [
+      "value",
+      0
+    ],
+    [
+      "value",
+      "엄마, 이건 꼭 보세요."
+    ],
+    [
+      "value",
+      "꼭 보세요"
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 305
+      }
+    ],
+    [
+      "list",
+      [
+        306
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 307
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304
+      }
+    ],
+    [
+      "list",
+      [
+        309
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 305
+      }
+    ],
+    [
+      "list",
+      [
+        311
+      ]
+    ],
+    [
+      "value",
+      "sha256:d80fccccf1c2ce576cdcae7fee12398d92272cb55829a66b13a1ead9f02d81d1"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 308,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "tuple",
+      [
+        306
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 315
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 303,
+        "text": 304
+      }
+    ],
+    [
+      "tuple",
+      [
+        317
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 303,
+        "text": 305
+      }
+    ],
+    [
+      "tuple",
+      [
+        319
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 316,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      1
+    ],
+    [
+      "tuple",
+      [
+        322
+      ]
+    ],
+    [
+      "value",
+      "AresSemanticBeatPlan.v3"
+    ],
+    [
+      "value",
+      "엄마가 제품의 핵심 효용을 발견한다"
+    ],
+    [
+      "value",
+      "product"
+    ],
+    [
+      "list",
+      [
+        94,
+        326
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 327
+      }
+    ],
+    [
+      "list",
+      [
+        328
+      ]
+    ],
+    [
+      "value",
+      "sha256:d705e6a0a30111bd1f25096895b433fd9f5c435d6775296c20f7cc4769e56b68"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 329,
+        "plan_digest": 330
+      }
+    ],
+    [
+      "tuple",
+      [
+        94,
+        326
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresSemanticBeatV3",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 332
+      }
+    ],
+    [
+      "tuple",
+      [
+        333
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "SemanticBeatPlanV3",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 334,
+        "plan_digest": 330
+      }
+    ],
+    [
+      "value",
+      "ares"
+    ],
+    [
+      "value",
+      "AresCreateScriptResult.v3"
+    ],
+    [
+      "value",
+      "sha256:40177de80d8bb67079de4339ee30204dee4b9d5d6e94c525817ff2cfa53b8012"
+    ],
+    [
+      "dict",
+      {
+        "producer": 336,
+        "contract_version": 337,
+        "request_content_digest": 338
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresGenerateProvenanceV3",
+      {
+        "producer": 336,
+        "contract_version": 337,
+        "request_content_digest": 338,
+        "model_id": 40,
+        "prompt_digest": 40,
+        "produced_at": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresGenerateUsageV3",
+      {
+        "input_tokens": 303,
+        "output_tokens": 303,
+        "total_tokens": 303,
+        "cost_cents": 303,
+        "model_id": 40
+      }
+    ],
+    [
+      "value",
+      "ok"
+    ],
+    [
+      "dict",
+      {
+        "producer": 336,
+        "contract_version": 337,
+        "request_content_digest": 338,
+        "model_id": 40,
+        "prompt_digest": 40,
+        "produced_at": 40
+      }
+    ],
+    [
+      "dict",
+      {
+        "input_tokens": 303,
+        "output_tokens": 303,
+        "total_tokens": 303,
+        "cost_cents": 303,
+        "model_id": 40
+      }
+    ],
+    [
+      "value",
+      "sha256:bc31c581ad2068e60fd84595b83edad2e54b73e1f17958b872ed1c54ed4d522b"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 314,
+        "semantic_beat_plan": 331,
+        "quality_findings": 42,
+        "provenance": 343,
+        "usage": 344,
+        "content_digest": 345,
+        "block_reason": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 321,
+        "semantic_beat_plan": 335,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 40
+      }
+    ],
+    [
+      "value",
+      "handheld"
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 327,
+        "shot": 348
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 327,
+        "camera": 348
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 327,
+        "camera_mode": 348
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 327,
+        "render_mode": 348
+      }
+    ],
+    [
+      "value",
+      "render-1"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 314,
+        "semantic_beat_plan": 331,
+        "quality_findings": 42,
+        "provenance": 343,
+        "usage": 344,
+        "content_digest": 345,
+        "block_reason": 40,
+        "render_job_id": 353
+      }
+    ],
+    [
+      "dict",
+      {
+        "shot": 348
+      }
+    ],
+    [
+      "list",
+      [
+        355
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 356
+      }
+    ],
+    [
+      "value",
+      "sha256:255621e1205c890512636b798503ca27154540d9d9d5d8b168f7659b676e6192"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 357,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 358
+      }
+    ],
+    [
+      "dict",
+      {
+        "camera_mode": 348
+      }
+    ],
+    [
+      "list",
+      [
+        360
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 361
+      }
+    ],
+    [
+      "value",
+      "sha256:2b4aac015ee21c26f217d0eeb79c372767b07c22a27078db29fade3a0ebb7027"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 362,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 363
+      }
+    ],
+    [
+      "dict",
+      {
+        "cameraAngle": 348
+      }
+    ],
+    [
+      "list",
+      [
+        365
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 366
+      }
+    ],
+    [
+      "value",
+      "sha256:550003f465a0515407920cb8398659e9a0995ac8027d147c4a43bafb8d230082"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 367,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 368
+      }
+    ],
+    [
+      "dict",
+      {
+        "shot_plan": 348
+      }
+    ],
+    [
+      "list",
+      [
+        370
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 371
+      }
+    ],
+    [
+      "value",
+      "sha256:a60e101fe80d4208c8a657a14194f078b2d9cef275a1d5cf2c8d265366a02ab8"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 372,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 373
+      }
+    ],
+    [
+      "dict",
+      {
+        "render_mode": 348
+      }
+    ],
+    [
+      "list",
+      [
+        375
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 376
+      }
+    ],
+    [
+      "value",
+      "sha256:e4fe5d4ea9dd1c2f763942c2017a283f6b31d2ea3d1feeaacbcdb462018ea170"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 377,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 378
+      }
+    ],
+    [
+      "dict",
+      {
+        "production_plan": 348
+      }
+    ],
+    [
+      "list",
+      [
+        380
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 381
+      }
+    ],
+    [
+      "value",
+      "sha256:5cc48a547dacdf091b93c690ab47d6b4e69ad8c2ce056635bc6e41dee36d4bd4"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 382,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 383
+      }
+    ],
+    [
+      "dict",
+      {
+        "visual_prompt": 348
+      }
+    ],
+    [
+      "list",
+      [
+        385
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 386
+      }
+    ],
+    [
+      "value",
+      "sha256:7c9bc213d112e1dc2a9eb3b1851448fa3e295fc6e61a84214a62d5fa1ba9a958"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 387,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 388
+      }
+    ],
+    [
+      "dict",
+      {
+        "persona_cast": 348
+      }
+    ],
+    [
+      "list",
+      [
+        390
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 391
+      }
+    ],
+    [
+      "value",
+      "sha256:b1562b977e15bdea3d06f9d426f767aea052e8c353fa19991cffa768367b4de4"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 392,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 393
+      }
+    ],
+    [
+      "dict",
+      {
+        "cast": 348
+      }
+    ],
+    [
+      "list",
+      [
+        395
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 396
+      }
+    ],
+    [
+      "value",
+      "sha256:61651fa17c7a9ef7ee9617bfbd4a43654bb974fd5cfcb2ac843fc0663c6fdf3f"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 397,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 398
+      }
+    ],
+    [
+      "dict",
+      {
+        "scene_direction": 348
+      }
+    ],
+    [
+      "list",
+      [
+        400
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 401
+      }
+    ],
+    [
+      "value",
+      "sha256:79f1cab5a61f5bc77eefa0b22c64b6a6eb72c90d7e9948cd109815037b9d7832"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 402,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 403
+      }
+    ],
+    [
+      "dict",
+      {
+        "visual_context": 348
+      }
+    ],
+    [
+      "list",
+      [
+        405
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 406
+      }
+    ],
+    [
+      "value",
+      "sha256:f64b89d351c009e0e7b20266647bb0ebe0d06398cbc26c8365adbe0ac1d1ad5a"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 407,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 408
+      }
+    ],
+    [
+      "value",
+      NaN
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 307,
+        "invalid": 410
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 411,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      Infinity
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 307,
+        "invalid": 413
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 414,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      1.5
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 307,
+        "invalid": 416
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 417,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      9007199254740992
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 307,
+        "invalid": 419
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 420,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      "다른 대사"
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 422,
+        "caption": 305
+      }
+    ],
+    [
+      "list",
+      [
+        423
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 424
+      }
+    ],
+    [
+      "value",
+      "sha256:c84082b61d8e5b2cc9aefb0b33df39debd35603e779da742d59e3dcb054c212e"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 425,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 426
+      }
+    ],
+    [
+      "tuple",
+      [
+        423
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 428
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 429,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 426
+      }
+    ],
+    [
+      "value",
+      "다른 자막"
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 431
+      }
+    ],
+    [
+      "list",
+      [
+        432
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 433
+      }
+    ],
+    [
+      "value",
+      "sha256:fd659c6ad0ca6ef47cc656c4de55c7ebbbf17430206393db8af6f9f2fa9069d6"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 300,
+        "master_sales_script": 434,
+        "voice_script": 310,
+        "caption_script": 312,
+        "pronunciation_overrides": 45,
+        "package_digest": 435
+      }
+    ],
+    [
+      "tuple",
+      [
+        432
+      ]
+    ],
+    [
+      "dict",
+      {
+        "title": 301,
+        "cta": 302,
+        "beats": 437
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 438,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 435
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 431,
+        "scene_intent": 325,
+        "role_intents": 327
+      }
+    ],
+    [
+      "list",
+      [
+        440
+      ]
+    ],
+    [
+      "value",
+      "sha256:b41fdcec39512a2f8aaba603323ba8c785c0e2e877cc71d064c1d92dbbbd3a40"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 441,
+        "plan_digest": 442
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresSemanticBeatV3",
+      {
+        "beat_index": 303,
+        "text": 304,
+        "caption": 431,
+        "scene_intent": 325,
+        "role_intents": 332
+      }
+    ],
+    [
+      "tuple",
+      [
+        444
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "SemanticBeatPlanV3",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 445,
+        "plan_digest": 442
+      }
+    ],
+    [
+      "value",
+      "sha256:9c5f748d68137f45b0b74c5d450278d0666d394ce34fb2a47a34b67ee375c83d"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 314,
+        "semantic_beat_plan": 443,
+        "quality_findings": 42,
+        "provenance": 343,
+        "usage": 344,
+        "content_digest": 447,
+        "block_reason": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 321,
+        "semantic_beat_plan": 446,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 447,
+        "block_reason": 40
+      }
+    ],
+    [
+      "value",
+      " ws "
+    ],
+    [
+      "value",
+      " run "
+    ],
+    [
+      "value",
+      " op-script-v3-1 "
+    ],
+    [
+      "value",
+      " key "
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 450,
+        "run_id": 451,
+        "operation_id": 452,
+        "idempotency_key": 453
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresRequestScopeV3",
+      {
+        "workspace_id": 450,
+        "run_id": 451,
+        "operation_id": 452,
+        "idempotency_key": 453
+      }
+    ],
+    [
+      "value",
+      " 대사 "
+    ],
+    [
+      "value",
+      " 자막 "
+    ],
+    [
+      "value",
+      " 장면 의도 "
+    ],
+    [
+      "value",
+      " lead "
+    ],
+    [
+      "list",
+      [
+        459
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 303,
+        "text": 456,
+        "caption": 457,
+        "scene_intent": 458,
+        "role_intents": 460
+      }
+    ],
+    [
+      "tuple",
+      [
+        459
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresSemanticBeatV3",
+      {
+        "beat_index": 303,
+        "text": 456,
+        "caption": 457,
+        "scene_intent": 458,
+        "role_intents": 462
+      }
+    ],
+    [
+      "value",
+      "sha256:eaf3ea962361eaf8ed5b7dfc1c826295cfcad2c897d8e1f7ad8bffa1e6b806de"
+    ],
+    [
+      "value",
+      "2026-02-30T00:00:00Z"
+    ],
+    [
+      "dict",
+      {
+        "producer": 336,
+        "contract_version": 337,
+        "request_content_digest": 464,
+        "produced_at": 465
+      }
+    ],
+    [
+      "value",
+      "blocked"
+    ],
+    [
+      "dict",
+      {
+        "producer": 336,
+        "contract_version": 337,
+        "request_content_digest": 464,
+        "model_id": 40,
+        "prompt_digest": 40,
+        "produced_at": 40
+      }
+    ],
+    [
+      "value",
+      "upstream authority missing"
+    ],
+    [
+      "value",
+      "sha256:c202627e893f27d9da7931b9db969255601c2a01cf7144dc503f5ec24ecd1419"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 337,
+        "status": 467,
+        "script_package": 40,
+        "semantic_beat_plan": 40,
+        "quality_findings": 42,
+        "provenance": 468,
+        "usage": 344,
+        "block_reason": 469,
+        "content_digest": 470
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresGenerateProvenanceV3",
+      {
+        "producer": 336,
+        "contract_version": 337,
+        "request_content_digest": 464,
+        "model_id": 40,
+        "prompt_digest": 40,
+        "produced_at": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 467,
+        "script_package": 40,
+        "semantic_beat_plan": 40,
+        "quality_findings": 46,
+        "provenance": 472,
+        "usage": 341,
+        "content_digest": 470,
+        "block_reason": 469
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 15,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "receipt_digest": 13,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 474,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "value",
+      "other"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 476,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 477
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 467,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 479
+      }
+    ],
+    [
+      "value",
+      "OtherContract"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.planet_output",
+      "ContractRef",
+      {
+        "name": 481,
+        "version": 81,
+        "schema_digest": 82
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 482,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 483
+      }
+    ],
+    [
+      "value",
+      "v2"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.planet_output",
+      "ContractRef",
+      {
+        "name": 80,
+        "version": 485,
+        "schema_digest": 82
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 486,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 487
+      }
+    ],
+    [
+      "value",
+      "sha256:4ddda0672085a4c117fa3e41877d919b40e0991430e6dd3dc9b253bf5eed9da9"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.planet_output",
+      "ContractRef",
+      {
+        "name": 80,
+        "version": 81,
+        "schema_digest": 489
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 490,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 491
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 40,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 493
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 73,
+        "payload_digest": 72,
+        "receipt_id": 476,
+        "receipt_digest": 75,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 495,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "value",
+      "sha256:27ef257368056769f692fff98b7e40f8bfe6f8d5eea8956940919d0905cc3709"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 497,
+        "source_output_digest": 73,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "receipt_digest": 75,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 498,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "value",
+      "sha256:86017d6d7963bb5bd1693aec3ce534a2d04b08c139b3db3400c0659c16890fea"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 72,
+        "source_output_digest": 73,
+        "payload_digest": 500,
+        "receipt_id": 74,
+        "receipt_digest": 75,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 501,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "receipt_digest": 13,
+        "workspace_id": 476,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 503,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 504,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 9,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "receipt_digest": 13,
+        "workspace_id": 1,
+        "run_id": 476
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 506,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 507,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 2,
+        "factory_revision": 78,
+        "workspace_id": 476,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 509
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 510,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory.karma_edge",
+      "KarmaEdgeReceipt",
+      {
+        "receipt_id": 74,
+        "edge_id": 77,
+        "run_id": 476,
+        "factory_revision": 78,
+        "workspace_id": 1,
+        "source_output_digests": 117,
+        "target_contract": 118,
+        "decision": 84,
+        "target_input": 120,
+        "target_input_digest": 72,
+        "transform_log": 46,
+        "violations": 46,
+        "waiver_receipt_refs": 46,
+        "mapper": 121,
+        "created_at": 90
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 512
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 513,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "sha256:49a62df63845b849f4b24496ba0bac19b48f86256d22d4ca3ce2509d045708f3"
+    ],
+    [
+      "tuple",
+      [
+        85,
+        515
+      ]
+    ],
+    [
+      "value",
+      "sha256:5a8c24e3fc55b506baa7283e459e394aec37f9da006d1439f1d9b7b9a4fe3770"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 70,
+        "artifact_type": 71,
+        "artifact_digest": 517,
+        "source_output_digest": 73,
+        "payload_digest": 72,
+        "receipt_id": 74,
+        "receipt_digest": 75,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 48,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 518,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 519,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "value",
+      "sha256:6dd4fe17d1a8b4cf65b07e39021c50396137277ee6b833f70f58eeca8244755f"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityArtifactRefV3",
+      {
+        "producer": 7,
+        "artifact_type": 8,
+        "artifact_digest": 521,
+        "source_output_digest": 10,
+        "payload_digest": 11,
+        "receipt_id": 12,
+        "receipt_digest": 13,
+        "workspace_id": 1,
+        "run_id": 2
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresAuthorityBundleV3",
+      {
+        "identity_ref": 522,
+        "product_ref": 49,
+        "evidence_ref": 50,
+        "hook_ref": 51,
+        "p2a_ref": 116,
+        "accepted_p2a_receipt": 122
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptRequestV3",
+      {
+        "contract_version": 69,
+        "scope": 47,
+        "authority": 523,
+        "identity": 126,
+        "product_facts": 127,
+        "evidence_and_claims": 131,
+        "hook_directive": 132,
+        "creative_constraints": 52
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 316,
+        "voice_script": 46,
+        "caption_script": 46,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 316,
+        "voice_script": 318,
+        "caption_script": 46,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 322,
+        "text": 304
+      }
+    ],
+    [
+      "tuple",
+      [
+        527
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 316,
+        "voice_script": 528,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 322,
+        "text": 305
+      }
+    ],
+    [
+      "tuple",
+      [
+        530
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 316,
+        "voice_script": 318,
+        "caption_script": 531,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      " "
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_script_revision_v1",
+      "AresScriptSegmentV1",
+      {
+        "beat_index": 303,
+        "text": 533
+      }
+    ],
+    [
+      "tuple",
+      [
+        534
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 316,
+        "voice_script": 535,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      "not-an-array"
+    ],
+    [
+      "dict",
+      {
+        "beats": 537
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 538,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "dict",
+      {
+        "beats": 42
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 540,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      "not-an-object"
+    ],
+    [
+      "list",
+      [
+        542
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beats": 543
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 544,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "dict",
+      {
+        "beat_index": 322
+      }
+    ],
+    [
+      "list",
+      [
+        546
+      ]
+    ],
+    [
+      "dict",
+      {
+        "beats": 547
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 548,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 313
+      }
+    ],
+    [
+      "value",
+      "sha256:4b6b8bd9279b34f751fbd9ce72156cad58430d18bc1ec2dde77b41f2ef34916d"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "ScriptPackageV3",
+      {
+        "contract_version": 300,
+        "master_sales_script": 316,
+        "voice_script": 318,
+        "caption_script": 320,
+        "pronunciation_overrides": 45,
+        "package_digest": 550
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresSemanticBeatV3",
+      {
+        "beat_index": 322,
+        "text": 304,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 332
+      }
+    ],
+    [
+      "tuple",
+      [
+        552
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "SemanticBeatPlanV3",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 553,
+        "plan_digest": 330
+      }
+    ],
+    [
+      "value",
+      "sha256:2117a413a5e02879001d9d1273b07b159e609cf7e659668e2cde555a10bae07a"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "SemanticBeatPlanV3",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 334,
+        "plan_digest": 555
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 40,
+        "semantic_beat_plan": 335,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 40
+      }
+    ],
+    [
+      "value",
+      "sha256:99451696763c2103f611cecc257492053058732c0a11cdc54a359a51d9fbeb55"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "SemanticBeatPlanV3",
+      {
+        "contract_version": 324,
+        "script_package_digest": 558,
+        "beats": 334,
+        "plan_digest": 330
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 321,
+        "semantic_beat_plan": 559,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 40
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "SemanticBeatPlanV3",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 46,
+        "plan_digest": 330
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 321,
+        "semantic_beat_plan": 561,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 40
+      }
+    ],
+    [
+      "value",
+      "different"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresSemanticBeatV3",
+      {
+        "beat_index": 303,
+        "text": 563,
+        "caption": 305,
+        "scene_intent": 325,
+        "role_intents": 332
+      }
+    ],
+    [
+      "tuple",
+      [
+        564
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "SemanticBeatPlanV3",
+      {
+        "contract_version": 324,
+        "script_package_digest": 313,
+        "beats": 565,
+        "plan_digest": 330
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 321,
+        "semantic_beat_plan": 566,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 40
+      }
+    ],
+    [
+      "value",
+      "unexpected"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 321,
+        "semantic_beat_plan": 335,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 568
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 467,
+        "script_package": 321,
+        "semantic_beat_plan": 40,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 467
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 467,
+        "script_package": 40,
+        "semantic_beat_plan": 40,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 345,
+        "block_reason": 40
+      }
+    ],
+    [
+      "value",
+      "sha256:700c3c55a4d0a7d03bd7dce1ee35c1b97e7c88bf83dce8ed1f97b15aa2f78893"
+    ],
+    [
+      "model",
+      "hiob_contracts.ares_create_script_v3",
+      "AresCreateScriptResultV3",
+      {
+        "contract_version": 337,
+        "status": 342,
+        "script_package": 321,
+        "semantic_beat_plan": 335,
+        "quality_findings": 46,
+        "provenance": 340,
+        "usage": 341,
+        "content_digest": 572,
+        "block_reason": 40
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "arg": 44,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 53
+    },
+    {
+      "arg": 58,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "error": "Value error, identity_ref must match the projection scope",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 62,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "error": "Value error, product_ref must match the projection scope",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 65,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "error": "Value error, evidence_ref must be issued by artemis as evidence_bundle",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 68,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "error": "Value error, hook_ref must be issued by metis as hook_directive",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 133,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 85,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 53
+    },
+    {
+      "arg": 133,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 134
+    },
+    {
+      "arg": 133,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 133,
+      "args": 136,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_source_coverage",
+      "result": 40
+    },
+    {
+      "arg": 133,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_sealed_payload_bindings",
+      "result": 40
+    },
+    {
+      "arg": 115,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 133
+    },
+    {
+      "arg": 153,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 142,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 154
+    },
+    {
+      "arg": 153,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 155
+    },
+    {
+      "arg": 153,
+      "args": 156,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 153,
+      "args": 157,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_source_coverage",
+      "result": 40
+    },
+    {
+      "arg": 153,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_sealed_payload_bindings",
+      "result": 40
+    },
+    {
+      "arg": 146,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 153
+    },
+    {
+      "arg": 160,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 163,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 166,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 169,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 173,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Input should be 'parzifal', 'janus', 'artemis', 'metis' or 'karma'",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 177,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 181,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 185,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, p2a_ref.receipt_digest must match canonical Karma receipt payload",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 190,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 190,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 134
+    },
+    {
+      "arg": 190,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 190,
+      "args": 136,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_source_coverage",
+      "result": 40
+    },
+    {
+      "arg": 190,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "identity_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "_assert_sealed_payload_bindings"
+    },
+    {
+      "arg": 188,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, identity_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 195,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 195,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 134
+    },
+    {
+      "arg": 195,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 195,
+      "args": 136,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_source_coverage",
+      "result": 40
+    },
+    {
+      "arg": 195,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "product_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "_assert_sealed_payload_bindings"
+    },
+    {
+      "arg": 193,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, product_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 202,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 202,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 134
+    },
+    {
+      "arg": 202,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 202,
+      "args": 136,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_source_coverage",
+      "result": 40
+    },
+    {
+      "arg": 202,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "evidence_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "_assert_sealed_payload_bindings"
+    },
+    {
+      "arg": 199,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, evidence_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 207,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 207,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 134
+    },
+    {
+      "arg": 207,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 207,
+      "args": 136,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_source_coverage",
+      "result": 40
+    },
+    {
+      "arg": 207,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "hook_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "_assert_sealed_payload_bindings"
+    },
+    {
+      "arg": 205,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, hook_ref.payload_digest must match sealed payload",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 211,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 222,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 222,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 134
+    },
+    {
+      "arg": 222,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 222,
+      "args": 136,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt source_output_digests must cover four authority outputs and the Star command output",
+      "kw": 45,
+      "method": "_assert_source_coverage"
+    },
+    {
+      "arg": 217,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, Karma receipt source_output_digests must cover four authority outputs and the Star command output",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 233,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 233,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 134
+    },
+    {
+      "arg": 233,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_projection_binding",
+      "result": 40
+    },
+    {
+      "arg": 233,
+      "args": 136,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt source_output_digests must cover four authority outputs and the Star command output",
+      "kw": 45,
+      "method": "_assert_source_coverage"
+    },
+    {
+      "arg": 228,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, Karma receipt source_output_digests must cover four authority outputs and the Star command output",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 237,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, p2a_ref.receipt_digest must match canonical Karma receipt payload",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 241,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 243,
+      "args": 46,
+      "class": "AresAuthorityArtifactRefV3",
+      "error": "Value error, receipt_digest must bind the canonical authority reference",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 249,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 249,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 253
+    },
+    {
+      "arg": 249,
+      "args": 254,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt target_input must equal canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "_assert_projection_binding"
+    },
+    {
+      "arg": 247,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, Karma receipt target_input must equal canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 266,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 258,
+      "args": 46,
+      "class": "AresP2ATargetProjectionV3",
+      "error": "Field required",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 266,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Field required",
+      "kw": 45,
+      "method": "_canonical_p2a_projection"
+    },
+    {
+      "arg": 261,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Field required",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 270,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 270,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 275
+    },
+    {
+      "arg": 270,
+      "args": 276,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt target_input must equal canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "_assert_projection_binding"
+    },
+    {
+      "arg": 268,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, Karma receipt target_input must equal canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 281,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_assert_authority_scope",
+      "result": 40
+    },
+    {
+      "arg": 281,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "kw": 45,
+      "method": "_canonical_p2a_projection",
+      "result": 286
+    },
+    {
+      "arg": 281,
+      "args": 287,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt target_input must equal canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "_assert_projection_binding"
+    },
+    {
+      "arg": 279,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, Karma receipt target_input must equal canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 291,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, string must not be blank",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 293,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, string must not be blank",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 295,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Value error, string must not be blank",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 299,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Extra inputs are not permitted",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 321,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "kw": 45,
+      "method": "_assert_segment_shape",
+      "result": 322
+    },
+    {
+      "arg": 321,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "kw": 45,
+      "method": "_assert_master_beats",
+      "result": 40
+    },
+    {
+      "arg": 314,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 321
+    },
+    {
+      "arg": 331,
+      "args": 46,
+      "class": "SemanticBeatPlanV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 335
+    },
+    {
+      "arg": 339,
+      "args": 46,
+      "class": "AresGenerateProvenanceV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 340
+    },
+    {
+      "arg": 45,
+      "args": 46,
+      "class": "AresGenerateUsageV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 341
+    },
+    {
+      "arg": 347,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "kw": 45,
+      "method": "_assert_ok_artifacts",
+      "result": 40
+    },
+    {
+      "arg": 346,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 347
+    },
+    {
+      "arg": 349,
+      "args": 46,
+      "class": "AresSemanticBeatV3",
+      "error": "Extra inputs are not permitted",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 350,
+      "args": 46,
+      "class": "AresSemanticBeatV3",
+      "error": "Extra inputs are not permitted",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 351,
+      "args": 46,
+      "class": "AresSemanticBeatV3",
+      "error": "Extra inputs are not permitted",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 352,
+      "args": 46,
+      "class": "AresSemanticBeatV3",
+      "error": "Extra inputs are not permitted",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 354,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "Extra inputs are not permitted",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 359,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].shot is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 364,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].camera_mode is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 369,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].cameraAngle is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 374,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].shot_plan is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 379,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].render_mode is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 384,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].production_plan is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 389,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].visual_prompt is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 394,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].persona_cast is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 399,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].cast is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 404,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].scene_direction is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 409,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.beats[0].visual_context is owned by Athena, not Ares",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 412,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.invalid contains a float; digest-bearing numbers must be safe integers",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 415,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.invalid contains a float; digest-bearing numbers must be safe integers",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 418,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.invalid contains a float; digest-bearing numbers must be safe integers",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 421,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script.invalid contains an integer outside the JSON safe range",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 430,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "kw": 45,
+      "method": "_assert_segment_shape",
+      "result": 322
+    },
+    {
+      "arg": 430,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "error": "master_sales_script beat text must match voice_script",
+      "kw": 45,
+      "method": "_assert_master_beats"
+    },
+    {
+      "arg": 427,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script beat text must match voice_script",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 439,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "kw": 45,
+      "method": "_assert_segment_shape",
+      "result": 322
+    },
+    {
+      "arg": 439,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "error": "master_sales_script beat caption must match caption_script",
+      "kw": 45,
+      "method": "_assert_master_beats"
+    },
+    {
+      "arg": 436,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "Value error, master_sales_script beat caption must match caption_script",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 443,
+      "args": 46,
+      "class": "SemanticBeatPlanV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 446
+    },
+    {
+      "arg": 343,
+      "args": 46,
+      "class": "AresGenerateProvenanceV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 340
+    },
+    {
+      "arg": 344,
+      "args": 46,
+      "class": "AresGenerateUsageV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 341
+    },
+    {
+      "arg": 449,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "semantic beat caption must match caption_script",
+      "kw": 45,
+      "method": "_assert_ok_artifacts"
+    },
+    {
+      "arg": 448,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "Value error, semantic beat caption must match caption_script",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 454,
+      "args": 46,
+      "class": "AresRequestScopeV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 455
+    },
+    {
+      "arg": 461,
+      "args": 46,
+      "class": "AresSemanticBeatV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 463
+    },
+    {
+      "arg": 466,
+      "args": 46,
+      "class": "AresGenerateProvenanceV3",
+      "error": "Value error, timestamp is not a valid calendar value",
+      "kw": 45,
+      "method": "model_validate"
+    },
+    {
+      "arg": 473,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "kw": 45,
+      "method": "_assert_non_ok_artifacts",
+      "result": 40
+    },
+    {
+      "arg": 471,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "kw": 45,
+      "method": "model_validate",
+      "result": 473
+    },
+    {
+      "arg": 475,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "identity_ref must be issued by parzifal as identity_lock",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 478,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "accepted_p2a_receipt.edge_id must be 'p2a'",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 480,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "accepted_p2a_receipt.decision must be 'accepted'",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 484,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "accepted_p2a_receipt.target_contract.name must be 'AresP2ATargetProjection'",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 488,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "accepted_p2a_receipt.target_contract.version must be 'v3'",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 492,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "accepted_p2a_receipt target schema digest must match AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 494,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "accepted_p2a_receipt requires target_input_digest",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 496,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "p2a_ref.receipt_id must match Karma receipt",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 499,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "p2a_ref.artifact_digest must match Karma target_input_digest",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 502,
+      "args": 46,
+      "class": "AresAuthorityBundleV3",
+      "error": "p2a_ref.payload_digest must match Karma target_input_digest",
+      "kw": 45,
+      "method": "_validate_authority_owners_and_p2a"
+    },
+    {
+      "arg": 505,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "authority ref workspace_id must match request scope",
+      "kw": 45,
+      "method": "_assert_authority_scope"
+    },
+    {
+      "arg": 508,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "authority ref run_id must match request scope",
+      "kw": 45,
+      "method": "_assert_authority_scope"
+    },
+    {
+      "arg": 511,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt workspace_id must match request scope",
+      "kw": 45,
+      "method": "_assert_authority_scope"
+    },
+    {
+      "arg": 514,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt run_id must match request scope",
+      "kw": 45,
+      "method": "_assert_authority_scope"
+    },
+    {
+      "arg": 133,
+      "args": 516,
+      "class": "AresCreateScriptRequestV3",
+      "error": "Karma receipt target_input_digest must bind canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "_assert_projection_binding"
+    },
+    {
+      "arg": 520,
+      "args": 135,
+      "class": "AresCreateScriptRequestV3",
+      "error": "p2a_ref digests must bind canonical AresP2ATargetProjection.v3",
+      "kw": 45,
+      "method": "_assert_projection_binding"
+    },
+    {
+      "arg": 524,
+      "args": 46,
+      "class": "AresCreateScriptRequestV3",
+      "error": "identity_ref.artifact_digest must match sealed artifact digest",
+      "kw": 45,
+      "method": "_assert_sealed_payload_bindings"
+    },
+    {
+      "arg": 525,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "voice_script must contain at least one segment",
+      "kw": 45,
+      "method": "_assert_segment_shape"
+    },
+    {
+      "arg": 526,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "voice_script and caption_script must have equal length",
+      "kw": 45,
+      "method": "_assert_segment_shape"
+    },
+    {
+      "arg": 529,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "voice_script beat indices must be exactly 0..N-1",
+      "kw": 45,
+      "method": "_assert_segment_shape"
+    },
+    {
+      "arg": 532,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "caption_script beat indices must be exactly 0..N-1",
+      "kw": 45,
+      "method": "_assert_segment_shape"
+    },
+    {
+      "arg": 536,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "voice_script segments must contain non-empty dialogue",
+      "kw": 45,
+      "method": "_assert_segment_shape"
+    },
+    {
+      "arg": 539,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "error": "master_sales_script.beats must be a canonical beat array",
+      "kw": 45,
+      "method": "_assert_master_beats"
+    },
+    {
+      "arg": 541,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "error": "master_sales_script.beats must match script segment count",
+      "kw": 45,
+      "method": "_assert_master_beats"
+    },
+    {
+      "arg": 545,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "error": "master_sales_script beats must be JSON objects",
+      "kw": 45,
+      "method": "_assert_master_beats"
+    },
+    {
+      "arg": 549,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "error": "master_sales_script beat indices must be exactly 0..N-1",
+      "kw": 45,
+      "method": "_assert_master_beats"
+    },
+    {
+      "arg": 551,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "kw": 45,
+      "method": "_assert_segment_shape",
+      "result": 322
+    },
+    {
+      "arg": 551,
+      "args": 323,
+      "class": "ScriptPackageV3",
+      "kw": 45,
+      "method": "_assert_master_beats",
+      "result": 40
+    },
+    {
+      "arg": 551,
+      "args": 46,
+      "class": "ScriptPackageV3",
+      "error": "package_digest does not match ScriptPackageV3 payload",
+      "kw": 45,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 554,
+      "args": 46,
+      "class": "SemanticBeatPlanV3",
+      "error": "semantic beat indices must be exactly 0..N-1",
+      "kw": 45,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 556,
+      "args": 46,
+      "class": "SemanticBeatPlanV3",
+      "error": "plan_digest does not match SemanticBeatPlanV3 payload",
+      "kw": 45,
+      "method": "_bind_content"
+    },
+    {
+      "arg": 557,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "ok result requires script_package and semantic_beat_plan",
+      "kw": 45,
+      "method": "_assert_ok_artifacts"
+    },
+    {
+      "arg": 560,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "semantic_beat_plan.script_package_digest must match script_package.package_digest",
+      "kw": 45,
+      "method": "_assert_ok_artifacts"
+    },
+    {
+      "arg": 562,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "semantic beat count must match script package segments",
+      "kw": 45,
+      "method": "_assert_ok_artifacts"
+    },
+    {
+      "arg": 567,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "semantic beat text must match voice_script",
+      "kw": 45,
+      "method": "_assert_ok_artifacts"
+    },
+    {
+      "arg": 569,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "ok result must not carry block_reason",
+      "kw": 45,
+      "method": "_assert_ok_artifacts"
+    },
+    {
+      "arg": 570,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "blocked result must not carry generated artifacts",
+      "kw": 45,
+      "method": "_assert_non_ok_artifacts"
+    },
+    {
+      "arg": 571,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "blocked result requires block_reason",
+      "kw": 45,
+      "method": "_assert_non_ok_artifacts"
+    },
+    {
+      "arg": 573,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "kw": 45,
+      "method": "_assert_ok_artifacts",
+      "result": 40
+    },
+    {
+      "arg": 573,
+      "args": 46,
+      "class": "AresCreateScriptResultV3",
+      "error": "content_digest does not match AresCreateScriptResultV3 payload",
+      "kw": 45,
+      "method": "_bind_status_and_content"
+    }
+  ]
+}

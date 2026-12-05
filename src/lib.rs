@@ -27,6 +27,8 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "ares_create_script_v3",
+    feature = "ares_create_script_v2",
     feature = "target_sheet",
     feature = "ares_create_story_v4",
     feature = "story_producer_seal_v4",
@@ -453,6 +455,8 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "ares_create_script_v3",
+    feature = "ares_create_script_v2",
     feature = "ares_create_story_v4",
     feature = "story_producer_seal_v4",
     feature = "script_generation_v1",
@@ -702,3 +706,31 @@ pub mod target_sheet;
 fn populate_target_sheet(m: &Bound<'_, PyModule>) -> PyResult<()> {
     target_sheet::install(m)
 }
+
+#[cfg(any(test, feature = "ares_create_script_v2"))]
+pub mod script_v2;
+
+#[cfg(feature = "ares_create_script_v2")]
+#[pymodule(name = "ares_create_script_v2")]
+fn populate_ares_create_script_v2(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    script_v2::install(m)
+}
+
+#[cfg(test)]
+mod model_cases;
+
+#[cfg(any(test, feature = "ares_create_script_v3"))]
+pub mod script_v3;
+
+#[cfg(feature = "ares_create_script_v3")]
+#[pymodule(name = "ares_create_script_v3")]
+fn populate_ares_create_script_v3(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    script_v3::install(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "ares_create_script_v2",
+    feature = "ares_create_script_v3"
+))]
+mod script_common;

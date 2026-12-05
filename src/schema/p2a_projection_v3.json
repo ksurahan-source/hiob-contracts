@@ -1,0 +1,477 @@
+{
+  "$id": "hiob.AresP2ATargetProjection.v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "scope",
+    "command_source_output_digest",
+    "identity_ref",
+    "product_ref",
+    "evidence_ref",
+    "hook_ref",
+    "creative_constraints"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "AresP2ATargetProjection.v3"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "run_id",
+        "operation_id",
+        "idempotency_key"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        }
+      }
+    },
+    "command_source_output_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "identity_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer",
+        "artifact_type",
+        "artifact_digest",
+        "source_output_digest",
+        "payload_digest",
+        "receipt_id",
+        "receipt_digest",
+        "workspace_id",
+        "run_id"
+      ],
+      "properties": {
+        "producer": {
+          "enum": [
+            "parzifal",
+            "janus",
+            "artemis",
+            "metis",
+            "karma"
+          ]
+        },
+        "artifact_type": {
+          "enum": [
+            "identity_lock",
+            "product_truth",
+            "evidence_bundle",
+            "hook_directive",
+            "p2a_receipt"
+          ]
+        },
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "source_output_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "payload_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "receipt_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        }
+      },
+      "invariants": [
+        "receipt_digest=canonical_ref_subject",
+        "source_output_digest=producer_planet_output.output_digest",
+        "workspace_id/run_id=scope"
+      ]
+    },
+    "product_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer",
+        "artifact_type",
+        "artifact_digest",
+        "source_output_digest",
+        "payload_digest",
+        "receipt_id",
+        "receipt_digest",
+        "workspace_id",
+        "run_id"
+      ],
+      "properties": {
+        "producer": {
+          "enum": [
+            "parzifal",
+            "janus",
+            "artemis",
+            "metis",
+            "karma"
+          ]
+        },
+        "artifact_type": {
+          "enum": [
+            "identity_lock",
+            "product_truth",
+            "evidence_bundle",
+            "hook_directive",
+            "p2a_receipt"
+          ]
+        },
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "source_output_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "payload_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "receipt_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        }
+      },
+      "invariants": [
+        "receipt_digest=canonical_ref_subject",
+        "source_output_digest=producer_planet_output.output_digest",
+        "workspace_id/run_id=scope"
+      ]
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer",
+        "artifact_type",
+        "artifact_digest",
+        "source_output_digest",
+        "payload_digest",
+        "receipt_id",
+        "receipt_digest",
+        "workspace_id",
+        "run_id"
+      ],
+      "properties": {
+        "producer": {
+          "enum": [
+            "parzifal",
+            "janus",
+            "artemis",
+            "metis",
+            "karma"
+          ]
+        },
+        "artifact_type": {
+          "enum": [
+            "identity_lock",
+            "product_truth",
+            "evidence_bundle",
+            "hook_directive",
+            "p2a_receipt"
+          ]
+        },
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "source_output_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "payload_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "receipt_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        }
+      },
+      "invariants": [
+        "receipt_digest=canonical_ref_subject",
+        "source_output_digest=producer_planet_output.output_digest",
+        "workspace_id/run_id=scope"
+      ]
+    },
+    "hook_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer",
+        "artifact_type",
+        "artifact_digest",
+        "source_output_digest",
+        "payload_digest",
+        "receipt_id",
+        "receipt_digest",
+        "workspace_id",
+        "run_id"
+      ],
+      "properties": {
+        "producer": {
+          "enum": [
+            "parzifal",
+            "janus",
+            "artemis",
+            "metis",
+            "karma"
+          ]
+        },
+        "artifact_type": {
+          "enum": [
+            "identity_lock",
+            "product_truth",
+            "evidence_bundle",
+            "hook_directive",
+            "p2a_receipt"
+          ]
+        },
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "source_output_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "payload_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "receipt_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "invariant": "trim_nonblank"
+        }
+      },
+      "invariants": [
+        "receipt_digest=canonical_ref_subject",
+        "source_output_digest=producer_planet_output.output_digest",
+        "workspace_id/run_id=scope"
+      ]
+    },
+    "creative_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_beats",
+        "target_duration_sec",
+        "format_mode",
+        "style_mode",
+        "vertical_mode",
+        "goal",
+        "fixed_hook",
+        "human_instruction",
+        "prior_script_package_digest",
+        "banned_phrases",
+        "required_phrases"
+      ],
+      "properties": {
+        "n_beats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "target_duration_sec": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 180
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format_mode": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "invariant": "trim_nonblank"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style_mode": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "invariant": "trim_nonblank"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vertical_mode": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "invariant": "trim_nonblank"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "goal": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "invariant": "trim_nonblank"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixed_hook": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "invariant": "trim_nonblank"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "human_instruction": {
+          "type": "string"
+        },
+        "prior_script_package_digest": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "banned_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "invariant": "trim_nonblank"
+          }
+        },
+        "required_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "invariant": "trim_nonblank"
+          }
+        }
+      },
+      "invariants": [
+        "all_fields_bound_in_target_input_digest"
+      ]
+    }
+  },
+  "invariants": [
+    "identity_ref=parzifal/identity_lock",
+    "product_ref=janus/product_truth",
+    "evidence_ref=artemis/evidence_bundle",
+    "hook_ref=metis/hook_directive",
+    "target_input=canonical_projection",
+    "source_output_digests_cover_four_authority_outputs_and_command"
+  ]
+}

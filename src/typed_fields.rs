@@ -47,8 +47,13 @@ fn field_type<'p>(m: &Bound<'p, PyModule>, node: &Obj<'p>) -> PyResult<Obj<'p>> 
         return reference(m, &name.extract::<String>()?)?.call((), Some(&kwargs));
     }
     if let Some(union) = d.get_item("union")? {
-        return field_type(m, &union.get_item(0)?)?
-            .call_method1("__or__", (field_type(m, &union.get_item(1)?)?,));
+        return py.import("operator")?.call_method1(
+            "or_",
+            (
+                field_type(m, &union.get_item(0)?)?,
+                field_type(m, &union.get_item(1)?)?,
+            ),
+        );
     }
     let typ = reference(m, &node.get_item("generic")?.extract::<String>()?)?;
     let mut args = Vec::new();
