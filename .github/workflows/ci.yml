@@ -41,6 +41,8 @@ jobs:
           cargo install cargo-audit --locked
           cargo audit
       - name: Run native contract checks against the installed SDK
+        env:
+          HIOB_CONTRACTS_COVERAGE_FILE: .coverage.native
         run: |
           export PYTHONHOME="$pythonLocation"
           export PYTHONPATH="$PWD:$PWD/.venv/lib/python3.11/site-packages"
@@ -48,10 +50,15 @@ jobs:
           cargo test --locked --lib
           cargo test --locked -p hiob-contracts-wire
       - name: Run Python tests with branch coverage
-        run: >-
-          uv run --frozen --dev --no-sync --no-build python -m pytest tests/ -q
-          --cov=hiob_contracts --cov-branch --cov-report=term-missing
-          --cov-report=xml:coverage.xml --cov-fail-under=100
+        env:
+          COVERAGE_FILE: .coverage.pytest
+        run: |
+          uv run --frozen --dev --no-sync --no-build python -m pytest tests/ -q --cov=hiob_contracts --cov-branch --cov-report= --cov-fail-under=0
+      - name: Require complete branch coverage across Rust and SDK tests
+        run: |
+          uv run --frozen --dev --no-sync --no-build coverage combine .coverage.native .coverage.pytest
+          uv run --frozen --dev --no-sync --no-build coverage report --show-missing --fail-under=100
+          uv run --frozen --dev --no-sync --no-build coverage xml -o coverage.xml
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "22"
