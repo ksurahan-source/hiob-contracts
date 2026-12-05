@@ -2919,5 +2919,224 @@
         "doc": "CharacterMasterSheet에서 역추출(마이그레이션용).\n\n        identity + narrow_target을 L1, L2로 분해.\n        L3 Persona는 기본값(빈 PersonaLayer).\n        L4 visual은 CharacterMasterSheet 그대로 재사용.\n        "
       }
     }
+  },
+  "AresAuthorityV2": {
+    "methods": {
+      "_require_accepted_p2a": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresAuthorityV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresSpeakerSlotV2": {
+    "methods": {
+      "_atomic_face_and_voice": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresSpeakerSlotV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresIdentitySealedV2": {
+    "methods": {
+      "_speakers_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_unique_roles": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresIdentitySealedV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresProductFactsSealedV2": {
+    "methods": {
+      "_usp_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_freeze_facts": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "Mapping[str, Any]"
+        },
+        "doc": null
+      },
+      "_serialize_facts_block": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresClaimRefV2": {
+    "methods": {}
+  },
+  "AresEvidenceAndClaimsSealedV2": {
+    "methods": {
+      "_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_claim_ids_consistent": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresEvidenceAndClaimsSealedV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresHookDirectiveV2": {
+    "methods": {}
+  },
+  "AresCreativeConstraintsV2": {
+    "methods": {
+      "_phrase_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresCreateScriptRequestV2": {
+    "methods": {
+      "_authority_digests_match_payloads": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresCreateScriptRequestV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ScriptPackageV2": {
+    "methods": {
+      "_segments_to_tuples": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_freeze_master": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "Mapping[str, Any]"
+        },
+        "doc": null
+      },
+      "_freeze_pronunciation": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, str]",
+          "return": "Mapping[str, str]"
+        },
+        "doc": null
+      },
+      "_serialize_frozen_mappings": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ScriptPackageV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresBeatRoleIntentV2": {
+    "methods": {
+      "_roles_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatPlanV2": {
+    "methods": {
+      "_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'BeatPlanV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresQualityFindingV2": {
+    "methods": {}
+  },
+  "AresGenerateProvenanceV2": {
+    "methods": {}
+  },
+  "AresGenerateUsageV2": {
+    "methods": {}
+  },
+  "AresCreateScriptResultV2": {
+    "methods": {
+      "_findings_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_status_payload_rules": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresCreateScriptResultV2'"
+        },
+        "doc": null
+      }
+    }
   }
 }
