@@ -1,0 +1,260 @@
+{
+  "aliases": {
+    "_INPUT_DIGEST_FIELDS": {
+      "tuple": [
+        {
+          "value": "contract_version"
+        },
+        {
+          "value": "workspace_id"
+        },
+        {
+          "value": "run_id"
+        },
+        {
+          "value": "beat_index"
+        },
+        {
+          "value": "source_text"
+        },
+        {
+          "value": "source_text_digest"
+        },
+        {
+          "value": "voice_id"
+        },
+        {
+          "value": "voice_receipt"
+        },
+        {
+          "value": "voice_receipt_digest"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "_OrpheusVoiceReceiptV1": {
+      "doc": "Typed view of the existing receipt; its public JSON shape is unchanged.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "OrpheusVoiceReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "subject_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_id": [
+          {
+            "name": "SealedProviderVoiceId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_index": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "sealed"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_plan_revision_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "identity_binding_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_spec_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_envelope_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_text_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "OrpheusVoiceMaterializationInputV1": {
+      "doc": "One provider-call input with no database lookup or voice reselection.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "OrpheusVoiceMaterializationInput.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beat_index": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_text": [
+          {
+            "name": "BoundedVoiceSourceText"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_text_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_id": [
+          {
+            "name": "SealedProviderVoiceId"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_receipt": [
+          {
+            "name": "_OrpheusVoiceReceiptV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "input_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "ORPHEUS_VOICE_SOURCE_TEXT_MAX_CHARS_V1",
+    "ORPHEUS_VOICE_SOURCE_TEXT_MAX_UTF8_BYTES_V1",
+    "OrpheusVoiceMaterializationInputV1",
+    "derive_orpheus_voice_materialization_input_digest_v1"
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "aliases": {},
+  "classes": {
+    "StoryIntake13QV1": {
+      "doc": "The exact current Studio 13Q, with no caller-authored hook or assets.",
+      "fields": {
+        "identity": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "usp": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "price": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_tone": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "benefit": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "proof": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "audience": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "pain": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "jtbd": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "channel": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "price_sensitivity": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "objection": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "blocker": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryScriptPaidCallsV1": {
+      "doc": "The complete paid surface of Step 1: one script and zero media calls.",
+      "fields": {
+        "script": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "value": 1
+          }
+        ],
+        "image": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "value": 0
+          }
+        ],
+        "video": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "value": 0
+          }
+        ],
+        "voice": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "value": 0
+          }
+        ],
+        "render": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "value": 0
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryScriptRequestV1": {
+      "doc": "Server policy wrapped around the user's existing 13Q.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StoryScriptRequest.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "intake": [
+          {
+            "name": "StoryIntake13QV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "target_duration_sec": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "default": 48,
+              "ge": 45,
+              "le": 55,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "paid_calls": [
+          {
+            "name": "StoryScriptPaidCallsV1"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {},
+            "refs": {
+              "default_factory": "StoryScriptPaidCallsV1"
+            }
+          }
+        ],
+        "intake_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryProductCardV1": {
+      "doc": "Human-readable product projection made only from product-side 13Q facts.",
+      "fields": {
+        "identity": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "usp": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "price": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "benefit": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "proof": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "card_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryCharacterCardV1": {
+      "doc": "Human-readable character projection made only from audience-side 13Q facts.",
+      "fields": {
+        "card_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "role": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "lead"
+              },
+              {
+                "value": "support"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "name": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "age_range": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "appearance": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "wardrobe": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "visual_traits": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 2,
+              "max_length": 6
+            },
+            "refs": {}
+          }
+        ],
+        "audience": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "pain": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "jtbd": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_tone": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "objection": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "blocker": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "card_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryScriptBeatV1": {
+      "doc": "Lossless Step 1 text/time payload for later StoryboardCard promotion.",
+      "fields": {
+        "beat_index": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_text": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_text": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "caption_text": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "duration_ms": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1000,
+              "le": 15000,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "voice_char_count": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_utf8_bytes": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryScriptReviewBundleV1": {
+      "doc": "The exact customer-visible stop after the first paid script call.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StoryScriptReviewBundle.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_intake_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hook": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "target_duration_sec": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 45,
+              "le": 55,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "product_card": [
+          {
+            "name": "StoryProductCardV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "character_cards": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "StoryCharacterCardV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ],
+        "beats": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "StoryScriptBeatV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_calls": [
+          {
+            "name": "StoryScriptPaidCallsV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "total_voice_char_count": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "total_voice_utf8_bytes": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "bundle_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "voice_text_metrics_v1",
+    "story_voice_limits_v1",
+    "StoryIntake13QV1",
+    "StoryScriptPaidCallsV1",
+    "StoryScriptRequestV1",
+    "StoryProductCardV1",
+    "StoryCharacterCardV1",
+    "StoryScriptBeatV1",
+    "StoryScriptReviewBundleV1"
+  ]
+}

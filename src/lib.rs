@@ -27,6 +27,12 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "story_script_review_v1",
+    feature = "planet_envelopes",
+    feature = "parzifal_identity_authority_v1",
+    feature = "orpheus_voice_materialization_v1",
+    feature = "planet_io",
+    feature = "timeline_v2_payload",
     feature = "service_jwt",
     feature = "element_lock_v3",
     feature = "janus_story_product_record_v4",
@@ -438,6 +444,9 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "story_script_review_v1",
+    feature = "parzifal_identity_authority_v1",
+    feature = "orpheus_voice_materialization_v1",
     feature = "element_lock_v3",
     feature = "janus_story_product_record_v4",
     feature = "ares_narration_document_v1",
@@ -530,4 +539,58 @@ pub mod auth;
 #[pymodule(name = "service_jwt")]
 fn populate_service_jwt(m: &Bound<'_, PyModule>) -> PyResult<()> {
     auth::register(m)
+}
+
+#[cfg(any(test, feature = "timeline_v2_payload"))]
+pub mod timeline;
+
+#[cfg(feature = "timeline_v2_payload")]
+#[pymodule(name = "timeline_v2_payload")]
+fn populate_timeline_v2_payload(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    timeline::install(m)
+}
+
+#[cfg(any(test, feature = "planet_io"))]
+pub mod registry;
+
+#[cfg(feature = "planet_io")]
+#[pymodule(name = "planet_io")]
+fn populate_planet_io(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    registry::install(m)
+}
+
+#[cfg(any(test, feature = "orpheus_voice_materialization_v1"))]
+pub mod voice;
+
+#[cfg(feature = "orpheus_voice_materialization_v1")]
+#[pymodule(name = "orpheus_voice_materialization_v1")]
+fn populate_orpheus_voice_materialization_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    voice::install(m)
+}
+
+#[cfg(any(test, feature = "parzifal_identity_authority_v1"))]
+pub mod parzifal;
+
+#[cfg(feature = "parzifal_identity_authority_v1")]
+#[pymodule(name = "parzifal_identity_authority_v1")]
+fn populate_parzifal_identity_authority_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    parzifal::install(m)
+}
+
+#[cfg(any(test, feature = "planet_envelopes"))]
+pub mod envelopes;
+
+#[cfg(feature = "planet_envelopes")]
+#[pymodule(name = "planet_envelopes")]
+fn populate_planet_envelopes(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    envelopes::install(m)
+}
+
+#[cfg(any(test, feature = "story_script_review_v1"))]
+pub mod story_review;
+
+#[cfg(feature = "story_script_review_v1")]
+#[pymodule(name = "story_script_review_v1")]
+fn populate_story_script_review_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    story_review::install(m)
 }

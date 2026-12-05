@@ -1,0 +1,45 @@
+{
+  "PlanetIO": {
+    "fields": [
+      [
+        "planet",
+        "str"
+      ],
+      [
+        "role",
+        "str"
+      ],
+      [
+        "input_contract",
+        "str"
+      ],
+      [
+        "output_contract",
+        "str"
+      ],
+      [
+        "input_exists",
+        "bool"
+      ],
+      [
+        "output_exists",
+        "bool"
+      ],
+      [
+        "conformance",
+        "Conformance"
+      ],
+      [
+        "entry",
+        "str"
+      ],
+      [
+        "note",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "한 행성의 정형 I/O 계약.",
+    "frozen": true
+  }
+}

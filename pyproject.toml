@@ -411,6 +411,48 @@ binding = "PyO3"
 features = ["service_jwt"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.timeline_v2_payload"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["timeline_v2_payload"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.planet_io"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["planet_io"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.orpheus_voice_materialization_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["orpheus_voice_materialization_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.parzifal_identity_authority_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["parzifal_identity_authority_v1"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.planet_envelopes"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["planet_envelopes"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.story_script_review_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["story_script_review_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]
