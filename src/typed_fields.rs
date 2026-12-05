@@ -73,6 +73,63 @@ pub(crate) fn model<'p>(
     after: Option<(&str, Bound<'p, PyCFunction>)>,
     field_rule: Option<(&str, &str, &str, Bound<'p, PyCFunction>)>,
 ) -> PyResult<Obj<'p>> {
+    let validators = PyDict::new(m.py());
+    if let Some((method, field, mode, func)) = field_rule {
+        field_method(
+            m,
+            name,
+            &validators,
+            method,
+            &[field],
+            FieldMethod::Validate(mode),
+            func,
+        )?;
+    }
+    model_with_validators(m, specs, name, after, &validators)
+}
+pub(crate) enum FieldMethod<'a> {
+    Validate(&'a str),
+    Serialize,
+}
+pub(crate) fn field_method<'p>(
+    m: &Bound<'p, PyModule>,
+    class: &str,
+    validators: &Bound<'p, PyDict>,
+    method: &str,
+    fields: &[&str],
+    kind: FieldMethod<'_>,
+    func: Bound<'p, PyCFunction>,
+) -> PyResult<()> {
+    let py = m.py();
+    let kw = PyDict::new(py);
+    let receiver = instance_method(m, class, method, func.into_any())?;
+    let (decorator, receiver) = match kind {
+        FieldMethod::Validate(mode) => {
+            kw.set_item("mode", mode)?;
+            (
+                "field_validator",
+                py.import("builtins")?
+                    .call_method1("classmethod", (receiver,))?,
+            )
+        }
+        FieldMethod::Serialize => {
+            kw.set_item("when_used", "always")?;
+            ("field_serializer", receiver)
+        }
+    };
+    validators.set_item(
+        method,
+        m.call_method(decorator, PyTuple::new(py, fields)?, Some(&kw))?
+            .call1((receiver,))?,
+    )
+}
+pub(crate) fn model_with_validators<'p>(
+    m: &Bound<'p, PyModule>,
+    specs: &Obj<'p>,
+    name: &str,
+    after: Option<(&str, Bound<'p, PyCFunction>)>,
+    validators: &Bound<'p, PyDict>,
+) -> PyResult<Obj<'p>> {
     let py = m.py();
     let s = specs.get_item(name)?;
     let fields = PyDict::new(py);
@@ -93,20 +150,6 @@ pub(crate) fn model<'p>(
     }
     fields.set_item("__module__", m.name()?)?;
     fields.set_item("__doc__", s.get_item("doc")?)?;
-    let validators = PyDict::new(py);
-    if let Some((name_, field, mode, func)) = field_rule {
-        let kw = PyDict::new(py);
-        kw.set_item("mode", mode)?;
-        let meth = instance_method(m, name, name_, func.into_any())?;
-        let classmethod = py
-            .import("builtins")?
-            .call_method1("classmethod", (meth,))?;
-        validators.set_item(
-            name_,
-            m.call_method("field_validator", (field,), Some(&kw))?
-                .call1((classmethod,))?,
-        )?;
-    }
     if let Some((name_, func)) = after {
         let kw = PyDict::new(py);
         kw.set_item("mode", "after")?;

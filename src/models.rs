@@ -386,6 +386,11 @@ mod tests {
                 (include_str!("../tests/native/voice-materialization.json"),),
             )?;
             cases.call_method1("extend", (voice,))?;
+            let identity = py.import("json")?.call_method1(
+                "loads",
+                (include_str!("../tests/native/parzifal-identity.json"),),
+            )?;
+            cases.call_method1("extend", (identity,))?;
             for case in cases.try_iter()? {
                 let case = case?.cast_into::<PyDict>()?;
                 let fld = |k: &str| case.as_any().get_item(k);

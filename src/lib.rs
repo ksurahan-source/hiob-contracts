@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "parzifal_identity_authority_v1",
     feature = "orpheus_voice_materialization_v1",
     feature = "planet_io",
     feature = "timeline_v2_payload",
@@ -441,6 +442,7 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "parzifal_identity_authority_v1",
     feature = "orpheus_voice_materialization_v1",
     feature = "element_lock_v3",
     feature = "janus_story_product_record_v4",
@@ -561,4 +563,13 @@ pub mod voice;
 #[pymodule(name = "orpheus_voice_materialization_v1")]
 fn populate_orpheus_voice_materialization_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     voice::install(m)
+}
+
+#[cfg(any(test, feature = "parzifal_identity_authority_v1"))]
+pub mod parzifal;
+
+#[cfg(feature = "parzifal_identity_authority_v1")]
+#[pymodule(name = "parzifal_identity_authority_v1")]
+fn populate_parzifal_identity_authority_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    parzifal::install(m)
 }

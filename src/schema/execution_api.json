@@ -1414,5 +1414,54 @@
         "doc": null
       }
     }
+  },
+  "ParzifalIdentityRecordRefV1": {
+    "methods": {}
+  },
+  "ParzifalIdentityAuthorityRecordV1": {
+    "methods": {
+      "_freeze_documents": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "Mapping[str, Any]"
+        },
+        "doc": null
+      },
+      "_serialize_documents": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "_bind_record_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ParzifalIdentityAuthorityRecordV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ParzifalIdentityAuthorityMaterialV1": {
+    "methods": {
+      "_require_fully_sealed_speakers": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "AresIdentitySealedV2",
+          "return": "AresIdentitySealedV2"
+        },
+        "doc": null
+      },
+      "_bind_material": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ParzifalIdentityAuthorityMaterialV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }

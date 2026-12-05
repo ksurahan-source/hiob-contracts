@@ -432,6 +432,13 @@ binding = "PyO3"
 features = ["orpheus_voice_materialization_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.parzifal_identity_authority_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["parzifal_identity_authority_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

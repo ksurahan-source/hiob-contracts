@@ -1,0 +1,252 @@
+{
+  "aliases": {
+    "_RECORD_FIELDS": {
+      "tuple": [
+        {
+          "value": "id"
+        },
+        {
+          "value": "version"
+        },
+        {
+          "value": "workspace_id"
+        },
+        {
+          "value": "run_id"
+        },
+        {
+          "value": "status"
+        },
+        {
+          "value": "emitted_at"
+        },
+        {
+          "value": "identity_lock"
+        },
+        {
+          "value": "master_sheet"
+        },
+        {
+          "value": "cast_sheets"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "ParzifalIdentityRecordRefV1": {
+      "doc": "The exact three-field opaque reference accepted by ``identity.seal``.",
+      "fields": {
+        "id": [
+          {
+            "name": "CanonicalText"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "version": [
+          {
+            "name": "PositiveVersion"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "ParzifalIdentityAuthorityRecordV1": {
+      "doc": "One immutable Parzifal-owned record behind an identity authority ref.",
+      "fields": {
+        "id": [
+          {
+            "name": "CanonicalText"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "version": [
+          {
+            "name": "PositiveVersion"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "CanonicalText"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "CanonicalText"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "status": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "approved"
+              },
+              {
+                "value": "sealed"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "emitted_at": [
+          {
+            "name": "CanonicalUtcOffsetTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "identity_lock": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "master_sheet": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "cast_sheets": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "ParzifalIdentityAuthorityMaterialV1": {
+      "doc": "Exact five-field output of ``parzifal.identity.seal``.\n\n    This is evidence, not bearer authority.  Star must separately retain the\n    request's :class:`ParzifalIdentityRecordRefV1` and resolve current durable\n    state before it treats this wrapper as an authority input.\n    ",
+      "fields": {
+        "artifact_type": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "identity_lock"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "payload_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_id": [
+          {
+            "name": "CanonicalText"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "sealed_payload": [
+          {
+            "name": "AresIdentitySealedV2"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "ParzifalIdentityRecordRefV1",
+    "ParzifalIdentityAuthorityRecordV1",
+    "ParzifalIdentityAuthorityMaterialV1",
+    "derive_parzifal_identity_authority_record_digest_v1",
+    "derive_parzifal_identity_authority_material_payload_digest_v1"
+  ]
+}
