@@ -1689,7 +1689,7 @@ fn reconciled_result<'p>(
 fn terminal_factory<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     let render = obj.getattr("final_render_receipt")?;
     let fan_in = obj.getattr("fan_in_manifest")?;
-    if (!fan_in
+    if !fan_in
         .getattr("workspace_id")?
         .eq(&obj.getattr("workspace_id")?)?
         || !fan_in.getattr("run_id")?.eq(&obj.getattr("run_id")?)?
@@ -1710,19 +1710,19 @@ fn terminal_factory<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
             .eq(&obj.getattr("storyboard_scene_video_set_receipt_digest")?)?
         || !fan_in
             .getattr("manifest_digest")?
-            .eq(&obj.getattr("fan_in_manifest_digest")?)?)
+            .eq(&obj.getattr("fan_in_manifest_digest")?)?
     {
         return Err(PyValueError::new_err(
             "storyboard scene fan-in does not match factory",
         ));
     }
-    if (!render
+    if !render
         .getattr("workspace_id")?
         .eq(&obj.getattr("workspace_id")?)?
         || !render.getattr("run_id")?.eq(&obj.getattr("run_id")?)?
         || !render
             .getattr("factory_revision")?
-            .eq(&obj.getattr("factory_revision")?)?)
+            .eq(&obj.getattr("factory_revision")?)?
     {
         return Err(PyValueError::new_err(
             "final render receipt scope does not match factory",
@@ -1783,7 +1783,7 @@ fn terminal_factory<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
 }
 #[pyfunction]
 fn factory_binds_scenes<'p>(obj: &Obj<'p>, receipt: &Obj<'p>) -> PyResult<bool> {
-    Ok((obj
+    Ok(obj
         .getattr("workspace_id")?
         .eq(&receipt.getattr("workspace_id")?)?
         && obj.getattr("run_id")?.eq(&receipt.getattr("run_id")?)?
@@ -1805,7 +1805,7 @@ fn factory_binds_scenes<'p>(obj: &Obj<'p>, receipt: &Obj<'p>) -> PyResult<bool> 
         && obj
             .getattr("fan_in_manifest")?
             .getattr("storyboard_scene_video_set_receipt")?
-            .eq(&receipt)?))
+            .eq(receipt)?)
 }
 #[pyfunction(signature=(obj,fan_in,scene_video_set,*,manifest,authority,verified_requests))]
 fn factory_binds_chain<'p>(
@@ -1816,13 +1816,13 @@ fn factory_binds_chain<'p>(
     authority: &Obj<'p>,
     verified_requests: &Obj<'p>,
 ) -> PyResult<bool> {
-    Ok((obj.getattr("fan_in_manifest")?.eq(&fan_in)?
+    Ok(obj.getattr("fan_in_manifest")?.eq(fan_in)?
         && obj
             .getattr("fan_in_manifest_digest")?
             .eq(&fan_in.getattr("manifest_digest")?)?
         && fan_in
             .getattr("storyboard_scene_video_set_receipt")?
-            .eq(&scene_video_set)?
+            .eq(scene_video_set)?
         && fan_in
             .getattr("storyboard_scene_video_set_receipt_digest")?
             .eq(&scene_video_set.getattr("receipt_digest")?)?
@@ -1835,7 +1835,7 @@ fn factory_binds_chain<'p>(
             .eq(&fan_in.getattr("manifest_digest")?)?
         && fan_in
             .call_method1("binds", (&manifest, &authority, &verified_requests))?
-            .is_truthy()?))
+            .is_truthy()?)
 }
 
 fn field_values<'p>(items: &Obj<'p>, name: &str) -> PyResult<Bound<'p, PyList>> {
@@ -2456,7 +2456,7 @@ fn image_request<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
             "ares beat-plan revision digest must equal plan_digest",
         ));
     }
-    if (!obj
+    if !obj
         .getattr("frame_plan")?
         .getattr("workspace_id")?
         .eq(&obj.getattr("workspace_id")?)?
@@ -2475,7 +2475,7 @@ fn image_request<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
         || !obj
             .getattr("frame_plan")?
             .getattr("model")?
-            .eq(&obj.getattr("model")?)?)
+            .eq(&obj.getattr("model")?)?
     {
         return Err(PyValueError::new_err(
             "frame plan does not match image request scope",
@@ -2549,7 +2549,7 @@ fn scene_request<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
         "derive_storyboard_scene_video_provider_prompt_v1",
         (&obj.getattr("anchor")?,),
     )?;
-    if (!obj
+    if !obj
         .getattr("anchor")?
         .getattr("source_beat_index")?
         .eq(&obj.getattr("anchor_image")?.getattr("source_beat_index")?)?
@@ -2562,7 +2562,7 @@ fn scene_request<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
             .getattr("anchor")?
             .getattr("selected_artifact")?
             .getattr("artifact_digest")?
-            .eq(&obj.getattr("anchor_image")?.getattr("artifact_digest")?)?)
+            .eq(&obj.getattr("anchor_image")?.getattr("artifact_digest")?)?
     {
         return Err(PyValueError::new_err(
             "anchor image does not match selected artifact",
@@ -2571,7 +2571,7 @@ fn scene_request<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     if !obj
         .getattr("duration_ms")?
         .call_method1("__mod__", (&1000,))?
-        .eq(&0)?
+        .eq(0)?
     {
         return Err(PyValueError::new_err(
             "scene provider duration must use whole seconds",
@@ -2612,6 +2612,7 @@ fn scene_request<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     Ok(obj.clone())
 }
 #[pyfunction(signature=(cls,value,*,authority,script_revision,plan_revision,athena_receipt,at_utc,resolver))]
+#[allow(clippy::too_many_arguments)]
 fn mint_image<'p>(
     cls: &Obj<'p>,
     value: &Obj<'p>,
@@ -2634,9 +2635,9 @@ fn mint_image<'p>(
     )?;
     let paid_authority = resolution.getattr("paid_budget_authority")?;
     let profile = resolution.getattr("cost_profile")?;
-    if (!(script_revision.is_instance(&cls.py().import(MOD)?.getattr("AresScriptRevisionV1")?)?)
+    if !(script_revision.is_instance(&cls.py().import(MOD)?.getattr("AresScriptRevisionV1")?)?)
         || !(plan_revision
-            .is_instance(&cls.py().import(MOD)?.getattr("AresBeatPlanRevisionV1")?)?))
+            .is_instance(&cls.py().import(MOD)?.getattr("AresBeatPlanRevisionV1")?)?)
     {
         return Err(pyo3::exceptions::PyTypeError::new_err(
             "image execution requires validated Ares revisions",
@@ -2647,7 +2648,7 @@ fn mint_image<'p>(
         .import(MOD)?
         .getattr("AthenaFramePlanReceiptV1")?
         .call_method1("model_validate", (&athena_receipt,))?;
-    if (!(profile
+    if !(profile
         .call_method1("is_valid_at", (&at_utc,))?
         .is_truthy()?)
         || !(resolution
@@ -2657,18 +2658,18 @@ fn mint_image<'p>(
                 (&paid_authority,),
                 Some(&{
                     let opt = PyDict::new(cls.py());
-                    opt.set_item("at_utc", &at_utc)?;
-                    opt.set_item("resolver", &resolver)?;
+                    opt.set_item("at_utc", at_utc)?;
+                    opt.set_item("resolver", resolver)?;
                     opt
                 }),
             )?
-            .is_truthy()?))
+            .is_truthy()?)
     {
         return Err(PyValueError::new_err(
             "image execution requires current durable approval",
         ));
     }
-    if (!(plan_revision
+    if !(plan_revision
         .call_method1("binds_script_revision", (&script_revision,))?
         .is_truthy()?)
         || !script_revision
@@ -2696,19 +2697,19 @@ fn mint_image<'p>(
                 "len",
                 (&plan_revision.getattr("beat_plan")?.getattr("beats")?,),
             )?
-            .eq(&16)?
+            .eq(16)?
         || !plan_revision
             .getattr("beat_plan")?
             .getattr("beats")?
             .get_item(&request.getattr("source_beat_index")?)?
             .getattr("beat_index")?
-            .eq(&request.getattr("source_beat_index")?)?)
+            .eq(&request.getattr("source_beat_index")?)?
     {
         return Err(PyValueError::new_err(
             "image request does not bind the current Ares revision pair",
         ));
     }
-    if (!athena
+    if !athena
         .getattr("workspace_id")?
         .eq(&request.getattr("workspace_id")?)?
         || !athena.getattr("run_id")?.eq(&request.getattr("run_id")?)?
@@ -2727,13 +2728,13 @@ fn mint_image<'p>(
         || !athena
             .getattr("frame_plans")?
             .get_item(&request.getattr("source_beat_index")?)?
-            .eq(&request.getattr("frame_plan")?)?)
+            .eq(&request.getattr("frame_plan")?)?
     {
         return Err(PyValueError::new_err(
             "image request does not bind the exact Athena frame plan",
         ));
     }
-    if (!matches!(
+    if !matches!(
         paid_authority
             .getattr("purpose")?
             .extract::<String>()?
@@ -2757,19 +2758,19 @@ fn mint_image<'p>(
         || !paid_authority
             .getattr("image_source_beat_indices")?
             .contains(&request.getattr("source_beat_index")?)?
-        || (paid_authority.getattr("purpose")?.eq(&"storyboard_draft")?
+        || (paid_authority.getattr("purpose")?.eq("storyboard_draft")?
             && !paid_authority.getattr("plan_digest")?.is_none())
-        || (paid_authority.getattr("purpose")?.eq(&"storyboard_regen")?
+        || (paid_authority.getattr("purpose")?.eq("storyboard_regen")?
             && !paid_authority
                 .getattr("plan_digest")?
-                .eq(&request.getattr("plan_digest")?)?))
+                .eq(&request.getattr("plan_digest")?)?)
     {
         return Err(PyValueError::new_err(
             "image request does not match paid image authority",
         ));
     }
     let operation = profile.getattr("operations")?.getattr("image")?;
-    if (!request
+    if !request
         .getattr("provider")?
         .eq(&operation.getattr("provider")?)?
         || !request.getattr("model")?.eq(&operation.getattr("model")?)?
@@ -2778,7 +2779,7 @@ fn mint_image<'p>(
             .eq(&profile.getattr("profile_digest")?)?
         || !request
             .getattr("pricing_policy_revision")?
-            .eq(&profile.getattr("pricing_policy_revision")?)?)
+            .eq(&profile.getattr("pricing_policy_revision")?)?
     {
         return Err(PyValueError::new_err(
             "image provider/model does not match current cost profile",
@@ -2849,7 +2850,7 @@ fn bind_scene_authority<'p>(
         .getattr("StoryboardSceneVideoAnchorV1")?
         .call_method1("model_validate", (data,))?;
     let video_operation = cost_profile.getattr("operations")?.getattr("video")?;
-    Ok((paid_authority.getattr("purpose")?.eq(&"final_production")?
+    Ok(paid_authority.getattr("purpose")?.eq("final_production")?
         && paid_authority
             .getattr("workspace_id")?
             .eq(&manifest.getattr("workspace_id")?)?
@@ -2871,11 +2872,14 @@ fn bind_scene_authority<'p>(
         && paid_authority.getattr("storyboard_scene_count")?.eq(&obj
             .py()
             .import("builtins")?
-            .call_method1("len", (&manifest.getattr("scenes")?,))?)?
+            .call_method1(
+            "len",
+            (&manifest.getattr("scenes")?,),
+        )?)?
         && paid_authority
             .getattr("authority_digest")?
             .eq(&manifest.getattr("final_production_authority_digest")?)?
-        && cost_profile.getattr("all_beat_count")?.eq(&16)?
+        && cost_profile.getattr("all_beat_count")?.eq(16)?
         && !cost_profile.getattr("purpose_policies")?.is_none()
         && cost_profile
             .getattr("profile_digest")?
@@ -2907,7 +2911,7 @@ fn bind_scene_authority<'p>(
         && obj
             .getattr("pricing_policy_revision")?
             .eq(&cost_profile.getattr("pricing_policy_revision")?)?
-        && video_operation.getattr("billing_unit")?.eq(&"second")?
+        && video_operation.getattr("billing_unit")?.eq("second")?
         && obj
             .getattr("duration_ms")?
             .call_method1("__floordiv__", (&1000,))?
@@ -2946,7 +2950,7 @@ fn bind_scene_authority<'p>(
                 ),
             )?)?
         && obj.getattr("anchor")?.eq(&expected_anchor)?
-        && obj.getattr("anchor_image")?.eq(&anchor_image)?))
+        && obj.getattr("anchor_image")?.eq(&anchor_image)?)
 }
 #[pyfunction(signature=(cls,value,*,manifest,authority,at_utc,resolver))]
 fn mint_scene<'p>(
@@ -3016,7 +3020,7 @@ fn history_bind_historical_resolution<'p>(
     profile: &Obj<'p>,
     operation_profile: &Obj<'p>,
 ) -> PyResult<()> {
-    if (!obj
+    if !obj
         .getattr("workspace_id")?
         .eq(&authority.getattr("workspace_id")?)?
         || !obj.getattr("run_id")?.eq(&authority.getattr("run_id")?)?
@@ -3038,7 +3042,7 @@ fn history_bind_historical_resolution<'p>(
             .eq(&operation_profile.getattr("provider")?)?
         || !obj
             .getattr("model")?
-            .eq(&operation_profile.getattr("model")?)?)
+            .eq(&operation_profile.getattr("model")?)?
     {
         return Err(PyValueError::new_err(
             "historical evidence does not bind paid resolution",
@@ -3048,17 +3052,17 @@ fn history_bind_historical_resolution<'p>(
 }
 #[pyfunction]
 fn history_bind_historical_operation_scope<'p>(obj: &Obj<'p>, authority: &Obj<'p>) -> PyResult<()> {
-    if obj.getattr("operation")?.eq(&"image")? {
+    if obj.getattr("operation")?.eq("image")? {
         obj.call_method1("_bind_historical_image_scope", (&authority,))?;
         return Ok(());
     }
-    if obj.getattr("operation")?.eq(&"video")? {
+    if obj.getattr("operation")?.eq("video")? {
         obj.call_method1("_bind_historical_video_scope", (&authority,))?;
         return Ok(());
     }
-    if obj.getattr("operation")?.eq(&"voice")? {
-        if (!authority.getattr("purpose")?.eq(&"final_production")?
-            || obj.getattr("source_index")?.is_none())
+    if obj.getattr("operation")?.eq("voice")? {
+        if !authority.getattr("purpose")?.eq("final_production")?
+            || obj.getattr("source_index")?.is_none()
         {
             return Err(PyValueError::new_err(
                 "historical voice evidence is outside paid scope",
@@ -3066,9 +3070,9 @@ fn history_bind_historical_operation_scope<'p>(obj: &Obj<'p>, authority: &Obj<'p
         }
         return Ok(());
     }
-    if obj.getattr("operation")?.eq(&"script")? {
-        if (!authority.getattr("purpose")?.eq(&"storyboard_draft")?
-            || !obj.getattr("source_index")?.is_none())
+    if obj.getattr("operation")?.eq("script")? {
+        if !authority.getattr("purpose")?.eq("storyboard_draft")?
+            || !obj.getattr("source_index")?.is_none()
         {
             return Err(PyValueError::new_err(
                 "historical script evidence is outside paid scope",
@@ -3076,8 +3080,8 @@ fn history_bind_historical_operation_scope<'p>(obj: &Obj<'p>, authority: &Obj<'p
         }
         return Ok(());
     }
-    if (!authority.getattr("purpose")?.eq(&"final_production")?
-        || !obj.getattr("source_index")?.is_none())
+    if !authority.getattr("purpose")?.eq("final_production")?
+        || !obj.getattr("source_index")?.is_none()
     {
         return Err(PyValueError::new_err(
             "historical render evidence is outside paid scope",
@@ -3087,13 +3091,13 @@ fn history_bind_historical_operation_scope<'p>(obj: &Obj<'p>, authority: &Obj<'p
 }
 #[pyfunction]
 fn history_bind_historical_image_scope<'p>(obj: &Obj<'p>, authority: &Obj<'p>) -> PyResult<()> {
-    if (!matches!(
+    if !matches!(
         authority.getattr("purpose")?.extract::<String>()?.as_str(),
         "storyboard_draft" | "storyboard_regen"
     ) || obj.getattr("source_index")?.is_none()
         || !authority
             .getattr("image_source_beat_indices")?
-            .contains(&obj.getattr("source_index")?)?)
+            .contains(&obj.getattr("source_index")?)?
     {
         return Err(PyValueError::new_err(
             "historical image evidence is outside paid scope",
@@ -3103,12 +3107,12 @@ fn history_bind_historical_image_scope<'p>(obj: &Obj<'p>, authority: &Obj<'p>) -
 }
 #[pyfunction]
 fn history_bind_historical_video_scope<'p>(obj: &Obj<'p>, authority: &Obj<'p>) -> PyResult<()> {
-    if (!authority.getattr("purpose")?.eq(&"final_production")?
+    if !authority.getattr("purpose")?.eq("final_production")?
         || authority.getattr("storyboard_scene_count")?.is_none()
         || obj.getattr("source_index")?.is_none()
         || obj
             .getattr("source_index")?
-            .ge(&authority.getattr("storyboard_scene_count")?)?)
+            .ge(&authority.getattr("storyboard_scene_count")?)?
     {
         return Err(PyValueError::new_err(
             "historical video evidence is outside paid scope",
@@ -3151,11 +3155,11 @@ fn history_bind_historical_timeline<'p>(
             "historical operation was not reserved in valid windows",
         ));
     }
-    if (!approval.getattr("revoked_at_utc")?.is_none()
+    if !approval.getattr("revoked_at_utc")?.is_none()
         && reserved.ge(&obj
             .py()
             .import(MOD)?
-            .call_method1("_parse_utc", (&approval.getattr("revoked_at_utc")?,))?)?)
+            .call_method1("_parse_utc", (&approval.getattr("revoked_at_utc")?,))?)?
     {
         return Err(PyValueError::new_err(
             "historical operation was reserved after revocation",

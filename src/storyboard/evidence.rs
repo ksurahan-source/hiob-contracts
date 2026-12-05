@@ -252,7 +252,7 @@ fn _historical_evidence_binds_image_receipt_v2(
         "derive_factory_paid_operation_claim_output_digest_v2",
         (receipt,),
     )?;
-    Ok(evidence.getattr("operation")?.eq(&"image")?
+    Ok(evidence.getattr("operation")?.eq("image")?
         && evidence
             .getattr("source_index")?
             .eq(&request.getattr("source_beat_index")?)?
@@ -329,7 +329,7 @@ fn _historical_evidence_binds_scene_receipt_v2(
         "derive_factory_paid_operation_claim_output_digest_v2",
         (receipt,),
     )?;
-    Ok(evidence.getattr("operation")?.eq(&"video")?
+    Ok(evidence.getattr("operation")?.eq("video")?
         && evidence
             .getattr("source_index")?
             .eq(&request.getattr("scene_sequence_index")?)?
@@ -342,7 +342,7 @@ fn _historical_evidence_binds_scene_receipt_v2(
         && evidence
             .getattr("factory_revision")?
             .eq(&request.getattr("factory_revision")?)?
-        && evidence.getattr("purpose")?.eq(&"final_production")?
+        && evidence.getattr("purpose")?.eq("final_production")?
         && evidence
             .getattr("paid_budget_authority_digest")?
             .eq(&request.getattr("final_production_authority_digest")?)?
