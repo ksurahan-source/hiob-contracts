@@ -287,9 +287,17 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
         "FactoryCostPurposePoliciesV1" => None,
         "ReelsFactoryProviderAttemptsV3" => None,
         "ReelsFactoryProviderReplaysV3" => None,
+"ReelsFactoryFailureReceiptV3"=>{Some(("_bind_failure",wrap_pyfunction!(failure,m)?))},
+"ReelsFactoryProgressReceiptV3"=>{Some(("_bind_progress",wrap_pyfunction!(progress,m)?))},
+"FactoryCostOperationsV1"=>{Some(("_bind_pricing_identities",wrap_pyfunction!(pricing,m)?))},
+"FactoryPaidBudgetAuthorityV2"=>{field_method(m,name,&rules,"_indices_tuple",&["image_source_beat_indices"],FieldMethod::Validate("before"),wrap_pyfunction!(tuple_fields,m)?)?;Some(("_bind_exact_phase",wrap_pyfunction!(authority,m)?))},
+"AthenaFramePlanReceiptV1"=>{field_method(m,name,&rules,"_plans_tuple",&["frame_plans"],FieldMethod::Validate("before"),wrap_pyfunction!(tuple_fields,m)?)?;Some(("_bind_complete_receipt",wrap_pyfunction!(athena_receipt,m)?))},
+"StoryboardImageFramePlanV1"=>{field_method(m,name,&rules,"_refs_tuple",&["ordered_refs"],FieldMethod::Validate("before"),wrap_pyfunction!(tuple_fields,m)?)?;Some(("_bind_legacy_frame_plan",wrap_pyfunction!(frame_plan,m)?))},
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
-    model_with_validators(m, &specs, name, after, &rules)
+    let cls=model_with_validators(m,&specs,name,after,&rules)?;
+if name=="ReelsFactoryFailureReceiptV3"{cls.setattr("structurally_binds",crate::classes::instance_method(m,name,"structurally_binds",wrap_pyfunction!(structurally_binds,m)?.into_any())?)?;}if name=="ReelsFactoryProgressReceiptV3"{cls.setattr("structurally_binds",crate::classes::instance_method(m,name,"structurally_binds",wrap_pyfunction!(structurally_binds,m)?.into_any())?)?;}
+Ok(cls)
 }
 pub(super) fn install(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(_assert_storage_key, m)?)?;
@@ -298,3 +306,34 @@ pub(super) fn install(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(_native_storyboard_model, m)?)?;
     Ok(())
 }
+
+fn scope<'p>(obj:&Obj<'p>,field_names:&[&str])->PyResult<Bound<'p,PyDict>>{let out=PyDict::new(obj.py());for k in field_names{out.set_item(k,obj.getattr(*k)?)?;}Ok(out)}
+#[pyfunction]
+fn frame_plan<'p>(obj:&Obj<'p>)->PyResult<Obj<'p>>{
+ check(obj.getattr("shot")?.call_method1("get",("beat_index",))?.eq(obj.getattr("beat_index")?)?,"shot must contain the matching beat_index")?;
+ let refs=obj.getattr("ordered_refs")?;check(obj.getattr("max_refs")?.ge(refs.len()?)?,"ordered_refs exceeds max_refs")?;
+ let keys=pyo3::types::PySet::empty(obj.py())?;let mut scoped=true;for x in refs.try_iter()?{let snapshot=x?.getattr("snapshot")?;keys.add(snapshot.getattr("storage_key")?)?;scoped&=snapshot.getattr("workspace_id")?.eq(obj.getattr("workspace_id")?)?;}check(refs.len()?==keys.len(),"ordered_refs contains duplicate storage keys")?;check(scoped,"frame plan contains a cross-workspace reference")?;
+ let opts=PyDict::new(obj.py());opts.set_item("exclude",pyo3::types::PySet::new(obj.py(),["plan_digest"])?)?;check(obj.getattr("plan_digest")?.eq(obj.py().import(MOD)?.call_method("canonical_contract_digest_v1",(obj,),Some(&opts))?)?,"plan_digest does not match BeatFramePlanV1 payload")?;Ok(obj.clone())
+}
+#[pyfunction]
+fn athena_receipt<'p>(obj:&Obj<'p>)->PyResult<Obj<'p>>{
+ let plans=obj.getattr("frame_plans")?;let mut ordered=plans.len()?==16;let mut scoped=true;for (i,plan)in plans.try_iter()?.enumerate(){let p=plan?;ordered&=p.getattr("beat_index")?.eq(i)?;for k in ["workspace_id","run_id"]{scoped&=p.getattr(k)?.eq(obj.getattr(k)?)?;}}
+ check(ordered,"Athena frame plans must cover beats exactly 0..15")?;check(scoped,"Athena frame plan scope does not match receipt")?;sealed(obj,"receipt_digest","derive_athena_frame_plan_receipt_digest_v1","receipt_digest does not match Athena frame-plan receipt")
+}
+#[pyfunction]
+fn authority<'p>(obj:&Obj<'p>)->PyResult<Obj<'p>>{let fields=scope(obj,&["purpose","plan_digest","storyboard_draft_digest","storyboard_approval_receipt_digest","storyboard_scene_count","image_source_beat_indices"])?;let m=obj.py().import(MOD)?;let expected=m.call_method("_expected_paid_phase_calls_v2",(),Some(&fields))?;check(obj.getattr("paid_calls")?.call_method0("model_dump")?.eq(expected)?,"paid_calls do not match exact authority purpose")?;
+ for (k,method,msg) in [("approval_subject_digest","derive_factory_paid_budget_approval_subject_digest_v2","approval_subject_digest does not match paid scope"),("idempotency_key","derive_factory_paid_budget_idempotency_key_v2","idempotency_key does not match paid authority"),("authority_digest","derive_factory_paid_budget_authority_digest_v2","authority_digest does not match paid authority")]{sealed(obj,k,method,msg)?;}Ok(obj.clone())}
+#[pyfunction]
+fn pricing<'p>(obj:&Obj<'p>)->PyResult<Obj<'p>>{
+ let policies=obj.py().import(MOD)?.getattr("_FACTORY_COST_OPERATION_POLICY_V1")?.cast_into::<PyDict>()?;for(track,policy)in policies{let field=track.extract::<String>()?;let item=obj.getattr(&field)?;let units=item.getattr("max_units_per_operation")?;
+ check(item.getattr("provider")?.eq(policy.get_item(0)?)?&&policy.get_item(1)?.contains(item.getattr("model")?)?&&item.getattr("billing_unit")?.eq(policy.get_item(2)?)?&&item.getattr("rate_microunits")?.le(policy.get_item(3)?)?&&(units.eq(policy.get_item(4)?)?||(field=="video"&&units.eq(15)?)),&format!("{field} operation pricing identity is not an allowed FactoryCostProfile.v1 operation"))?;}Ok(obj.clone())
+}
+fn progress_scope(obj:&Obj<'_>,stages:&str)->PyResult<()>{
+ let m=obj.py().import(MOD)?;let fields=scope(obj,&["purpose","storyboard_scene_count","storyboard_execution_manifest_digest","provider_attempts","stage"])?;fields.set_item("allowed_stages",m.getattr(stages)?)?;m.call_method("_validate_v3_progress_scope",(),Some(&fields))?;Ok(())
+}
+#[pyfunction]
+fn progress<'p>(obj:&Obj<'p>)->PyResult<Obj<'p>>{progress_scope(obj,"_PROGRESS_STAGES_BY_PURPOSE_V3")?;sealed(obj,"receipt_digest","derive_reels_factory_progress_receipt_digest_v3","receipt_digest does not match V3 progress payload")}
+#[pyfunction]
+fn failure<'p>(obj:&Obj<'p>)->PyResult<Obj<'p>>{progress_scope(obj,"_FAILURE_STAGES_BY_PURPOSE_V3")?;let opts=PyDict::new(obj.py());opts.set_item("mode","python")?;let values=obj.getattr("provider_attempts")?.call_method("model_dump",(),Some(&opts))?.call_method0("values")?;let total=obj.py().import("builtins")?.call_method1("sum",(values,))?;check(total.eq(0)?==obj.getattr("provider_call")?.eq("none")?,"provider_call must match observed provider attempts")?;sealed(obj,"receipt_digest","derive_reels_factory_failure_receipt_digest_v3","receipt_digest does not match V3 failure payload")}
+#[pyfunction]
+fn structurally_binds(obj:&Obj<'_>,authority:&Obj<'_>)->PyResult<bool>{let fields=scope(obj,&["workspace_id","run_id","factory_revision","idempotency_key","all_beat_count","purpose","storyboard_scene_count","paid_budget_authority_digest","provider_attempts"])?;fields.set_item("authority",authority)?;obj.py().import(MOD)?.call_method("_v3_factory_receipt_structurally_binds",(),Some(&fields))?.extract()}

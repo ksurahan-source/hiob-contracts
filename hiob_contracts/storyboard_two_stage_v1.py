@@ -315,99 +315,10 @@ StoryboardImageReferenceSnapshotV1 = _native_storyboard_model(sys.modules[__name
 StoryboardImagePlannedReferenceV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardImagePlannedReferenceV1")
 
 
-class StoryboardImageFramePlanV1(BaseModel):
-    """Byte-equivalent, strict Pydantic projection of BeatFramePlanV1."""
-
-    model_config = _FROZEN_STRICT
-
-    run_id: NonBlankStr
-    workspace_id: NonBlankStr
-    beat_index: StoryboardBeatIndex
-    shot_list_digest: DigestStr
-    render_mode: Literal[
-        "persona_talk",
-        "duet",
-        "hands_demo",
-        "product_solo",
-        "social_proof",
-        "scene_no_person",
-        "situation_pov",
-        "before_after",
-    ]
-    ordered_refs: tuple[StoryboardImagePlannedReferenceV1, ...] = Field(max_length=5)
-    shot: dict[str, JsonValue]
-    prompt: NonBlankStr
-    prompt_constitution_version: NonBlankStr
-    plan_digest: DigestStr
-    provider: Literal["seedream"]
-    model: Literal["seedream-5-pro"]
-    width: Literal[1024]
-    height: Literal[1536]
-    quality: Literal["low"]
-    lock_policy: Literal["hard_fail"]
-    max_refs: Annotated[int, Field(ge=1, le=5)]
-
-    @field_validator("ordered_refs", mode="before")
-    @classmethod
-    def _refs_tuple(cls, value: Any) -> Any:
-        return tuple(value) if isinstance(value, list) else value
-
-    @model_validator(mode="after")
-    def _bind_legacy_frame_plan(self) -> "StoryboardImageFramePlanV1":
-        if self.shot.get("beat_index") != self.beat_index:
-            raise ValueError("shot must contain the matching beat_index")
-        if len(self.ordered_refs) > self.max_refs:
-            raise ValueError("ordered_refs exceeds max_refs")
-        storage_keys = [ref.snapshot.storage_key for ref in self.ordered_refs]
-        if len(storage_keys) != len(set(storage_keys)):
-            raise ValueError("ordered_refs contains duplicate storage keys")
-        if any(
-            ref.snapshot.workspace_id != self.workspace_id for ref in self.ordered_refs
-        ):
-            raise ValueError("frame plan contains a cross-workspace reference")
-        if self.plan_digest != canonical_contract_digest_v1(
-            self,
-            exclude={"plan_digest"},
-        ):
-            raise ValueError("plan_digest does not match BeatFramePlanV1 payload")
-        return self
+StoryboardImageFramePlanV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardImageFramePlanV1")
 
 
-class AthenaFramePlanReceiptV1(BaseModel):
-    """Canonical Athena authority for the exact sixteen paid still prompts."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["AthenaFramePlanReceipt.v1"]
-    workspace_id: NonBlankStr
-    run_id: NonBlankStr
-    script_revision_digest: DigestStr
-    beat_plan_digest: DigestStr
-    beat_plan_revision_digest: DigestStr
-    visual_bridge_digest: DigestStr | None
-    frame_plans: tuple[StoryboardImageFramePlanV1, ...] = Field(
-        min_length=16,
-        max_length=16,
-    )
-    receipt_digest: DigestStr
-
-    @field_validator("frame_plans", mode="before")
-    @classmethod
-    def _plans_tuple(cls, value: Any) -> Any:
-        return tuple(value) if isinstance(value, list) else value
-
-    @model_validator(mode="after")
-    def _bind_complete_receipt(self) -> "AthenaFramePlanReceiptV1":
-        if [plan.beat_index for plan in self.frame_plans] != list(range(16)):
-            raise ValueError("Athena frame plans must cover beats exactly 0..15")
-        if any(
-            plan.workspace_id != self.workspace_id or plan.run_id != self.run_id
-            for plan in self.frame_plans
-        ):
-            raise ValueError("Athena frame plan scope does not match receipt")
-        if self.receipt_digest != derive_athena_frame_plan_receipt_digest_v1(self):
-            raise ValueError("receipt_digest does not match Athena frame-plan receipt")
-        return self
+AthenaFramePlanReceiptV1 = _native_storyboard_model(sys.modules[__name__], "AthenaFramePlanReceiptV1")
 
 
 class StoryboardImageProviderRequestV1(BaseModel):
@@ -2272,64 +2183,7 @@ FactoryPaidCallCardinalityV2 = _native_storyboard_model(sys.modules[__name__], "
 
 
 
-class FactoryPaidBudgetAuthorityV2(BaseModel):
-    """One exact paid phase; draft, regen, and final production never overlap."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["FactoryPaidBudgetAuthority.v2"]
-    workspace_id: UuidStr
-    run_id: UuidStr
-    factory_revision: NonNegativeInt
-    all_beat_count: Literal[16]
-    purpose: FactoryPaidBudgetPurposeV2
-    plan_digest: DigestStr | None
-    storyboard_draft_digest: DigestStr | None
-    storyboard_approval_receipt_digest: DigestStr | None
-    storyboard_scene_count: StoryboardSceneCount | None
-    image_source_beat_indices: tuple[StoryboardBeatIndex, ...] = Field(max_length=16)
-    paid_calls: FactoryPaidCallCardinalityV2
-    max_total_cost_microunits: PositiveSafeInt
-    currency: CurrencyCode
-    cost_profile_digest: DigestStr
-    pricing_policy_revision: NonNegativeInt
-    approval_receipt_id: NonBlankStr
-    approval_receipt_digest: DigestStr
-    approval_subject_digest: DigestStr
-    idempotency_key: DigestStr
-    authority_digest: DigestStr
-
-    @field_validator("image_source_beat_indices", mode="before")
-    @classmethod
-    def _indices_tuple(cls, value: Any) -> Any:
-        return tuple(value) if isinstance(value, list) else value
-
-    @model_validator(mode="after")
-    def _bind_exact_phase(self) -> "FactoryPaidBudgetAuthorityV2":
-        expected_calls = _expected_paid_phase_calls_v2(
-            purpose=self.purpose,
-            plan_digest=self.plan_digest,
-            storyboard_draft_digest=self.storyboard_draft_digest,
-            storyboard_approval_receipt_digest=(
-                self.storyboard_approval_receipt_digest
-            ),
-            storyboard_scene_count=self.storyboard_scene_count,
-            image_source_beat_indices=self.image_source_beat_indices,
-        )
-
-        if self.paid_calls.model_dump() != expected_calls:
-            raise ValueError("paid_calls do not match exact authority purpose")
-        if self.approval_subject_digest != (
-            derive_factory_paid_budget_approval_subject_digest_v2(self)
-        ):
-            raise ValueError("approval_subject_digest does not match paid scope")
-        if self.idempotency_key != derive_factory_paid_budget_idempotency_key_v2(self):
-            raise ValueError("idempotency_key does not match paid authority")
-        if self.authority_digest != derive_factory_paid_budget_authority_digest_v2(
-            self
-        ):
-            raise ValueError("authority_digest does not match paid authority")
-        return self
+FactoryPaidBudgetAuthorityV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidBudgetAuthorityV2")
 
 
 _VERIFIED_AUTHORITY_TOKEN_V2 = object()
@@ -2567,40 +2421,7 @@ _FACTORY_COST_OPERATION_POLICY_V1: dict[
 }
 
 
-class FactoryCostOperationsV1(BaseModel):
-    """The exact five paid operation tracks understood by Factory V1 profiles."""
-
-    model_config = _FROZEN_STRICT
-
-    script: FactoryCostOperationV1
-    image: FactoryCostOperationV1
-    video: FactoryCostOperationV1
-    voice: FactoryCostOperationV1
-    render: FactoryCostOperationV1
-
-    @model_validator(mode="after")
-    def _bind_pricing_identities(self) -> "FactoryCostOperationsV1":
-        for track, policy in _FACTORY_COST_OPERATION_POLICY_V1.items():
-            provider, models, unit, maximum_rate, maximum_units = policy
-            operation = getattr(self, track)
-            if (
-                operation.provider != provider
-                or operation.model not in models
-                or operation.billing_unit != unit
-                or operation.rate_microunits > maximum_rate
-                or (
-                    operation.max_units_per_operation != maximum_units
-                    and not (
-                        track == "video"
-                        and operation.max_units_per_operation == 15
-                    )
-                )
-            ):
-                raise ValueError(
-                    f"{track} operation pricing identity is not an allowed "
-                    "FactoryCostProfile.v1 operation"
-                )
-        return self
+FactoryCostOperationsV1 = _native_storyboard_model(sys.modules[__name__], "FactoryCostOperationsV1")
 
 
 FactoryStoryboardDraftCostPolicyV1 = _native_storyboard_model(sys.modules[__name__], "FactoryStoryboardDraftCostPolicyV1")
@@ -3140,115 +2961,10 @@ _FAILURE_STAGES_BY_PURPOSE_V3: dict[str, frozenset[str]] = {
 
 
 
-class ReelsFactoryProgressReceiptV3(BaseModel):
-    """Purpose- and authority-bound non-terminal paid execution proof."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["ReelsFactoryProgressReceipt.v3"]
-    workspace_id: UuidStr
-    run_id: UuidStr
-    factory_revision: NonNegativeInt
-    idempotency_key: DigestStr
-    revision: RevisionInt
-    purpose: FactoryPaidBudgetPurposeV2
-    stage: ReelsFactoryProgressStageV3
-    all_beat_count: Literal[16]
-    storyboard_scene_count: StoryboardSceneCount | None
-    paid_budget_authority_digest: DigestStr
-    storyboard_execution_manifest_digest: DigestStr | None
-    provider_attempts: ReelsFactoryProviderAttemptsV3
-    provider_replays: ReelsFactoryProviderReplaysV3
-    fallbacks: Literal[0]
-    receipt_digest: DigestStr
-
-    @model_validator(mode="after")
-    def _bind_progress(self) -> "ReelsFactoryProgressReceiptV3":
-        _validate_v3_progress_scope(
-            purpose=self.purpose,
-            storyboard_scene_count=self.storyboard_scene_count,
-            storyboard_execution_manifest_digest=(
-                self.storyboard_execution_manifest_digest
-            ),
-            provider_attempts=self.provider_attempts,
-            stage=self.stage,
-            allowed_stages=_PROGRESS_STAGES_BY_PURPOSE_V3,
-        )
-        if self.receipt_digest != derive_reels_factory_progress_receipt_digest_v3(self):
-            raise ValueError("receipt_digest does not match V3 progress payload")
-        return self
-
-    def structurally_binds(self, authority: FactoryPaidBudgetAuthorityV2) -> bool:
-        return _v3_factory_receipt_structurally_binds(
-            workspace_id=self.workspace_id,
-            run_id=self.run_id,
-            factory_revision=self.factory_revision,
-            idempotency_key=self.idempotency_key,
-            all_beat_count=self.all_beat_count,
-            purpose=self.purpose,
-            storyboard_scene_count=self.storyboard_scene_count,
-            paid_budget_authority_digest=self.paid_budget_authority_digest,
-            provider_attempts=self.provider_attempts,
-            authority=authority,
-        )
+ReelsFactoryProgressReceiptV3 = _native_storyboard_model(sys.modules[__name__], "ReelsFactoryProgressReceiptV3")
 
 
-class ReelsFactoryFailureReceiptV3(BaseModel):
-    """Purpose- and authority-bound terminal failure proof."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["ReelsFactoryFailureReceipt.v3"]
-    workspace_id: UuidStr
-    run_id: UuidStr
-    factory_revision: NonNegativeInt
-    idempotency_key: DigestStr
-    revision: RevisionInt
-    purpose: FactoryPaidBudgetPurposeV2
-    stage: ReelsFactoryFailureStageV3
-    all_beat_count: Literal[16]
-    storyboard_scene_count: StoryboardSceneCount | None
-    paid_budget_authority_digest: DigestStr
-    storyboard_execution_manifest_digest: DigestStr | None
-    provider_attempts: ReelsFactoryProviderAttemptsV3
-    provider_replays: ReelsFactoryProviderReplaysV3
-    fallbacks: Literal[0]
-    code: NonBlankStr
-    provider_call: Literal["none", "confirmed", "unknown"]
-    receipt_digest: DigestStr
-
-    @model_validator(mode="after")
-    def _bind_failure(self) -> "ReelsFactoryFailureReceiptV3":
-        _validate_v3_progress_scope(
-            purpose=self.purpose,
-            storyboard_scene_count=self.storyboard_scene_count,
-            storyboard_execution_manifest_digest=(
-                self.storyboard_execution_manifest_digest
-            ),
-            provider_attempts=self.provider_attempts,
-            stage=self.stage,
-            allowed_stages=_FAILURE_STAGES_BY_PURPOSE_V3,
-        )
-        attempt_count = sum(self.provider_attempts.model_dump(mode="python").values())
-        if (attempt_count == 0) != (self.provider_call == "none"):
-            raise ValueError("provider_call must match observed provider attempts")
-        if self.receipt_digest != derive_reels_factory_failure_receipt_digest_v3(self):
-            raise ValueError("receipt_digest does not match V3 failure payload")
-        return self
-
-    def structurally_binds(self, authority: FactoryPaidBudgetAuthorityV2) -> bool:
-        return _v3_factory_receipt_structurally_binds(
-            workspace_id=self.workspace_id,
-            run_id=self.run_id,
-            factory_revision=self.factory_revision,
-            idempotency_key=self.idempotency_key,
-            all_beat_count=self.all_beat_count,
-            purpose=self.purpose,
-            storyboard_scene_count=self.storyboard_scene_count,
-            paid_budget_authority_digest=self.paid_budget_authority_digest,
-            provider_attempts=self.provider_attempts,
-            authority=authority,
-        )
+ReelsFactoryFailureReceiptV3 = _native_storyboard_model(sys.modules[__name__], "ReelsFactoryFailureReceiptV3")
 
 
 class StoryboardExecutionManifestV1(BaseModel):
