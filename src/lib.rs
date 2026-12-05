@@ -27,6 +27,9 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "karma_edge",
+    feature = "state",
+    feature = "edge_registry",
     feature = "planet_output",
     feature = "stage_receipt",
     feature = "approval",
@@ -301,6 +304,7 @@ fn populate_dossier_contract(m: &Bound<'_, PyModule>) -> PyResult<()> {
 
 #[cfg(any(
     test,
+    feature = "karma_edge",
     feature = "planet_output",
     feature = "stage_receipt",
     feature = "approval",
@@ -337,4 +341,28 @@ fn populate_degradation(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "lock_registry")]
 fn populate_lock_registry(m: &Bound<'_, PyModule>) -> PyResult<()> {
     factory_models::lock_registry(m)
+}
+
+#[cfg(any(test, feature = "state", feature = "edge_registry"))]
+pub mod factory_graph;
+
+#[cfg(feature = "state")]
+#[pymodule(name = "state")]
+fn populate_state(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_graph::state(m)
+}
+
+#[cfg(feature = "edge_registry")]
+#[pymodule(name = "edge_registry")]
+fn populate_edge_registry(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_graph::edges(m)
+}
+
+#[cfg(any(test, feature = "karma_edge"))]
+pub mod factory_karma;
+
+#[cfg(feature = "karma_edge")]
+#[pymodule(name = "karma_edge")]
+fn populate_karma_edge(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    factory_karma::karma_edge(m)
 }

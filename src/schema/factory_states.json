@@ -1,0 +1,48 @@
+{
+  "FactoryState": {
+    "members": {
+      "CREATED": "CREATED",
+      "PLANNING": "PLANNING",
+      "WAITING_SCRIPT_APPROVAL": "WAITING_SCRIPT_APPROVAL",
+      "MEDIA_PLANNING": "MEDIA_PLANNING",
+      "WAITING_PLAN_APPROVAL": "WAITING_PLAN_APPROVAL",
+      "MATERIALIZING": "MATERIALIZING",
+      "MEDIA_READY": "MEDIA_READY",
+      "DRAFT_ASSEMBLY": "DRAFT_ASSEMBLY",
+      "EDITORIAL_REVIEW": "EDITORIAL_REVIEW",
+      "WAITING_FINAL_APPROVAL": "WAITING_FINAL_APPROVAL",
+      "FINAL_SNAPSHOT_LOCKED": "FINAL_SNAPSHOT_LOCKED",
+      "RENDER_QUEUED": "RENDER_QUEUED",
+      "RENDERING": "RENDERING",
+      "SUCCEEDED": "SUCCEEDED",
+      "BLOCKED": "BLOCKED",
+      "FAILED": "FAILED",
+      "CANCELLED": "CANCELLED"
+    },
+    "doc": null
+  },
+  "StageExecutionState": {
+    "members": {
+      "QUEUED": "queued",
+      "RUNNING": "running",
+      "SUCCEEDED": "succeeded",
+      "FAILED": "failed",
+      "CANCEL_REQUESTED": "cancel_requested",
+      "CANCELLED": "cancelled",
+      "SUPERSEDED": "superseded"
+    },
+    "doc": "`StageExecution` ledger vocabulary (§7.2)."
+  },
+  "EdgeExecutionState": {
+    "members": {
+      "PENDING": "pending",
+      "REFINING": "refining",
+      "ACCEPTED": "accepted",
+      "BLOCKED": "blocked",
+      "NEEDS_HUMAN": "needs_human",
+      "FAILED": "failed",
+      "SUPERSEDED": "superseded"
+    },
+    "doc": "`EdgeExecution` ledger vocabulary (§7.2)."
+  }
+}

@@ -278,6 +278,27 @@ binding = "PyO3"
 features = ["lock_registry"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.state"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["state"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.edge_registry"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["edge_registry"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.karma_edge"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["karma_edge"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

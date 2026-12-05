@@ -9,6 +9,9 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+karma_edge=[]
+edge_registry=[]
+state=[]
 lock_registry=[]
 degradation=[]
 approval=[]

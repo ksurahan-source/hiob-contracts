@@ -1,0 +1,110 @@
+[
+  [
+    "j2p",
+    "janus",
+    "JanusBrief",
+    "parzifal",
+    "parzifal.target.consolidate",
+    "ParzifalTargetInput",
+    "policy.j2p",
+    30000,
+    "required",
+    "Janus evidence brief refined for Parzifal target/identity derivation"
+  ],
+  [
+    "p2a",
+    "parzifal+janus+artemis+metis+star",
+    "IdentityLock+ProductTruth+EvidenceBundle+HookDirective+AresV3CommandScope",
+    "ares",
+    "ares.scripts.generate",
+    "AresP2ATargetProjection",
+    "policy.p2a",
+    30000,
+    "required",
+    "Four producer authority outputs plus Star command scope projected for Ares V3"
+  ],
+  [
+    "a2athena",
+    "ares",
+    "ScriptPackage+BeatPlan",
+    "athena",
+    "athena.plan",
+    "AthenaPlanInput",
+    "policy.a2media",
+    30000,
+    "required",
+    "Ares beats refined for Athena visual planning"
+  ],
+  [
+    "a2orpheus",
+    "ares",
+    "ScriptPackage+BeatPlan",
+    "orpheus",
+    "orpheus.plan",
+    "OrpheusPlanInput",
+    "policy.a2media",
+    30000,
+    "required",
+    "Ares beats refined for Orpheus voice/music planning (voice required)"
+  ],
+  [
+    "a2apollo",
+    "ares",
+    "ScriptPackage+BeatPlan",
+    "apollo",
+    "apollo.plan",
+    "ApolloPlanInput",
+    "policy.a2media",
+    30000,
+    "optional",
+    "Ares beats refined for Apollo SFX planning (optional enhancement, §9.1)"
+  ],
+  [
+    "media2atropos",
+    "athena+orpheus+apollo",
+    "VisualArtifactSet+VoiceMusicArtifactSet+SfxArtifactSet",
+    "atropos",
+    "atropos.draft",
+    "AtroposDraftInput",
+    "policy.media2atropos",
+    45000,
+    "required",
+    "Required-media fan-in refined into an Atropos draft snapshot input"
+  ],
+  [
+    "atropos2artemis",
+    "atropos",
+    "CompositionSnapshot",
+    "artemis",
+    "artemis.review",
+    "ArtemisReviewInput",
+    "policy.atropos2artemis",
+    45000,
+    "optional",
+    "SUNSET: not on F1 spine; Artemis = product/evidence seal only (was editorial QA)"
+  ],
+  [
+    "artemis2atropos",
+    "artemis",
+    "EditorialProposal",
+    "atropos",
+    "atropos.apply",
+    "AtroposApplyInput",
+    "policy.artemis2atropos",
+    30000,
+    "optional",
+    "SUNSET: human-accepted editorial proposals (optional; not live produce path)"
+  ],
+  [
+    "atropos2hephaestus",
+    "atropos",
+    "CompositionSnapshot",
+    "hephaestus",
+    "hephaestus.render",
+    "HephaestusRenderInput",
+    "policy.atropos2hephaestus",
+    60000,
+    "required",
+    "Final snapshot + G3 approval reference refined for render authorization (FR-8)"
+  ]
+]

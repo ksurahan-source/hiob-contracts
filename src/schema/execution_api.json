@@ -672,5 +672,88 @@
         "doc": "Return new registry with entry upserted (immutable)."
       }
     }
+  },
+  "TargetRef": {
+    "methods": {}
+  },
+  "PolicyRef": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'PolicyRef'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "KarmaRefineRequest": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'KarmaRefineRequest'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "TransformLogEntry": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'TransformLogEntry'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "EdgeViolation": {
+    "methods": {}
+  },
+  "MapperRef": {
+    "methods": {
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'MapperRef'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "KarmaEdgeReceipt": {
+    "methods": {
+      "_assert_source_output_digests": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_decision_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'KarmaEdgeReceipt'"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "target_input_digest": "Digest",
+          "return": "bool"
+        },
+        "doc": "True iff this receipt accepts an edge whose target input matches byte-for-byte.\n\n        The target Planet calls this after recomputing the digest of what it was\n        handed — a mismatch means the input was altered in transit (§4.2 step 6).\n        "
+      }
+    }
   }
 }

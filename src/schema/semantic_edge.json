@@ -1,0 +1,48 @@
+{
+  "SemanticEdge": {
+    "fields": [
+      [
+        "edge_id",
+        "str"
+      ],
+      [
+        "source_planet",
+        "str"
+      ],
+      [
+        "source_contract",
+        "str"
+      ],
+      [
+        "target_planet",
+        "str"
+      ],
+      [
+        "target_node_id",
+        "str"
+      ],
+      [
+        "target_contract",
+        "str"
+      ],
+      [
+        "policy_id",
+        "str"
+      ],
+      [
+        "timeout_ms",
+        "int"
+      ],
+      [
+        "criticality",
+        "Criticality"
+      ],
+      [
+        "note",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "One directed, Karma-mediated handoff between two Planets."
+  }
+}

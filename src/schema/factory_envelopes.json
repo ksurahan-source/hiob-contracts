@@ -569,5 +569,296 @@
       }
     ],
     "doc": "Registry of locks for a run/workspace.\n\n    Intended consumer: karma enforce (BFA-3 sibling — not co-committed).\n    "
+  },
+  "TargetRef": {
+    "fields": [
+      {
+        "name": "planet",
+        "type": "str"
+      },
+      {
+        "name": "node_id",
+        "type": "str"
+      },
+      {
+        "name": "input_contract",
+        "type": "ContractRef"
+      }
+    ],
+    "doc": "The named consumer an edge refines *for* — one edge, one target."
+  },
+  "PolicyRef": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "str"
+      },
+      {
+        "name": "version",
+        "type": "str"
+      },
+      {
+        "name": "digest",
+        "type": "Digest"
+      }
+    ],
+    "doc": "The Karma policy/ruleset version that governs an edge decision."
+  },
+  "KarmaRefineRequest": {
+    "fields": [
+      {
+        "name": "edge_id",
+        "type": "str"
+      },
+      {
+        "name": "run_id",
+        "type": "str"
+      },
+      {
+        "name": "factory_revision",
+        "type": "int",
+        "field": {
+          "ge": 0
+        }
+      },
+      {
+        "name": "workspace_id",
+        "type": "str"
+      },
+      {
+        "name": "trace_id",
+        "type": "str"
+      },
+      {
+        "name": "sources",
+        "type": [
+          "tuple",
+          "PlanetOutput",
+          "..."
+        ]
+      },
+      {
+        "name": "target",
+        "type": "TargetRef"
+      },
+      {
+        "name": "policy",
+        "type": "PolicyRef"
+      },
+      {
+        "name": "evidence_refs",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "approval_receipt_refs",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "idempotency_key",
+        "type": "str"
+      },
+      {
+        "name": "deadline_at",
+        "type": "str"
+      }
+    ],
+    "doc": "Star → Karma refine request (§6.2). `sources` is 1 normally, N for fan-in."
+  },
+  "TransformLogEntry": {
+    "fields": [
+      {
+        "name": "op",
+        "type": "TransformOp"
+      },
+      {
+        "name": "target_path",
+        "type": "str"
+      },
+      {
+        "name": "source_paths",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "rule_id",
+        "type": "str"
+      },
+      {
+        "name": "evidence_refs",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "value_digest",
+        "type": "Digest"
+      },
+      {
+        "name": "origin",
+        "type": "TransformOrigin"
+      }
+    ],
+    "doc": "One field-level transformation Karma performed, with full lineage (§6.3)."
+  },
+  "EdgeViolation": {
+    "fields": [
+      {
+        "name": "code",
+        "type": "str"
+      },
+      {
+        "name": "path",
+        "type": "str"
+      },
+      {
+        "name": "severity",
+        "type": "ViolationSeverity"
+      }
+    ],
+    "doc": "A schema/grounding/policy violation found while refining an edge."
+  },
+  "MapperRef": {
+    "fields": [
+      {
+        "name": "planet",
+        "type": [
+          "literal",
+          "karma"
+        ],
+        "default": "karma"
+      },
+      {
+        "name": "node_id",
+        "type": "str"
+      },
+      {
+        "name": "revision",
+        "type": "str"
+      },
+      {
+        "name": "policy_digest",
+        "type": "Digest"
+      }
+    ],
+    "doc": "Which Karma node/policy produced a receipt (audit dimension)."
+  },
+  "KarmaEdgeReceipt": {
+    "fields": [
+      {
+        "name": "receipt_id",
+        "type": "str"
+      },
+      {
+        "name": "edge_id",
+        "type": "str"
+      },
+      {
+        "name": "run_id",
+        "type": "str"
+      },
+      {
+        "name": "factory_revision",
+        "type": "int",
+        "field": {
+          "ge": 0
+        }
+      },
+      {
+        "name": "workspace_id",
+        "type": "str",
+        "field": {
+          "min_length": 1
+        }
+      },
+      {
+        "name": "source_output_digests",
+        "type": [
+          "tuple",
+          "Digest",
+          "..."
+        ]
+      },
+      {
+        "name": "target_contract",
+        "type": "ContractRef"
+      },
+      {
+        "name": "decision",
+        "type": "EdgeDecision"
+      },
+      {
+        "name": "target_input",
+        "type": [
+          "optional",
+          [
+            "dict",
+            "str",
+            "Any"
+          ]
+        ],
+        "default": null
+      },
+      {
+        "name": "target_input_digest",
+        "type": [
+          "optional",
+          "Digest"
+        ],
+        "default": null
+      },
+      {
+        "name": "transform_log",
+        "type": [
+          "tuple",
+          "TransformLogEntry",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "violations",
+        "type": [
+          "tuple",
+          "EdgeViolation",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "waiver_receipt_refs",
+        "type": [
+          "tuple",
+          "str",
+          "..."
+        ],
+        "empty_tuple": true
+      },
+      {
+        "name": "mapper",
+        "type": "MapperRef"
+      },
+      {
+        "name": "created_at",
+        "type": "str"
+      }
+    ],
+    "doc": "Immutable Karma decision that authorizes (or refuses) a target Planet (§6.3)."
   }
 }
