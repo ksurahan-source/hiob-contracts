@@ -52,6 +52,15 @@ from .url_policy import starts_with_forbidden_artifact_reference
 import sys
 
 from ._storyboard_wire import (
+    _build_storyboard_scene_v1,
+    derive_storyboard_scenes_v1,
+    _assert_card_permutations,
+    _resolve_terminal_paid_budget_resolution_v2,
+    _scene_receipt_binds_operation_proof_v2,
+    _image_receipt_binds_operation_proof_v2,
+    _historical_evidence_binds_image_receipt_v2,
+    _historical_evidence_binds_scene_receipt_v2,
+
     factory_paid_call_cardinality_v2,
     _expected_paid_phase_calls_v2,
     _v3_attempt_limits,
@@ -1186,49 +1195,8 @@ def require_verified_storyboard_scene_video_request_v1(
         raise TypeError("unminted verified scene request capability") from exc
 
 
-def derive_storyboard_scenes_v1(
-    cards: tuple[StoryboardCardV1, ...] | list[StoryboardCardV1],
-) -> tuple[StoryboardSceneV1, ...]:
-    """Project ordered cards into deterministic contiguous scene runs."""
-
-    ordered = tuple(cards)
-    if len(ordered) != _STORYBOARD_BEAT_COUNT or [
-        card.sequence_index for card in ordered
-    ] != list(range(_STORYBOARD_BEAT_COUNT)):
-        raise ValueError("scene projection requires cards in sequence order 0..15")
-
-    scenes: list[StoryboardSceneV1] = []
-    seen_scene_ids: set[str] = set()
-    run: list[StoryboardCardV1] = []
-    for card in ordered:
-        if run and card.scene_id != run[0].scene_id:
-            scenes.append(_build_storyboard_scene_v1(run, len(scenes)))
-            seen_scene_ids.add(run[0].scene_id)
-            run = []
-        if not run and card.scene_id in seen_scene_ids:
-            raise ValueError("each scene_id must form one contiguous card run")
-        run.append(card)
-    scenes.append(_build_storyboard_scene_v1(run, len(scenes)))
-    return tuple(scenes)
 
 
-def _build_storyboard_scene_v1(
-    cards: list[StoryboardCardV1],
-    scene_sequence_index: int,
-) -> StoryboardSceneV1:
-    anchor = cards[0]
-    body: dict[str, Any] = {
-        "contract_version": STORYBOARD_SCENE_VERSION_V1,
-        "scene_id": anchor.scene_id,
-        "sequence_index": scene_sequence_index,
-        "source_beat_indices": [card.source_beat_index for card in cards],
-        "duration_ms": sum(card.duration_ms for card in cards),
-        "anchor_selected_artifact": anchor.selected_artifact.model_dump(mode="json"),
-    }
-    if body["duration_ms"] > 30_000:
-        raise ValueError("each contiguous storyboard scene must be 30 seconds or less")
-    body["scene_digest"] = derive_storyboard_scene_digest_v1(body)
-    return StoryboardSceneV1.model_validate(body)
 
 
 StoryboardSceneVideoArtifactRefV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardSceneVideoArtifactRefV1")
@@ -2026,36 +1994,6 @@ class ReelsFactoryCompletionSummaryV3(BaseModel):
         )
 
 
-def _assert_card_permutations(
-    cards: tuple[StoryboardCardV1, ...],
-    *,
-    plan_digest: str,
-) -> None:
-    if len(cards) != _STORYBOARD_BEAT_COUNT:
-        raise ValueError("cards must contain exactly 16 entries")
-    if [card.sequence_index for card in cards] != list(range(_STORYBOARD_BEAT_COUNT)):
-        raise ValueError("card sequence indices must be exactly 0..15 in array order")
-    source_indices = [card.source_beat_index for card in cards]
-    if sorted(source_indices) != list(range(_STORYBOARD_BEAT_COUNT)):
-        raise ValueError("card source beat indices must be a permutation of 0..15")
-    total_duration_ms = sum(card.duration_ms for card in cards)
-    if not 45_000 <= total_duration_ms <= 55_000:
-        raise ValueError("storyboard duration must be between 45 and 55 seconds")
-    selected_ids = [card.selected_artifact.artifact_id for card in cards]
-    if len(selected_ids) != len(set(selected_ids)):
-        raise ValueError("selected artifact ids must be unique across cards")
-    for card in cards:
-        expected_identity = derive_storyboard_beat_identity_digest_v1(
-            plan_digest,
-            card.source_beat_index,
-            card.voice_text,
-            card.caption_text,
-        )
-        if card.beat_identity_digest != expected_identity:
-            raise ValueError(
-                "beat_identity_digest does not match immutable source beat"
-            )
-    derive_storyboard_scenes_v1(cards)
 
 
 StoryboardDraftV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardDraftV1")
@@ -2495,128 +2433,14 @@ def require_verified_factory_paid_operation_historical_evidence_v2(
     return evidence
 
 
-def _historical_evidence_binds_image_receipt_v2(
-    evidence: FactoryPaidOperationHistoricalEvidenceV2,
-    receipt: StoryboardImageProviderReceiptV1,
-) -> bool:
-    request = receipt.request
-    authority = evidence.resolution.paid_budget_authority
-    profile = evidence.resolution.cost_profile
-    output_digest = derive_factory_paid_operation_claim_output_digest_v2(receipt)
-    return (
-        evidence.operation == "image"
-        and evidence.source_index == request.source_beat_index
-        and evidence.workspace_id == request.workspace_id
-        and evidence.run_id == request.run_id
-        and evidence.factory_revision == request.factory_revision
-        and evidence.purpose == request.purpose
-        and evidence.paid_budget_authority_digest
-        == request.paid_budget_authority_digest
-        == authority.authority_digest
-        and evidence.cost_profile_digest
-        == request.cost_profile_digest
-        == profile.profile_digest
-        and evidence.pricing_policy_revision
-        == request.pricing_policy_revision
-        == profile.pricing_policy_revision
-        and evidence.provider == request.provider == receipt.provider
-        and evidence.model == request.model == receipt.model
-        and evidence.operation_key == request.operation_key == receipt.operation_key
-        and evidence.execution_request_digest == request.execution_request_digest
-        and evidence.provider_operation_id == receipt.provider_task_id
-        and evidence.provider_result_output_digest == output_digest
-        and evidence.completed_claim_output_digest == output_digest
-    )
 
 
-def _historical_evidence_binds_scene_receipt_v2(
-    evidence: FactoryPaidOperationHistoricalEvidenceV2,
-    receipt: StoryboardSceneVideoReceiptV1,
-) -> bool:
-    request = receipt.request
-    authority = evidence.resolution.paid_budget_authority
-    profile = evidence.resolution.cost_profile
-    output_digest = derive_factory_paid_operation_claim_output_digest_v2(receipt)
-    return (
-        evidence.operation == "video"
-        and evidence.source_index == request.scene_sequence_index
-        and evidence.workspace_id == request.workspace_id
-        and evidence.run_id == request.run_id
-        and evidence.factory_revision == request.factory_revision
-        and evidence.purpose == "final_production"
-        and evidence.paid_budget_authority_digest
-        == request.final_production_authority_digest
-        == authority.authority_digest
-        and evidence.cost_profile_digest
-        == request.cost_profile_digest
-        == profile.profile_digest
-        and evidence.pricing_policy_revision
-        == request.pricing_policy_revision
-        == profile.pricing_policy_revision
-        and evidence.provider == request.provider
-        and evidence.model == request.model
-        and evidence.operation_key
-        == derive_storyboard_scene_video_operation_key_v1(request)
-        and evidence.execution_request_digest == request.execution_request_digest
-        and evidence.provider_operation_id == receipt.provider_job_id
-        and evidence.provider_result_output_digest == output_digest
-        and evidence.completed_claim_output_digest == output_digest
-    )
 
 
-def _resolve_terminal_paid_budget_resolution_v2(
-    authority: object,
-    operation_proofs: tuple[object, ...],
-) -> FactoryPaidBudgetResolutionV2 | None:
-    """Resolve terminal truth without turning historical proof into authority."""
-
-    try:
-        return _unwrap_verified_factory_paid_budget_resolution_v2(authority)
-    except TypeError:
-        pass
-    if not isinstance(authority, FactoryPaidBudgetResolutionV2) or not operation_proofs:
-        return None
-    historical: list[FactoryPaidOperationHistoricalEvidenceV2] = []
-    for proof in operation_proofs:
-        try:
-            historical.append(
-                require_verified_factory_paid_operation_historical_evidence_v2(proof)
-            )
-        except TypeError:
-            return None
-    if any(item.resolution != authority for item in historical):
-        return None
-    return authority
 
 
-def _scene_receipt_binds_operation_proof_v2(
-    receipt: StoryboardSceneVideoReceiptV1,
-    proof: object,
-) -> bool:
-    if receipt.binds_verified_request(proof):
-        return True
-    try:
-        evidence = require_verified_factory_paid_operation_historical_evidence_v2(proof)
-    except TypeError:
-        return False
-    return _historical_evidence_binds_scene_receipt_v2(evidence, receipt)
 
 
-def _image_receipt_binds_operation_proof_v2(
-    receipt: StoryboardImageProviderReceiptV1,
-    proof: object,
-) -> bool:
-    try:
-        request = require_verified_storyboard_image_provider_request_v1(proof)
-    except TypeError:
-        request = None
-    if request is not None:
-        return receipt.request == request
-    try:
-        evidence = require_verified_factory_paid_operation_historical_evidence_v2(proof)
-    except TypeError:
-        return False
-    return _historical_evidence_binds_image_receipt_v2(evidence, receipt)
 
 
 ReelsFactoryProviderAttemptsV3 = _native_storyboard_model(sys.modules[__name__], "ReelsFactoryProviderAttemptsV3")

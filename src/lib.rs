@@ -830,6 +830,7 @@ pub mod storyboard_digests;
 fn populate_storyboard_wire(m: &Bound<'_, PyModule>) -> PyResult<()> {
     storyboard_digests::install(m)?;
     storyboard_budget::install(m)?;
+    storyboard_evidence::install(m)?;
     storyboard_models::install(m)
 }
 
@@ -840,3 +841,7 @@ mod storyboard_models;
 #[cfg(any(test, feature = "storyboard_wire"))]
 #[path = "storyboard/budget.rs"]
 mod storyboard_budget;
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/evidence.rs"]
+mod storyboard_evidence;
