@@ -1,0 +1,193 @@
+{
+  "SheetPanel": {
+    "fields": [
+      [
+        "slot",
+        "str"
+      ],
+      [
+        "label",
+        "str"
+      ],
+      [
+        "storage_key",
+        "Optional[str]",
+        null
+      ],
+      [
+        "url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "engine",
+        "str",
+        ""
+      ],
+      [
+        "derived_from",
+        "str",
+        ""
+      ],
+      [
+        "content_digest",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "마스터시트 한 패널 = 한 앵글/표정/복장의 이미지 참조. hero_cut의 멀티 확장.",
+    "frozen": true
+  },
+  "CharacterMasterSheet": {
+    "fields": [
+      [
+        "persona_id",
+        "str"
+      ],
+      [
+        "identity",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "narrow_target",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "angles",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "expressions",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "wardrobe",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "role",
+        "str",
+        ""
+      ],
+      [
+        "kind",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "등장인물 마스터시트 — Ares 인물묘사 승화 + crazy narrow target 내장(아바타 전용).",
+    "frozen": true
+  },
+  "ProductMasterSheet": {
+    "fields": [
+      [
+        "sku",
+        "str",
+        ""
+      ],
+      [
+        "angles",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "sheet",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "제품 마스터시트 — front/3-4/back/detail/pour 다각도 락(실제 제품·AI 금지 캐논).",
+    "frozen": true
+  },
+  "ParzifalMasterSheet": {
+    "fields": [
+      [
+        "listing_slug",
+        "str",
+        ""
+      ],
+      [
+        "master_id",
+        "str",
+        ""
+      ],
+      [
+        "version",
+        "int",
+        0
+      ],
+      [
+        "status",
+        "str",
+        "draft"
+      ],
+      [
+        "authored_by",
+        "str",
+        ""
+      ],
+      [
+        "engine",
+        "str",
+        ""
+      ],
+      [
+        "characters",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "product",
+        "Optional[ProductMasterSheet]",
+        null
+      ],
+      [
+        "background",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "version_history",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "workspace_id",
+        "str",
+        ""
+      ],
+      [
+        "run_id",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "리스팅 스코프 마스터시트 DB 엔트리. status='approved'만 소비(draft=byte-identical no-op).",
+    "frozen": true
+  }
+}
