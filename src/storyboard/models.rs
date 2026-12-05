@@ -413,6 +413,21 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
             )?;
             Some(("_bind_result", wrap_pyfunction!(image_result, m)?))
         }
+        "ReelsFactoryReceiptV3" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_durable_output_url",
+                &["output_url"],
+                FieldMethod::Validate("after"),
+                wrap_pyfunction!(durable_url, m)?,
+            )?;
+            Some((
+                "_bind_terminal_success",
+                wrap_pyfunction!(terminal_factory, m)?,
+            ))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -657,6 +672,28 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                     "from_reconciled_claim",
                     wrap_pyfunction!(reconciled_result, m)?.into_any(),
                 )?,),
+            )?,
+        )?;
+    }
+    if name == "ReelsFactoryReceiptV3" {
+        cls.setattr(
+            "binds_scene_video_set",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds_scene_video_set",
+                wrap_pyfunction!(factory_binds_scenes, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "ReelsFactoryReceiptV3" {
+        cls.setattr(
+            "binds_chain",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds_chain",
+                wrap_pyfunction!(factory_binds_chain, m)?.into_any(),
             )?,
         )?;
     }
@@ -1558,4 +1595,157 @@ fn reconciled_result<'p>(
     params.set_item("request", request)?;
     params.set_item("evidence", reconciliation)?;
     cls.call_method("from_historical_evidence", (value,), Some(&params))
+}
+
+#[pyfunction]
+fn terminal_factory<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let render = obj.getattr("final_render_receipt")?;
+    let fan_in = obj.getattr("fan_in_manifest")?;
+    if (!fan_in
+        .getattr("workspace_id")?
+        .eq(&obj.getattr("workspace_id")?)?
+        || !fan_in.getattr("run_id")?.eq(&obj.getattr("run_id")?)?
+        || !fan_in
+            .getattr("factory_revision")?
+            .eq(&obj.getattr("factory_revision")?)?
+        || !fan_in
+            .getattr("plan_digest")?
+            .eq(&obj.getattr("plan_digest")?)?
+        || !fan_in
+            .getattr("paid_budget_authority_digest")?
+            .eq(&obj.getattr("paid_budget_authority_digest")?)?
+        || !fan_in
+            .getattr("storyboard_execution_manifest_digest")?
+            .eq(&obj.getattr("storyboard_execution_manifest_digest")?)?
+        || !fan_in
+            .getattr("storyboard_scene_video_set_receipt_digest")?
+            .eq(&obj.getattr("storyboard_scene_video_set_receipt_digest")?)?
+        || !fan_in
+            .getattr("manifest_digest")?
+            .eq(&obj.getattr("fan_in_manifest_digest")?)?)
+    {
+        return Err(PyValueError::new_err(
+            "storyboard scene fan-in does not match factory",
+        ));
+    }
+    if (!render
+        .getattr("workspace_id")?
+        .eq(&obj.getattr("workspace_id")?)?
+        || !render.getattr("run_id")?.eq(&obj.getattr("run_id")?)?
+        || !render
+            .getattr("factory_revision")?
+            .eq(&obj.getattr("factory_revision")?)?)
+    {
+        return Err(PyValueError::new_err(
+            "final render receipt scope does not match factory",
+        ));
+    }
+    if !render
+        .getattr("fan_in_manifest_digest")?
+        .eq(&obj.getattr("fan_in_manifest_digest")?)?
+    {
+        return Err(PyValueError::new_err(
+            "fan_in_manifest_digest does not match final render receipt",
+        ));
+    }
+    if !render
+        .getattr("output_url")?
+        .eq(&obj.getattr("output_url")?)?
+    {
+        return Err(PyValueError::new_err(
+            "output_url does not match final render receipt",
+        ));
+    }
+    if !render
+        .getattr("output_artifact")?
+        .getattr("sha256")?
+        .eq(&obj.getattr("output_sha256")?)?
+    {
+        return Err(PyValueError::new_err(
+            "output_sha256 does not match final render artifact",
+        ));
+    }
+    let durations = PyList::empty(obj.py());
+    for caption in fan_in.getattr("captions")?.try_iter()? {
+        durations.append(caption?.getattr("duration_ms")?)?;
+    }
+    let expected_duration_ms = obj
+        .py()
+        .import("builtins")?
+        .call_method1("sum", (durations,))?;
+    if !render
+        .getattr("output_artifact")?
+        .getattr("duration_ms")?
+        .eq(&expected_duration_ms)?
+    {
+        return Err(PyValueError::new_err(
+            "final render duration does not match edited timeline",
+        ));
+    }
+    if !obj.getattr("receipt_digest")?.eq(&obj
+        .py()
+        .import(MOD)?
+        .call_method1("derive_reels_factory_receipt_digest_v3", (&obj,))?)?
+    {
+        return Err(PyValueError::new_err(
+            "receipt_digest does not match reels factory receipt",
+        ));
+    }
+    Ok(obj.clone())
+}
+#[pyfunction]
+fn factory_binds_scenes<'p>(obj: &Obj<'p>, receipt: &Obj<'p>) -> PyResult<bool> {
+    Ok((obj
+        .getattr("workspace_id")?
+        .eq(&receipt.getattr("workspace_id")?)?
+        && obj.getattr("run_id")?.eq(&receipt.getattr("run_id")?)?
+        && obj
+            .getattr("factory_revision")?
+            .eq(&receipt.getattr("factory_revision")?)?
+        && obj
+            .getattr("plan_digest")?
+            .eq(&receipt.getattr("plan_digest")?)?
+        && obj
+            .getattr("paid_budget_authority_digest")?
+            .eq(&receipt.getattr("final_production_authority_digest")?)?
+        && obj
+            .getattr("storyboard_execution_manifest_digest")?
+            .eq(&receipt.getattr("storyboard_execution_manifest_digest")?)?
+        && obj
+            .getattr("storyboard_scene_video_set_receipt_digest")?
+            .eq(&receipt.getattr("receipt_digest")?)?
+        && obj
+            .getattr("fan_in_manifest")?
+            .getattr("storyboard_scene_video_set_receipt")?
+            .eq(&receipt)?))
+}
+#[pyfunction(signature=(obj,fan_in,scene_video_set,*,manifest,authority,verified_requests))]
+fn factory_binds_chain<'p>(
+    obj: &Obj<'p>,
+    fan_in: &Obj<'p>,
+    scene_video_set: &Obj<'p>,
+    manifest: &Obj<'p>,
+    authority: &Obj<'p>,
+    verified_requests: &Obj<'p>,
+) -> PyResult<bool> {
+    Ok((obj.getattr("fan_in_manifest")?.eq(&fan_in)?
+        && obj
+            .getattr("fan_in_manifest_digest")?
+            .eq(&fan_in.getattr("manifest_digest")?)?
+        && fan_in
+            .getattr("storyboard_scene_video_set_receipt")?
+            .eq(&scene_video_set)?
+        && fan_in
+            .getattr("storyboard_scene_video_set_receipt_digest")?
+            .eq(&scene_video_set.getattr("receipt_digest")?)?
+        && obj
+            .call_method1("binds_scene_video_set", (&scene_video_set,))?
+            .is_truthy()?
+        && obj
+            .getattr("final_render_receipt")?
+            .getattr("fan_in_manifest_digest")?
+            .eq(&fan_in.getattr("manifest_digest")?)?
+        && fan_in
+            .call_method1("binds", (&manifest, &authority, &verified_requests))?
+            .is_truthy()?))
 }
