@@ -453,6 +453,20 @@ binding = "PyO3"
 features = ["story_script_review_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.element_locks"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["element_locks"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.parzifal_master_sheet"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["parzifal_master_sheet"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

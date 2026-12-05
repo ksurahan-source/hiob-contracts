@@ -1,0 +1,180 @@
+{
+  "ElementRef": {
+    "fields": [
+      [
+        "kind",
+        "str"
+      ],
+      [
+        "storage_key",
+        "Optional[str]",
+        null
+      ],
+      [
+        "url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "artifact_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "derived_from",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "단일 히어로컷 참조(락 소스). storage_key=durable R2 키, url=서명/공개.",
+    "frozen": true
+  },
+  "CharacterLock": {
+    "fields": [
+      [
+        "persona_id",
+        "str"
+      ],
+      [
+        "hero_cut",
+        "Optional[ElementRef]",
+        null
+      ],
+      [
+        "voice_persona",
+        "Optional[str]",
+        null
+      ],
+      [
+        "face_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "voice_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "identity_binding_digest",
+        "Optional[str]",
+        null
+      ],
+      [
+        "sheet",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "wardrobe",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "인물 element. persona_id=named persona 결박. hero_cut=락 소스, sheet=검토용.",
+    "frozen": true
+  },
+  "ProductLock": {
+    "fields": [
+      [
+        "hero_cut",
+        "Optional[ElementRef]",
+        null
+      ],
+      [
+        "sheet",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "constraints",
+        "tuple[str, ...]",
+        []
+      ]
+    ],
+    "doc": "제품 element. 실물 히어로샷. constraints=AI 발명 금지·라벨 가독 명문.",
+    "frozen": true
+  },
+  "BackgroundLock": {
+    "fields": [
+      [
+        "hero_cut",
+        "Optional[ElementRef]",
+        null
+      ],
+      [
+        "text_lock",
+        "str",
+        ""
+      ],
+      [
+        "sheet",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "배경 element. hero_cut(참조 이미지) + text_lock(기존 environment_lock, 이중 락).",
+    "frozen": true
+  },
+  "ElementLocks": {
+    "fields": [
+      [
+        "version",
+        "int",
+        0
+      ],
+      [
+        "status",
+        "str",
+        "draft"
+      ],
+      [
+        "authored_by",
+        "str",
+        ""
+      ],
+      [
+        "workspace_id",
+        "str",
+        ""
+      ],
+      [
+        "brand_slug",
+        "str",
+        ""
+      ],
+      [
+        "characters",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "product",
+        "Optional[ProductLock]",
+        null
+      ],
+      [
+        "background",
+        "Optional[BackgroundLock]",
+        null
+      ],
+      [
+        "version_history",
+        "tuple[dict, ...]",
+        []
+      ]
+    ],
+    "doc": "리스팅 스코프 정체성 락 묶음. status='approved'만 소비.\n\nstanding-data 스코프(BW·T22): workspace_id + brand_slug 이중키.\n조회는 standing_lookup()/for_scope()만 사용 — 폴백·상속 0.",
+    "frozen": true
+  }
+}

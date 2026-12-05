@@ -27,6 +27,8 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "parzifal_master_sheet",
+    feature = "element_locks",
     feature = "story_script_review_v1",
     feature = "planet_envelopes",
     feature = "parzifal_identity_authority_v1",
@@ -593,4 +595,22 @@ pub mod story_review;
 #[pymodule(name = "story_script_review_v1")]
 fn populate_story_script_review_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     story_review::install(m)
+}
+
+#[cfg(any(test, feature = "element_locks"))]
+pub mod element_locks;
+
+#[cfg(feature = "element_locks")]
+#[pymodule(name = "element_locks")]
+fn populate_element_locks(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    element_locks::install(m)
+}
+
+#[cfg(any(test, feature = "parzifal_master_sheet"))]
+pub mod sheets;
+
+#[cfg(feature = "parzifal_master_sheet")]
+#[pymodule(name = "parzifal_master_sheet")]
+fn populate_parzifal_master_sheet(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    sheets::install(m)
 }
