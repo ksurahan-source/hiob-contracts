@@ -27,6 +27,8 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "element_lock_v3",
+    feature = "janus_story_product_record_v4",
     feature = "script_contract",
     feature = "beat_personas",
     feature = "shot_list",
@@ -433,6 +435,16 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
     feature = "provenance"
 ))]
 pub mod reels_receipts;
+#[cfg(any(
+    test,
+    feature = "element_lock_v3",
+    feature = "janus_story_product_record_v4",
+    feature = "ares_narration_document_v1",
+    feature = "reels_factory_progress_v1",
+    feature = "reels_factory_failure_v1",
+    feature = "provenance"
+))]
+pub mod typed_fields;
 
 #[cfg(feature = "ares_narration_document_v1")]
 #[pymodule(name = "ares_narration_document_v1")]
@@ -489,4 +501,23 @@ fn populate_shot_list(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "ares_script_input")]
 fn populate_ares_script_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
     grammar::ares(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "element_lock_v3",
+    feature = "janus_story_product_record_v4"
+))]
+pub mod evidence;
+
+#[cfg(feature = "element_lock_v3")]
+#[pymodule(name = "element_lock_v3")]
+fn populate_element_lock_v3(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    evidence::element(m)
+}
+
+#[cfg(feature = "janus_story_product_record_v4")]
+#[pymodule(name = "janus_story_product_record_v4")]
+fn populate_janus_story_product_record_v4(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    evidence::record(m)
 }

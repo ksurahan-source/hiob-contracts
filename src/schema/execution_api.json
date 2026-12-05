@@ -1272,5 +1272,100 @@
         "doc": "Construct from a dict (e.g., Karma's target_input JSON)."
       }
     }
+  },
+  "ElementArtifactRefV1": {
+    "methods": {
+      "_reject_url_id": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_check_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ElementArtifactRefV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "CreateElementLockRequestV1": {
+    "methods": {
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'CreateElementLockRequestV1'"
+        },
+        "doc": null
+      },
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'CreateElementLockRequestV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ElementLockPackageV1": {
+    "methods": {
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'ElementLockPackageV1'"
+        },
+        "doc": null
+      },
+      "_check": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ElementLockPackageV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "JanusStoryProductScopeV4": {
+    "methods": {}
+  },
+  "_JanusStoryProductEvidenceRefV4": {
+    "methods": {}
+  },
+  "StudioIntakeReceiptRefV4": {
+    "methods": {}
+  },
+  "CatalogSnapshotRefV4": {
+    "methods": {}
+  },
+  "ThumbnailContentBindingRefV4": {
+    "methods": {}
+  },
+  "VerifiedSourceMaterialReceiptRefV4": {
+    "methods": {}
+  },
+  "JanusStoryProductRecordV4": {
+    "methods": {
+      "_parse_recorded_at": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "AwareDatetime"
+        },
+        "doc": null
+      },
+      "_bind_scope_and_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'JanusStoryProductRecordV4'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "JanusStoryProductRecordRefV4": {
+    "methods": {}
   }
 }
