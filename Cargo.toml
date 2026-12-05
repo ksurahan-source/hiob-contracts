@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+orpheus_voice_materialization_v1=[]
 planet_io=[]
 timeline_v2_payload=[]
 service_jwt=[]

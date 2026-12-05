@@ -1392,5 +1392,27 @@
         "doc": null
       }
     }
+  },
+  "_OrpheusVoiceReceiptV1": {
+    "methods": {
+      "_receipt_digest_matches": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_OrpheusVoiceReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "OrpheusVoiceMaterializationInputV1": {
+    "methods": {
+      "_authority_matches": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'OrpheusVoiceMaterializationInputV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }
