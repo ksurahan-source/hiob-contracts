@@ -1,0 +1,399 @@
+{
+  "aliases": {
+    "DigestText": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "refs": {}
+        }
+      ]
+    }
+  },
+  "classes": {
+    "AresCharacterIdentityProjectionV1": {
+      "doc": "The face and voice identity projection Ares is allowed to consume.",
+      "fields": {
+        "persona_id": [
+          {
+            "name": "Text128"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "face_id": [
+          {
+            "name": "Text256"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_id": [
+          {
+            "name": "Text256"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "identity_binding_digest": [
+          {
+            "name": "DigestText"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "mapping": {
+          "extra": "forbid",
+          "frozen": true,
+          "strict": true,
+          "revalidate_instances": "always",
+          "json_schema_extra": {
+            "x-hiob-validation": "pydantic-runtime-required",
+            "x-hiob-semantic-invariants": [
+              "character_identity_binding_digest",
+              "valid_unicode_scalars"
+            ]
+          }
+        }
+      },
+      "base": "BaseModel"
+    },
+    "AresProvenanceMemoryV1": {
+      "doc": "One bounded memory whose source remains visible.",
+      "fields": {
+        "text": [
+          {
+            "name": "Text500"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provenance": [
+          {
+            "name": "Text200"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "mapping": {
+          "extra": "forbid",
+          "frozen": true,
+          "strict": true,
+          "revalidate_instances": "always",
+          "json_schema_extra": {
+            "x-hiob-validation": "pydantic-runtime-required",
+            "x-hiob-semantic-invariants": [
+              "valid_unicode_scalars"
+            ]
+          }
+        }
+      },
+      "base": "BaseModel"
+    },
+    "AresVoiceSpecProjectionV1": {
+      "doc": "The exact VoiceSpec fields Ares passes to its provider.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "VoiceSpec.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "subject_id": [
+          {
+            "name": "Text128"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "rhythm": [
+          {
+            "name": "Text300"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "vocabulary": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "Text80"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 12
+            },
+            "refs": {}
+          }
+        ],
+        "forbidden_phrases": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "Text120"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 12
+            },
+            "refs": {}
+          }
+        ],
+        "approved_examples": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "Text500"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 3,
+              "max_length": 5
+            },
+            "refs": {}
+          }
+        ],
+        "voice_spec_digest": [
+          {
+            "name": "DigestText"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "mapping": {
+          "extra": "forbid",
+          "frozen": true,
+          "strict": true,
+          "revalidate_instances": "always",
+          "json_schema_extra": {
+            "x-hiob-validation": "pydantic-runtime-required",
+            "x-hiob-semantic-invariants": [
+              "voice_spec_digest",
+              "valid_unicode_scalars"
+            ]
+          }
+        }
+      },
+      "base": "BaseModel"
+    },
+    "AresScriptGenerationInputV1": {
+      "doc": "The only payload Ares permits the script provider to receive.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresScriptGenerationInput.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "Text512"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "Text512"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_revision_id": [
+          {
+            "name": "Text512"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "plan_revision_id": [
+          {
+            "name": "Text512"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "le": 2147483647,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "character_lock": [
+          {
+            "name": "AresCharacterIdentityProjectionV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice_spec": [
+          {
+            "name": "AresVoiceSpecProjectionV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "current_character": [
+          {
+            "name": "Text500"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "conflict": [
+          {
+            "name": "Text500"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "adjacent_beat_summaries": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "Text300"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 2
+            },
+            "refs": {}
+          }
+        ],
+        "memories": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresProvenanceMemoryV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 3
+            },
+            "refs": {}
+          }
+        ],
+        "generation_input_digest": [
+          {
+            "name": "DigestText"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "mapping": {
+          "extra": "forbid",
+          "frozen": true,
+          "strict": true,
+          "revalidate_instances": "always",
+          "json_schema_extra": {
+            "x-hiob-validation": "pydantic-runtime-required",
+            "x-hiob-semantic-invariants": [
+              "character_identity_binding_digest",
+              "voice_spec_subject_matches_character",
+              "voice_spec_digest",
+              "generation_input_digest",
+              "valid_unicode_scalars"
+            ]
+          }
+        }
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "AresCharacterIdentityProjectionV1",
+    "AresProvenanceMemoryV1",
+    "AresVoiceSpecProjectionV1",
+    "AresScriptGenerationInputV1",
+    "derive_ares_script_generation_input_digest_v1"
+  ]
+}

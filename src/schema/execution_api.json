@@ -2447,5 +2447,74 @@
         "doc": null
       }
     }
+  },
+  "AresCharacterIdentityProjectionV1": {
+    "methods": {
+      "_bind_face_and_voice": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresCharacterIdentityProjectionV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresProvenanceMemoryV1": {
+    "methods": {}
+  },
+  "AresVoiceSpecProjectionV1": {
+    "methods": {
+      "_tuples": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_voice_spec": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresVoiceSpecProjectionV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresScriptGenerationInputV1": {
+    "methods": {
+      "_json_integer_parity": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_tuples": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "model_copy": {
+        "receiver": "self",
+        "annotations": {
+          "update": "Mapping[str, Any] | None",
+          "deep": "bool",
+          "return": "'AresScriptGenerationInputV1'"
+        },
+        "doc": null
+      },
+      "_bind_scope_and_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresScriptGenerationInputV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }
