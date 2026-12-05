@@ -3806,5 +3806,353 @@
         "doc": null
       }
     }
+  },
+  "_StrictModel": {
+    "methods": {}
+  },
+  "ObservationProvenanceV1": {
+    "methods": {}
+  },
+  "_EvidenceItem": {
+    "methods": {}
+  },
+  "JanusProductObservationV1": {
+    "methods": {
+      "fingerprint": {
+        "receiver": "self",
+        "annotations": {
+          "return": "tuple[str, ...]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_ProductScope": {
+    "methods": {}
+  },
+  "_JanusObservationsContent": {
+    "methods": {
+      "_to_observations": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_unique_observations": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_JanusObservationsContent'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "JanusProductObservationsV1": {
+    "methods": {
+      "_valid_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'JanusProductObservationsV1'"
+        },
+        "doc": null
+      },
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'JanusProductObservationsV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtemisCompileRequestV1": {
+    "methods": {
+      "_valid_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ArtemisCompileRequestV1'"
+        },
+        "doc": null
+      },
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "observations": "JanusProductObservationsV1",
+          "return": "'ArtemisCompileRequestV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtemisClaimV1": {
+    "methods": {
+      "_to_source_ids": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "fingerprint": {
+        "receiver": "self",
+        "annotations": {
+          "return": "tuple[Any, ...]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_ProductLockDraftContent": {
+    "methods": {
+      "_to_claims": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_to_forbidden": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_unique_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_ProductLockDraftContent'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ProductElementLockDraftV1": {
+    "methods": {
+      "_valid_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ProductElementLockDraftV1'"
+        },
+        "doc": null
+      },
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'ProductElementLockDraftV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtemisCompileResultV1": {
+    "methods": {
+      "_one_shape": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ArtemisCompileResultV1'"
+        },
+        "doc": null
+      },
+      "compiled": {
+        "receiver": "cls",
+        "annotations": {
+          "request": "ArtemisCompileRequestV1",
+          "draft": "ProductElementLockDraftV1",
+          "return": "'ArtemisCompileResultV1'"
+        },
+        "doc": null
+      },
+      "blocked": {
+        "receiver": "cls",
+        "annotations": {
+          "request_digest": "str",
+          "error_code": "BlockCode",
+          "return": "'ArtemisCompileResultV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtemisApprovalResolverV1": {
+    "methods": {
+      "is_current_approval": {
+        "receiver": "self",
+        "annotations": {
+          "receipt_id": "str",
+          "receipt_digest": "str",
+          "workspace_id": "str",
+          "run_id": "str",
+          "listing_slug": "str",
+          "product_id": "str",
+          "compile_request_digest": "str",
+          "draft_digest": "str",
+          "approver_account_id": "str",
+          "state_revision": "int",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_ApprovalReceiptContent": {
+    "methods": {}
+  },
+  "ArtemisApprovalReceiptV1": {
+    "methods": {
+      "_valid_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ArtemisApprovalReceiptV1'"
+        },
+        "doc": null
+      },
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "receipt_id": "str",
+          "draft": "ProductElementLockDraftV1",
+          "approver_account_id": "str",
+          "environment": "str",
+          "state_revision": "int",
+          "return": "'ArtemisApprovalReceiptV1'"
+        },
+        "doc": null
+      },
+      "structurally_binds": {
+        "receiver": "self",
+        "annotations": {
+          "draft": "ProductElementLockDraftV1",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "draft": "ProductElementLockDraftV1",
+          "resolver": "ArtemisApprovalResolverV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_SealRequestContent": {
+    "methods": {
+      "_bind_receipt": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_SealRequestContent'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtemisSealRequestV1": {
+    "methods": {
+      "_valid_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ArtemisSealRequestV1'"
+        },
+        "doc": null
+      },
+      "build": {
+        "receiver": "cls",
+        "annotations": {
+          "draft": "ProductElementLockDraftV1",
+          "approval_receipt": "ArtemisApprovalReceiptV1",
+          "return": "'ArtemisSealRequestV1'"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "resolver": "ArtemisApprovalResolverV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ProductElementLockV1": {
+    "methods": {
+      "_valid": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ProductElementLockV1'"
+        },
+        "doc": null
+      },
+      "_reconstructed_draft": {
+        "receiver": "self",
+        "annotations": {
+          "return": "ProductElementLockDraftV1"
+        },
+        "doc": null
+      },
+      "from_verified": {
+        "receiver": "cls",
+        "annotations": {
+          "request": "ArtemisSealRequestV1",
+          "resolver": "ArtemisApprovalResolverV1",
+          "return": "'ProductElementLockV1'"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "resolver": "ArtemisApprovalResolverV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ArtemisSealResultV1": {
+    "methods": {
+      "_one_shape": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ArtemisSealResultV1'"
+        },
+        "doc": null
+      },
+      "sealed": {
+        "receiver": "cls",
+        "annotations": {
+          "request": "ArtemisSealRequestV1",
+          "resolver": "ArtemisApprovalResolverV1",
+          "return": "'ArtemisSealResultV1'"
+        },
+        "doc": null
+      },
+      "blocked": {
+        "receiver": "cls",
+        "annotations": {
+          "request_digest": "str",
+          "error_code": "BlockCode",
+          "return": "'ArtemisSealResultV1'"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "request": "ArtemisSealRequestV1",
+          "resolver": "ArtemisApprovalResolverV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
   }
 }

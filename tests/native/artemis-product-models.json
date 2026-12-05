@@ -1,0 +1,2528 @@
+{
+  "pool": [
+    [
+      "value",
+      "ws-1"
+    ],
+    [
+      "value",
+      "run-1"
+    ],
+    [
+      "value",
+      "viewok"
+    ],
+    [
+      "value",
+      "nano-mask"
+    ],
+    [
+      "value",
+      "product-1"
+    ],
+    [
+      "value",
+      "Nano Mask"
+    ],
+    [
+      "value",
+      "asset-product-1"
+    ],
+    [
+      "value",
+      "sealed/viewok/nano-mask/hero-v1.png"
+    ],
+    [
+      "value",
+      "sha256:38c32f891bd492286c2adbe4e5d582675e4e6b9f3e1226804f000628753b19b2"
+    ],
+    [
+      "value",
+      "obs-1"
+    ],
+    [
+      "value",
+      "product_fact"
+    ],
+    [
+      "value",
+      "\ud55c \uc7a5\uc529 \uac1c\ubcc4 \ud3ec\uc7a5"
+    ],
+    [
+      "value",
+      "asset-detail-1"
+    ],
+    [
+      "value",
+      "sha256:74a599b03a2b298085f1cb43063e6440ab53e43c069d9abf7d8db92f5f4e2c4c"
+    ],
+    [
+      "value",
+      "detail-page-1"
+    ],
+    [
+      "dict",
+      {
+        "source_record_id": 14,
+        "quote": 11
+      }
+    ],
+    [
+      "dict",
+      {
+        "observation_id": 9,
+        "kind": 10,
+        "text": 11,
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 15
+      }
+    ],
+    [
+      "list",
+      [
+        16
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 17
+      }
+    ],
+    [
+      "dict",
+      {}
+    ],
+    [
+      "tuple",
+      []
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ObservationProvenanceV1",
+      {
+        "source_record_id": 14,
+        "quote": 11
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "JanusProductObservationV1",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 21,
+        "observation_id": 9,
+        "kind": 10,
+        "text": 11
+      }
+    ],
+    [
+      "value",
+      "JanusProductObservations.v1"
+    ],
+    [
+      "tuple",
+      [
+        22
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_JanusObservationsContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 24
+      }
+    ],
+    [
+      "tuple",
+      [
+        16
+      ]
+    ],
+    [
+      "value",
+      "Janus must not approve claims"
+    ],
+    [
+      "dict",
+      {
+        "text": 27
+      }
+    ],
+    [
+      "list",
+      [
+        28
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 26,
+        "claims": 29
+      }
+    ],
+    [
+      "value",
+      "sha256:d6a2a6ef29019fb172d146c299af8fbaa4a72cdc1c8a844cc926b23cbba2c6c2"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 17,
+        "observations_digest": 31
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "JanusProductObservationsV1",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 24,
+        "observations_digest": 31
+      }
+    ],
+    [
+      "value",
+      "drifted"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 34,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 17,
+        "observations_digest": 31
+      }
+    ],
+    [
+      "value",
+      "https://signed.example/product.png"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 36,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 26
+      }
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 36,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 26
+      }
+    ],
+    [
+      "value",
+      " sealed/viewok/nano-mask/hero-v1.png "
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 39,
+        "product_image_sha256": 8,
+        "observations": 26
+      }
+    ],
+    [
+      "value",
+      "ArtemisCompileRequest.v1"
+    ],
+    [
+      "value",
+      "sha256:b2a98ba940592c98f9dbf23a175dcff6a6d2e2caef205eb67f1b589e17e3da61"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 41,
+        "observations": 32,
+        "request_digest": 42
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisCompileRequestV1",
+      {
+        "contract_version": 41,
+        "observations": 33,
+        "request_digest": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 41,
+        "observations": 35,
+        "request_digest": 42
+      }
+    ],
+    [
+      "value",
+      "claim-1"
+    ],
+    [
+      "list",
+      [
+        9
+      ]
+    ],
+    [
+      "dict",
+      {
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 47,
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 15
+      }
+    ],
+    [
+      "list",
+      [
+        48
+      ]
+    ],
+    [
+      "list",
+      []
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 49,
+        "forbidden_claims": 50,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "tuple",
+      [
+        9
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisClaimV1",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 21,
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "value",
+      "ProductElementLockDraft.v1"
+    ],
+    [
+      "tuple",
+      [
+        53
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 55,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 50,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 15,
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 50
+      }
+    ],
+    [
+      "tuple",
+      [
+        58
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 59,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "value",
+      "ArtemisSealRequest.v1"
+    ],
+    [
+      "value",
+      "sha256:306a6146443c41c1e0def956d2a6248be703928c87a17b2676f029e40758d525"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 49,
+        "forbidden_claims": 50,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42,
+        "draft_digest": 62
+      }
+    ],
+    [
+      "value",
+      "ArtemisApprovalReceipt.v1"
+    ],
+    [
+      "value",
+      "receipt-1"
+    ],
+    [
+      "value",
+      "user-1"
+    ],
+    [
+      "value",
+      "test"
+    ],
+    [
+      "value",
+      "approved"
+    ],
+    [
+      "value",
+      1
+    ],
+    [
+      "value",
+      "sha256:1f7a01098ab3be0f0c2e7b14e1d6be086d2ab21b4676587b53669152cb3352ce"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 64,
+        "receipt_id": 65,
+        "workspace_id": 0,
+        "run_id": 1,
+        "listing_slug": 3,
+        "product_id": 4,
+        "compile_request_digest": 42,
+        "draft_digest": 62,
+        "approver_account_id": 66,
+        "environment": 67,
+        "decision": 68,
+        "state_revision": 69,
+        "receipt_digest": 70
+      }
+    ],
+    [
+      "value",
+      "sha256:bd0c46d3f08b2e84e9222992262c4bf6b922c3c4448265bace9dc6ce746196e6"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 61,
+        "draft": 63,
+        "approval_receipt": 71,
+        "request_digest": 72
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ProductElementLockDraftV1",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 55,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42,
+        "draft_digest": 62
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisApprovalReceiptV1",
+      {
+        "contract_version": 64,
+        "receipt_id": 65,
+        "workspace_id": 0,
+        "run_id": 1,
+        "listing_slug": 3,
+        "product_id": 4,
+        "compile_request_digest": 42,
+        "draft_digest": 62,
+        "approver_account_id": 66,
+        "environment": 67,
+        "decision": 68,
+        "state_revision": 69,
+        "receipt_digest": 70
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisSealRequestV1",
+      {
+        "contract_version": 61,
+        "draft": 74,
+        "approval_receipt": 75,
+        "request_digest": 72
+      }
+    ],
+    [
+      "value",
+      "other-user"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 64,
+        "receipt_id": 65,
+        "workspace_id": 0,
+        "run_id": 1,
+        "listing_slug": 3,
+        "product_id": 4,
+        "compile_request_digest": 42,
+        "draft_digest": 62,
+        "approver_account_id": 77,
+        "environment": 67,
+        "decision": 68,
+        "state_revision": 69,
+        "receipt_digest": 70
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 61,
+        "draft": 63,
+        "approval_receipt": 78,
+        "request_digest": 72
+      }
+    ],
+    [
+      "value",
+      "other-workspace"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 15,
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "tuple",
+      [
+        81
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 80,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 82,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 80,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 55,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "value",
+      "ProductElementLock.v1"
+    ],
+    [
+      "value",
+      "sha256:ea3dc90f0edacda211a457a7df5c3e251b2915a931f58a697c6a34a8d858510d"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 85,
+        "claims": 49,
+        "forbidden_claims": 50,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42,
+        "draft_digest": 62,
+        "approval_receipt": 71,
+        "lock_digest": 86
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ProductElementLockV1",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 85,
+        "claims": 55,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42,
+        "draft_digest": 62,
+        "approval_receipt": 75,
+        "lock_digest": 86
+      }
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 34,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 85,
+        "claims": 49,
+        "forbidden_claims": 50,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42,
+        "draft_digest": 62,
+        "approval_receipt": 71,
+        "lock_digest": 86
+      }
+    ],
+    [
+      "value",
+      "   "
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 90,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 26
+      }
+    ],
+    [
+      "value",
+      "\ub2e4\ub978 \ubb38\uad6c"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 15,
+        "observation_id": 9,
+        "kind": 10,
+        "text": 92
+      }
+    ],
+    [
+      "tuple",
+      [
+        16,
+        93
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 94
+      }
+    ],
+    [
+      "value",
+      "\ub2e4\ub978 \uc8fc\uc7a5"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 15,
+        "claim_id": 46,
+        "text": 96,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "tuple",
+      [
+        81,
+        97
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 98,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "value",
+      "sha256:e596e146c7d7b71eef14ac8f9bf120b3755351317a23cff01ffd815197317e1d"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 82,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 100
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 55,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 100
+      }
+    ],
+    [
+      "value",
+      "obs-2"
+    ],
+    [
+      "value",
+      "social_proof"
+    ],
+    [
+      "value",
+      "\uc7ac\uad6c\ub9e4 \ud6c4\uae30"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 15,
+        "observation_id": 103,
+        "kind": 104,
+        "text": 105
+      }
+    ],
+    [
+      "tuple",
+      [
+        16,
+        106
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 107
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "JanusProductObservationV1",
+      {
+        "evidence_artifact_id": 12,
+        "evidence_sha256": 13,
+        "provenance": 21,
+        "observation_id": 103,
+        "kind": 104,
+        "text": 105
+      }
+    ],
+    [
+      "tuple",
+      [
+        22,
+        109
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_JanusObservationsContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 110
+      }
+    ],
+    [
+      "value",
+      "sha256:929d7333ebc35740d9abab45a5e8e2eed3ad46877ca5ee4ff333279ddaef6542"
+    ],
+    [
+      "value",
+      "sha256:e52d837cb18883699bc794b2af4ecc992a8610ddc0dba10158e08a9bc9c71a84"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 82,
+        "forbidden_claims": 20,
+        "source_observations_digest": 112,
+        "compile_request_digest": 113
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 55,
+        "forbidden_claims": 20,
+        "source_observations_digest": 112,
+        "compile_request_digest": 113
+      }
+    ],
+    [
+      "value",
+      "foreign-workspace"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 116,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 82,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 116,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 55,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42
+      }
+    ],
+    [
+      "value",
+      "foreign-receipt"
+    ],
+    [
+      "value",
+      "sha256:03894052c5632b7688d1c07335aee66ee9f5e1369578ec336f55a5852579b348"
+    ],
+    [
+      "value",
+      "sha256:77a413f0ec19fe9dccc19b2afc8151f7a6fb7477b03c5392e56521c578d3db81"
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisApprovalReceiptV1",
+      {
+        "contract_version": 64,
+        "receipt_id": 119,
+        "workspace_id": 116,
+        "run_id": 1,
+        "listing_slug": 3,
+        "product_id": 4,
+        "compile_request_digest": 42,
+        "draft_digest": 120,
+        "approver_account_id": 66,
+        "environment": 67,
+        "decision": 68,
+        "state_revision": 69,
+        "receipt_digest": 121
+      }
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 6,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 85,
+        "claims": 82,
+        "forbidden_claims": 20,
+        "source_observations_digest": 31,
+        "compile_request_digest": 42,
+        "draft_digest": 62,
+        "approval_receipt": 122,
+        "lock_digest": 86
+      }
+    ],
+    [
+      "value",
+      "  Nano Mask  "
+    ],
+    [
+      "value",
+      "asset/product-1"
+    ],
+    [
+      "value",
+      "asset/detail-1"
+    ],
+    [
+      "value",
+      "record/detail-1"
+    ],
+    [
+      "dict",
+      {
+        "source_record_id": 127,
+        "quote": 11
+      }
+    ],
+    [
+      "dict",
+      {
+        "observation_id": 9,
+        "kind": 10,
+        "text": 11,
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 128
+      }
+    ],
+    [
+      "list",
+      [
+        129
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 124,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 130
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ObservationProvenanceV1",
+      {
+        "source_record_id": 127,
+        "quote": 11
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "JanusProductObservationV1",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 132,
+        "observation_id": 9,
+        "kind": 10,
+        "text": 11
+      }
+    ],
+    [
+      "tuple",
+      [
+        133
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_JanusObservationsContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 134
+      }
+    ],
+    [
+      "value",
+      "sha256:da9c1f0c26e9f24f86fb5c618f0a684c5d3bf6791d982e36773c9f3cfbfc9b07"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 130,
+        "observations_digest": 136
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "JanusProductObservationsV1",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 134,
+        "observations_digest": 136
+      }
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 130
+      }
+    ],
+    [
+      "value",
+      "asset/detail-alias"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 140,
+        "evidence_sha256": 13,
+        "provenance": 128,
+        "observation_id": 103,
+        "kind": 10,
+        "text": 11
+      }
+    ],
+    [
+      "list",
+      [
+        129,
+        141
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 142
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "JanusProductObservationV1",
+      {
+        "evidence_artifact_id": 140,
+        "evidence_sha256": 13,
+        "provenance": 132,
+        "observation_id": 103,
+        "kind": 10,
+        "text": 11
+      }
+    ],
+    [
+      "dict",
+      {
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 47,
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 128
+      }
+    ],
+    [
+      "list",
+      [
+        145
+      ]
+    ],
+    [
+      "value",
+      "sha256:00a95de444f4236bf34541b3c102d7bf37059e2a7a1ce1a56f7fe3a4ccde47e5"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 146,
+        "forbidden_claims": 50,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisClaimV1",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 132,
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "tuple",
+      [
+        149
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 150,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "value",
+      "run-2"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 152,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 130
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_JanusObservationsContent",
+      {
+        "workspace_id": 0,
+        "run_id": 152,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 134
+      }
+    ],
+    [
+      "value",
+      "sealed/viewok/nano-mask/hero-v2.png"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 128,
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "tuple",
+      [
+        156
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 155,
+        "product_image_sha256": 8,
+        "claims": 157,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 155,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 150,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "value",
+      "never-observed"
+    ],
+    [
+      "list",
+      [
+        160
+      ]
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 128,
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 161
+      }
+    ],
+    [
+      "list",
+      [
+        162
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147,
+        "claims": 163
+      }
+    ],
+    [
+      "tuple",
+      [
+        160
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisClaimV1",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 132,
+        "claim_id": 46,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 165
+      }
+    ],
+    [
+      "tuple",
+      [
+        166
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 167,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "value",
+      "unrelated medical cure"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 128,
+        "claim_id": 46,
+        "text": 169,
+        "kind": 10,
+        "source_observation_ids": 47
+      }
+    ],
+    [
+      "list",
+      [
+        170
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147,
+        "claims": 171
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisClaimV1",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 132,
+        "claim_id": 46,
+        "text": 169,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "tuple",
+      [
+        173
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 174,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "value",
+      "obs-forbidden-1"
+    ],
+    [
+      "value",
+      "forbidden_claim"
+    ],
+    [
+      "value",
+      "\uc758\ud559\uc801 \uce58\ub8cc \ud6a8\uacfc"
+    ],
+    [
+      "value",
+      "asset/detail-2"
+    ],
+    [
+      "value",
+      "sha256:fcd0fa48e90fe72e4c604e13b970f7cde2cdc23cfead5cf00255190f60d7e786"
+    ],
+    [
+      "value",
+      "record/detail-2"
+    ],
+    [
+      "value",
+      "\uce58\ub8cc \ud6a8\uacfc\ub97c \ubcf4\uc7a5\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4"
+    ],
+    [
+      "dict",
+      {
+        "source_record_id": 181,
+        "quote": 182
+      }
+    ],
+    [
+      "dict",
+      {
+        "observation_id": 176,
+        "kind": 177,
+        "text": 178,
+        "evidence_artifact_id": 179,
+        "evidence_sha256": 180,
+        "provenance": 183
+      }
+    ],
+    [
+      "list",
+      [
+        133,
+        184
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "observations": 185
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ObservationProvenanceV1",
+      {
+        "source_record_id": 181,
+        "quote": 182
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "JanusProductObservationV1",
+      {
+        "evidence_artifact_id": 179,
+        "evidence_sha256": 180,
+        "provenance": 187,
+        "observation_id": 176,
+        "kind": 177,
+        "text": 178
+      }
+    ],
+    [
+      "tuple",
+      [
+        133,
+        188
+      ]
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_JanusObservationsContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 23,
+        "observations": 189
+      }
+    ],
+    [
+      "value",
+      "sha256:3f2e5187627bde0424439d8932041ab17b9c41806f3e8129eff9ec559c2d4181"
+    ],
+    [
+      "value",
+      "sha256:a40885e647eb493aa831951d6a3fe28e6f6ad58b63901934275e3f520aca708b"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 157,
+        "forbidden_claims": 50,
+        "source_observations_digest": 191,
+        "compile_request_digest": 192
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 150,
+        "forbidden_claims": 20,
+        "source_observations_digest": 191,
+        "compile_request_digest": 192
+      }
+    ],
+    [
+      "value",
+      "forged claim"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 128,
+        "claim_id": 46,
+        "text": 195,
+        "kind": 10,
+        "source_observation_ids": 47
+      }
+    ],
+    [
+      "list",
+      [
+        196
+      ]
+    ],
+    [
+      "value",
+      "sha256:6a428bebe9cd99b771f270d94ebb39ffce73e61e3199943d6f2ee4b09471b816"
+    ],
+    [
+      "value",
+      "sha256:f445d6d0a7c48dfb414447b7330a2bca9a4963bb159a30ad1d76bd3c9b9af2a2"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 64,
+        "receipt_id": 65,
+        "workspace_id": 0,
+        "run_id": 1,
+        "listing_slug": 3,
+        "product_id": 4,
+        "compile_request_digest": 147,
+        "draft_digest": 198,
+        "approver_account_id": 66,
+        "environment": 67,
+        "decision": 68,
+        "state_revision": 69,
+        "receipt_digest": 199
+      }
+    ],
+    [
+      "value",
+      "sha256:5acc661d9723b234aadbb7cd0a6a7173d1dcf328a0d7a7effd3357d80fbcd996"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 85,
+        "claims": 197,
+        "forbidden_claims": 50,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147,
+        "draft_digest": 198,
+        "approval_receipt": 200,
+        "lock_digest": 201
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisClaimV1",
+      {
+        "evidence_artifact_id": 126,
+        "evidence_sha256": 13,
+        "provenance": 132,
+        "claim_id": 46,
+        "text": 195,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "value",
+      "Other Product"
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 204,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 146,
+        "forbidden_claims": 50,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "_ProductLockDraftContent",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 204,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "contract_version": 54,
+        "claims": 150,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "value",
+      "claim-2"
+    ],
+    [
+      "dict",
+      {
+        "evidence_artifact_id": 140,
+        "evidence_sha256": 13,
+        "provenance": 128,
+        "claim_id": 207,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 47
+      }
+    ],
+    [
+      "list",
+      [
+        145,
+        208
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 209,
+        "forbidden_claims": 20,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.artemis_product_lock_v1",
+      "ArtemisClaimV1",
+      {
+        "evidence_artifact_id": 140,
+        "evidence_sha256": 13,
+        "provenance": 132,
+        "claim_id": 207,
+        "text": 11,
+        "kind": 10,
+        "source_observation_ids": 52
+      }
+    ],
+    [
+      "value",
+      "\uce58\ub8cc \ud6a8\uacfc"
+    ],
+    [
+      "list",
+      [
+        212,
+        212
+      ]
+    ],
+    [
+      "dict",
+      {
+        "workspace_id": 0,
+        "run_id": 1,
+        "brand_slug": 2,
+        "listing_slug": 3,
+        "product_id": 4,
+        "product_name": 5,
+        "product_image_artifact_id": 125,
+        "product_image_storage_key": 7,
+        "product_image_sha256": 8,
+        "claims": 157,
+        "forbidden_claims": 213,
+        "source_observations_digest": 136,
+        "compile_request_digest": 147
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "arg": 16,
+      "args": 20,
+      "class": "JanusProductObservationV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 22
+    },
+    {
+      "arg": 18,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 25
+    },
+    {
+      "arg": 30,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "error": "Extra inputs are not permitted",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 32,
+      "args": 20,
+      "class": "JanusProductObservationsV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 33
+    },
+    {
+      "arg": 35,
+      "args": 20,
+      "class": "JanusProductObservationsV1",
+      "error": "Value error, observations_digest does not match payload",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 37,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "error": "Value error, technical id must use the opaque id grammar",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 38,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "error": "Value error, technical id must use the opaque id grammar",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 40,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 25
+    },
+    {
+      "arg": 43,
+      "args": 20,
+      "class": "ArtemisCompileRequestV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 44
+    },
+    {
+      "arg": 45,
+      "args": 20,
+      "class": "ArtemisCompileRequestV1",
+      "error": "Value error, observations_digest does not match payload",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 48,
+      "args": 20,
+      "class": "ArtemisClaimV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 53
+    },
+    {
+      "arg": 51,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 56
+    },
+    {
+      "arg": 57,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "error": "Tuple should have at least 1 item after validation, not 0",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 60,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "error": "Tuple should have at least 1 item after validation, not 0",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 73,
+      "args": 20,
+      "class": "ArtemisSealRequestV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 76
+    },
+    {
+      "arg": 79,
+      "args": 20,
+      "class": "ArtemisSealRequestV1",
+      "error": "Value error, receipt_digest does not match payload",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 83,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 84
+    },
+    {
+      "arg": 87,
+      "args": 20,
+      "class": "ProductElementLockV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 88
+    },
+    {
+      "arg": 89,
+      "args": 20,
+      "class": "ProductElementLockV1",
+      "error": "Value error, draft_digest does not match payload",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 91,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "error": "Value error, string must not be blank",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 95,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "error": "Value error, observations observation_id values must be unique",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 99,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "error": "Value error, claims claim_id values must be unique",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 101,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 102
+    },
+    {
+      "arg": 108,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 111
+    },
+    {
+      "arg": 106,
+      "args": 20,
+      "class": "JanusProductObservationV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 109
+    },
+    {
+      "arg": 114,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 115
+    },
+    {
+      "arg": 117,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 118
+    },
+    {
+      "arg": 123,
+      "args": 20,
+      "class": "ProductElementLockV1",
+      "error": "Value error, approval receipt does not bind product element lock",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 129,
+      "args": 20,
+      "class": "JanusProductObservationV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 133
+    },
+    {
+      "arg": 131,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 135
+    },
+    {
+      "arg": 137,
+      "args": 20,
+      "class": "JanusProductObservationsV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 138
+    },
+    {
+      "arg": 139,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 135
+    },
+    {
+      "arg": 141,
+      "args": 20,
+      "class": "JanusProductObservationV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 144
+    },
+    {
+      "arg": 143,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "error": "Value error, duplicate observation content is forbidden",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 145,
+      "args": 20,
+      "class": "ArtemisClaimV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 149
+    },
+    {
+      "arg": 148,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 151
+    },
+    {
+      "arg": 153,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 154
+    },
+    {
+      "arg": 158,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 159
+    },
+    {
+      "arg": 162,
+      "args": 20,
+      "class": "ArtemisClaimV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 166
+    },
+    {
+      "arg": 164,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 168
+    },
+    {
+      "arg": 170,
+      "args": 20,
+      "class": "ArtemisClaimV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 173
+    },
+    {
+      "arg": 172,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 175
+    },
+    {
+      "arg": 184,
+      "args": 20,
+      "class": "JanusProductObservationV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 188
+    },
+    {
+      "arg": 186,
+      "args": 20,
+      "class": "_JanusObservationsContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 190
+    },
+    {
+      "arg": 193,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 194
+    },
+    {
+      "arg": 196,
+      "args": 20,
+      "class": "ArtemisClaimV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 203
+    },
+    {
+      "arg": 202,
+      "args": 20,
+      "class": "ProductElementLockV1",
+      "error": "Value error, draft_digest does not match payload",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 205,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 206
+    },
+    {
+      "arg": 208,
+      "args": 20,
+      "class": "ArtemisClaimV1",
+      "kw": 19,
+      "method": "model_validate",
+      "result": 211
+    },
+    {
+      "arg": 210,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "error": "Value error, duplicate claim content is forbidden",
+      "kw": 19,
+      "method": "model_validate"
+    },
+    {
+      "arg": 214,
+      "args": 20,
+      "class": "_ProductLockDraftContent",
+      "error": "Value error, duplicate forbidden_claims are forbidden",
+      "kw": 19,
+      "method": "model_validate"
+    }
+  ]
+}

@@ -551,6 +551,13 @@ binding = "PyO3"
 features = ["all_beat_video"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.artemis_product_lock_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["artemis_product_lock_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

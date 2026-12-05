@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+artemis_product_lock_v1=[]
 all_beat_video=[]
 overnight_first_customer_v2=[]
 factory_paid_budget_authority_v1=[]
