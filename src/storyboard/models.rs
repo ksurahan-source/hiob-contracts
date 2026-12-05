@@ -166,16 +166,11 @@ fn caption<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
         "caption_digest does not match beat caption",
     )
 }
-#[pyfunction]
-fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult<Obj<'p>> {
-    let specs = m
-        .py()
-        .import("json")?
-        .call_method1(
-            "loads",
-            (include_str!("../schema/storyboard_two_stage_v1.json"),),
-        )?
-        .get_item("classes")?;
+pub(super) fn install_model<'p>(
+    m: &Bound<'p, PyModule>,
+    specs: &Obj<'p>,
+    name: &str,
+) -> PyResult<Obj<'p>> {
     let rules = PyDict::new(m.py());
     let after = match name {
         "StoryboardImageReferenceSnapshotV1" => {
@@ -1141,7 +1136,7 @@ pub(super) fn install(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(_assert_storage_key, m)?)?;
     m.add_function(wrap_pyfunction!(_assert_opaque_artifact_id, m)?)?;
     m.add_function(wrap_pyfunction!(_exclude_none, m)?)?;
-    m.add_function(wrap_pyfunction!(_native_storyboard_model, m)?)?;
+
     Ok(())
 }
 
@@ -2972,7 +2967,6 @@ fn mint_image<'p>(
     at_utc: &Obj<'p>,
     resolver: &Obj<'p>,
 ) -> PyResult<Obj<'p>> {
-    let obj = cls;
     let request = cls.call_method1(
         "model_validate",
         (cls.py()

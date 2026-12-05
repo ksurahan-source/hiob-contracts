@@ -826,13 +826,9 @@ fn populate_star_view(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[path = "storyboard/digests.rs"]
 pub mod storyboard_digests;
 #[cfg(feature = "storyboard_wire")]
-#[pymodule(name = "_storyboard_wire")]
-fn populate_storyboard_wire(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    storyboard_capabilities::install(m)?;
-    storyboard_digests::install(m)?;
-    storyboard_budget::install(m)?;
-    storyboard_evidence::install(m)?;
-    storyboard_models::install(m)
+#[pymodule(name = "storyboard_two_stage_v1")]
+fn populate_storyboard(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    storyboard_module::install(m)
 }
 
 #[cfg(any(test, feature = "storyboard_wire"))]
@@ -850,3 +846,7 @@ mod storyboard_evidence;
 #[cfg(any(test, feature = "storyboard_wire"))]
 #[path = "storyboard/capabilities.rs"]
 mod storyboard_capabilities;
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/module.rs"]
+mod storyboard_module;

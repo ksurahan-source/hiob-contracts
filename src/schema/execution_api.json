@@ -6805,5 +6805,70 @@
         "doc": null
       }
     }
+  },
+  "FactoryPaidBudgetApprovalResolverV2": {
+    "doc": "Durable check proving a structurally valid V2 receipt is still current.",
+    "methods": {
+      "is_current_approval": {
+        "receiver": "self",
+        "annotations": {
+          "receipt_id": "str",
+          "receipt_digest": "str",
+          "workspace_id": "str",
+          "run_id": "str",
+          "factory_revision": "int",
+          "state_revision": "int",
+          "policy_version": "str",
+          "approval_subject_digest": "str",
+          "approver_account_id": "str",
+          "cost_profile_digest": "str",
+          "pricing_policy_revision": "int",
+          "purpose": "str",
+          "plan_digest": "str | None",
+          "storyboard_draft_digest": "str | None",
+          "storyboard_approval_receipt_digest": "str | None",
+          "storyboard_scene_count": "int | None",
+          "image_source_beat_indices": "tuple[int, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryPaidOperationEvidenceResolverV2": {
+    "doc": "Server-only proof that one historical paid claim completed durably.",
+    "methods": {
+      "is_verified_completed_operation": {
+        "receiver": "self",
+        "annotations": {
+          "evidence_id": "str",
+          "evidence_digest": "str",
+          "workspace_id": "str",
+          "run_id": "str",
+          "factory_revision": "int",
+          "purpose": "str",
+          "operation": "str",
+          "source_index": "int | None",
+          "paid_budget_authority_digest": "str",
+          "cost_profile_digest": "str",
+          "pricing_policy_revision": "int",
+          "provider": "str",
+          "model": "str",
+          "operation_key": "str",
+          "execution_request_digest": "str",
+          "provider_operation_id": "str",
+          "provider_binding_receipt_digest": "str",
+          "provider_result_receipt_id": "str",
+          "provider_result_receipt_digest": "str",
+          "provider_result_output_digest": "str",
+          "provider_result_recorded_at_utc": "str",
+          "completed_claim_output_digest": "str",
+          "reserved_at_utc": "str",
+          "completed_at_utc": "str",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
   }
 }

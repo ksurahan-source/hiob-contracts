@@ -587,7 +587,7 @@ features = ["star_reels_view_v1"]
 args = ["--locked"]
 
 [[tool.setuptools-rust.ext-modules]]
-target = "hiob_contracts._storyboard_wire"
+target = "hiob_contracts.storyboard_two_stage_v1"
 path = "Cargo.toml"
 binding = "PyO3"
 features = ["storyboard_wire"]
