@@ -27,38 +27,29 @@ jobs:
         with:
           python-version: "3.11"
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - name: Install locked Python dependencies
-        run: uv sync --frozen --dev
+      - name: Install locked SDK dependencies
+        run: uv sync --frozen --no-dev --no-install-project
       - name: Check the runtime manifest inside the distributable wheel
         shell: bash
         run: |
+          test -z "$(git ls-files '*.py')"
           uv build --wheel --out-dir "$RUNNER_TEMP/contracts-wheel"
           wheel=("$RUNNER_TEMP"/contracts-wheel/*.whl)
           test "${#wheel[@]}" -eq 1
+          if unzip -Z1 "${wheel[0]}" | grep -E '\.py$'; then exit 1; fi
+          uv pip install --no-deps "${wheel[0]}"
           unzip -p "${wheel[0]}" hiob_contracts/runtime_node_manifest.json | cmp - hiob_contracts/runtime_node_manifest.json
       - name: Audit locked Rust dependencies
         run: |
           cargo install cargo-audit --locked
           cargo audit
       - name: Run native contract checks against the installed SDK
-        env:
-          HIOB_CONTRACTS_COVERAGE_FILE: .coverage.native
         run: |
           export PYTHONHOME="$pythonLocation"
-          export PYTHONPATH="$PWD:$PWD/.venv/lib/python3.11/site-packages"
+          export PYTHONPATH="$PWD/.venv/lib/python3.11/site-packages"
           export PYO3_PYTHON="$PWD/.venv/bin/python"
           cargo test --locked --lib
           cargo test --locked -p hiob-contracts-wire
-      - name: Run Python tests with branch coverage
-        env:
-          COVERAGE_FILE: .coverage.pytest
-        run: |
-          uv run --frozen --dev --no-sync --no-build python -m pytest tests/ -q --cov=hiob_contracts --cov-branch --cov-report= --cov-fail-under=0
-      - name: Require complete branch coverage across Rust and SDK tests
-        run: |
-          uv run --frozen --dev --no-sync --no-build coverage combine .coverage.native .coverage.pytest
-          uv run --frozen --dev --no-sync --no-build coverage report --show-missing --fail-under=100
-          uv run --frozen --dev --no-sync --no-build coverage xml -o coverage.xml
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "22"
@@ -82,6 +73,5 @@ jobs:
         with:
           name: contracts-source-quality-${{ github.sha }}
           path: |
-            coverage.xml
             ts/coverage/lcov.info
           if-no-files-found: error
