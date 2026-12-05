@@ -35,7 +35,7 @@ export type Intake13Q = z.infer<typeof Intake13QSchema>;
  */
 export const JanusBriefSchema = z.object({
   brand_slug: z.string().min(1),
-  intake: Intake13QSchema.optional().default({}),
+  intake: Intake13QSchema.optional().prefault({}),
   // 직교축 (새 축 만들지 말고 데이터로 — 부재=byte-identical 폴백)
   locale: z.string().default('ko'),
   vertical_mode: z.string().optional().nullable(),
@@ -46,7 +46,7 @@ export const JanusBriefSchema = z.object({
   product: z.string().optional().nullable(),
   listing_slug: z.string().optional().nullable(),
   request_text: z.string().optional().nullable(),
-  request_interpretation: z.record(z.any()).optional().default({}),
+  request_interpretation: z.record(z.string(), z.any()).optional().default({}),
 }).strict();
 
 export type JanusBrief = z.infer<typeof JanusBriefSchema>;

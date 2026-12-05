@@ -9,8 +9,36 @@ dependencies = [
 ]
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "setuptools-rust==1.14.0"]
 build-backend = "setuptools.build_meta"
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.digest"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["digest"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.character_identity_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["identity"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.brand_scope"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["brand"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.overnight_first_customer_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["overnight"]
+args = ["--locked"]
 
 [tool.setuptools.packages.find]
 where = ["."]

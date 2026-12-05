@@ -23,7 +23,7 @@ export const BeatSchema = z.object({
   caption: z.string().optional().nullable(),
   role: z.enum(['영웅', '가이드', '목격자']).optional().nullable(),
   duration_ms: z.number().int().positive().optional().nullable(),
-  cta: z.record(z.any()).optional().nullable(),
+  cta: z.record(z.string(), z.any()).optional().nullable(),
 }).strict();
 
 export type Beat = z.infer<typeof BeatSchema>;

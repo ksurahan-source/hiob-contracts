@@ -1,0 +1,40 @@
+{
+  "order": {
+    "contract_version": "CreativeOrder.v1",
+    "customer_order_key": "4a663d46c2cb3546f9ed8803643092084d9c1442a7b69c432c4a6fcb439e7732",
+    "workspace_id": "ws",
+    "account_id": "a",
+    "brand_id": "b",
+    "product_or_listing_id": "p",
+    "customer_external_order_id": "ext",
+    "canonical_order_payload": {
+      "x": 1
+    },
+    "canonical_order_digest": "d",
+    "created_at_utc": "2026-07-15T00:00:00Z"
+  },
+  "base": {
+    "verified_render_receipt_id": "r1",
+    "customer_order_key": "o",
+    "workspace_id": "ws",
+    "run_id": "run",
+    "render_job_id": "job",
+    "render_effect_key": "ek",
+    "editor_approval_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "output_url": "https://x/a.mp4",
+    "storage_key": "k",
+    "output_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "output_bytes": 10,
+    "duration_ms": 1000,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "mechanical_checker_version": "m1",
+    "qa_checker_version": "q1",
+    "qa_verdict": "PASS",
+    "qa_evidence_digest": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+    "source_revisions": {},
+    "deployed_revisions": {},
+    "created_at_utc": "2026-07-15T00:00:00Z",
+    "transaction_audit_id": "t1"
+  }
+}

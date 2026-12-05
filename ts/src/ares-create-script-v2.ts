@@ -352,7 +352,7 @@ export const AresCreateScriptResultV2Schema = z
     beat_plan: BeatPlanV2Schema.nullable().optional(),
     quality_findings: z.array(AresQualityFindingV2Schema).default([]),
     provenance: AresGenerateProvenanceV2Schema,
-    usage: AresGenerateUsageV2Schema.default({}),
+    usage: AresGenerateUsageV2Schema.prefault({}),
     content_digest: DigestSchema,
     block_reason: NonEmptyString.nullable().optional(),
   })

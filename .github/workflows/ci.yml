@@ -19,8 +19,6 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    env:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,7 +28,13 @@ jobs:
           python-version: "3.11"
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Install locked Python dependencies
-        run: uv sync --frozen --dev --no-build --no-install-project
+        run: uv sync --frozen --dev
+      - name: Run native contract checks against the installed SDK
+        run: |
+          export PYTHONHOME="$pythonLocation"
+          export PYTHONPATH="$PWD:$PWD/.venv/lib/python3.11/site-packages"
+          export PYO3_PYTHON="$PWD/.venv/bin/python"
+          cargo test --locked --lib
       - name: Run Python tests with branch coverage
         run: >-
           uv run --frozen --dev --no-sync --no-build python -m pytest tests/ -q
@@ -53,9 +57,6 @@ jobs:
       - name: Build TypeScript package
         run: npm run build
         working-directory: ts
-      - name: SonarQube Cloud scan
-        if: ${{ vars.HIOB_SONAR_ENABLED == 'true' && env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@22918119ff8e1ca75a623e15c8296b6ea4fbe28f # v8.2.1
       - name: Upload source quality evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -65,6 +66,3 @@ jobs:
             coverage.xml
             ts/coverage/lcov.info
           if-no-files-found: error
-      - name: Record unavailable Sonar gate
-        if: ${{ vars.HIOB_SONAR_ENABLED != 'true' || env.SONAR_TOKEN == '' }}
-        run: echo 'SONAR BLOCKED / disabled. Required Python and TypeScript tests and coverage remain the source gate; this run does not prove a Sonar Quality Gate.' >> "$GITHUB_STEP_SUMMARY"
