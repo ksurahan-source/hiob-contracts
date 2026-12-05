@@ -1,0 +1,3499 @@
+{
+  "pool": [
+    [
+      "value",
+      "FactoryPaidBudgetApprovalReceipt.v1"
+    ],
+    [
+      "value",
+      "approval-paid-budget-1"
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000001"
+    ],
+    [
+      "value",
+      "00000000-0000-4000-8000-000000000002"
+    ],
+    [
+      "value",
+      7
+    ],
+    [
+      "value",
+      5
+    ],
+    [
+      "value",
+      1
+    ],
+    [
+      "value",
+      0
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      12500000
+    ],
+    [
+      "value",
+      "USD"
+    ],
+    [
+      "value",
+      "sha256:c20ffe09bdc274110e0e4693829cb4e718d55d17c3d4bd4159a7ff6f45615cef"
+    ],
+    [
+      "value",
+      3
+    ],
+    [
+      "value",
+      "account-owner"
+    ],
+    [
+      "value",
+      "approved"
+    ],
+    [
+      "value",
+      "paid-budget-policy-v1"
+    ],
+    [
+      "value",
+      "2026-08-01T07:00:00Z"
+    ],
+    [
+      "value",
+      "2026-08-01T09:00:00Z"
+    ],
+    [
+      "value",
+      null
+    ],
+    [
+      "value",
+      "sha256:860647e42e99dec7d580e5a323207e617f1351bfe5d20b20b99e77edc4cc55a4"
+    ],
+    [
+      "value",
+      "sha256:2ef4d67240687868c02c434da8d611c582b90a11fd414c699894889722e55995"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 19,
+        "receipt_digest": 20
+      }
+    ],
+    [
+      "dict",
+      {}
+    ],
+    [
+      "tuple",
+      []
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidCallCardinalityV1",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 20
+      }
+    ],
+    [
+      "value",
+      "FactoryPaidBudgetAuthority.v1"
+    ],
+    [
+      "value",
+      "sha256:692f716bcad148945500ca48292ab1aee705bf128de1f2515a2d9449e1308ba1"
+    ],
+    [
+      "value",
+      "sha256:c2cdbc6b4111fbba80ff3bea160d8391f4461eb1ae364f29c5bed3e8a2721e8b"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "value",
+      "sha256:b8bbf928e27e080c8d7f4f5cda5208d83239771e3f3d78fcdc96e53a21ac4b7d"
+    ],
+    [
+      "value",
+      "sha256:9aa511932b3d1424706159c17d111ab89fb26c4e92baa3b174dc3e8446b34312"
+    ],
+    [
+      "value",
+      "sha256:e03766fb7007306250f13824d0ce3b5d56c985b6af3377b819ab625eab7c0a36"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 31,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 32,
+        "receipt_digest": 33
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 31,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 32,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 33
+      }
+    ],
+    [
+      "value",
+      "sha256:d604d1ba7b0daea6d7ad09ab85cf892468be56b82a05ebc5e4fbefb733bd7726"
+    ],
+    [
+      "value",
+      "sha256:3adf608975ea5de901b9a48ba99650f12f5ac9ba7eb4c8ba2eca8f2dd19c2c63"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 31,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 33,
+        "approval_subject_digest": 32,
+        "idempotency_key": 36,
+        "authority_digest": 37
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 31,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 33,
+        "approval_subject_digest": 32,
+        "idempotency_key": 36,
+        "authority_digest": 37
+      }
+    ],
+    [
+      "value",
+      "2026-08-01T07:30:00Z"
+    ],
+    [
+      "value",
+      "sha256:8fb054d0de9bc5f2977d7ceed62080e9bb73349964abbc7b8a7590116d984563"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 40,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 19,
+        "receipt_digest": 41
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 40,
+        "transaction_audit_id": 1,
+        "receipt_digest": 41
+      }
+    ],
+    [
+      "value",
+      "sha256:957683e3ed3c3eba74019f588664081a18fd1ba8b948856f5390d7c13ef0d953"
+    ],
+    [
+      "value",
+      "sha256:c93cdf025ddac2f4f181c90c981b3ca01fa06d0a01d893a8b1017837dca9b472"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 41,
+        "approval_subject_digest": 19,
+        "idempotency_key": 44,
+        "authority_digest": 45
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 41,
+        "approval_subject_digest": 19,
+        "idempotency_key": 44,
+        "authority_digest": 45
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 6,
+        "video": 6,
+        "voice": 6,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:57a1815b0b1bac0bd3df7aaabacfd3f72f0345dfea4c9d7f12ada5783785a0b9"
+    ],
+    [
+      "value",
+      "sha256:a928335ccc0b931e26e0780ee29768a618fee5f4b5db5c28ceac72643b276e2e"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 6,
+        "paid_calls": 48,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 49,
+        "receipt_digest": 50
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidCallCardinalityV1",
+      {
+        "script": 6,
+        "image": 6,
+        "video": 6,
+        "voice": 6,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 6,
+        "paid_calls": 52,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 49,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 50
+      }
+    ],
+    [
+      "value",
+      "sha256:78def7fe986f92dad84a83855ae56c37c9702d9e6f3b9ce740432ed2d689cf72"
+    ],
+    [
+      "value",
+      "sha256:b743384ae41e1937ef51772f7da1f95f29a8358c9b553b39dd276e760838e6c0"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 6,
+        "paid_calls": 48,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 50,
+        "approval_subject_digest": 49,
+        "idempotency_key": 54,
+        "authority_digest": 55
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 6,
+        "paid_calls": 52,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 50,
+        "approval_subject_digest": 49,
+        "idempotency_key": 54,
+        "authority_digest": 55
+      }
+    ],
+    [
+      "value",
+      2
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 58,
+        "video": 58,
+        "voice": 58,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:9d54e854b0a0cf4140e7c07e7aa3367a8a1d491afd8e8939a1853854be3575c9"
+    ],
+    [
+      "value",
+      "sha256:d7b5a5595abe57209d0ff6481f8f6e7aba664feddcdd68e3c49ca2592e4d6cab"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 58,
+        "paid_calls": 59,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 60,
+        "receipt_digest": 61
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidCallCardinalityV1",
+      {
+        "script": 6,
+        "image": 58,
+        "video": 58,
+        "voice": 58,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 58,
+        "paid_calls": 63,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 60,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 61
+      }
+    ],
+    [
+      "value",
+      "sha256:6e65ddbe2f9910368c12c5914c64abc357a103cc68bd2ccafd261ef33cfd96ec"
+    ],
+    [
+      "value",
+      "sha256:922cbb765117083226564c2fe8f6e98e71560de4ff27028a230b7fe87ae038ce"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 58,
+        "paid_calls": 59,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 61,
+        "approval_subject_digest": 60,
+        "idempotency_key": 65,
+        "authority_digest": 66
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 58,
+        "paid_calls": 63,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 61,
+        "approval_subject_digest": 60,
+        "idempotency_key": 65,
+        "authority_digest": 66
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 12,
+        "video": 12,
+        "voice": 12,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:4bfff772ff39cb12b1c532eefc952b5123ae019e75d8c656edeefbe5fe327426"
+    ],
+    [
+      "value",
+      "sha256:2f65a5b996ea0a60cb4fcf3f1f6940ab6098c46405900e648e79f7206ecdb208"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 12,
+        "paid_calls": 69,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 70,
+        "receipt_digest": 71
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidCallCardinalityV1",
+      {
+        "script": 6,
+        "image": 12,
+        "video": 12,
+        "voice": 12,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 12,
+        "paid_calls": 73,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 70,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 71
+      }
+    ],
+    [
+      "value",
+      "sha256:13119985b4337331ebf456b7448c05b3c59cfa81cd906197a663e02f28866943"
+    ],
+    [
+      "value",
+      "sha256:c86b12ebd56caa3c48d22d481986b13f09c4e4150cbe93760641043f9c3d7dac"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 12,
+        "paid_calls": 69,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 71,
+        "approval_subject_digest": 70,
+        "idempotency_key": 75,
+        "authority_digest": 76
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 12,
+        "paid_calls": 73,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 71,
+        "approval_subject_digest": 70,
+        "idempotency_key": 75,
+        "authority_digest": 76
+      }
+    ],
+    [
+      "value",
+      12
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 79,
+        "video": 79,
+        "voice": 79,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:b30fcc3bed2b26857c81d54598c1324d6c2b5c0b85569050786463a04873be1b"
+    ],
+    [
+      "value",
+      "sha256:f611d5568a68feef919b00ad6501cd0099c56963e100aa612b5ba4269a6dbfa3"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 79,
+        "paid_calls": 80,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 81,
+        "receipt_digest": 82
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidCallCardinalityV1",
+      {
+        "script": 6,
+        "image": 79,
+        "video": 79,
+        "voice": 79,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 79,
+        "paid_calls": 84,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 81,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 82
+      }
+    ],
+    [
+      "value",
+      "sha256:9510b76331cd0f019763eafe7a971f5fa1cb1c9464f2cbef9e4079a75508f6df"
+    ],
+    [
+      "value",
+      "sha256:6e533a49dfb449d91e6d19691db9371832ecc449afbbf587aae7a4a22671c142"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 79,
+        "paid_calls": 80,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 82,
+        "approval_subject_digest": 81,
+        "idempotency_key": 86,
+        "authority_digest": 87
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 79,
+        "paid_calls": 84,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 82,
+        "approval_subject_digest": 81,
+        "idempotency_key": 86,
+        "authority_digest": 87
+      }
+    ],
+    [
+      "value",
+      16
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 90,
+        "video": 90,
+        "voice": 90,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:2dc20dce53ed2265b6b822dd7171d2ebeec06aa0211606c634060e9a5a049d03"
+    ],
+    [
+      "value",
+      "sha256:09a7c37026e8d9700a25c744c4741e94fa64a868e29194c35dfa27bdf8801826"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 90,
+        "paid_calls": 91,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 92,
+        "receipt_digest": 93
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidCallCardinalityV1",
+      {
+        "script": 6,
+        "image": 90,
+        "video": 90,
+        "voice": 90,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 90,
+        "paid_calls": 95,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 92,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 93
+      }
+    ],
+    [
+      "value",
+      "sha256:8e7102aa7ab4d0dad8656bdcdb7674fc9ecd8a3116b4056a2e6a49df3b082ad1"
+    ],
+    [
+      "value",
+      "sha256:e41194479d73a564dc18892fb124ef3ba198585cad1a6fa057be2e77cdcaf134"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 90,
+        "paid_calls": 91,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 93,
+        "approval_subject_digest": 92,
+        "idempotency_key": 97,
+        "authority_digest": 98
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 90,
+        "paid_calls": 95,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 93,
+        "approval_subject_digest": 92,
+        "idempotency_key": 97,
+        "authority_digest": 98
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 7,
+        "video": 7,
+        "voice": 7,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:f76d73ba2d8647c1253bb4f93a90f5baa43c36048e7acd35d4c4bac24ef0d5bb"
+    ],
+    [
+      "value",
+      "sha256:89246d3b9fee070b87b5321234eb7f4f3b8a630d548627dcf1b51a75f97bca69"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 7,
+        "paid_calls": 101,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 102,
+        "receipt_digest": 103
+      }
+    ],
+    [
+      "value",
+      17
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 105,
+        "video": 105,
+        "voice": 105,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:a566e6b194d557bbc36e347fa17842521e3ca11a2fff349361a5c2ccf304baf6"
+    ],
+    [
+      "value",
+      "sha256:c761a098fcd824f2e5d1c7c4032f36e94dda64ed96d414a184ca08db29c97de4"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 105,
+        "paid_calls": 106,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 107,
+        "receipt_digest": 108
+      }
+    ],
+    [
+      "value",
+      true
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 110,
+        "video": 110,
+        "voice": 110,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:1bb356d64538bb51949b98acab4cf1597a3d7dd46901e414df438bf038a8058c"
+    ],
+    [
+      "value",
+      "sha256:8a7d31ee7c7fc29770742b40d93754f040eaf88b000cf980b2a5f78a3c8928c4"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 110,
+        "paid_calls": 111,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 112,
+        "receipt_digest": 113
+      }
+    ],
+    [
+      "value",
+      "sha256:c2b2b8b9b7779d8fcd0fe25335bef871f8690f91265f8dfa19892dea43f4778c"
+    ],
+    [
+      "value",
+      "sha256:7af0a126dbeeac22be5fd89b402d6ca1741a3f14a62e156ee1a1b123785d9291"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 7,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 115,
+        "receipt_digest": 116
+      }
+    ],
+    [
+      "value",
+      -1
+    ],
+    [
+      "value",
+      "sha256:1bba592d040e520a95e12b49afc244d0863260a6953f0060aec57893e34cf2fe"
+    ],
+    [
+      "value",
+      "sha256:0d0166ab27152194970644ec47bc79983245f9172a74d83240ac828f3b3601d8"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 118,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 119,
+        "receipt_digest": 120
+      }
+    ],
+    [
+      "value",
+      "sha256:9cbce5df3427c8b9648f46bebff9cf78fecd27c192988f6a9a84c91968023a7e"
+    ],
+    [
+      "value",
+      "sha256:2733dad232f5c56be5fc0df8bc8da1f77e11c5da47ca5b85561fc9fd2ef1be3e"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 110,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 122,
+        "receipt_digest": 123
+      }
+    ],
+    [
+      "value",
+      "12500000"
+    ],
+    [
+      "value",
+      "sha256:a76682cf1beee20c601dd73101ed0522d58ad9d18d41da3f4191b59ed4efc82d"
+    ],
+    [
+      "value",
+      "sha256:babde5850bc15155d7eefc4a08e1d7220ddf3d8aaa399381c3bec94ddc654550"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 125,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 126,
+        "receipt_digest": 127
+      }
+    ],
+    [
+      "value",
+      "usd"
+    ],
+    [
+      "value",
+      "sha256:70821d57fccf4f1c677953995a14437fe31d33db7c6b894ed1abed575290500a"
+    ],
+    [
+      "value",
+      "sha256:411dacec8895036293480fc2010a399151c1c92f93684180b06a2b54142a4994"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 129,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 130,
+        "receipt_digest": 131
+      }
+    ],
+    [
+      "value",
+      "USDT"
+    ],
+    [
+      "value",
+      "sha256:1bd33c43ebc73eee95019321a7544a6426dab657e3636fe523dc55d6596a8af2"
+    ],
+    [
+      "value",
+      "sha256:dff4b97bdf5a4c6b794e6b5978e290c2c0429db3d13c06077246fc5c37fadf5c"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 133,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 134,
+        "receipt_digest": 135
+      }
+    ],
+    [
+      "value",
+      "U1D"
+    ],
+    [
+      "value",
+      "sha256:8b6decb4844b0ccf7d012984a76595dfeca79715409edd77f1a77b2e8fc5ef8b"
+    ],
+    [
+      "value",
+      "sha256:80603548a84469e584d6236372c54046404e85e1a59b3a0f245f1a51f812b976"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 137,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 138,
+        "receipt_digest": 139
+      }
+    ],
+    [
+      "value",
+      ""
+    ],
+    [
+      "value",
+      "sha256:de89b13790a1e0d44f089f3894edbb8f7554eb059c18bd430389737320b85386"
+    ],
+    [
+      "value",
+      "sha256:26161f204ebbf13aa050ce792ae91e23d49017d16cace5ff1535a95dcf2e5ee4"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 141,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 142,
+        "receipt_digest": 143
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 79,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "value",
+      13000000
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 146,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "value",
+      "KRW"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 148,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "value",
+      "sha256:bd7ca60d6dbfd5fc2bca309641acd35a1a94d8e1594d51334c27963e725d23f5"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 150,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "value",
+      4
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 152,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "value",
+      "approval-other"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 154,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "value",
+      "sha256:b24a70b3a419239abfa6e855adc03f77a77c32c243c3e3b7206f9dbc614fb3d8"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 156,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 7,
+        "image": 5,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:991cacfbde937f9f01381423ff60fa71557dec612fd2cac671b7a4383ec3f882"
+    ],
+    [
+      "value",
+      "sha256:ebb1daaa546ac8334ed81bb6b29f159e32936ac7132ef2c9768e0add925c4599"
+    ],
+    [
+      "value",
+      "sha256:eb30de6f6dc3a9e3dfc6c94fecfa28450e0dba9fb6077fc1923750d734c06006"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 158,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 159,
+        "idempotency_key": 160,
+        "authority_digest": 161
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 152,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:447320fe28d2db2253075105d951323b0ad8abc14a10fdca7fc820e0c85aadac"
+    ],
+    [
+      "value",
+      "sha256:89d4ddf9f3f474944c4a891f20fe1e6b431e961af94b1093df608acdc219b5aa"
+    ],
+    [
+      "value",
+      "sha256:08e44de0203346f73c73d9041331a8ce40c156758c2c6cb9bddbc713c2af7a50"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 163,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 164,
+        "idempotency_key": 165,
+        "authority_digest": 166
+      }
+    ],
+    [
+      "value",
+      6
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 168,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:47a42a1338491a0d018692714eb900460d1a97d075673711348f4c388f71a114"
+    ],
+    [
+      "value",
+      "sha256:ad6dc82555857d4129647383b79ac1eaddf52e4254433f8ea454c930055f5867"
+    ],
+    [
+      "value",
+      "sha256:b5ab098ea5780164e74c3fada2c776192400d2b3910096054b70e66c9c85da93"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 169,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 170,
+        "idempotency_key": 171,
+        "authority_digest": 172
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 5,
+        "voice": 6,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:3e55f38a1fe9b6cca21e2be6c48043d2cf162c10c90d9e6fbe3b25755a7cc1e4"
+    ],
+    [
+      "value",
+      "sha256:cdc8d8719bccf04eca7123e763b6b1a4425a9e2c1a3568467bb1aa84948f1d72"
+    ],
+    [
+      "value",
+      "sha256:32b3f507e6aa6f4848ea3ec0137f445c8d70b8322f24d36a9e41aed3e803aee3"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 174,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 175,
+        "idempotency_key": 176,
+        "authority_digest": 177
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 5,
+        "voice": 5,
+        "render": 58,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:8ed1eef06d1e5fae8166290a0c99182e41584deabb276751c247106193c755bd"
+    ],
+    [
+      "value",
+      "sha256:f327d52d6b5348d988ba4ebd1800d611d5966bb0365f87e842eef996fddcc969"
+    ],
+    [
+      "value",
+      "sha256:3c7a9757034161f3eadcd7d051bc0c2c4b6f38093ba34bcdf1c186717599a2ab"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 179,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 180,
+        "idempotency_key": 181,
+        "authority_digest": 182
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 6,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:21bcefe649ae28a4b3a28b87d331e298480e6fba9208d2c106630cbe957206ec"
+    ],
+    [
+      "value",
+      "sha256:58f387b43e962af5a0e68f702ae4a73a8d2876262b05abae5000af16b18806a0"
+    ],
+    [
+      "value",
+      "sha256:3ebb201377dc1d8ff4c22089e12d5b4396cd12b3187315504ea70a0943a633ac"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 184,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 185,
+        "idempotency_key": 186,
+        "authority_digest": 187
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 6,
+        "character_lock": 7
+      }
+    ],
+    [
+      "value",
+      "sha256:88ba5ce45aee4d4105bd9041319b2a0c6f521141eb6b40c79fecefcdb5ce6c8f"
+    ],
+    [
+      "value",
+      "sha256:30898b641be1a81b8fb2d9d5ec9b283346a279a8691bee92c604a21756269093"
+    ],
+    [
+      "value",
+      "sha256:d8c012d6f0d23fab48129d98070016b5311494f64fd8a8d7cf422f5423b92f80"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 189,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 190,
+        "idempotency_key": 191,
+        "authority_digest": 192
+      }
+    ],
+    [
+      "dict",
+      {
+        "script": 6,
+        "image": 5,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 6
+      }
+    ],
+    [
+      "value",
+      "sha256:ee1fc3f0d9e76e63a107369746020162519fcec60b5070e124305f2c41ef0670"
+    ],
+    [
+      "value",
+      "sha256:ab8dec6889985590d7103aa36220488dbdce4c32e3aa7775b90568d32bbeabf5"
+    ],
+    [
+      "value",
+      "sha256:fe750fb8cefa04ecad2c9b32d50a06bc084cda311b8ba20d62c565f223cde753"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 194,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 195,
+        "idempotency_key": 196,
+        "authority_digest": 197
+      }
+    ],
+    [
+      "value",
+      "sha256:ef79f87ea986e7454948b67844dc87cc4dd2f8d5c5251e012c77519a12c82c03"
+    ],
+    [
+      "value",
+      "sha256:cc7f8a4178c3e19d9b2eb7b97b792481d3921bcaf0cf2d61e42b245668dc3cbb"
+    ],
+    [
+      "value",
+      "sha256:7fb7ef89ea34b67f9a735c2b62dc0150a77d4fcf897f8cfe2f112396e9120c2e"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 199,
+        "idempotency_key": 200,
+        "authority_digest": 201
+      }
+    ],
+    [
+      "value",
+      "sha256:8c0997cf3a84a2ed100690021182eafda6dfc111f420d45e0f3441c09f8050c9"
+    ],
+    [
+      "value",
+      "sha256:c159533cf81e45e5234427ad088bf4f3a1365d5aaf9c7c1f058b0c2ca9aed0b9"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 203,
+        "authority_digest": 204
+      }
+    ],
+    [
+      "value",
+      "sha256:6481b0dbab59d25f43fba547ef71c35fd2f5170e91636d897c100a88c11a5719"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 206
+      }
+    ],
+    [
+      "value",
+      "other"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 208,
+        "receipt_digest": 20
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidCallCardinalityV1",
+      {
+        "script": 6,
+        "image": 152,
+        "video": 5,
+        "voice": 5,
+        "render": 6,
+        "retries": 7,
+        "fallbacks": 7,
+        "character_lock": 7
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 210,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 20
+      }
+    ],
+    [
+      "value",
+      "sha256:041370463808b185ed5f653078451f0eb6d92ad5e13630318075f797ca045a30"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 212,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 20
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 16,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 20
+      }
+    ],
+    [
+      "value",
+      "2026-08-01T06:59:59Z"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 215,
+        "transaction_audit_id": 1,
+        "receipt_digest": 20
+      }
+    ],
+    [
+      "value",
+      "sha256:fb384ec45ab1a4bf21eef11c964e170940db23682785f7bd07aacc86cf8f8944"
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 217
+      }
+    ],
+    [
+      "value",
+      "sha256:bf9f1ff3cc176cc2499b7c0ae71257381788c68214b2d479aef763959f4ab321"
+    ],
+    [
+      "value",
+      "sha256:231dcbec9e365b5878a4996a4ad992f8ccbd0c6e166d757c4ef5c0c21cd652c8"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 146,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 219,
+        "receipt_digest": 220
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 146,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 219,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 220
+      }
+    ],
+    [
+      "value",
+      "sha256:334e59895e170375564feec92f84b9b64da158aedc79549f37af6833e9d290b8"
+    ],
+    [
+      "value",
+      "sha256:b2ccc8cc79695632614a209410b24aa07a9c522b7de11b9450ba74ac164e39a5"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 146,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 220,
+        "approval_subject_digest": 219,
+        "idempotency_key": 223,
+        "authority_digest": 224
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 146,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 220,
+        "approval_subject_digest": 219,
+        "idempotency_key": 223,
+        "authority_digest": 224
+      }
+    ],
+    [
+      "value",
+      "sha256:b6c1bd78b6fe59ef433a6125d018e4b49ae89b6c039035604d5a205b311b8a21"
+    ],
+    [
+      "value",
+      "sha256:dca8a2dc86bbd4807d47f40913c8f25b8387c3ece35ce4fb1ffe380a692898cb"
+    ],
+    [
+      "value",
+      "sha256:ed8e561fc4fa5cfd0bb5084fff64144f1c8f9bb8699b05d88add435989c99c48"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 227,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 228,
+        "receipt_digest": 229
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 227,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 228,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 229
+      }
+    ],
+    [
+      "value",
+      "sha256:73f6ef7699e8ff28ea82de35d661c19c7127e34c39bb947d0add3450ca99b1c2"
+    ],
+    [
+      "value",
+      "sha256:bfc7bc20fd6b0d843d21c35c9e9d9655b845e968d13a4557b0ebf08436d70fb9"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 227,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 229,
+        "approval_subject_digest": 228,
+        "idempotency_key": 232,
+        "authority_digest": 233
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 227,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 229,
+        "approval_subject_digest": 228,
+        "idempotency_key": 232,
+        "authority_digest": 233
+      }
+    ],
+    [
+      "value",
+      "sha256:0f8fd347fd9294cc0f37186d38ad861da3fed3af24bbce1565629100efd023e3"
+    ],
+    [
+      "value",
+      "sha256:486bb7603d6e08c3a17c6681a18f415033857412f542b858ede60767b7d2b34a"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 152,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "approval_subject_digest": 236,
+        "receipt_digest": 237
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 1,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 152,
+        "approval_subject_digest": 236,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 1,
+        "receipt_digest": 237
+      }
+    ],
+    [
+      "value",
+      "sha256:0a6fc98ebb4d63ae6fb65767e2e9452764e56138a92ae8e194aa817482acdec7"
+    ],
+    [
+      "value",
+      "sha256:365f32753f7b900f3ffb2165a82a7ca3a8d97304da199fe89247946958565bf4"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 152,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 237,
+        "approval_subject_digest": 236,
+        "idempotency_key": 240,
+        "authority_digest": 241
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 152,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 237,
+        "approval_subject_digest": 236,
+        "idempotency_key": 240,
+        "authority_digest": 241
+      }
+    ],
+    [
+      "value",
+      "approval-paid-budget-2"
+    ],
+    [
+      "value",
+      "sha256:c3c37ac0561384a8675f12b039f88134b6041c50401210782d1c4dd27f209d76"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 0,
+        "receipt_id": 244,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 244,
+        "approval_subject_digest": 19,
+        "receipt_digest": 245
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetApprovalReceiptV1",
+      {
+        "contract_version": 0,
+        "receipt_id": 244,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_subject_digest": 19,
+        "approver_account_id": 13,
+        "decision": 14,
+        "policy_version": 15,
+        "state_revision": 6,
+        "approved_at_utc": 16,
+        "expires_at_utc": 17,
+        "revoked_at_utc": 18,
+        "transaction_audit_id": 244,
+        "receipt_digest": 245
+      }
+    ],
+    [
+      "value",
+      "sha256:145ce15cc5c41d771b7276c5a2b1b4214c09968e9ec058eeeba78d509b71f98b"
+    ],
+    [
+      "value",
+      "sha256:be8228aab80f77711c5a9e4ab2aa2c59b1d7e61d2401f694b8798fbccd8bcbf7"
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 244,
+        "approval_receipt_digest": 245,
+        "approval_subject_digest": 19,
+        "idempotency_key": 248,
+        "authority_digest": 249
+      }
+    ],
+    [
+      "model",
+      "hiob_contracts.factory_paid_budget_authority_v1",
+      "FactoryPaidBudgetAuthorityV1",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 24,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 244,
+        "approval_receipt_digest": 245,
+        "approval_subject_digest": 19,
+        "idempotency_key": 248,
+        "authority_digest": 249
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28,
+        "exact": 110
+      }
+    ],
+    [
+      "list",
+      []
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28,
+        "operations": 253
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28,
+        "plan_digest": 110
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28,
+        "sealed_voice_id": 110
+      }
+    ],
+    [
+      "dict",
+      {
+        "contract_version": 26,
+        "workspace_id": 2,
+        "run_id": 3,
+        "factory_revision": 4,
+        "all_beat_count": 5,
+        "paid_calls": 8,
+        "max_total_cost_microunits": 9,
+        "currency": 10,
+        "cost_profile_digest": 11,
+        "pricing_policy_revision": 12,
+        "approval_receipt_id": 1,
+        "approval_receipt_digest": 20,
+        "approval_subject_digest": 19,
+        "idempotency_key": 27,
+        "authority_digest": 28,
+        "paid_budget": 253
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "arg": 21,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 25
+    },
+    {
+      "arg": 29,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 30
+    },
+    {
+      "arg": 34,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 35
+    },
+    {
+      "arg": 38,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 39
+    },
+    {
+      "arg": 42,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 43
+    },
+    {
+      "arg": 46,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 47
+    },
+    {
+      "arg": 51,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 53
+    },
+    {
+      "arg": 56,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 57
+    },
+    {
+      "arg": 62,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 64
+    },
+    {
+      "arg": 67,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 68
+    },
+    {
+      "arg": 72,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 74
+    },
+    {
+      "arg": 77,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 78
+    },
+    {
+      "arg": 83,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 85
+    },
+    {
+      "arg": 88,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 89
+    },
+    {
+      "arg": 94,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 96
+    },
+    {
+      "arg": 99,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 100
+    },
+    {
+      "arg": 104,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "Input should be greater than or equal to 1",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 109,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "Input should be less than or equal to 16",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 114,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "Input should be a valid integer",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 117,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "Input should be greater than 0",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 121,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "Input should be greater than 0",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 124,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "Input should be a valid integer",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 128,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "Input should be a valid integer",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 132,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "String should match pattern '^[A-Z]{3}$'",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 136,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "String should match pattern '^[A-Z]{3}$'",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 140,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "String should match pattern '^[A-Z]{3}$'",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 144,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "String should match pattern '^[A-Z]{3}$'",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 145,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, paid_calls must equal exact all_beat_count cardinality",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 147,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, approval_subject_digest does not match paid budget scope",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 149,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, approval_subject_digest does not match paid budget scope",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 151,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, approval_subject_digest does not match paid budget scope",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 153,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, approval_subject_digest does not match paid budget scope",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 155,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, idempotency_key does not match approval and budget authority",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 157,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, idempotency_key does not match approval and budget authority",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 162,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Input should be 1",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 167,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, paid_calls must equal exact all_beat_count cardinality",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 173,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, paid_calls must equal exact all_beat_count cardinality",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 178,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, paid_calls must equal exact all_beat_count cardinality",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 183,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Input should be 1",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 188,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Input should be 0",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 193,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Input should be 0",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 198,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Input should be 0",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 202,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, approval_subject_digest does not match paid budget scope",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 205,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, idempotency_key does not match approval and budget authority",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 207,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Value error, authority_digest does not match factory paid budget authority",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 209,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "transaction_audit_id must equal receipt_id",
+      "kw": 22,
+      "method": "_bind_receipt"
+    },
+    {
+      "arg": 211,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "paid_calls must equal exact all_beat_count cardinality",
+      "kw": 22,
+      "method": "_bind_receipt"
+    },
+    {
+      "arg": 213,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "approval_subject_digest does not match paid budget scope",
+      "kw": 22,
+      "method": "_bind_receipt"
+    },
+    {
+      "arg": 214,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "expires_at_utc must follow approved_at_utc",
+      "kw": 22,
+      "method": "_bind_receipt"
+    },
+    {
+      "arg": 216,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "revoked_at_utc must fall within approval lifetime",
+      "kw": 22,
+      "method": "_bind_receipt"
+    },
+    {
+      "arg": 218,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "error": "receipt_digest does not match approval receipt",
+      "kw": 22,
+      "method": "_bind_receipt"
+    },
+    {
+      "arg": 221,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 222
+    },
+    {
+      "arg": 225,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 226
+    },
+    {
+      "arg": 230,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 231
+    },
+    {
+      "arg": 234,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 235
+    },
+    {
+      "arg": 238,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 239
+    },
+    {
+      "arg": 242,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 243
+    },
+    {
+      "arg": 246,
+      "args": 23,
+      "class": "FactoryPaidBudgetApprovalReceiptV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 247
+    },
+    {
+      "arg": 250,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "kw": 22,
+      "method": "model_validate",
+      "result": 251
+    },
+    {
+      "arg": 252,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 254,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 255,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 256,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 22,
+      "method": "model_validate"
+    },
+    {
+      "arg": 257,
+      "args": 23,
+      "class": "FactoryPaidBudgetAuthorityV1",
+      "error": "Extra inputs are not permitted",
+      "kw": 22,
+      "method": "model_validate"
+    }
+  ]
+}

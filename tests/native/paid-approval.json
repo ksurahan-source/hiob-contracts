@@ -1,0 +1,60 @@
+{
+  "authority": {
+    "contract_version": "FactoryPaidBudgetAuthority.v1",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "factory_revision": 7,
+    "all_beat_count": 5,
+    "paid_calls": {
+      "script": 1,
+      "image": 5,
+      "video": 5,
+      "voice": 5,
+      "render": 1,
+      "retries": 0,
+      "fallbacks": 0,
+      "character_lock": 0
+    },
+    "max_total_cost_microunits": 12500000,
+    "currency": "USD",
+    "cost_profile_digest": "sha256:c20ffe09bdc274110e0e4693829cb4e718d55d17c3d4bd4159a7ff6f45615cef",
+    "pricing_policy_revision": 3,
+    "approval_receipt_id": "approval-paid-budget-1",
+    "approval_receipt_digest": "sha256:2ef4d67240687868c02c434da8d611c582b90a11fd414c699894889722e55995",
+    "approval_subject_digest": "sha256:860647e42e99dec7d580e5a323207e617f1351bfe5d20b20b99e77edc4cc55a4",
+    "idempotency_key": "sha256:692f716bcad148945500ca48292ab1aee705bf128de1f2515a2d9449e1308ba1",
+    "authority_digest": "sha256:c2cdbc6b4111fbba80ff3bea160d8391f4461eb1ae364f29c5bed3e8a2721e8b"
+  },
+  "receipt": {
+    "contract_version": "FactoryPaidBudgetApprovalReceipt.v1",
+    "receipt_id": "approval-paid-budget-1",
+    "workspace_id": "00000000-0000-4000-8000-000000000001",
+    "run_id": "00000000-0000-4000-8000-000000000002",
+    "factory_revision": 7,
+    "all_beat_count": 5,
+    "paid_calls": {
+      "script": 1,
+      "image": 5,
+      "video": 5,
+      "voice": 5,
+      "render": 1,
+      "retries": 0,
+      "fallbacks": 0,
+      "character_lock": 0
+    },
+    "max_total_cost_microunits": 12500000,
+    "currency": "USD",
+    "cost_profile_digest": "sha256:c20ffe09bdc274110e0e4693829cb4e718d55d17c3d4bd4159a7ff6f45615cef",
+    "pricing_policy_revision": 3,
+    "approval_subject_digest": "sha256:860647e42e99dec7d580e5a323207e617f1351bfe5d20b20b99e77edc4cc55a4",
+    "approver_account_id": "account-owner",
+    "decision": "approved",
+    "policy_version": "paid-budget-policy-v1",
+    "state_revision": 1,
+    "approved_at_utc": "2026-08-01T07:00:00Z",
+    "expires_at_utc": "2026-08-01T09:00:00Z",
+    "revoked_at_utc": null,
+    "transaction_audit_id": "approval-paid-budget-1",
+    "receipt_digest": "sha256:2ef4d67240687868c02c434da8d611c582b90a11fd414c699894889722e55995"
+  }
+}

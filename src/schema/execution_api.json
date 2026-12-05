@@ -3370,5 +3370,148 @@
         "doc": null
       }
     }
+  },
+  "FactoryPaidCallCardinalityV1": {
+    "methods": {}
+  },
+  "FactoryPaidBudgetAuthorityV1": {
+    "methods": {
+      "_bind_paid_authority": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryPaidBudgetAuthorityV1'"
+        },
+        "doc": null
+      },
+      "from_verified": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | BaseModel",
+          "approval_receipt": "'FactoryPaidBudgetApprovalReceiptV1'",
+          "at_utc": "str",
+          "resolver": "FactoryPaidBudgetApprovalResolverV1",
+          "return": "'VerifiedFactoryPaidBudgetAuthorityV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryPaidBudgetApprovalReceiptV1": {
+    "methods": {
+      "_bind_receipt": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryPaidBudgetApprovalReceiptV1'"
+        },
+        "doc": null
+      },
+      "structurally_binds": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV1",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV1",
+          "at_utc": "str",
+          "resolver": "FactoryPaidBudgetApprovalResolverV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryPaidBudgetApprovalResolverV1": {
+    "methods": {
+      "is_current_approval": {
+        "receiver": "self",
+        "annotations": {
+          "receipt_id": "str",
+          "receipt_digest": "str",
+          "workspace_id": "str",
+          "run_id": "str",
+          "factory_revision": "int",
+          "state_revision": "int",
+          "policy_version": "str",
+          "approval_subject_digest": "str",
+          "approver_account_id": "str",
+          "cost_profile_digest": "str",
+          "pricing_policy_revision": "int",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VerifiedFactoryPaidBudgetAuthorityV1": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV1",
+          "_token": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "authority": {
+        "receiver": "self",
+        "annotations": {
+          "return": "FactoryPaidBudgetAuthorityV1"
+        },
+        "doc": null
+      },
+      "__setattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "_value": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__delattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__copy__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__deepcopy__": {
+        "receiver": "self",
+        "annotations": {
+          "_memo": "dict[int, object]",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__reduce_ex__": {
+        "receiver": "self",
+        "annotations": {
+          "_protocol": "int",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__repr__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      }
+    }
   }
 }

@@ -1,0 +1,494 @@
+{
+  "aliases": {
+    "PositiveSafeInt": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "gt": 0,
+            "le": 9007199254740991
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "AllBeatCount": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 1,
+            "le": 16
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "CurrencyCode": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "pattern": "^[A-Z]{3}$"
+          },
+          "refs": {}
+        }
+      ]
+    }
+  },
+  "classes": {
+    "FactoryPaidCallCardinalityV1": {
+      "doc": "Exact paid-call ceiling; every non-zero count is intentional.",
+      "fields": {
+        "script": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "image": [
+          {
+            "name": "PositiveSafeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "video": [
+          {
+            "name": "PositiveSafeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice": [
+          {
+            "name": "PositiveSafeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "render": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "retries": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "fallbacks": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "character_lock": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "FactoryPaidBudgetAuthorityV1": {
+      "doc": "Structurally sealed scope; validation alone is not execution authority.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "FactoryPaidBudgetAuthority.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "all_beat_count": [
+          {
+            "name": "AllBeatCount"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_calls": [
+          {
+            "name": "FactoryPaidCallCardinalityV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "max_total_cost_microunits": [
+          {
+            "name": "PositiveSafeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "currency": [
+          {
+            "name": "CurrencyCode"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "cost_profile_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "pricing_policy_revision": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_receipt_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_subject_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "authority_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "FactoryPaidBudgetApprovalReceiptV1": {
+      "doc": "Approval evidence; never bearer authority without its durable resolver.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "FactoryPaidBudgetApprovalReceipt.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "UuidStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "factory_revision": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "all_beat_count": [
+          {
+            "name": "AllBeatCount"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "paid_calls": [
+          {
+            "name": "FactoryPaidCallCardinalityV1"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "max_total_cost_microunits": [
+          {
+            "name": "PositiveSafeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "currency": [
+          {
+            "name": "CurrencyCode"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "cost_profile_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "pricing_policy_revision": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_subject_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approver_account_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "decision": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "approved"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "policy_version": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "state_revision": [
+          {
+            "name": "PositiveSafeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_at_utc": [
+          {
+            "name": "str"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "expires_at_utc": [
+          {
+            "name": "str"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "revoked_at_utc": [
+          {
+            "union": [
+              {
+                "name": "str"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "transaction_audit_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "FACTORY_PAID_BUDGET_AUTHORITY_VERSION_V1",
+    "FACTORY_PAID_BUDGET_APPROVAL_RECEIPT_VERSION_V1",
+    "FactoryPaidCallCardinalityV1",
+    "FactoryPaidBudgetApprovalResolverV1",
+    "FactoryPaidBudgetApprovalReceiptV1",
+    "FactoryPaidBudgetAuthorityV1",
+    "VerifiedFactoryPaidBudgetAuthorityV1",
+    "factory_paid_call_cardinality_v1",
+    "derive_factory_paid_budget_approval_subject_digest_v1",
+    "derive_factory_paid_budget_idempotency_key_v1",
+    "derive_factory_paid_budget_authority_digest_v1",
+    "derive_factory_paid_budget_approval_receipt_digest_v1",
+    "build_factory_paid_budget_authority_v1"
+  ]
+}

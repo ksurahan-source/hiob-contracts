@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "factory_paid_budget_authority_v1",
     feature = "ares_create_script_v3",
     feature = "ares_create_script_v2",
     feature = "target_sheet",
@@ -455,6 +456,7 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "factory_paid_budget_authority_v1",
     feature = "ares_create_script_v3",
     feature = "ares_create_script_v2",
     feature = "ares_create_story_v4",
@@ -734,3 +736,12 @@ fn populate_ares_create_script_v3(m: &Bound<'_, PyModule>) -> PyResult<()> {
     feature = "ares_create_script_v3"
 ))]
 mod script_common;
+
+#[cfg(any(test, feature = "factory_paid_budget_authority_v1"))]
+pub mod paid_authority;
+
+#[cfg(feature = "factory_paid_budget_authority_v1")]
+#[pymodule(name = "factory_paid_budget_authority_v1")]
+fn populate_factory_paid_budget_authority_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    paid_authority::install(m)
+}
