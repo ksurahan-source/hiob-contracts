@@ -359,6 +359,36 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
             )?;
             Some(("_bind_draft", wrap_pyfunction!(draft, m)?))
         }
+        "ReelsFactoryCompletionSummaryV3" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_durable_output_url",
+                &["output_url"],
+                FieldMethod::Validate("after"),
+                wrap_pyfunction!(durable_url, m)?,
+            )?;
+            Some((
+                "_bind_summary_digest",
+                wrap_pyfunction!(completion_digest, m)?,
+            ))
+        }
+        "StoryboardSceneVideoSetSummaryV1" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_projections_tuple",
+                &["beat_projections"],
+                FieldMethod::Validate("before"),
+                wrap_pyfunction!(tuple_fields, m)?,
+            )?;
+            Some((
+                "_bind_safe_projection",
+                wrap_pyfunction!(safe_projections, m)?,
+            ))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -458,6 +488,56 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 name,
                 "is_valid_successor_of",
                 wrap_pyfunction!(successor, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "ReelsFactoryCompletionSummaryV3" {
+        cls.setattr(
+            "from_receipt",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_receipt",
+                    wrap_pyfunction!(factory_summary, m)?.into_any(),
+                )?,),
+            )?,
+        )?;
+    }
+    if name == "ReelsFactoryCompletionSummaryV3" {
+        cls.setattr(
+            "binds",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds",
+                wrap_pyfunction!(binds_factory_summary, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoSetSummaryV1" {
+        cls.setattr(
+            "from_receipt",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_receipt",
+                    wrap_pyfunction!(scene_summary, m)?.into_any(),
+                )?,),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoSetSummaryV1" {
+        cls.setattr(
+            "binds",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds",
+                wrap_pyfunction!(binds_scene_summary, m)?.into_any(),
             )?,
         )?;
     }
@@ -982,4 +1062,237 @@ fn budget_binds(obj: &Obj<'_>, authority: &Obj<'_>) -> PyResult<bool> {
                 "approval_subject_digest",
             )?,
     )
+}
+
+fn proof_scope<'p>(
+    manifest: &Obj<'p>,
+    authority: &Obj<'p>,
+    operation_proofs: &Obj<'p>,
+) -> PyResult<Bound<'p, PyDict>> {
+    let kw = PyDict::new(manifest.py());
+    kw.set_item("manifest", manifest)?;
+    kw.set_item("authority", authority)?;
+    kw.set_item("operation_proofs", operation_proofs)?;
+    Ok(kw)
+}
+#[pyfunction]
+fn safe_projections<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let items = obj.getattr("beat_projections")?;
+    let mut ordered = items.len()? == 16;
+    let mut indices = Vec::new();
+    for (i, v) in items.try_iter()?.enumerate() {
+        let v = v?;
+        ordered &= v.getattr("sequence_index")?.eq(i)?;
+        indices.push(v.getattr("source_beat_index")?.extract::<usize>()?);
+    }
+    check(ordered, "safe beat projections must be ordered 0..15")?;
+    indices.sort_unstable();
+    check(
+        indices.iter().copied().eq(0..16),
+        "safe beat projections must cover source beats 0..15",
+    )?;
+    let mut current = -1;
+    let mut repeat = 0;
+    for v in items.try_iter()? {
+        let v = v?;
+        let saw = v.getattr("scene_sequence_index")?;
+        if saw.eq(current + 1)? {
+            current += 1;
+            repeat = 0;
+        } else {
+            check(
+                saw.eq(current)?,
+                "safe scene projections must be contiguous and dense",
+            )?;
+        }
+        check(
+            v.getattr("repeat_index")?.eq(repeat)?,
+            "safe repeat_index must be dense within each scene",
+        )?;
+        repeat += 1;
+    }
+    check(
+        obj.getattr("storyboard_scene_count")?.eq(current + 1)?,
+        "safe projections must reference every scene exactly",
+    )?;
+    sealed(
+        obj,
+        "summary_digest",
+        "derive_storyboard_scene_video_set_summary_digest_v1",
+        "summary_digest does not match scene video set summary",
+    )
+}
+#[pyfunction(signature=(cls,receipt,*,manifest,authority,operation_proofs))]
+fn scene_summary<'p>(
+    cls: &Obj<'p>,
+    receipt: &Obj<'p>,
+    manifest: &Obj<'p>,
+    authority: &Obj<'p>,
+    operation_proofs: &Obj<'p>,
+) -> PyResult<Obj<'p>> {
+    check(
+        receipt
+            .call_method1("binds", (manifest, authority, operation_proofs))?
+            .is_truthy()?,
+        "scene video summary requires verified live or historical proof",
+    )?;
+    let py = cls.py();
+    let m = py.import(MOD)?;
+    let list = PyList::empty(py);
+    for item in receipt.getattr("beat_projections")?.try_iter()? {
+        let d = scope(
+            &item?,
+            &[
+                "sequence_index",
+                "source_beat_index",
+                "scene_sequence_index",
+                "scene_digest",
+                "repeat_index",
+            ],
+        )?;
+        d.set_item(
+            "contract_version",
+            "StoryboardBeatSceneProjectionSummary.v1",
+        )?;
+        d.set_item(
+            "projection_digest",
+            m.call_method1(
+                "derive_storyboard_beat_scene_projection_summary_digest_v1",
+                (&d,),
+            )?,
+        )?;
+        list.append(d)?;
+    }
+    let data = scope(
+        receipt,
+        &[
+            "workspace_id",
+            "run_id",
+            "factory_revision",
+            "plan_digest",
+            "storyboard_execution_manifest_digest",
+            "final_production_authority_digest",
+            "storyboard_scene_count",
+            "completed_at_utc",
+        ],
+    )?;
+    data.set_item("contract_version", "StoryboardSceneVideoSetSummary.v1")?;
+    data.set_item("beat_projections", list)?;
+    data.set_item(
+        "scene_video_set_receipt_digest",
+        receipt.getattr("receipt_digest")?,
+    )?;
+    data.set_item(
+        "summary_digest",
+        m.call_method1(
+            "derive_storyboard_scene_video_set_summary_digest_v1",
+            (&data,),
+        )?,
+    )?;
+    cls.call_method1("model_validate", (data,))
+}
+#[pyfunction(signature=(obj,receipt,*,manifest,authority,operation_proofs))]
+fn binds_scene_summary(
+    obj: &Obj<'_>,
+    receipt: &Obj<'_>,
+    manifest: &Obj<'_>,
+    authority: &Obj<'_>,
+    operation_proofs: &Obj<'_>,
+) -> PyResult<bool> {
+    obj.eq(obj.call_method(
+        "from_receipt",
+        (receipt,),
+        Some(&proof_scope(manifest, authority, operation_proofs)?),
+    )?)
+}
+#[pyfunction]
+fn durable_url<'p>(_cls: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
+    value
+        .py()
+        .import(MOD)?
+        .call_method1("_assert_https_url", (value,))?;
+    Ok(value.clone())
+}
+#[pyfunction]
+fn completion_digest<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    sealed(
+        obj,
+        "summary_digest",
+        "derive_reels_factory_completion_summary_digest_v3",
+        "summary_digest does not match factory completion",
+    )
+}
+#[pyfunction(signature=(cls,receipt,*,scene_video_set_summary,manifest,authority,operation_proofs))]
+fn factory_summary<'p>(
+    cls: &Obj<'p>,
+    receipt: &Obj<'p>,
+    scene_video_set_summary: &Obj<'p>,
+    manifest: &Obj<'p>,
+    authority: &Obj<'p>,
+    operation_proofs: &Obj<'p>,
+) -> PyResult<Obj<'p>> {
+    let kw = proof_scope(manifest, authority, operation_proofs)?;
+    let chain_kw = kw.copy()?;
+    chain_kw.del_item("operation_proofs")?;
+    chain_kw.set_item("verified_requests", operation_proofs)?;
+    let fan = receipt.getattr("fan_in_manifest")?;
+    let set = fan.getattr("storyboard_scene_video_set_receipt")?;
+    check(
+        receipt
+            .call_method("binds_chain", (&fan, &set), Some(&chain_kw))?
+            .is_truthy()?
+            && scene_video_set_summary
+                .call_method("binds", (&set,), Some(&kw))?
+                .is_truthy()?,
+        "factory summary requires verified terminal proof chain",
+    )?;
+    let data = scope(
+        receipt,
+        &[
+            "workspace_id",
+            "run_id",
+            "factory_revision",
+            "plan_digest",
+            "paid_budget_authority_digest",
+            "storyboard_execution_manifest_digest",
+            "storyboard_scene_video_set_receipt_digest",
+            "fan_in_manifest_digest",
+            "status",
+            "output_url",
+            "output_sha256",
+        ],
+    )?;
+    data.set_item("contract_version", "ReelsFactoryCompletionSummary.v3")?;
+    data.set_item(
+        "storyboard_scene_video_set_summary_digest",
+        scene_video_set_summary.getattr("summary_digest")?,
+    )?;
+    let rendered = receipt.getattr("final_render_receipt")?;
+    data.set_item(
+        "final_render_receipt_digest",
+        rendered.getattr("receipt_digest")?,
+    )?;
+    data.set_item("rendered_at_utc", rendered.getattr("rendered_at_utc")?)?;
+    data.set_item("factory_receipt_digest", receipt.getattr("receipt_digest")?)?;
+    data.set_item(
+        "summary_digest",
+        cls.py().import(MOD)?.call_method1(
+            "derive_reels_factory_completion_summary_digest_v3",
+            (&data,),
+        )?,
+    )?;
+    cls.call_method1("model_validate", (data,))
+}
+#[pyfunction(signature=(obj,receipt,*,scene_video_set_summary,manifest,authority,operation_proofs))]
+fn binds_factory_summary(
+    obj: &Obj<'_>,
+    receipt: &Obj<'_>,
+    scene_video_set_summary: &Obj<'_>,
+    manifest: &Obj<'_>,
+    authority: &Obj<'_>,
+    operation_proofs: &Obj<'_>,
+) -> PyResult<bool> {
+    let kw = proof_scope(manifest, authority, operation_proofs)?;
+    kw.set_item("scene_video_set_summary", scene_video_set_summary)?;
+    obj.eq(obj.call_method("from_receipt", (receipt,), Some(&kw))?)
 }
