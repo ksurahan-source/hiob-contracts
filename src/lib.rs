@@ -850,3 +850,7 @@ mod storyboard_capabilities;
 #[cfg(any(test, feature = "storyboard_wire"))]
 #[path = "storyboard/module.rs"]
 mod storyboard_module;
+
+#[cfg(test)]
+#[path = "storyboard/tests.rs"]
+mod storyboard_tests;
