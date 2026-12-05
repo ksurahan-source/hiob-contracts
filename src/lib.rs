@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "planet_io",
     feature = "timeline_v2_payload",
     feature = "service_jwt",
     feature = "element_lock_v3",
@@ -540,4 +541,13 @@ pub mod timeline;
 #[pymodule(name = "timeline_v2_payload")]
 fn populate_timeline_v2_payload(m: &Bound<'_, PyModule>) -> PyResult<()> {
     timeline::install(m)
+}
+
+#[cfg(any(test, feature = "planet_io"))]
+pub mod registry;
+
+#[cfg(feature = "planet_io")]
+#[pymodule(name = "planet_io")]
+fn populate_planet_io(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    registry::install(m)
 }

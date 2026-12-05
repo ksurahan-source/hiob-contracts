@@ -418,6 +418,13 @@ binding = "PyO3"
 features = ["timeline_v2_payload"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.planet_io"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["planet_io"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

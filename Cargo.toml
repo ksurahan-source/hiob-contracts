@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+planet_io=[]
 timeline_v2_payload=[]
 service_jwt=[]
 janus_story_product_record_v4=[]

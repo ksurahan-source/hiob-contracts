@@ -1,0 +1,101 @@
+[
+  [
+    "janus",
+    "인테이크",
+    "Intake13Q",
+    "JanusBrief",
+    true,
+    true,
+    "db_coupled",
+    "workers/intake_clarify.py:28",
+    "✅ build_janus_brief(raw→JanusBrief) 순수노드+테스트 green. 메인 worker(intake_clarify)는 DB셸. 스키마 중복 단일화는 잔여"
+  ],
+  [
+    "ares",
+    "스크립트",
+    "JanusBrief",
+    "BeatPlan",
+    true,
+    true,
+    "db_coupled",
+    "hiob_ares/critic.py:28",
+    "✅ build_script_kit(JanusBrief→스크립트킷)+critic_review_typed 순수노드+테스트 green. 최종 BeatPlan은 LLM 셸(hook 밴딧 sb 포함)"
+  ],
+  [
+    "athena",
+    "비주얼",
+    "VisualRequest",
+    "MediaArtifact",
+    true,
+    true,
+    "db_coupled",
+    "workers/visual.py:2912",
+    "✅ plan_visuals(VisualRequest→MediaArtifact[] 계획)+safe_prompt 순수노드+테스트 green. 이미지 생성은 worker 셸"
+  ],
+  [
+    "orpheus",
+    "보이스/음악",
+    "AudioRequest",
+    "AudioClip",
+    true,
+    true,
+    "db_coupled",
+    "hiob_orpheus/voiceover_profile.py:65",
+    "✅ select_music(AudioRequest→AudioClip)+resolve_voice 순수노드+테스트 green. TTS 합성은 worker 셸"
+  ],
+  [
+    "apollo",
+    "SFX",
+    "SFXRequest",
+    "AudioClip",
+    true,
+    true,
+    "db_coupled",
+    "workers/sfx.py:541",
+    "✅ select_sfx(SFXRequest→AudioClip[]) 순수노드+테스트 green. cue별 beat결박. worker(sfx.py)=자산 fetch 셸"
+  ],
+  [
+    "atropos",
+    "조립",
+    "MediaArtifact+AudioClip",
+    "CompositionSnapshot",
+    true,
+    true,
+    "db_coupled",
+    "hiob_atropos/composer_v2.py:321",
+    "✅ assemble_snapshot(media+audio→CompositionSnapshot) 순수노드+테스트 green. 8테이블 쿼리·렌더는 worker 셸"
+  ],
+  [
+    "hephaestus",
+    "렌더",
+    "RenderJobRequest",
+    "RenderJobResponse",
+    true,
+    true,
+    "db_coupled",
+    "app.py:845",
+    "✅ RenderJobRequest.to_dispatch()+RenderJobResponse.from_render_result() 순수노드+테스트 green. Lambda 렌더는 app.py 셸. 패키지 분리는 잔여"
+  ],
+  [
+    "hermes",
+    "발행",
+    "CAPIEvent",
+    "CAPIPayload",
+    true,
+    true,
+    "typed_partial",
+    "src/bindings.rs:186",
+    "✅ 레퍼런스 — process_capi_event(CAPIEvent→CAPIPayload) 순수코어+테스트 7 green. worker(capi_gateway.py)만 DB셸 = 정형화 패턴의 기준점"
+  ],
+  [
+    "metis",
+    "측정",
+    "ProcessInsightsRequest",
+    "ReelMetric|FeedbackSignal",
+    true,
+    true,
+    "db_coupled",
+    "src/bindings.rs:132",
+    "✅ process_insights(ProcessInsightsRequest→ReelMetric[]) 순수노드+테스트 green. sb 없음. DB upsert는 worker 셸"
+  ]
+]
