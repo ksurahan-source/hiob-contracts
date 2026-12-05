@@ -5515,5 +5515,1053 @@
         "doc": null
       }
     }
+  },
+  "StoryboardImageReferenceSnapshotV1": {
+    "methods": {
+      "_credential_free_storage_key": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_reference_owner": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardImageReferenceSnapshotV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardImagePlannedReferenceV1": {
+    "methods": {}
+  },
+  "StoryboardImageFramePlanV1": {
+    "methods": {
+      "_refs_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_legacy_frame_plan": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardImageFramePlanV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AthenaFramePlanReceiptV1": {
+    "methods": {
+      "_plans_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_complete_receipt": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AthenaFramePlanReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardImageProviderRequestV1": {
+    "methods": {
+      "_relative_expected_storage_key": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_request": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardImageProviderRequestV1'"
+        },
+        "doc": null
+      },
+      "from_verified": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | 'StoryboardImageProviderRequestV1'",
+          "authority": "object",
+          "script_revision": "AresScriptRevisionV1",
+          "plan_revision": "AresBeatPlanRevisionV1",
+          "athena_receipt": "Mapping[str, Any] | AthenaFramePlanReceiptV1",
+          "at_utc": "str",
+          "resolver": "FactoryPaidBudgetApprovalResolverV2",
+          "return": "'VerifiedStoryboardImageProviderRequestV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardImageProviderReceiptV1": {
+    "methods": {
+      "_relative_storage_key": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_result": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardImageProviderReceiptV1'"
+        },
+        "doc": null
+      },
+      "from_verified_request": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | 'StoryboardImageProviderReceiptV1'",
+          "request": "object",
+          "return": "'StoryboardImageProviderReceiptV1'"
+        },
+        "doc": null
+      },
+      "from_historical_evidence": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | 'StoryboardImageProviderReceiptV1'",
+          "request": "StoryboardImageProviderRequestV1",
+          "evidence": "object",
+          "return": "'StoryboardImageProviderReceiptV1'"
+        },
+        "doc": null
+      },
+      "from_reconciled_claim": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | 'StoryboardImageProviderReceiptV1'",
+          "request": "StoryboardImageProviderRequestV1",
+          "reconciliation": "object",
+          "return": "'StoryboardImageProviderReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardImageArtifactRefV1": {
+    "methods": {
+      "_opaque_artifact_id": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_relative_storage_key": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_binary_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardImageArtifactRefV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSelectedArtifactV1": {
+    "methods": {
+      "_opaque_artifact_id": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardImageSetReceiptV1": {
+    "methods": {
+      "_images_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_complete_unique_set": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardImageSetReceiptV1'"
+        },
+        "doc": null
+      },
+      "_bind_complete_image_order": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_unique_image_fields": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_complete_provider_receipts": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_image_provider_projection": {
+        "receiver": "self",
+        "annotations": {
+          "image": "StoryboardImageArtifactRefV1",
+          "receipt": "StoryboardImageProviderReceiptV1",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_current_authority_receipts": {
+        "receiver": "self",
+        "annotations": {
+          "return": "tuple[tuple[StoryboardImageProviderReceiptV1, ...], str]"
+        },
+        "doc": null
+      },
+      "_bind_current_authority_sources": {
+        "receiver": "self",
+        "annotations": {
+          "current_receipts": "tuple[StoryboardImageProviderReceiptV1, ...]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_image_set_lineage": {
+        "receiver": "self",
+        "annotations": {
+          "current_receipts": "tuple[StoryboardImageProviderReceiptV1, ...]",
+          "current_purpose": "str",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_image_set_completion": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "binds_paid_operations": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "previous_image_set": "'StoryboardImageSetReceiptV1 | None'",
+          "return": "bool"
+        },
+        "doc": "Bind only live call capabilities or resolver-verified completed claims."
+      },
+      "_binds_paid_image_authority": {
+        "receiver": "self",
+        "annotations": {
+          "paid_authority": "FactoryPaidBudgetAuthorityV2",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "_binds_paid_image_lineage": {
+        "receiver": "self",
+        "annotations": {
+          "paid_authority": "FactoryPaidBudgetAuthorityV2",
+          "previous_image_set": "'StoryboardImageSetReceiptV1 | None'",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "_binds_paid_image_receipts": {
+        "receiver": "self",
+        "annotations": {
+          "paid_authority": "FactoryPaidBudgetAuthorityV2",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "_binds_all_initial_image_receipts": {
+        "receiver": "self",
+        "annotations": {
+          "paid_authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "_binds_unchanged_regen_images": {
+        "receiver": "self",
+        "annotations": {
+          "previous_image_set": "'StoryboardImageSetReceiptV1'",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardCardV1": {
+    "methods": {
+      "_bind_card_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardCardV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSceneV1": {
+    "methods": {
+      "_source_indices_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_scene_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardSceneV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSceneVideoAnchorV1": {
+    "methods": {}
+  },
+  "StoryboardSceneVideoRequestV1": {
+    "methods": {
+      "_bind_request_identity": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardSceneVideoRequestV1'"
+        },
+        "doc": null
+      },
+      "from_verified": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | BaseModel",
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "at_utc": "str",
+          "resolver": "'FactoryPaidBudgetApprovalResolverV2'",
+          "return": "'VerifiedStoryboardSceneVideoRequestV1'"
+        },
+        "doc": null
+      },
+      "_binds_manifest_authority_and_cost_profile": {
+        "receiver": "self",
+        "annotations": {
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "paid_authority": "'FactoryPaidBudgetAuthorityV2'",
+          "cost_profile": "'FactoryCostProfileV1'",
+          "at_utc": "str",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSceneVideoArtifactRefV1": {
+    "methods": {
+      "_opaque_artifact_id": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_relative_storage_key": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_binary_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardSceneVideoArtifactRefV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSceneVideoReceiptV1": {
+    "methods": {
+      "_opaque_provider_job_id": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_receipt_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardSceneVideoReceiptV1'"
+        },
+        "doc": null
+      },
+      "from_verified_request": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | BaseModel",
+          "request": "object",
+          "return": "'StoryboardSceneVideoReceiptV1'"
+        },
+        "doc": null
+      },
+      "binds_verified_request": {
+        "receiver": "self",
+        "annotations": {
+          "request": "object",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "from_historical_evidence": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | BaseModel",
+          "request": "StoryboardSceneVideoRequestV1",
+          "evidence": "object",
+          "return": "'StoryboardSceneVideoReceiptV1'"
+        },
+        "doc": null
+      },
+      "from_reconciled_claim": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | BaseModel",
+          "request": "StoryboardSceneVideoRequestV1",
+          "reconciliation": "object",
+          "return": "'StoryboardSceneVideoReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardBeatSceneVideoProjectionV1": {
+    "methods": {
+      "_opaque_video_artifact_id": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_projection_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardBeatSceneVideoProjectionV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSceneVideoSetReceiptV1": {
+    "methods": {
+      "_tuple_fields": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_complete_scene_video_set": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardSceneVideoSetReceiptV1'"
+        },
+        "doc": null
+      },
+      "_bind_scene_receipt_cardinality": {
+        "receiver": "self",
+        "annotations": {
+          "scene_receipts": "tuple[StoryboardSceneVideoReceiptV1, ...]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_scene_receipt_uniqueness": {
+        "receiver": "self",
+        "annotations": {
+          "scene_receipts": "tuple[StoryboardSceneVideoReceiptV1, ...]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_projection_order": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_projection_sequence": {
+        "receiver": "self",
+        "annotations": {
+          "scene_receipts": "tuple[StoryboardSceneVideoReceiptV1, ...]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "verified_requests": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardBeatSceneProjectionSummaryV1": {
+    "methods": {
+      "_bind_projection_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardBeatSceneProjectionSummaryV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSceneVideoSetSummaryV1": {
+    "methods": {
+      "_projections_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_safe_projection": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardSceneVideoSetSummaryV1'"
+        },
+        "doc": null
+      },
+      "from_receipt": {
+        "receiver": "cls",
+        "annotations": {
+          "receipt": "StoryboardSceneVideoSetReceiptV1",
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "'StoryboardSceneVideoSetSummaryV1'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "receipt": "StoryboardSceneVideoSetReceiptV1",
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardBeatCaptionV1": {
+    "methods": {
+      "_bind_caption_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardBeatCaptionV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardSceneFanInManifestV1": {
+    "methods": {
+      "_audio_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_fan_in": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardSceneFanInManifestV1'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "verified_requests": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryReceiptV3": {
+    "methods": {
+      "_durable_output_url": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_terminal_success": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryReceiptV3'"
+        },
+        "doc": null
+      },
+      "binds_scene_video_set": {
+        "receiver": "self",
+        "annotations": {
+          "receipt": "StoryboardSceneVideoSetReceiptV1",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "binds_chain": {
+        "receiver": "self",
+        "annotations": {
+          "fan_in": "StoryboardSceneFanInManifestV1",
+          "scene_video_set": "StoryboardSceneVideoSetReceiptV1",
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "verified_requests": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryCompletionSummaryV3": {
+    "methods": {
+      "_durable_output_url": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_summary_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryCompletionSummaryV3'"
+        },
+        "doc": null
+      },
+      "from_receipt": {
+        "receiver": "cls",
+        "annotations": {
+          "receipt": "ReelsFactoryReceiptV3",
+          "scene_video_set_summary": "StoryboardSceneVideoSetSummaryV1",
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "'ReelsFactoryCompletionSummaryV3'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "receipt": "ReelsFactoryReceiptV3",
+          "scene_video_set_summary": "StoryboardSceneVideoSetSummaryV1",
+          "manifest": "'StoryboardExecutionManifestV1'",
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardDraftV1": {
+    "methods": {
+      "_cards_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_draft": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardDraftV1'"
+        },
+        "doc": null
+      },
+      "binds_image_set": {
+        "receiver": "self",
+        "annotations": {
+          "image_set": "StoryboardImageSetReceiptV1",
+          "return": "bool"
+        },
+        "doc": "Bind the immutable base set; selections may be server-verified replacements."
+      },
+      "is_valid_successor_of": {
+        "receiver": "self",
+        "annotations": {
+          "previous": "'StoryboardDraftV1'",
+          "replacement_image_set": "StoryboardImageSetReceiptV1 | None",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardApprovalReceiptV1": {
+    "methods": {
+      "_bind_receipt": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardApprovalReceiptV1'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "draft": "StoryboardDraftV1",
+          "image_set": "StoryboardImageSetReceiptV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryPaidCallCardinalityV2": {
+    "methods": {}
+  },
+  "FactoryPaidBudgetAuthorityV2": {
+    "methods": {
+      "_indices_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_exact_phase": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryPaidBudgetAuthorityV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryPaidBudgetApprovalReceiptV2": {
+    "methods": {
+      "_indices_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_receipt": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryPaidBudgetApprovalReceiptV2'"
+        },
+        "doc": null
+      },
+      "structurally_binds": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "authorizes": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "at_utc": "str",
+          "resolver": "FactoryPaidBudgetApprovalResolverV2",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryCostOperationV1": {
+    "methods": {}
+  },
+  "FactoryCostOperationsV1": {
+    "methods": {
+      "_bind_pricing_identities": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryCostOperationsV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryStoryboardDraftCostPolicyV1": {
+    "methods": {}
+  },
+  "FactoryStoryboardRegenCostPolicyV1": {
+    "methods": {}
+  },
+  "FactoryFinalProductionCostPolicyV1": {
+    "methods": {}
+  },
+  "FactoryCostPurposePoliciesV1": {
+    "methods": {}
+  },
+  "FactoryCostProfileV1": {
+    "methods": {
+      "_bind_profile": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryCostProfileV1'"
+        },
+        "doc": null
+      },
+      "is_valid_at": {
+        "receiver": "self",
+        "annotations": {
+          "at_utc": "str",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "worst_case_cost_microunits": {
+        "receiver": "self",
+        "annotations": {
+          "paid_calls": "FactoryPaidCallCardinalityV2",
+          "return": "int"
+        },
+        "doc": "Price the exact no-retry paid mask at each operation's unit ceiling."
+      }
+    }
+  },
+  "FactoryPaidBudgetResolutionV2": {
+    "methods": {
+      "_bind_resolution": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryPaidBudgetResolutionV2'"
+        },
+        "doc": null
+      },
+      "from_verified": {
+        "receiver": "self",
+        "annotations": {
+          "at_utc": "str",
+          "resolver": "FactoryPaidBudgetApprovalResolverV2",
+          "return": "VerifiedFactoryPaidBudgetAuthorityV2"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryPaidOperationHistoricalEvidenceV2": {
+    "methods": {
+      "_bind_completed_paid_operation": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryPaidOperationHistoricalEvidenceV2'"
+        },
+        "doc": null
+      },
+      "_bind_historical_resolution": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "profile": "FactoryCostProfileV1",
+          "operation_profile": "FactoryCostOperationV1",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_historical_operation_scope": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_historical_image_scope": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_historical_video_scope": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_historical_timeline": {
+        "receiver": "self",
+        "annotations": {
+          "approval": "FactoryPaidBudgetApprovalReceiptV2",
+          "profile": "FactoryCostProfileV1",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_historical_output": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "from_verified": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Mapping[str, Any] | 'FactoryPaidOperationHistoricalEvidenceV2'",
+          "resolver": "FactoryPaidOperationEvidenceResolverV2",
+          "return": "'VerifiedFactoryPaidOperationHistoricalEvidenceV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryProviderAttemptsV3": {
+    "methods": {}
+  },
+  "ReelsFactoryProviderReplaysV3": {
+    "methods": {}
+  },
+  "ReelsFactoryProgressReceiptV3": {
+    "methods": {
+      "_bind_progress": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryProgressReceiptV3'"
+        },
+        "doc": null
+      },
+      "structurally_binds": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryFailureReceiptV3": {
+    "methods": {
+      "_bind_failure": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryFailureReceiptV3'"
+        },
+        "doc": null
+      },
+      "structurally_binds": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardExecutionManifestV1": {
+    "methods": {
+      "_tuple_fields": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_resolved_selections": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardExecutionManifestV1'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "approval": "StoryboardApprovalReceiptV1",
+          "draft": "StoryboardDraftV1",
+          "image_set": "StoryboardImageSetReceiptV1",
+          "authority": "object",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
   }
 }

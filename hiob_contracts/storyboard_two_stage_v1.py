@@ -49,7 +49,13 @@ from .ares_script_revision_v1 import (
 from .url_policy import starts_with_forbidden_artifact_reference
 
 
+import sys
+
 from ._storyboard_wire import (
+    _assert_storage_key,
+    _assert_opaque_artifact_id,
+    _exclude_none,
+    _native_storyboard_model,
     _non_blank_limited,
     _as_json_dict,
     _derive_digest,
@@ -293,72 +299,14 @@ class FactoryPaidOperationEvidenceResolverV2(Protocol):
     ) -> bool: ...
 
 
-def _assert_storage_key(value: str) -> None:
-    lowered = value.lower()
-    if (
-        not value
-        or value != value.strip()
-        or starts_with_forbidden_artifact_reference(lowered)
-        or value.startswith("/")
-        or "\\" in value
-        or "?" in value
-        or "#" in value
-        or "%" in value
-    ):
-        raise ValueError("storage_key must be a relative credential-free storage key")
-    path = PurePosixPath(value)
-    if any(part in {"", ".", ".."} for part in path.parts):
-        raise ValueError("storage_key must not contain empty or traversal segments")
-    if path.as_posix() != value:
-        raise ValueError("storage_key must use canonical POSIX form")
 
 
-def _assert_opaque_artifact_id(value: str) -> None:
-    if value != value.strip() or starts_with_forbidden_artifact_reference(value):
-        raise ValueError("artifact_id must be opaque, not a URL")
 
 
-class StoryboardImageReferenceSnapshotV1(BaseModel):
-    """Strict lossless projection of one approved BeatFramePlanV1 reference."""
-
-    model_config = _FROZEN_STRICT
-
-    owner: Literal["parzifal", "artemis"]
-    workspace_id: NonBlankStr
-    master_id: NonBlankStr
-    version: RevisionInt
-    approval_status: Literal["approved"]
-    storage_key: NonBlankStr
-    content_digest: DigestStr
-    ref_kind: Literal["character", "product", "evidence"]
-    subject_id: NonBlankStr
-    label: NonBlankStr
-    url: Literal[None]
-    source_run_id: str | None
-
-    @field_validator("storage_key")
-    @classmethod
-    def _credential_free_storage_key(cls, value: str) -> str:
-        _assert_storage_key(value)
-        return value
-
-    @model_validator(mode="after")
-    def _bind_reference_owner(self) -> "StoryboardImageReferenceSnapshotV1":
-        if self.ref_kind == "character" and self.owner != "parzifal":
-            raise ValueError("character references must be owned by parzifal")
-        if self.ref_kind in {"product", "evidence"} and self.owner != "artemis":
-            raise ValueError("product/evidence references must be owned by artemis")
-        return self
+StoryboardImageReferenceSnapshotV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardImageReferenceSnapshotV1")
 
 
-class StoryboardImagePlannedReferenceV1(BaseModel):
-    """Strict provider-order reference projection from BeatFramePlanV1."""
-
-    model_config = _FROZEN_STRICT
-
-    role: Literal["lead", "co_star", "product", "evidence"]
-    required: StrictBool
-    snapshot: StoryboardImageReferenceSnapshotV1
+StoryboardImagePlannedReferenceV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardImagePlannedReferenceV1")
 
 
 class StoryboardImageFramePlanV1(BaseModel):
@@ -762,56 +710,10 @@ class StoryboardImageProviderReceiptV1(BaseModel):
         )
 
 
-class StoryboardImageArtifactRefV1(BaseModel):
-    """Server-only rich still reference; signed preview URLs are forbidden."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["StoryboardImageArtifactRef.v1"]
-    source_beat_index: StoryboardBeatIndex
-    artifact_id: ArtifactId
-    storage_key: NonBlankStr
-    sha256: DigestStr
-    mime: ImageMime
-    width: PositiveDimension
-    height: PositiveDimension
-    provider_receipt_digest: DigestStr
-    frame_plan_digest: DigestStr
-    generation_nonce: UuidStr
-    artifact_digest: DigestStr
-
-    @field_validator("artifact_id")
-    @classmethod
-    def _opaque_artifact_id(cls, value: str) -> str:
-        _assert_opaque_artifact_id(value)
-        return value
-
-    @field_validator("storage_key")
-    @classmethod
-    def _relative_storage_key(cls, value: str) -> str:
-        _assert_storage_key(value)
-        return value
-
-    @model_validator(mode="after")
-    def _bind_binary_digest(self) -> "StoryboardImageArtifactRefV1":
-        if self.artifact_digest != self.sha256:
-            raise ValueError("artifact_digest must equal sha256")
-        return self
+StoryboardImageArtifactRefV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardImageArtifactRefV1")
 
 
-class StoryboardSelectedArtifactV1(BaseModel):
-    """Browser-safe artifact identity used by provider-free edit commands."""
-
-    model_config = _FROZEN_STRICT
-
-    artifact_id: ArtifactId
-    artifact_digest: DigestStr
-
-    @field_validator("artifact_id")
-    @classmethod
-    def _opaque_artifact_id(cls, value: str) -> str:
-        _assert_opaque_artifact_id(value)
-        return value
+StoryboardSelectedArtifactV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardSelectedArtifactV1")
 
 
 class StoryboardImageSetReceiptV1(BaseModel):
@@ -1132,79 +1034,13 @@ class StoryboardImageSetReceiptV1(BaseModel):
         return True
 
 
-class StoryboardCardV1(BaseModel):
-    """One editor card with immutable source identity and mutable presentation."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["StoryboardCard.v1"]
-    source_beat_index: StoryboardBeatIndex
-    sequence_index: StoryboardBeatIndex
-    scene_id: SceneId
-    script_text: ScriptText
-    voice_text: VoiceText
-    caption_text: CaptionText
-    duration_ms: StoryboardBeatDurationMs
-    image_prompt: PromptOverride
-    beat_identity_digest: DigestStr
-    prompt_override: PromptOverride | None
-    crop_mode: StoryboardCropMode
-    focal_x_basis_points: BasisPoints
-    focal_y_basis_points: BasisPoints
-    motion_note: MotionNote | None
-    selected_artifact: StoryboardSelectedArtifactV1
-    card_digest: DigestStr
-
-    @model_validator(mode="after")
-    def _bind_card_digest(self) -> "StoryboardCardV1":
-        if self.card_digest != derive_storyboard_card_digest_v1(self):
-            raise ValueError("card_digest does not match storyboard card")
-        return self
+StoryboardCardV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardCardV1")
 
 
-class StoryboardSceneV1(BaseModel):
-    """One contiguous scene run anchored to its first approved card."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["StoryboardScene.v1"]
-    scene_id: SceneId
-    sequence_index: StoryboardBeatIndex
-    source_beat_indices: tuple[StoryboardBeatIndex, ...] = Field(
-        min_length=1,
-        max_length=16,
-    )
-    duration_ms: StoryboardSceneDurationMs
-    anchor_selected_artifact: StoryboardSelectedArtifactV1
-    scene_digest: DigestStr
-
-    @field_validator("source_beat_indices", mode="before")
-    @classmethod
-    def _source_indices_tuple(cls, value: Any) -> Any:
-        return tuple(value) if isinstance(value, list) else value
-
-    @model_validator(mode="after")
-    def _bind_scene_digest(self) -> "StoryboardSceneV1":
-        if len(self.source_beat_indices) != len(set(self.source_beat_indices)):
-            raise ValueError("scene source beat indices must be unique")
-        if self.scene_digest != derive_storyboard_scene_digest_v1(self):
-            raise ValueError("scene_digest does not match storyboard scene")
-        return self
+StoryboardSceneV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardSceneV1")
 
 
-class StoryboardSceneVideoAnchorV1(BaseModel):
-    """Provider-free visual fields from the first approved card in one scene."""
-
-    model_config = _FROZEN_STRICT
-
-    source_beat_index: StoryboardBeatIndex
-    beat_identity_digest: DigestStr
-    prompt_override: PromptOverride | None
-    crop_mode: StoryboardCropMode
-    focal_x_basis_points: BasisPoints
-    focal_y_basis_points: BasisPoints
-    motion_note: MotionNote | None
-    selected_artifact: StoryboardSelectedArtifactV1
+StoryboardSceneVideoAnchorV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardSceneVideoAnchorV1")
 
 
 class StoryboardSceneVideoRequestV1(BaseModel):
@@ -1478,38 +1314,7 @@ def _build_storyboard_scene_v1(
     return StoryboardSceneV1.model_validate(body)
 
 
-class StoryboardSceneVideoArtifactRefV1(BaseModel):
-    """Immutable durable artifact produced for one approved scene."""
-
-    model_config = _FROZEN_STRICT
-
-    artifact_id: ArtifactId
-    storage_key: NonBlankStr
-    sha256: DigestStr
-    mime: Literal["video/mp4"]
-    bytes_len: PositiveSafeInt
-    duration_ms: StoryboardProviderDurationMs
-    width: PositiveDimension
-    height: PositiveDimension
-    artifact_digest: DigestStr
-
-    @field_validator("artifact_id")
-    @classmethod
-    def _opaque_artifact_id(cls, value: str) -> str:
-        _assert_opaque_artifact_id(value)
-        return value
-
-    @field_validator("storage_key")
-    @classmethod
-    def _relative_storage_key(cls, value: str) -> str:
-        _assert_storage_key(value)
-        return value
-
-    @model_validator(mode="after")
-    def _bind_binary_digest(self) -> "StoryboardSceneVideoArtifactRefV1":
-        if self.artifact_digest != self.sha256:
-            raise ValueError("artifact_digest must equal sha256")
-        return self
+StoryboardSceneVideoArtifactRefV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardSceneVideoArtifactRefV1")
 
 
 class StoryboardSceneVideoReceiptV1(BaseModel):
@@ -1600,34 +1405,7 @@ class StoryboardSceneVideoReceiptV1(BaseModel):
         )
 
 
-class StoryboardBeatSceneVideoProjectionV1(BaseModel):
-    """One card's deterministic reference to its scene's shared video."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["StoryboardBeatSceneVideoProjection.v1"]
-    sequence_index: StoryboardBeatIndex
-    source_beat_index: StoryboardBeatIndex
-    scene_sequence_index: StoryboardBeatIndex
-    scene_digest: DigestStr
-    video_artifact_id: ArtifactId
-    video_artifact_digest: DigestStr
-    repeat_index: StoryboardBeatIndex
-    projection_digest: DigestStr
-
-    @field_validator("video_artifact_id")
-    @classmethod
-    def _opaque_video_artifact_id(cls, value: str) -> str:
-        _assert_opaque_artifact_id(value)
-        return value
-
-    @model_validator(mode="after")
-    def _bind_projection_digest(self) -> "StoryboardBeatSceneVideoProjectionV1":
-        if self.projection_digest != (
-            derive_storyboard_beat_scene_video_projection_digest_v1(self)
-        ):
-            raise ValueError("projection_digest does not match beat scene projection")
-        return self
+StoryboardBeatSceneVideoProjectionV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardBeatSceneVideoProjectionV1")
 
 
 class StoryboardSceneVideoSetReceiptV1(BaseModel):
@@ -1844,26 +1622,7 @@ class StoryboardSceneVideoSetReceiptV1(BaseModel):
         return True
 
 
-class StoryboardBeatSceneProjectionSummaryV1(BaseModel):
-    """Browser-safe 16-to-N scene mapping without artifact/provider identity."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["StoryboardBeatSceneProjectionSummary.v1"]
-    sequence_index: StoryboardBeatIndex
-    source_beat_index: StoryboardBeatIndex
-    scene_sequence_index: StoryboardBeatIndex
-    scene_digest: DigestStr
-    repeat_index: StoryboardBeatIndex
-    projection_digest: DigestStr
-
-    @model_validator(mode="after")
-    def _bind_projection_digest(self) -> "StoryboardBeatSceneProjectionSummaryV1":
-        if self.projection_digest != (
-            derive_storyboard_beat_scene_projection_summary_digest_v1(self)
-        ):
-            raise ValueError("projection_digest does not match safe scene projection")
-        return self
+StoryboardBeatSceneProjectionSummaryV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardBeatSceneProjectionSummaryV1")
 
 
 class StoryboardSceneVideoSetSummaryV1(BaseModel):
@@ -1986,23 +1745,7 @@ class StoryboardSceneVideoSetSummaryV1(BaseModel):
         )
 
 
-class StoryboardBeatCaptionV1(BaseModel):
-    """One approved beat caption retained independently from scene grouping."""
-
-    model_config = _FROZEN_STRICT
-
-    contract_version: Literal["StoryboardBeatCaption.v1"]
-    source_beat_index: StoryboardBeatIndex
-    sequence_index: StoryboardBeatIndex
-    text_content: CaptionText
-    duration_ms: StoryboardBeatDurationMs
-    caption_digest: DigestStr
-
-    @model_validator(mode="after")
-    def _bind_caption_digest(self) -> "StoryboardBeatCaptionV1":
-        if self.caption_digest != derive_storyboard_beat_caption_digest_v1(self):
-            raise ValueError("caption_digest does not match beat caption")
-        return self
+StoryboardBeatCaptionV1 = _native_storyboard_model(sys.modules[__name__], "StoryboardBeatCaptionV1")
 
 
 class StoryboardSceneFanInManifestV1(BaseModel):
@@ -2516,19 +2259,7 @@ class StoryboardApprovalReceiptV1(BaseModel):
         )
 
 
-class FactoryPaidCallCardinalityV2(BaseModel):
-    """Zero-capable lane ceilings with no implicit retry or fallback spend."""
-
-    model_config = _FROZEN_STRICT
-
-    script: Annotated[int, Field(ge=0, le=1)]
-    image: Annotated[int, Field(ge=0, le=16)]
-    video: Annotated[int, Field(ge=0, le=16)]
-    voice: Annotated[int, Field(ge=0, le=16)]
-    render: Annotated[int, Field(ge=0, le=1)]
-    retries: Literal[0]
-    fallbacks: Literal[0]
-    character_lock: Literal[0]
+FactoryPaidCallCardinalityV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidCallCardinalityV2")
 
 
 def factory_paid_call_cardinality_v2(
@@ -2899,16 +2630,7 @@ class FactoryPaidBudgetApprovalReceiptV2(BaseModel):
         )
 
 
-class FactoryCostOperationV1(BaseModel):
-    """One priced provider operation with an explicit billing identity."""
-
-    model_config = _FROZEN_STRICT
-
-    provider: NonBlankStr
-    model: NonBlankStr
-    billing_unit: Literal["call", "second", "character"]
-    rate_microunits: PositiveSafeInt
-    max_units_per_operation: PositiveSafeInt
+FactoryCostOperationV1 = _native_storyboard_model(sys.modules[__name__], "FactoryCostOperationV1")
 
 
 _FACTORY_COST_OPERATION_POLICY_V1: dict[
@@ -2971,44 +2693,16 @@ class FactoryCostOperationsV1(BaseModel):
         return self
 
 
-class FactoryStoryboardDraftCostPolicyV1(BaseModel):
-    model_config = _FROZEN_STRICT
-
-    script: Literal[1]
-    image: Literal[16]
-    video: Literal[0]
-    voice: Literal[16]
-    render: Literal[0]
+FactoryStoryboardDraftCostPolicyV1 = _native_storyboard_model(sys.modules[__name__], "FactoryStoryboardDraftCostPolicyV1")
 
 
-class FactoryStoryboardRegenCostPolicyV1(BaseModel):
-    model_config = _FROZEN_STRICT
-
-    script: Literal[0]
-    image: Literal["selected"]
-    video: Literal[0]
-    voice: Literal[0]
-    render: Literal[0]
+FactoryStoryboardRegenCostPolicyV1 = _native_storyboard_model(sys.modules[__name__], "FactoryStoryboardRegenCostPolicyV1")
 
 
-class FactoryFinalProductionCostPolicyV1(BaseModel):
-    model_config = _FROZEN_STRICT
-
-    script: Literal[0]
-    image: Literal[0]
-    video: Literal["approved_scene_count"]
-    voice: Literal[0]
-    render: Literal[1]
+FactoryFinalProductionCostPolicyV1 = _native_storyboard_model(sys.modules[__name__], "FactoryFinalProductionCostPolicyV1")
 
 
-class FactoryCostPurposePoliciesV1(BaseModel):
-    """Exact purpose selectors used by the current two-stage factory."""
-
-    model_config = _FROZEN_STRICT
-
-    storyboard_draft: FactoryStoryboardDraftCostPolicyV1
-    storyboard_regen: FactoryStoryboardRegenCostPolicyV1
-    final_production: FactoryFinalProductionCostPolicyV1
+FactoryCostPurposePoliciesV1 = _native_storyboard_model(sys.modules[__name__], "FactoryCostPurposePoliciesV1")
 
 
 class FactoryCostProfileV1(BaseModel):
@@ -3487,28 +3181,10 @@ def _image_receipt_binds_operation_proof_v2(
     return _historical_evidence_binds_image_receipt_v2(evidence, receipt)
 
 
-class ReelsFactoryProviderAttemptsV3(BaseModel):
-    """Phase-local paid attempts with hard global lane ceilings."""
-
-    model_config = _FROZEN_STRICT
-
-    script: Annotated[int, Field(ge=0, le=1)]
-    image: Annotated[int, Field(ge=0, le=16)]
-    video: Annotated[int, Field(ge=0, le=16)]
-    voice: Annotated[int, Field(ge=0, le=16)]
-    render: Annotated[int, Field(ge=0, le=1)]
+ReelsFactoryProviderAttemptsV3 = _native_storyboard_model(sys.modules[__name__], "ReelsFactoryProviderAttemptsV3")
 
 
-class ReelsFactoryProviderReplaysV3(BaseModel):
-    """Paid V3 execution has no replay budget in any provider lane."""
-
-    model_config = _FROZEN_STRICT
-
-    script: Literal[0]
-    image: Literal[0]
-    video: Literal[0]
-    voice: Literal[0]
-    render: Literal[0]
+ReelsFactoryProviderReplaysV3 = _native_storyboard_model(sys.modules[__name__], "ReelsFactoryProviderReplaysV3")
 
 
 ReelsFactoryProgressStageV3 = Literal["script", "image", "video", "voice", "render"]

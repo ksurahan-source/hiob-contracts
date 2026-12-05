@@ -29,6 +29,7 @@ pub mod brand;
     feature = "audio_clip",
     feature = "visual_materialization",
     feature = "star_reels_view_v1",
+    feature = "storyboard_wire",
     feature = "beat_coverage",
     feature = "ares_script_revision_v1",
     feature = "artemis_product_lock_v1",
@@ -464,6 +465,7 @@ pub mod reels_receipts;
 #[cfg(any(
     test,
     feature = "star_reels_view_v1",
+    feature = "storyboard_wire",
     feature = "factory_paid_budget_authority_v1",
     feature = "overnight_first_customer_v2",
     feature = "all_beat_video",
@@ -820,9 +822,16 @@ fn populate_star_view(m: &Bound<'_, PyModule>) -> PyResult<()> {
     star_view::install(m)
 }
 
-#[cfg(any(test,feature="storyboard_wire"))]
-#[path="storyboard/digests.rs"]
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/digests.rs"]
 pub mod storyboard_digests;
-#[cfg(feature="storyboard_wire")]
-#[pymodule(name="_storyboard_wire")]
-fn populate_storyboard_wire(m:&Bound<'_,PyModule>)->PyResult<()>{storyboard_digests::install(m)}
+#[cfg(feature = "storyboard_wire")]
+#[pymodule(name = "_storyboard_wire")]
+fn populate_storyboard_wire(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    storyboard_digests::install(m)?;
+    storyboard_models::install(m)
+}
+
+#[cfg(any(test, feature = "storyboard_wire"))]
+#[path = "storyboard/models.rs"]
+mod storyboard_models;
