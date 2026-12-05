@@ -152,6 +152,34 @@ binding = "PyO3"
 features = ["parzifal_voice_envelope_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.__init__"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["package_hiob_contracts"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.factory.__init__"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["package_hiob_contracts_factory"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.planets.__init__"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["package_hiob_contracts_planets"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.planets.ares.__init__"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["package_hiob_contracts_planets_ares"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

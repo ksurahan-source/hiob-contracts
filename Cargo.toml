@@ -9,6 +9,10 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+package_hiob_contracts_planets_ares=[]
+package_hiob_contracts_planets=[]
+package_hiob_contracts_factory=[]
+package_hiob_contracts=[]
 parzifal_voice_envelope_v1 = []
 accepted_identity_receipt_v1 = []
 render_persistence_v1 = []
