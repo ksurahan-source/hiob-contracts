@@ -372,7 +372,7 @@ mod tests {
                 if let Some(want) = case.get_item("errors")? {
                     let err = parsed.unwrap_err();
                     assert!(
-                        err.is_instance(py, &py.import("pydantic")?.getattr("ValidationError")?)?
+                        err.is_instance(py, &py.import("pydantic")?.getattr("ValidationError")?)
                     );
                     let got = err.value(py).call_method0("errors")?;
                     assert_eq!(got.len()?, want.len()?);
