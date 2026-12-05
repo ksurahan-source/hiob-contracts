@@ -160,20 +160,20 @@ fn derive_storyboard_phase_a_completion_summary_digest_v1(value: &Obj<'_>) -> Py
 }
 #[pyfunction]
 fn starreelsviewv1_assert_section_status_pair(obj: &Obj<'_>) -> PyResult<()> {
-    let valid_pair = ((obj.getattr("section")?.eq(&"LockGate")?
+    let valid_pair = (obj.getattr("section")?.eq("LockGate")?
         && matches!(
             obj.getattr("status")?.extract::<String>()?.as_str(),
             "missing" | "awaiting_product_approval" | "revoked" | "digest_drift" | "ready"
         ))
-        || (obj.getattr("section")?.eq(&"ScriptReview")?
-            && obj.getattr("status")?.eq(&"awaiting_script_approval")?)
-        || (obj.getattr("section")?.eq(&"PlanReview")?
-            && obj.getattr("status")?.eq(&"awaiting_plan_approval")?)
-        || (obj.getattr("section")?.eq(&"RunStatus")?
+        || (obj.getattr("section")?.eq("ScriptReview")?
+            && obj.getattr("status")?.eq("awaiting_script_approval")?)
+        || (obj.getattr("section")?.eq("PlanReview")?
+            && obj.getattr("status")?.eq("awaiting_plan_approval")?)
+        || (obj.getattr("section")?.eq("RunStatus")?
             && matches!(
                 obj.getattr("status")?.extract::<String>()?.as_str(),
                 "pending" | "rendering" | "ready" | "failed"
-            )));
+            ));
     if !(valid_pair) {
         return Err(PyValueError::new_err(
             "section does not match durable status",
@@ -187,15 +187,15 @@ fn starreelsviewv1_assert_review_shape(
     reviewing: bool,
     product_review: bool,
 ) -> PyResult<()> {
-    if (!(reviewing) && !(product_review)) {
-        if (!obj.getattr("stage_output")?.is_none() || !obj.getattr("review_digest")?.is_none()) {
+    if !(reviewing) && !(product_review) {
+        if !obj.getattr("stage_output")?.is_none() || !obj.getattr("review_digest")?.is_none() {
             return Err(PyValueError::new_err(
                 "non-review state cannot carry review-only fields",
             ));
         }
         return Ok(());
     }
-    if (obj.getattr("stage_output")?.is_none() || obj.getattr("review_digest")?.is_none()) {
+    if obj.getattr("stage_output")?.is_none() || obj.getattr("review_digest")?.is_none() {
         return Err(PyValueError::new_err(
             "review state requires stage_output and review_digest",
         ));
@@ -204,7 +204,7 @@ fn starreelsviewv1_assert_review_shape(
         obj.call_method0("_assert_product_review_shape")?;
         return Ok(());
     }
-    if (!obj.getattr("provider_call")?.eq(&"confirmed")? || !obj.getattr("error")?.is_none()) {
+    if !obj.getattr("provider_call")?.eq("confirmed")? || !obj.getattr("error")?.is_none() {
         return Err(PyValueError::new_err(
             "review state requires one confirmed script call",
         ));
@@ -232,7 +232,7 @@ fn starreelsviewv1_assert_product_review_shape(obj: &Obj<'_>) -> PyResult<()> {
             "product review digest does not bind the draft",
         ));
     }
-    if (!obj.getattr("provider_call")?.eq(&"none")? || !obj.getattr("error")?.is_none()) {
+    if !obj.getattr("provider_call")?.eq("none")? || !obj.getattr("error")?.is_none() {
         return Err(PyValueError::new_err(
             "product review cannot carry provider work or error",
         ));
@@ -243,22 +243,22 @@ fn starreelsviewv1_assert_product_review_shape(obj: &Obj<'_>) -> PyResult<()> {
 fn starreelsviewv1_assert_error_and_factory_shape(obj: &Obj<'_>, lock_gate: bool) -> PyResult<()> {
     let factory = obj.getattr("receipts")?.getattr("factory")?;
     if lock_gate {
-        if (!obj.getattr("provider_call")?.eq(&"none")? || !factory.is_none()) {
+        if !obj.getattr("provider_call")?.eq("none")? || !factory.is_none() {
             return Err(PyValueError::new_err("LockGate cannot carry provider work"));
         }
         let lock_has_no_error = matches!(
             obj.getattr("status")?.extract::<String>()?.as_str(),
             "ready" | "awaiting_product_approval"
         );
-        if (lock_has_no_error != obj.getattr("error")?.is_none()) {
+        if lock_has_no_error != obj.getattr("error")?.is_none() {
             return Err(PyValueError::new_err(
                 "LockGate error does not match lock state",
             ));
         }
         return Ok(());
     }
-    if obj.getattr("status")?.eq(&"failed")? {
-        if (obj.getattr("error")?.is_none()
+    if obj.getattr("status")?.eq("failed")? {
+        if obj.getattr("error")?.is_none()
             || !(factory.is_instance(
                 &obj.py()
                     .import(MOD)?
@@ -267,7 +267,7 @@ fn starreelsviewv1_assert_error_and_factory_shape(obj: &Obj<'_>, lock_gate: bool
                 &obj.py()
                     .import(MOD)?
                     .getattr("ReelsFactoryFailureReceiptV2")?,
-            )?))
+            )?)
         {
             return Err(PyValueError::new_err(
                 "failed state requires error and failure receipt",
@@ -305,20 +305,19 @@ fn starreelsviewv1_assert_run_receipt_shape(
             "active state requires progress receipt",
         ));
     }
-    if (obj.getattr("section")?.eq(&"RunStatus")?
-        && obj.getattr("status")?.eq(&"ready")?
+    if obj.getattr("section")?.eq("RunStatus")?
+        && obj.getattr("status")?.eq("ready")?
         && !(factory.is_instance(
             &obj.py()
                 .import(MOD)?
                 .getattr("_ReelsFactoryReadyReceiptV1")?,
-        )? || factory
-            .is_instance(&obj.py().import(MOD)?.getattr("ReelsFactoryReceiptV2")?)?))
+        )? || factory.is_instance(&obj.py().import(MOD)?.getattr("ReelsFactoryReceiptV2")?)?)
     {
         return Err(PyValueError::new_err(
             "ready state requires final factory receipt",
         ));
     }
-    if ((reviewing || product_review) && !factory.is_none()) {
+    if (reviewing || product_review) && !factory.is_none() {
         return Err(PyValueError::new_err(
             "review state cannot carry factory receipt",
         ));
@@ -333,7 +332,7 @@ fn storyboardphaseacompletionreceiptv1_assert_completion_authority_scope(
     let authority = obj.getattr("paid_budget_authority")?;
     let script_revision = obj.getattr("ares_script_revision")?;
     let plan_revision = obj.getattr("ares_beat_plan_revision")?;
-    if (!(approval
+    if !(approval
         .call_method1("structurally_binds", (&authority,))?
         .is_truthy()?)
         || !authority.getattr("purpose")?.eq(&obj.getattr("purpose")?)?
@@ -380,7 +379,7 @@ fn storyboardphaseacompletionreceiptv1_assert_completion_authority_scope(
                 "len",
                 (&plan_revision.getattr("beat_plan")?.getattr("beats")?,),
             )?
-            .eq(&16)?)
+            .eq(16)?
     {
         return Err(PyValueError::new_err(
             "Phase-A paid authority does not bind completion scope",
@@ -392,8 +391,8 @@ fn storyboardphaseacompletionreceiptv1_assert_completion_authority_scope(
 fn storyboardphaseacompletionreceiptv1_assert_purpose_lineage(obj: &Obj<'_>) -> PyResult<()> {
     let authority = obj.getattr("paid_budget_authority")?;
     let draft = obj.getattr("output_storyboard_draft")?;
-    if obj.getattr("purpose")?.eq(&"storyboard_draft")? {
-        if (!authority.getattr("plan_digest")?.is_none()
+    if obj.getattr("purpose")?.eq("storyboard_draft")? {
+        if !authority.getattr("plan_digest")?.is_none()
             || !obj.getattr("input_storyboard_draft")?.is_none()
             || !obj.getattr("input_image_set_receipt")?.is_none()
             || !obj.getattr("paid_source_beat_indices")?.eq(&obj
@@ -403,8 +402,8 @@ fn storyboardphaseacompletionreceiptv1_assert_purpose_lineage(obj: &Obj<'_>) -> 
                     "tuple",
                     (&obj.py().import("builtins")?.call_method1("range", (&16,))?,),
                 )?)?
-            || !draft.getattr("revision")?.eq(&1)?
-            || !draft.getattr("parent_draft_digest")?.is_none())
+            || !draft.getattr("revision")?.eq(1)?
+            || !draft.getattr("parent_draft_digest")?.is_none()
         {
             return Err(PyValueError::new_err(
                 "storyboard_draft completion requires initial output",
@@ -414,7 +413,7 @@ fn storyboardphaseacompletionreceiptv1_assert_purpose_lineage(obj: &Obj<'_>) -> 
     }
     let previous = obj.getattr("input_storyboard_draft")?;
     let previous_image_set = obj.getattr("input_image_set_receipt")?;
-    if (previous.is_none()
+    if previous.is_none()
         || previous_image_set.is_none()
         || !(previous
             .call_method1("binds_image_set", (&previous_image_set,))?
@@ -438,7 +437,7 @@ fn storyboardphaseacompletionreceiptv1_assert_purpose_lineage(obj: &Obj<'_>) -> 
                     opt
                 }),
             )?
-            .is_truthy()?))
+            .is_truthy()?)
     {
         return Err(PyValueError::new_err(
             "storyboard_regen input does not bind valid successor",
@@ -479,29 +478,29 @@ fn storyboardphaseacompletionreceiptv1_assert_completion_terminal(obj: &Obj<'_>)
 }
 #[pyfunction]
 fn starreelsviewv3_require_valid_section_status_pair(obj: &Obj<'_>) -> PyResult<()> {
-    let valid_pair = ((obj.getattr("section")?.eq(&"LockGate")?
+    let valid_pair = (obj.getattr("section")?.eq("LockGate")?
         && matches!(
             obj.getattr("status")?.extract::<String>()?.as_str(),
             "missing" | "awaiting_product_approval" | "revoked" | "digest_drift" | "ready"
         ))
-        || (obj.getattr("section")?.eq(&"ScriptReview")?
-            && obj.getattr("status")?.eq(&"awaiting_script_approval")?)
-        || (obj.getattr("section")?.eq(&"PlanReview")?
-            && obj.getattr("status")?.eq(&"awaiting_plan_approval")?)
-        || (obj.getattr("section")?.eq(&"StoryboardReview")?
+        || (obj.getattr("section")?.eq("ScriptReview")?
+            && obj.getattr("status")?.eq("awaiting_script_approval")?)
+        || (obj.getattr("section")?.eq("PlanReview")?
+            && obj.getattr("status")?.eq("awaiting_plan_approval")?)
+        || (obj.getattr("section")?.eq("StoryboardReview")?
             && matches!(
                 obj.getattr("status")?.extract::<String>()?.as_str(),
                 "storyboard_generating" | "awaiting_storyboard_review"
             ))
-        || (obj.getattr("section")?.eq(&"ProductionBudgetApproval")?
+        || (obj.getattr("section")?.eq("ProductionBudgetApproval")?
             && obj
                 .getattr("status")?
-                .eq(&"awaiting_production_budget_approval")?)
-        || (obj.getattr("section")?.eq(&"RunStatus")?
+                .eq("awaiting_production_budget_approval")?)
+        || (obj.getattr("section")?.eq("RunStatus")?
             && matches!(
                 obj.getattr("status")?.extract::<String>()?.as_str(),
                 "pending" | "rendering" | "ready" | "failed"
-            )));
+            ));
     if !(valid_pair) {
         return Err(PyValueError::new_err(
             "section does not match durable status",
@@ -514,7 +513,7 @@ fn starreelsviewv3_bind_legacy_gate(obj: &Obj<'_>) -> PyResult<()> {
     if !obj
         .getattr("budget")?
         .getattr("purpose")?
-        .eq(&"storyboard_draft")?
+        .eq("storyboard_draft")?
     {
         return Err(PyValueError::new_err(
             "legacy pre-storyboard gate requires draft budget purpose",
@@ -525,16 +524,16 @@ fn starreelsviewv3_bind_legacy_gate(obj: &Obj<'_>) -> PyResult<()> {
             "pre-storyboard gate cannot carry storyboard pointer",
         ));
     }
-    if obj.getattr("section")?.eq(&"LockGate")? {
+    if obj.getattr("section")?.eq("LockGate")? {
         obj.call_method0("_bind_lock_gate")?;
         return Ok(());
     }
-    if (obj.getattr("stage_output")?.is_none() || obj.getattr("review_digest")?.is_none()) {
+    if obj.getattr("stage_output")?.is_none() || obj.getattr("review_digest")?.is_none() {
         return Err(PyValueError::new_err(
             "review state requires stage_output and review_digest",
         ));
     }
-    if (!obj.getattr("provider_call")?.eq(&"confirmed")? || !obj.getattr("error")?.is_none()) {
+    if !obj.getattr("provider_call")?.eq("confirmed")? || !obj.getattr("error")?.is_none() {
         return Err(PyValueError::new_err(
             "review state requires one confirmed script call",
         ));
@@ -552,7 +551,7 @@ fn starreelsviewv3_bind_legacy_gate(obj: &Obj<'_>) -> PyResult<()> {
 }
 #[pyfunction]
 fn starreelsviewv3_bind_lock_gate(obj: &Obj<'_>) -> PyResult<()> {
-    let product_review = obj.getattr("status")?.eq(&"awaiting_product_approval")?;
+    let product_review = obj.getattr("status")?.eq("awaiting_product_approval")?;
     if product_review {
         if !(obj
             .getattr("stage_output")?
@@ -574,14 +573,14 @@ fn starreelsviewv3_bind_lock_gate(obj: &Obj<'_>) -> PyResult<()> {
             ));
         }
     } else {
-        if (!obj.getattr("stage_output")?.is_none() || !obj.getattr("review_digest")?.is_none()) {
+        if !obj.getattr("stage_output")?.is_none() || !obj.getattr("review_digest")?.is_none() {
             return Err(PyValueError::new_err(
                 "non-review state cannot carry review-only fields",
             ));
         }
     }
-    if (!obj.getattr("provider_call")?.eq(&"none")?
-        || !obj.getattr("receipts")?.getattr("factory")?.is_none())
+    if !obj.getattr("provider_call")?.eq("none")?
+        || !obj.getattr("receipts")?.getattr("factory")?.is_none()
     {
         return Err(PyValueError::new_err("LockGate cannot carry provider work"));
     }
@@ -589,7 +588,7 @@ fn starreelsviewv3_bind_lock_gate(obj: &Obj<'_>) -> PyResult<()> {
         obj.getattr("status")?.extract::<String>()?.as_str(),
         "ready" | "awaiting_product_approval"
     );
-    if (lock_has_no_error != obj.getattr("error")?.is_none()) {
+    if lock_has_no_error != obj.getattr("error")?.is_none() {
         return Err(PyValueError::new_err(
             "LockGate error does not match lock state",
         ));
@@ -609,20 +608,20 @@ fn starreelsviewv3_bind_storyboard_review(obj: &Obj<'_>) -> PyResult<()> {
             "StoryboardReview budget purpose is invalid",
         ));
     }
-    if (!obj.getattr("provider_call")?.eq(&"confirmed")?
+    if !obj.getattr("provider_call")?.eq("confirmed")?
         || !obj.getattr("error")?.is_none()
         || !(obj.getattr("receipts")?.getattr("factory")?.is_instance(
             &obj.py()
                 .import(MOD)?
                 .getattr("ReelsFactoryProgressReceiptV3")?,
-        )?))
+        )?)
     {
         return Err(PyValueError::new_err(
             "StoryboardReview requires confirmed image work",
         ));
     }
     let pointer = obj.getattr("storyboard")?;
-    if obj.getattr("status")?.eq(&"storyboard_generating")? {
+    if obj.getattr("status")?.eq("storyboard_generating")? {
         obj.call_method1("_bind_storyboard_generating", (&pointer,))?;
         return Ok(());
     }
@@ -634,11 +633,11 @@ fn starreelsviewv3_bind_storyboard_generating(obj: &Obj<'_>, pointer: &Obj<'_>) 
     if obj
         .getattr("budget")?
         .getattr("purpose")?
-        .eq(&"storyboard_draft")?
+        .eq("storyboard_draft")?
     {
-        if (!pointer.is_none()
+        if !pointer.is_none()
             || !obj.getattr("stage_output")?.is_none()
-            || !obj.getattr("review_digest")?.is_none())
+            || !obj.getattr("review_digest")?.is_none()
         {
             return Err(PyValueError::new_err(
                 "storyboard draft generating cannot carry a projection",
@@ -651,14 +650,14 @@ fn starreelsviewv3_bind_storyboard_generating(obj: &Obj<'_>, pointer: &Obj<'_>) 
             "storyboard regen generating requires a pointer",
         ));
     }
-    if (!pointer.getattr("approval_receipt_digest")?.is_none()
-        || !pointer.getattr("execution_manifest_digest")?.is_none())
+    if !pointer.getattr("approval_receipt_digest")?.is_none()
+        || !pointer.getattr("execution_manifest_digest")?.is_none()
     {
         return Err(PyValueError::new_err(
             "generating storyboard cannot carry approval or execution manifest",
         ));
     }
-    if (!obj.getattr("stage_output")?.eq(&pointer)? || !obj.getattr("review_digest")?.is_none()) {
+    if !obj.getattr("stage_output")?.eq(pointer)? || !obj.getattr("review_digest")?.is_none() {
         return Err(PyValueError::new_err(
             "regen generating pointer must be echoed without review digest",
         ));
@@ -670,7 +669,7 @@ fn starreelsviewv3_bind_storyboard_ready_for_review(
     obj: &Obj<'_>,
     pointer: &Obj<'_>,
 ) -> PyResult<()> {
-    if (pointer.is_none() || !obj.getattr("stage_output")?.eq(&pointer)?) {
+    if pointer.is_none() || !obj.getattr("stage_output")?.eq(pointer)? {
         return Err(PyValueError::new_err(
             "storyboard review requires the current storyboard pointer",
         ));
@@ -700,14 +699,14 @@ fn starreelsviewv3_bind_production_budget_gate(obj: &Obj<'_>) -> PyResult<()> {
     if !obj
         .getattr("budget")?
         .getattr("purpose")?
-        .eq(&"final_production")?
+        .eq("final_production")?
     {
         return Err(PyValueError::new_err(
             "ProductionBudgetApproval budget purpose is invalid",
         ));
     }
     let pointer = obj.getattr("storyboard")?;
-    if (pointer.is_none() || !obj.getattr("stage_output")?.eq(&pointer)?) {
+    if pointer.is_none() || !obj.getattr("stage_output")?.eq(&pointer)? {
         return Err(PyValueError::new_err(
             "production budget gate requires storyboard pointer",
         ));
@@ -739,9 +738,9 @@ fn starreelsviewv3_bind_production_budget_gate(obj: &Obj<'_>) -> PyResult<()> {
             "unapproved final budget cannot carry authority digest",
         ));
     }
-    if (!obj.getattr("provider_call")?.eq(&"none")?
+    if !obj.getattr("provider_call")?.eq("none")?
         || !obj.getattr("error")?.is_none()
-        || !obj.getattr("receipts")?.getattr("factory")?.is_none())
+        || !obj.getattr("receipts")?.getattr("factory")?.is_none()
     {
         return Err(PyValueError::new_err(
             "production budget gate cannot carry provider work",
@@ -754,7 +753,7 @@ fn starreelsviewv3_bind_two_stage_run(obj: &Obj<'_>) -> PyResult<()> {
     if !obj
         .getattr("budget")?
         .getattr("purpose")?
-        .eq(&"final_production")?
+        .eq("final_production")?
     {
         return Err(PyValueError::new_err(
             "RunStatus budget purpose must be final_production",
@@ -777,15 +776,15 @@ fn starreelsviewv3_bind_two_stage_run(obj: &Obj<'_>) -> PyResult<()> {
 }
 #[pyfunction]
 fn starreelsviewv3_bind_two_stage_pointer(obj: &Obj<'_>, pointer: &Obj<'_>) -> PyResult<()> {
-    if (pointer.is_none()
+    if pointer.is_none()
         || pointer.getattr("approval_receipt_digest")?.is_none()
-        || pointer.getattr("execution_manifest_digest")?.is_none())
+        || pointer.getattr("execution_manifest_digest")?.is_none()
     {
         return Err(PyValueError::new_err(
             "RunStatus requires approved execution manifest pointer",
         ));
     }
-    if (!obj.getattr("stage_output")?.is_none() || !obj.getattr("review_digest")?.is_none()) {
+    if !obj.getattr("stage_output")?.is_none() || !obj.getattr("review_digest")?.is_none() {
         return Err(PyValueError::new_err(
             "RunStatus cannot carry review-only fields",
         ));
@@ -794,13 +793,13 @@ fn starreelsviewv3_bind_two_stage_pointer(obj: &Obj<'_>, pointer: &Obj<'_>) -> P
 }
 #[pyfunction]
 fn starreelsviewv3_bind_two_stage_error(obj: &Obj<'_>) -> PyResult<()> {
-    if obj.getattr("status")?.eq(&"failed")? {
-        if (obj.getattr("error")?.is_none()
+    if obj.getattr("status")?.eq("failed")? {
+        if obj.getattr("error")?.is_none()
             || !(obj.getattr("receipts")?.getattr("factory")?.is_instance(
                 &obj.py()
                     .import(MOD)?
                     .getattr("ReelsFactoryFailureReceiptV3")?,
-            )?))
+            )?)
         {
             return Err(PyValueError::new_err(
                 "failed state requires error and failure receipt",
@@ -829,12 +828,12 @@ fn starreelsviewv3_bind_two_stage_factory(obj: &Obj<'_>) -> PyResult<()> {
             "active state requires progress receipt",
         ));
     }
-    if (obj.getattr("status")?.eq(&"ready")?
+    if obj.getattr("status")?.eq("ready")?
         && !(obj.getattr("receipts")?.getattr("factory")?.is_instance(
             &obj.py()
                 .import(MOD)?
                 .getattr("ReelsFactoryCompletionSummaryV3")?,
-        )?))
+        )?)
     {
         return Err(PyValueError::new_err(
             "ready state requires final factory summary",
@@ -848,11 +847,11 @@ fn starreelsviewv3_bind_paid_budget_evidence(obj: &Obj<'_>) -> PyResult<()> {
         .getattr("receipts")?
         .getattr("paid_budget_approval_receipt")?;
     let authority = obj.getattr("receipts")?.getattr("paid_budget_authority")?;
-    if obj.getattr("section")?.eq(&"ProductionBudgetApproval")? {
+    if obj.getattr("section")?.eq("ProductionBudgetApproval")? {
         obj.call_method1("_bind_unapproved_budget_evidence", (&approval, &authority))?;
         return Ok(());
     }
-    if (approval.is_none() || authority.is_none()) {
+    if approval.is_none() || authority.is_none() {
         return Err(PyValueError::new_err(
             "V3 purpose state requires a complete paid budget pair",
         ));
@@ -869,12 +868,12 @@ fn starreelsviewv3_bind_unapproved_budget_evidence(
     approval: &Obj<'_>,
     authority: &Obj<'_>,
 ) -> PyResult<()> {
-    if (!approval.is_none()
+    if !approval.is_none()
         || !authority.is_none()
         || !obj
             .getattr("budget")?
             .getattr("paid_budget_authority_digest")?
-            .is_none())
+            .is_none()
     {
         return Err(PyValueError::new_err(
             "unapproved final budget cannot carry paid budget pair or authority",
@@ -926,7 +925,7 @@ fn starreelsviewv3_bind_paid_authority_budget(
             (),
             Some(&{
                 let opt = PyDict::new(obj.py());
-                opt.set_item("mode", &"python")?;
+                opt.set_item("mode", "python")?;
                 opt
             }),
         )?
@@ -936,7 +935,7 @@ fn starreelsviewv3_bind_paid_authority_budget(
             "paid authority calls do not match view budget",
         ));
     }
-    if (!authority
+    if !authority
         .getattr("all_beat_count")?
         .eq(&obj.getattr("budget")?.getattr("all_beat_count")?)?
         || !authority
@@ -944,7 +943,7 @@ fn starreelsviewv3_bind_paid_authority_budget(
             .eq(&obj.getattr("budget")?.getattr("storyboard_scene_count")?)?
         || !authority.getattr("authority_digest")?.eq(&obj
             .getattr("budget")?
-            .getattr("paid_budget_authority_digest")?)?)
+            .getattr("paid_budget_authority_digest")?)?
     {
         return Err(PyValueError::new_err(
             "paid authority does not bind the current view budget",
@@ -958,30 +957,30 @@ fn starreelsviewv3_bind_paid_authority_storyboard(
     authority: &Obj<'_>,
     pointer: &Obj<'_>,
 ) -> PyResult<()> {
-    if authority.getattr("purpose")?.eq(&"storyboard_regen")? {
+    if authority.getattr("purpose")?.eq("storyboard_regen")? {
         if pointer.is_none() {
             return Err(PyValueError::new_err(
                 "regen authority requires current storyboard",
             ));
         }
-        if (obj.getattr("status")?.eq(&"storyboard_generating")?
+        if obj.getattr("status")?.eq("storyboard_generating")?
             && !authority
                 .getattr("storyboard_draft_digest")?
-                .eq(&pointer.getattr("storyboard_digest")?)?)
+                .eq(&pointer.getattr("storyboard_digest")?)?
         {
             return Err(PyValueError::new_err(
                 "regen authority does not bind current storyboard",
             ));
         }
     }
-    if (authority.getattr("purpose")?.eq(&"final_production")?
+    if authority.getattr("purpose")?.eq("final_production")?
         && (pointer.is_none()
             || !authority
                 .getattr("storyboard_draft_digest")?
                 .eq(&pointer.getattr("storyboard_digest")?)?
             || !authority
                 .getattr("storyboard_approval_receipt_digest")?
-                .eq(&pointer.getattr("approval_receipt_digest")?)?))
+                .eq(&pointer.getattr("approval_receipt_digest")?)?)
     {
         return Err(PyValueError::new_err(
             "final authority does not bind approved storyboard",
@@ -1017,7 +1016,7 @@ fn starreelsviewv3_bind_phase_a_completion_summary(obj: &Obj<'_>) -> PyResult<()
         ));
     }
     obj.call_method1("_bind_phase_a_summary_lineage", (&summary, &pointer))?;
-    if obj.getattr("section")?.eq(&"StoryboardReview")? {
+    if obj.getattr("section")?.eq("StoryboardReview")? {
         obj.call_method1("_bind_phase_a_review_authority", (&summary, &pointer))?;
     }
     Ok(())
@@ -2369,6 +2368,12 @@ mod tests {
     use super::*;
     #[test]
     fn projection_approval_and_budget_evidence() {
-        Python::attach(|py| crate::model_cases::check(&py.import(MOD)?,include_str!("../tests/native/star-reels-models.json"))).unwrap();
+        Python::attach(|py| {
+            crate::model_cases::check(
+                &py.import(MOD)?,
+                include_str!("../tests/native/star-reels-models.json"),
+            )
+        })
+        .unwrap();
     }
 }
