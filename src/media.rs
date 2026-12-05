@@ -413,7 +413,15 @@ mod tests {
                     PyTuple::new(py, at("args")?.try_iter()?.collect::<PyResult<Vec<_>>>()?)?;
                 let result = c.call_method1(at("method")?.extract::<String>()?, args);
                 if let Some(error) = row.get_item("error")? {
-                    assert!(result.unwrap_err().get_type(py).name()?.eq(error)?, "{row}");
+                    assert!(
+                        result
+                            .unwrap_err()
+                            .get_type(py)
+                            .name()?
+                            .as_any()
+                            .eq(error)?,
+                        "{row}"
+                    );
                     continue;
                 }
                 let value = result?;
@@ -421,7 +429,12 @@ mod tests {
                 let validation = value.call_method0("validate");
                 if let Some(error) = row.get_item("validate_error")? {
                     assert!(
-                        validation.unwrap_err().get_type(py).name()?.eq(error)?,
+                        validation
+                            .unwrap_err()
+                            .get_type(py)
+                            .name()?
+                            .as_any()
+                            .eq(error)?,
                         "{row}"
                     );
                 } else {
