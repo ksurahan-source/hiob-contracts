@@ -6563,5 +6563,87 @@
         "doc": null
       }
     }
+  },
+  "VerifiedFactoryPaidBudgetAuthorityV2": {
+    "doc": "Non-serializable in-process capability minted from current V2 approval.",
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "resolution": "object",
+          "_token": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "authority": {
+        "receiver": "self",
+        "annotations": {
+          "return": "FactoryPaidBudgetAuthorityV2"
+        },
+        "doc": null
+      },
+      "cost_profile": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryCostProfileV1'"
+        },
+        "doc": null
+      },
+      "approval_receipt": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryPaidBudgetApprovalReceiptV2'"
+        },
+        "doc": null
+      },
+      "__setattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "_value": "object",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__delattr__": {
+        "receiver": "self",
+        "annotations": {
+          "_name": "str",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__copy__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__deepcopy__": {
+        "receiver": "self",
+        "annotations": {
+          "_memo": "dict[int, object]",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__reduce_ex__": {
+        "receiver": "self",
+        "annotations": {
+          "_protocol": "int",
+          "return": "object"
+        },
+        "doc": null
+      },
+      "__repr__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      }
+    }
   }
 }

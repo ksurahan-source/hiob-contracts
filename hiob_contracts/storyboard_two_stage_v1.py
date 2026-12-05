@@ -52,6 +52,9 @@ from .url_policy import starts_with_forbidden_artifact_reference
 import sys
 
 from ._storyboard_wire import (
+    _install_authority_capability,
+    _unwrap_verified_factory_paid_budget_authority_v2,
+    _unwrap_verified_factory_paid_budget_resolution_v2,
     _build_storyboard_scene_v1,
     derive_storyboard_scenes_v1,
     _assert_card_permutations,
@@ -1153,79 +1156,7 @@ FactoryPaidCallCardinalityV2 = _native_storyboard_model(sys.modules[__name__], "
 FactoryPaidBudgetAuthorityV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidBudgetAuthorityV2")
 
 
-_VERIFIED_AUTHORITY_TOKEN_V2 = object()
-_VERIFIED_AUTHORITY_REGISTRY_V2: WeakKeyDictionary[object, object] = WeakKeyDictionary()
-
-
-class VerifiedFactoryPaidBudgetAuthorityV2:
-    """Non-serializable in-process capability minted from current V2 approval."""
-
-    __slots__ = ("__weakref__",)
-
-    def __init__(
-        self,
-        resolution: object,
-        *,
-        _token: object,
-    ) -> None:
-        if _token is not _VERIFIED_AUTHORITY_TOKEN_V2:
-            raise TypeError(
-                "verified authority can only be minted by resolution.from_verified"
-            )
-        _VERIFIED_AUTHORITY_REGISTRY_V2[self] = resolution
-
-    @property
-    def authority(self) -> FactoryPaidBudgetAuthorityV2:
-        return _unwrap_verified_factory_paid_budget_authority_v2(self)
-
-    @property
-    def cost_profile(self) -> "FactoryCostProfileV1":
-        return _unwrap_verified_factory_paid_budget_resolution_v2(self).cost_profile
-
-    @property
-    def approval_receipt(self) -> "FactoryPaidBudgetApprovalReceiptV2":
-        return _unwrap_verified_factory_paid_budget_resolution_v2(self).approval_receipt
-
-    def __setattr__(self, _name: str, _value: object) -> None:
-        raise TypeError("verified paid authority is immutable")
-
-    def __delattr__(self, _name: str) -> None:
-        raise TypeError("verified paid authority is immutable")
-
-    def __copy__(self) -> object:
-        raise TypeError("verified paid authority cannot be copied")
-
-    def __deepcopy__(self, _memo: dict[int, object]) -> object:
-        raise TypeError("verified paid authority cannot be copied")
-
-    def __reduce_ex__(self, _protocol: int) -> object:
-        raise TypeError("verified paid authority is not serializable")
-
-    def __repr__(self) -> str:
-        return "VerifiedFactoryPaidBudgetAuthorityV2(<sealed>)"
-
-
-def _unwrap_verified_factory_paid_budget_authority_v2(
-    capability: object,
-) -> FactoryPaidBudgetAuthorityV2:
-    return _unwrap_verified_factory_paid_budget_resolution_v2(
-        capability
-    ).paid_budget_authority
-
-
-def _unwrap_verified_factory_paid_budget_resolution_v2(
-    capability: object,
-) -> "FactoryPaidBudgetResolutionV2":
-    if not isinstance(capability, VerifiedFactoryPaidBudgetAuthorityV2):
-        raise TypeError("execution requires VerifiedFactoryPaidBudgetAuthorityV2")
-    try:
-        resolution = _VERIFIED_AUTHORITY_REGISTRY_V2[capability]
-    except KeyError as exc:
-        raise TypeError("unminted verified paid authority capability") from exc
-    if not isinstance(resolution, FactoryPaidBudgetResolutionV2):
-        raise TypeError("paid authority capability is not profile-resolved")
-    return resolution
-
+_install_authority_capability(sys.modules[__name__])
 
 FactoryPaidBudgetApprovalReceiptV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidBudgetApprovalReceiptV2")
 
@@ -1275,58 +1206,7 @@ FactoryCostPurposePoliciesV1 = _native_storyboard_model(sys.modules[__name__], "
 FactoryCostProfileV1 = _native_storyboard_model(sys.modules[__name__], "FactoryCostProfileV1")
 
 
-class FactoryPaidBudgetResolutionV2(BaseModel):
-    """Exact DB/BFF resolution envelope for a current V2 paid authority."""
-
-    model_config = _FROZEN_STRICT
-
-    approval_receipt: FactoryPaidBudgetApprovalReceiptV2
-    paid_budget_authority: FactoryPaidBudgetAuthorityV2
-    cost_profile: FactoryCostProfileV1
-
-    @model_validator(mode="after")
-    def _bind_resolution(self) -> "FactoryPaidBudgetResolutionV2":
-        authority = self.paid_budget_authority
-        if not self.approval_receipt.structurally_binds(authority):
-            raise ValueError("approval_receipt does not bind paid_budget_authority")
-        profile = self.cost_profile
-        if profile.all_beat_count != 16 or profile.purpose_policies is None:
-            raise ValueError("cost_profile requires current two-stage purpose policies")
-        if (
-            profile.currency != "USD"
-            or authority.currency != "USD"
-            or self.approval_receipt.currency != "USD"
-        ):
-            raise ValueError("V2 paid execution currency requires USD cost truth")
-        if (
-            profile.profile_digest != authority.cost_profile_digest
-            or profile.pricing_policy_revision != authority.pricing_policy_revision
-        ):
-            raise ValueError("cost_profile does not match paid authority")
-        if authority.max_total_cost_microunits != (
-            profile.worst_case_cost_microunits(authority.paid_calls)
-        ):
-            raise ValueError("paid authority cost cap does not match cost_profile")
-        return self
-
-    def from_verified(
-        self,
-        *,
-        at_utc: str,
-        resolver: FactoryPaidBudgetApprovalResolverV2,
-    ) -> VerifiedFactoryPaidBudgetAuthorityV2:
-        if not self.cost_profile.is_valid_at(at_utc):
-            raise ValueError("paid execution requires a current cost profile")
-        if not self.approval_receipt.authorizes(
-            self.paid_budget_authority,
-            at_utc=at_utc,
-            resolver=resolver,
-        ):
-            raise ValueError("authority requires current durable approval")
-        return VerifiedFactoryPaidBudgetAuthorityV2(
-            self,
-            _token=_VERIFIED_AUTHORITY_TOKEN_V2,
-        )
+FactoryPaidBudgetResolutionV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidBudgetResolutionV2")
 
 
 class FactoryPaidOperationHistoricalEvidenceV2(BaseModel):

@@ -455,6 +455,9 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 wrap_pyfunction!(scene_set, m)?,
             ))
         }
+        "FactoryPaidBudgetResolutionV2" => {
+            Some(("_bind_resolution", wrap_pyfunction!(resolution, m)?))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -787,6 +790,17 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 name,
                 "binds",
                 wrap_pyfunction!(scene_set_binds, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "FactoryPaidBudgetResolutionV2" {
+        cls.setattr(
+            "from_verified",
+            crate::classes::instance_method(
+                m,
+                name,
+                "from_verified",
+                wrap_pyfunction!(verify_resolution, m)?.into_any(),
             )?,
         )?;
     }
@@ -2272,4 +2286,73 @@ fn scene_set_binds(
         }
     }
     Ok(true)
+}
+
+#[pyfunction]
+fn resolution<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let authority = obj.getattr("paid_budget_authority")?;
+    let approval = obj.getattr("approval_receipt")?;
+    let profile = obj.getattr("cost_profile")?;
+    check(
+        approval
+            .call_method1("structurally_binds", (&authority,))?
+            .is_truthy()?,
+        "approval_receipt does not bind paid_budget_authority",
+    )?;
+    check(
+        profile.getattr("all_beat_count")?.eq(16)?
+            && !profile.getattr("purpose_policies")?.is_none(),
+        "cost_profile requires current two-stage purpose policies",
+    )?;
+    check(
+        profile.getattr("currency")?.eq("USD")?
+            && authority.getattr("currency")?.eq("USD")?
+            && approval.getattr("currency")?.eq("USD")?,
+        "V2 paid execution currency requires USD cost truth",
+    )?;
+    check(
+        attr_eq(
+            &profile,
+            "profile_digest",
+            &authority,
+            "cost_profile_digest",
+        )? && same(&profile, &authority, &["pricing_policy_revision"])?,
+        "cost_profile does not match paid authority",
+    )?;
+    check(
+        authority
+            .getattr("max_total_cost_microunits")?
+            .eq(profile.call_method1(
+                "worst_case_cost_microunits",
+                (authority.getattr("paid_calls")?,),
+            )?)?,
+        "paid authority cost cap does not match cost_profile",
+    )?;
+    Ok(obj.clone())
+}
+#[pyfunction(signature=(obj,*,at_utc,resolver))]
+fn verify_resolution<'p>(obj: &Obj<'p>, at_utc: &Obj<'p>, resolver: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let canonical = obj
+        .py()
+        .import(MOD)?
+        .getattr("FactoryPaidBudgetResolutionV2")?
+        .call_method1(
+            "model_validate_json",
+            (obj.call_method0("model_dump_json")?,),
+        )?;
+    check(
+        valid_at(&canonical.getattr("cost_profile")?, at_utc)?,
+        "paid execution requires a current cost profile",
+    )?;
+    check(
+        authorizes(
+            &canonical.getattr("approval_receipt")?,
+            &canonical.getattr("paid_budget_authority")?,
+            at_utc,
+            resolver,
+        )?
+        .is_truthy()?,
+        "authority requires current durable approval",
+    )?;
+    crate::storyboard_capabilities::mint_authority(&canonical)
 }
