@@ -1,0 +1,5112 @@
+{
+  "roots": {
+    "AresCreateStoryRequestV4:_assert_authority_scope": {
+      "$model": "AresCreateStoryRequestV4",
+      "fields": {
+        "contract_version": "AresCreateStoryRequest.v4",
+        "scope": {
+          "$model": "AresStoryRequestScopeV4",
+          "fields": {
+            "workspace_id": "ws-story-v4",
+            "run_id": "run-story-v4",
+            "operation_id": "op-story-v4",
+            "idempotency_key": "ares-story-v4:ws-story-v4:run-story-v4:op-story-v4"
+          }
+        },
+        "authority": {
+          "$model": "AresStoryAuthorityBundleV4",
+          "fields": {
+            "janus_product_truth_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "janus",
+                "artifact_type": "product_truth",
+                "artifact_digest": "sha256:56977057f90b942fc916b4ef569c3ddbd0eb03964970b9d7fd9bfc386327beef",
+                "source_output_digest": "sha256:39f730dbf8835a2464e1a5a1afc37796ee113fb22875999a1656ed55ad265b04",
+                "payload_digest": "sha256:5e2010ee78dcfa8f56373023bed2c6da1f896019d1b9c77795a59c4f6c975244",
+                "receipt_id": "janus-product_truth-receipt-v4",
+                "receipt_digest": "sha256:42012754537c5dc332a9235dc10dab58a43f4394bfa4ec4d523f5648a8ae9f5c",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "karma_story_brief_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "karma",
+                "artifact_type": "story_brief",
+                "artifact_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41",
+                "source_output_digest": "sha256:cbcf6db2276d0aea1c3188d57da600e36c16b5aba77f5a1a5776ebf968aa7b51",
+                "payload_digest": "sha256:0e56d9dc0200a3b5097d19a17044b42657dd87ad5893c99e801c7c352be0a231",
+                "receipt_id": "karma-story_brief-receipt-v4",
+                "receipt_digest": "sha256:fd2c380cb452f8f3ec68e6b3a90928ececca28c8eff2c618a04f5907cca40011",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "parzifal_identity_lock_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "parzifal",
+                "artifact_type": "identity_lock",
+                "artifact_digest": "sha256:fca678cae347cbe9d793ddb62b9cb811a0fcd1337c2c675196ca4719c9c8b6ec",
+                "source_output_digest": "sha256:72057b4a97a08209f4a9594c45be3053353b117cd4a2f77caf40441cb2ea982c",
+                "payload_digest": "sha256:5bf17e3018a9389a6da4d8b0047b223a2ff4b0fc456485e93a323229c94439f9",
+                "receipt_id": "parzifal-identity_lock-receipt-v4",
+                "receipt_digest": "sha256:4473a2915086ecfbacbbb4e1af7b1649e28a859b47176b555de4575836763548",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "artemis_evidence_bundle_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "artemis",
+                "artifact_type": "evidence_bundle",
+                "artifact_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+                "source_output_digest": "sha256:a15155f28302164ef97ba69207c628095446b3e95edc4f76a460fc841e95c796",
+                "payload_digest": "sha256:76e47abedb1f40224599ee47112c8572480c7672ee2e70aefdbb962883b20708",
+                "receipt_id": "artemis-evidence_bundle-receipt-v4",
+                "receipt_digest": "sha256:9a669b9771bf010c8a79ed26ffae2edffd2026a67505bfb4dca7ca4ef7ddabb8",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "metis_hook_directive_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "metis",
+                "artifact_type": "hook_directive",
+                "artifact_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543",
+                "source_output_digest": "sha256:515bfe542b4f116eb0029fce50bbbd18dc2bcc887d67c0c9eb0bfe0e2dfc3b39",
+                "payload_digest": "sha256:05340032a5f746b2bb605d456f1cd710720f1e87e187d12f275e844d3823a22a",
+                "receipt_id": "metis-hook_directive-receipt-v4",
+                "receipt_digest": "sha256:36e841314c090ec19acadfd1e98d6df6c0eb444b40bc984d1ec95d993972fd48",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            }
+          }
+        },
+        "evidence_bundle": {
+          "$model": "AresStoryEvidenceBundleV4",
+          "fields": {
+            "contract_version": "AresStoryEvidenceBundle.v4",
+            "evidence_bundle_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+            "anchors": {
+              "$tuple": [
+                {
+                  "$model": "AresStoryEvidenceAnchorV4",
+                  "fields": {
+                    "anchor_id": "evidence-fast-absorption",
+                    "claim_id": "claim-fast-absorption",
+                    "statement": "흡수가 빠르다는 검증된 제품 사실"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "narrative_brief": {
+          "$model": "AresStoryNarrativeBriefV4",
+          "fields": {
+            "contract_version": "AresStoryNarrativeBrief.v4",
+            "mode": "ugc_story",
+            "beats": {
+              "$tuple": [
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 0,
+                    "arc_stage": "scene",
+                    "story_function": "scene",
+                    "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 1,
+                    "arc_stage": "scene",
+                    "story_function": "scene",
+                    "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 2,
+                    "arc_stage": "tension",
+                    "story_function": "tension",
+                    "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 3,
+                    "arc_stage": "tension",
+                    "story_function": "tension",
+                    "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 4,
+                    "arc_stage": "bad_alternative",
+                    "story_function": "bad_alternative",
+                    "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 5,
+                    "arc_stage": "bad_alternative",
+                    "story_function": "bad_alternative",
+                    "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 6,
+                    "arc_stage": "urgent_moment",
+                    "story_function": "urgent_moment",
+                    "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 7,
+                    "arc_stage": "urgent_moment",
+                    "story_function": "urgent_moment",
+                    "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 8,
+                    "arc_stage": "proof",
+                    "story_function": "proof",
+                    "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": [
+                        "claim-fast-absorption"
+                      ]
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "evidence-fast-absorption"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 9,
+                    "arc_stage": "proof",
+                    "story_function": "proof",
+                    "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": [
+                        "claim-fast-absorption"
+                      ]
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "evidence-fast-absorption"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 10,
+                    "arc_stage": "objection",
+                    "story_function": "objection",
+                    "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "objection-price"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 11,
+                    "arc_stage": "objection",
+                    "story_function": "objection",
+                    "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "objection-price"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 12,
+                    "arc_stage": "transformation",
+                    "story_function": "transformation",
+                    "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 13,
+                    "arc_stage": "transformation",
+                    "story_function": "transformation",
+                    "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 14,
+                    "arc_stage": "offer_or_cta",
+                    "story_function": "offer_or_cta",
+                    "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 15,
+                    "arc_stage": "offer_or_cta",
+                    "story_function": "offer_or_cta",
+                    "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                }
+              ]
+            },
+            "karma_objection_anchors": {
+              "$tuple": [
+                {
+                  "$model": "AresKarmaObjectionAnchorV4",
+                  "fields": {
+                    "anchor_id": "objection-price",
+                    "objection": "가격이 부담스럽다는 망설임"
+                  }
+                }
+              ]
+            },
+            "story_brief_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41"
+          }
+        },
+        "hook_directive": {
+          "$model": "AresStoryHookDirectiveV4",
+          "fields": {
+            "contract_version": "AresStoryHookDirective.v4",
+            "hook_line": "피부가 급할 때, 이 순서부터 바꿨어요.",
+            "directive_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543"
+          }
+        }
+      }
+    },
+    "AresCreateStoryRequestV4:_assert_payload_bindings": {
+      "$model": "AresCreateStoryRequestV4",
+      "fields": {
+        "contract_version": "AresCreateStoryRequest.v4",
+        "scope": {
+          "$model": "AresStoryRequestScopeV4",
+          "fields": {
+            "workspace_id": "ws-story-v4",
+            "run_id": "run-story-v4",
+            "operation_id": "op-story-v4",
+            "idempotency_key": "ares-story-v4:ws-story-v4:run-story-v4:op-story-v4"
+          }
+        },
+        "authority": {
+          "$model": "AresStoryAuthorityBundleV4",
+          "fields": {
+            "janus_product_truth_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "janus",
+                "artifact_type": "product_truth",
+                "artifact_digest": "sha256:56977057f90b942fc916b4ef569c3ddbd0eb03964970b9d7fd9bfc386327beef",
+                "source_output_digest": "sha256:39f730dbf8835a2464e1a5a1afc37796ee113fb22875999a1656ed55ad265b04",
+                "payload_digest": "sha256:5e2010ee78dcfa8f56373023bed2c6da1f896019d1b9c77795a59c4f6c975244",
+                "receipt_id": "janus-product_truth-receipt-v4",
+                "receipt_digest": "sha256:42012754537c5dc332a9235dc10dab58a43f4394bfa4ec4d523f5648a8ae9f5c",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "karma_story_brief_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "karma",
+                "artifact_type": "story_brief",
+                "artifact_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41",
+                "source_output_digest": "sha256:cbcf6db2276d0aea1c3188d57da600e36c16b5aba77f5a1a5776ebf968aa7b51",
+                "payload_digest": "sha256:0e56d9dc0200a3b5097d19a17044b42657dd87ad5893c99e801c7c352be0a231",
+                "receipt_id": "karma-story_brief-receipt-v4",
+                "receipt_digest": "sha256:fd2c380cb452f8f3ec68e6b3a90928ececca28c8eff2c618a04f5907cca40011",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "parzifal_identity_lock_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "parzifal",
+                "artifact_type": "identity_lock",
+                "artifact_digest": "sha256:fca678cae347cbe9d793ddb62b9cb811a0fcd1337c2c675196ca4719c9c8b6ec",
+                "source_output_digest": "sha256:72057b4a97a08209f4a9594c45be3053353b117cd4a2f77caf40441cb2ea982c",
+                "payload_digest": "sha256:5bf17e3018a9389a6da4d8b0047b223a2ff4b0fc456485e93a323229c94439f9",
+                "receipt_id": "parzifal-identity_lock-receipt-v4",
+                "receipt_digest": "sha256:4473a2915086ecfbacbbb4e1af7b1649e28a859b47176b555de4575836763548",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "artemis_evidence_bundle_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "artemis",
+                "artifact_type": "evidence_bundle",
+                "artifact_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+                "source_output_digest": "sha256:a15155f28302164ef97ba69207c628095446b3e95edc4f76a460fc841e95c796",
+                "payload_digest": "sha256:76e47abedb1f40224599ee47112c8572480c7672ee2e70aefdbb962883b20708",
+                "receipt_id": "artemis-evidence_bundle-receipt-v4",
+                "receipt_digest": "sha256:9a669b9771bf010c8a79ed26ffae2edffd2026a67505bfb4dca7ca4ef7ddabb8",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "metis_hook_directive_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "metis",
+                "artifact_type": "hook_directive",
+                "artifact_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543",
+                "source_output_digest": "sha256:515bfe542b4f116eb0029fce50bbbd18dc2bcc887d67c0c9eb0bfe0e2dfc3b39",
+                "payload_digest": "sha256:05340032a5f746b2bb605d456f1cd710720f1e87e187d12f275e844d3823a22a",
+                "receipt_id": "metis-hook_directive-receipt-v4",
+                "receipt_digest": "sha256:36e841314c090ec19acadfd1e98d6df6c0eb444b40bc984d1ec95d993972fd48",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            }
+          }
+        },
+        "evidence_bundle": {
+          "$model": "AresStoryEvidenceBundleV4",
+          "fields": {
+            "contract_version": "AresStoryEvidenceBundle.v4",
+            "evidence_bundle_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+            "anchors": {
+              "$tuple": [
+                {
+                  "$model": "AresStoryEvidenceAnchorV4",
+                  "fields": {
+                    "anchor_id": "evidence-fast-absorption",
+                    "claim_id": "claim-fast-absorption",
+                    "statement": "흡수가 빠르다는 검증된 제품 사실"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "narrative_brief": {
+          "$model": "AresStoryNarrativeBriefV4",
+          "fields": {
+            "contract_version": "AresStoryNarrativeBrief.v4",
+            "mode": "ugc_story",
+            "beats": {
+              "$tuple": [
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 0,
+                    "arc_stage": "scene",
+                    "story_function": "scene",
+                    "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 1,
+                    "arc_stage": "scene",
+                    "story_function": "scene",
+                    "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 2,
+                    "arc_stage": "tension",
+                    "story_function": "tension",
+                    "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 3,
+                    "arc_stage": "tension",
+                    "story_function": "tension",
+                    "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 4,
+                    "arc_stage": "bad_alternative",
+                    "story_function": "bad_alternative",
+                    "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 5,
+                    "arc_stage": "bad_alternative",
+                    "story_function": "bad_alternative",
+                    "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 6,
+                    "arc_stage": "urgent_moment",
+                    "story_function": "urgent_moment",
+                    "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 7,
+                    "arc_stage": "urgent_moment",
+                    "story_function": "urgent_moment",
+                    "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 8,
+                    "arc_stage": "proof",
+                    "story_function": "proof",
+                    "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": [
+                        "claim-fast-absorption"
+                      ]
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "evidence-fast-absorption"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 9,
+                    "arc_stage": "proof",
+                    "story_function": "proof",
+                    "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": [
+                        "claim-fast-absorption"
+                      ]
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "evidence-fast-absorption"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 10,
+                    "arc_stage": "objection",
+                    "story_function": "objection",
+                    "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "objection-price"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 11,
+                    "arc_stage": "objection",
+                    "story_function": "objection",
+                    "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "objection-price"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 12,
+                    "arc_stage": "transformation",
+                    "story_function": "transformation",
+                    "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 13,
+                    "arc_stage": "transformation",
+                    "story_function": "transformation",
+                    "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 14,
+                    "arc_stage": "offer_or_cta",
+                    "story_function": "offer_or_cta",
+                    "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 15,
+                    "arc_stage": "offer_or_cta",
+                    "story_function": "offer_or_cta",
+                    "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                }
+              ]
+            },
+            "karma_objection_anchors": {
+              "$tuple": [
+                {
+                  "$model": "AresKarmaObjectionAnchorV4",
+                  "fields": {
+                    "anchor_id": "objection-price",
+                    "objection": "가격이 부담스럽다는 망설임"
+                  }
+                }
+              ]
+            },
+            "story_brief_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41"
+          }
+        },
+        "hook_directive": {
+          "$model": "AresStoryHookDirectiveV4",
+          "fields": {
+            "contract_version": "AresStoryHookDirective.v4",
+            "hook_line": "피부가 급할 때, 이 순서부터 바꿨어요.",
+            "directive_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543"
+          }
+        }
+      }
+    },
+    "AresCreateStoryRequestV4:_assert_beat_authority": {
+      "$model": "AresCreateStoryRequestV4",
+      "fields": {
+        "contract_version": "AresCreateStoryRequest.v4",
+        "scope": {
+          "$model": "AresStoryRequestScopeV4",
+          "fields": {
+            "workspace_id": "ws-story-v4",
+            "run_id": "run-story-v4",
+            "operation_id": "op-story-v4",
+            "idempotency_key": "ares-story-v4:ws-story-v4:run-story-v4:op-story-v4"
+          }
+        },
+        "authority": {
+          "$model": "AresStoryAuthorityBundleV4",
+          "fields": {
+            "janus_product_truth_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "janus",
+                "artifact_type": "product_truth",
+                "artifact_digest": "sha256:56977057f90b942fc916b4ef569c3ddbd0eb03964970b9d7fd9bfc386327beef",
+                "source_output_digest": "sha256:39f730dbf8835a2464e1a5a1afc37796ee113fb22875999a1656ed55ad265b04",
+                "payload_digest": "sha256:5e2010ee78dcfa8f56373023bed2c6da1f896019d1b9c77795a59c4f6c975244",
+                "receipt_id": "janus-product_truth-receipt-v4",
+                "receipt_digest": "sha256:42012754537c5dc332a9235dc10dab58a43f4394bfa4ec4d523f5648a8ae9f5c",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "karma_story_brief_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "karma",
+                "artifact_type": "story_brief",
+                "artifact_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41",
+                "source_output_digest": "sha256:cbcf6db2276d0aea1c3188d57da600e36c16b5aba77f5a1a5776ebf968aa7b51",
+                "payload_digest": "sha256:0e56d9dc0200a3b5097d19a17044b42657dd87ad5893c99e801c7c352be0a231",
+                "receipt_id": "karma-story_brief-receipt-v4",
+                "receipt_digest": "sha256:fd2c380cb452f8f3ec68e6b3a90928ececca28c8eff2c618a04f5907cca40011",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "parzifal_identity_lock_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "parzifal",
+                "artifact_type": "identity_lock",
+                "artifact_digest": "sha256:fca678cae347cbe9d793ddb62b9cb811a0fcd1337c2c675196ca4719c9c8b6ec",
+                "source_output_digest": "sha256:72057b4a97a08209f4a9594c45be3053353b117cd4a2f77caf40441cb2ea982c",
+                "payload_digest": "sha256:5bf17e3018a9389a6da4d8b0047b223a2ff4b0fc456485e93a323229c94439f9",
+                "receipt_id": "parzifal-identity_lock-receipt-v4",
+                "receipt_digest": "sha256:4473a2915086ecfbacbbb4e1af7b1649e28a859b47176b555de4575836763548",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "artemis_evidence_bundle_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "artemis",
+                "artifact_type": "evidence_bundle",
+                "artifact_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+                "source_output_digest": "sha256:a15155f28302164ef97ba69207c628095446b3e95edc4f76a460fc841e95c796",
+                "payload_digest": "sha256:76e47abedb1f40224599ee47112c8572480c7672ee2e70aefdbb962883b20708",
+                "receipt_id": "artemis-evidence_bundle-receipt-v4",
+                "receipt_digest": "sha256:9a669b9771bf010c8a79ed26ffae2edffd2026a67505bfb4dca7ca4ef7ddabb8",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            },
+            "metis_hook_directive_ref": {
+              "$model": "AresStoryAuthorityRefV4",
+              "fields": {
+                "producer": "metis",
+                "artifact_type": "hook_directive",
+                "artifact_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543",
+                "source_output_digest": "sha256:515bfe542b4f116eb0029fce50bbbd18dc2bcc887d67c0c9eb0bfe0e2dfc3b39",
+                "payload_digest": "sha256:05340032a5f746b2bb605d456f1cd710720f1e87e187d12f275e844d3823a22a",
+                "receipt_id": "metis-hook_directive-receipt-v4",
+                "receipt_digest": "sha256:36e841314c090ec19acadfd1e98d6df6c0eb444b40bc984d1ec95d993972fd48",
+                "workspace_id": "ws-story-v4",
+                "run_id": "run-story-v4"
+              }
+            }
+          }
+        },
+        "evidence_bundle": {
+          "$model": "AresStoryEvidenceBundleV4",
+          "fields": {
+            "contract_version": "AresStoryEvidenceBundle.v4",
+            "evidence_bundle_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+            "anchors": {
+              "$tuple": [
+                {
+                  "$model": "AresStoryEvidenceAnchorV4",
+                  "fields": {
+                    "anchor_id": "evidence-fast-absorption",
+                    "claim_id": "claim-fast-absorption",
+                    "statement": "흡수가 빠르다는 검증된 제품 사실"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "narrative_brief": {
+          "$model": "AresStoryNarrativeBriefV4",
+          "fields": {
+            "contract_version": "AresStoryNarrativeBrief.v4",
+            "mode": "ugc_story",
+            "beats": {
+              "$tuple": [
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 0,
+                    "arc_stage": "scene",
+                    "story_function": "scene",
+                    "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 1,
+                    "arc_stage": "scene",
+                    "story_function": "scene",
+                    "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 2,
+                    "arc_stage": "tension",
+                    "story_function": "tension",
+                    "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 3,
+                    "arc_stage": "tension",
+                    "story_function": "tension",
+                    "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 4,
+                    "arc_stage": "bad_alternative",
+                    "story_function": "bad_alternative",
+                    "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 5,
+                    "arc_stage": "bad_alternative",
+                    "story_function": "bad_alternative",
+                    "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 6,
+                    "arc_stage": "urgent_moment",
+                    "story_function": "urgent_moment",
+                    "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 7,
+                    "arc_stage": "urgent_moment",
+                    "story_function": "urgent_moment",
+                    "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 8,
+                    "arc_stage": "proof",
+                    "story_function": "proof",
+                    "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": [
+                        "claim-fast-absorption"
+                      ]
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "evidence-fast-absorption"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 9,
+                    "arc_stage": "proof",
+                    "story_function": "proof",
+                    "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": [
+                        "claim-fast-absorption"
+                      ]
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "evidence-fast-absorption"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 10,
+                    "arc_stage": "objection",
+                    "story_function": "objection",
+                    "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "objection-price"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 11,
+                    "arc_stage": "objection",
+                    "story_function": "objection",
+                    "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": [
+                        "objection-price"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 12,
+                    "arc_stage": "transformation",
+                    "story_function": "transformation",
+                    "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 13,
+                    "arc_stage": "transformation",
+                    "story_function": "transformation",
+                    "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 14,
+                    "arc_stage": "offer_or_cta",
+                    "story_function": "offer_or_cta",
+                    "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                },
+                {
+                  "$model": "AresStoryBeatV4",
+                  "fields": {
+                    "beat_index": 15,
+                    "arc_stage": "offer_or_cta",
+                    "story_function": "offer_or_cta",
+                    "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                    "used_claim_ids": {
+                      "$tuple": []
+                    },
+                    "addresses_anchor_ids": {
+                      "$tuple": []
+                    }
+                  }
+                }
+              ]
+            },
+            "karma_objection_anchors": {
+              "$tuple": [
+                {
+                  "$model": "AresKarmaObjectionAnchorV4",
+                  "fields": {
+                    "anchor_id": "objection-price",
+                    "objection": "가격이 부담스럽다는 망설임"
+                  }
+                }
+              ]
+            },
+            "story_brief_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41"
+          }
+        },
+        "hook_directive": {
+          "$model": "AresStoryHookDirectiveV4",
+          "fields": {
+            "contract_version": "AresStoryHookDirective.v4",
+            "hook_line": "피부가 급할 때, 이 순서부터 바꿨어요.",
+            "directive_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543"
+          }
+        }
+      }
+    },
+    "AresCreateStoryRequestV4:model_validate": {
+      "contract_version": "AresCreateStoryRequest.v4",
+      "scope": {
+        "workspace_id": "ws-story-v4",
+        "run_id": "run-story-v4",
+        "operation_id": "op-story-v4",
+        "idempotency_key": "ares-story-v4:ws-story-v4:run-story-v4:op-story-v4"
+      },
+      "authority": {
+        "janus_product_truth_ref": {
+          "producer": "janus",
+          "artifact_type": "product_truth",
+          "artifact_digest": "sha256:56977057f90b942fc916b4ef569c3ddbd0eb03964970b9d7fd9bfc386327beef",
+          "source_output_digest": "sha256:39f730dbf8835a2464e1a5a1afc37796ee113fb22875999a1656ed55ad265b04",
+          "payload_digest": "sha256:5e2010ee78dcfa8f56373023bed2c6da1f896019d1b9c77795a59c4f6c975244",
+          "receipt_id": "janus-product_truth-receipt-v4",
+          "workspace_id": "ws-story-v4",
+          "run_id": "run-story-v4",
+          "receipt_digest": "sha256:42012754537c5dc332a9235dc10dab58a43f4394bfa4ec4d523f5648a8ae9f5c"
+        },
+        "karma_story_brief_ref": {
+          "producer": "karma",
+          "artifact_type": "story_brief",
+          "artifact_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41",
+          "source_output_digest": "sha256:cbcf6db2276d0aea1c3188d57da600e36c16b5aba77f5a1a5776ebf968aa7b51",
+          "payload_digest": "sha256:0e56d9dc0200a3b5097d19a17044b42657dd87ad5893c99e801c7c352be0a231",
+          "receipt_id": "karma-story_brief-receipt-v4",
+          "workspace_id": "ws-story-v4",
+          "run_id": "run-story-v4",
+          "receipt_digest": "sha256:fd2c380cb452f8f3ec68e6b3a90928ececca28c8eff2c618a04f5907cca40011"
+        },
+        "parzifal_identity_lock_ref": {
+          "producer": "parzifal",
+          "artifact_type": "identity_lock",
+          "artifact_digest": "sha256:fca678cae347cbe9d793ddb62b9cb811a0fcd1337c2c675196ca4719c9c8b6ec",
+          "source_output_digest": "sha256:72057b4a97a08209f4a9594c45be3053353b117cd4a2f77caf40441cb2ea982c",
+          "payload_digest": "sha256:5bf17e3018a9389a6da4d8b0047b223a2ff4b0fc456485e93a323229c94439f9",
+          "receipt_id": "parzifal-identity_lock-receipt-v4",
+          "workspace_id": "ws-story-v4",
+          "run_id": "run-story-v4",
+          "receipt_digest": "sha256:4473a2915086ecfbacbbb4e1af7b1649e28a859b47176b555de4575836763548"
+        },
+        "artemis_evidence_bundle_ref": {
+          "producer": "artemis",
+          "artifact_type": "evidence_bundle",
+          "artifact_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+          "source_output_digest": "sha256:a15155f28302164ef97ba69207c628095446b3e95edc4f76a460fc841e95c796",
+          "payload_digest": "sha256:76e47abedb1f40224599ee47112c8572480c7672ee2e70aefdbb962883b20708",
+          "receipt_id": "artemis-evidence_bundle-receipt-v4",
+          "workspace_id": "ws-story-v4",
+          "run_id": "run-story-v4",
+          "receipt_digest": "sha256:9a669b9771bf010c8a79ed26ffae2edffd2026a67505bfb4dca7ca4ef7ddabb8"
+        },
+        "metis_hook_directive_ref": {
+          "producer": "metis",
+          "artifact_type": "hook_directive",
+          "artifact_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543",
+          "source_output_digest": "sha256:515bfe542b4f116eb0029fce50bbbd18dc2bcc887d67c0c9eb0bfe0e2dfc3b39",
+          "payload_digest": "sha256:05340032a5f746b2bb605d456f1cd710720f1e87e187d12f275e844d3823a22a",
+          "receipt_id": "metis-hook_directive-receipt-v4",
+          "workspace_id": "ws-story-v4",
+          "run_id": "run-story-v4",
+          "receipt_digest": "sha256:36e841314c090ec19acadfd1e98d6df6c0eb444b40bc984d1ec95d993972fd48"
+        }
+      },
+      "evidence_bundle": {
+        "contract_version": "AresStoryEvidenceBundle.v4",
+        "evidence_bundle_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+        "anchors": [
+          {
+            "anchor_id": "evidence-fast-absorption",
+            "claim_id": "claim-fast-absorption",
+            "statement": "흡수가 빠르다는 검증된 제품 사실"
+          }
+        ]
+      },
+      "narrative_brief": {
+        "contract_version": "AresStoryNarrativeBrief.v4",
+        "mode": "ugc_story",
+        "beats": [
+          {
+            "beat_index": 0,
+            "arc_stage": "scene",
+            "story_function": "scene",
+            "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 1,
+            "arc_stage": "scene",
+            "story_function": "scene",
+            "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 2,
+            "arc_stage": "tension",
+            "story_function": "tension",
+            "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 3,
+            "arc_stage": "tension",
+            "story_function": "tension",
+            "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 4,
+            "arc_stage": "bad_alternative",
+            "story_function": "bad_alternative",
+            "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 5,
+            "arc_stage": "bad_alternative",
+            "story_function": "bad_alternative",
+            "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 6,
+            "arc_stage": "urgent_moment",
+            "story_function": "urgent_moment",
+            "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 7,
+            "arc_stage": "urgent_moment",
+            "story_function": "urgent_moment",
+            "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 8,
+            "arc_stage": "proof",
+            "story_function": "proof",
+            "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [
+              "claim-fast-absorption"
+            ],
+            "addresses_anchor_ids": [
+              "evidence-fast-absorption"
+            ]
+          },
+          {
+            "beat_index": 9,
+            "arc_stage": "proof",
+            "story_function": "proof",
+            "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [
+              "claim-fast-absorption"
+            ],
+            "addresses_anchor_ids": [
+              "evidence-fast-absorption"
+            ]
+          },
+          {
+            "beat_index": 10,
+            "arc_stage": "objection",
+            "story_function": "objection",
+            "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": [
+              "objection-price"
+            ]
+          },
+          {
+            "beat_index": 11,
+            "arc_stage": "objection",
+            "story_function": "objection",
+            "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": [
+              "objection-price"
+            ]
+          },
+          {
+            "beat_index": 12,
+            "arc_stage": "transformation",
+            "story_function": "transformation",
+            "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 13,
+            "arc_stage": "transformation",
+            "story_function": "transformation",
+            "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 14,
+            "arc_stage": "offer_or_cta",
+            "story_function": "offer_or_cta",
+            "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          },
+          {
+            "beat_index": 15,
+            "arc_stage": "offer_or_cta",
+            "story_function": "offer_or_cta",
+            "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+            "used_claim_ids": [],
+            "addresses_anchor_ids": []
+          }
+        ],
+        "karma_objection_anchors": [
+          {
+            "anchor_id": "objection-price",
+            "objection": "가격이 부담스럽다는 망설임"
+          }
+        ],
+        "story_brief_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41"
+      },
+      "hook_directive": {
+        "contract_version": "AresStoryHookDirective.v4",
+        "hook_line": "피부가 급할 때, 이 순서부터 바꿨어요.",
+        "directive_digest": "sha256:e4577070edaaf415c41b984e0a758a4b7cad8d2b8d04326e82ac6c09b6a5a543"
+      }
+    },
+    "AresStoryAuthorityRefV4:_bind_receipt_subject": {
+      "$model": "AresStoryAuthorityRefV4",
+      "fields": {
+        "producer": "janus",
+        "artifact_type": "product_truth",
+        "artifact_digest": "sha256:56977057f90b942fc916b4ef569c3ddbd0eb03964970b9d7fd9bfc386327beef",
+        "source_output_digest": "sha256:39f730dbf8835a2464e1a5a1afc37796ee113fb22875999a1656ed55ad265b04",
+        "payload_digest": "sha256:5e2010ee78dcfa8f56373023bed2c6da1f896019d1b9c77795a59c4f6c975244",
+        "receipt_id": "janus-product_truth-receipt-v4",
+        "receipt_digest": "sha256:8046d2edeeeb9742f4a27f65e7ccf4d028060dd9032990118ed61a4eb7be1220",
+        "workspace_id": "ws-story-v4",
+        "run_id": "run-story-v4"
+      }
+    },
+    "AresStoryEvidenceBundleV4:_require_unique_anchor_and_claim_ids": {
+      "$model": "AresStoryEvidenceBundleV4",
+      "fields": {
+        "contract_version": "AresStoryEvidenceBundle.v4",
+        "evidence_bundle_digest": "sha256:57b1459ea9dcec2d4a1fc9ca5482dd525a67091c19acfc261af216d17d5a6a26",
+        "anchors": {
+          "$tuple": [
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-fast-absorption",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            },
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-2",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "AresStoryHookDirectiveV4:_bind_canonical_hook_line": {
+      "$model": "AresStoryHookDirectiveV4",
+      "fields": {
+        "contract_version": "AresStoryHookDirective.v4",
+        "hook_line": "피부가 급할 때, 이 순서부터 바꿨어요.",
+        "directive_digest": "sha256:f67f97db77b94b5808a967e7d92b6344817f35fa19278bfc663d892b5ebf9d6c"
+      }
+    },
+    "AresStoryBeatV4:_require_unique_ids": {
+      "$model": "AresStoryBeatV4",
+      "fields": {
+        "beat_index": 0,
+        "arc_stage": "scene",
+        "story_function": "scene",
+        "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+        "used_claim_ids": {
+          "$tuple": [
+            "c",
+            "c"
+          ]
+        },
+        "addresses_anchor_ids": {
+          "$tuple": []
+        }
+      }
+    },
+    "AresStoryNarrativeBriefV4:_bind_fixed_slots_and_digest": {
+      "$model": "AresStoryNarrativeBriefV4",
+      "fields": {
+        "contract_version": "AresStoryNarrativeBrief.v4",
+        "mode": "ugc_story",
+        "beats": {
+          "$tuple": [
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 1,
+                "arc_stage": "scene",
+                "story_function": "scene",
+                "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 1,
+                "arc_stage": "scene",
+                "story_function": "scene",
+                "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 2,
+                "arc_stage": "tension",
+                "story_function": "tension",
+                "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 3,
+                "arc_stage": "tension",
+                "story_function": "tension",
+                "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 4,
+                "arc_stage": "bad_alternative",
+                "story_function": "bad_alternative",
+                "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 5,
+                "arc_stage": "bad_alternative",
+                "story_function": "bad_alternative",
+                "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 6,
+                "arc_stage": "urgent_moment",
+                "story_function": "urgent_moment",
+                "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 7,
+                "arc_stage": "urgent_moment",
+                "story_function": "urgent_moment",
+                "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 8,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 9,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 10,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 11,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 12,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 13,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 14,
+                "arc_stage": "offer_or_cta",
+                "story_function": "offer_or_cta",
+                "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 15,
+                "arc_stage": "offer_or_cta",
+                "story_function": "offer_or_cta",
+                "scene_intent": "offer_or_cta를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            }
+          ]
+        },
+        "karma_objection_anchors": {
+          "$tuple": [
+            {
+              "$model": "AresKarmaObjectionAnchorV4",
+              "fields": {
+                "anchor_id": "objection-price",
+                "objection": "가격이 부담스럽다는 망설임"
+              }
+            }
+          ]
+        },
+        "story_brief_digest": "sha256:d36873f7730251827c5b833ee2e4d8817673bdbeb203eccddd0fea3d90017d41"
+      }
+    }
+  },
+  "cases": [
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": []
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "edits": []
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "edits": []
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "digest": "sha256:81b7369bd3a5315a986e3be115ded5bbdd5e18502e8ce6992b214d19336a1cc9",
+      "edits": []
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:7a3ffb0e47b86af5eedb7a4a3b3298a64082825b10a9033a3f5beb31986049ff"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:765b53080af50bab60afbc872d7d433f20a522320899636c370d8a44ff7fe826"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "mode"
+          ],
+          "info_short"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 0,
+                "arc_stage": "scene",
+                "story_function": "scene",
+                "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 1,
+                "arc_stage": "tension",
+                "story_function": "tension",
+                "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 2,
+                "arc_stage": "bad_alternative",
+                "story_function": "bad_alternative",
+                "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 3,
+                "arc_stage": "urgent_moment",
+                "story_function": "urgent_moment",
+                "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 4,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 5,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 6,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 7,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 8,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 9,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 10,
+                "arc_stage": "offer",
+                "story_function": "offer",
+                "scene_intent": "offer를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 11,
+                "arc_stage": "cta",
+                "story_function": "cta",
+                "scene_intent": "cta를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:7a3ffb0e47b86af5eedb7a4a3b3298a64082825b10a9033a3f5beb31986049ff"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:765b53080af50bab60afbc872d7d433f20a522320899636c370d8a44ff7fe826"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "mode"
+          ],
+          "info_short"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 0,
+                "arc_stage": "scene",
+                "story_function": "scene",
+                "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 1,
+                "arc_stage": "tension",
+                "story_function": "tension",
+                "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 2,
+                "arc_stage": "bad_alternative",
+                "story_function": "bad_alternative",
+                "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 3,
+                "arc_stage": "urgent_moment",
+                "story_function": "urgent_moment",
+                "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 4,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 5,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 6,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 7,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 8,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 9,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 10,
+                "arc_stage": "offer",
+                "story_function": "offer",
+                "scene_intent": "offer를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 11,
+                "arc_stage": "cta",
+                "story_function": "cta",
+                "scene_intent": "cta를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:7a3ffb0e47b86af5eedb7a4a3b3298a64082825b10a9033a3f5beb31986049ff"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:765b53080af50bab60afbc872d7d433f20a522320899636c370d8a44ff7fe826"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "mode"
+          ],
+          "info_short"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 0,
+                "arc_stage": "scene",
+                "story_function": "scene",
+                "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 1,
+                "arc_stage": "tension",
+                "story_function": "tension",
+                "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 2,
+                "arc_stage": "bad_alternative",
+                "story_function": "bad_alternative",
+                "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 3,
+                "arc_stage": "urgent_moment",
+                "story_function": "urgent_moment",
+                "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 4,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 5,
+                "arc_stage": "proof",
+                "story_function": "proof",
+                "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": [
+                    "claim-fast-absorption"
+                  ]
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "evidence-fast-absorption"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 6,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 7,
+                "arc_stage": "objection",
+                "story_function": "objection",
+                "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": [
+                    "objection-price"
+                  ]
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 8,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 9,
+                "arc_stage": "transformation",
+                "story_function": "transformation",
+                "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 10,
+                "arc_stage": "offer",
+                "story_function": "offer",
+                "scene_intent": "offer를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            },
+            {
+              "$model": "AresStoryBeatV4",
+              "fields": {
+                "beat_index": 11,
+                "arc_stage": "cta",
+                "story_function": "cta",
+                "scene_intent": "cta를 고객의 실제 장면으로 보여준다",
+                "used_claim_ids": {
+                  "$tuple": []
+                },
+                "addresses_anchor_ids": {
+                  "$tuple": []
+                }
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "digest": "sha256:27cea63d81ffca5c7d818509e06e47096d19b255653699d94d37945ba2bd6ae0",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:7a3ffb0e47b86af5eedb7a4a3b3298a64082825b10a9033a3f5beb31986049ff"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:765b53080af50bab60afbc872d7d433f20a522320899636c370d8a44ff7fe826"
+        ],
+        [
+          [
+            "narrative_brief",
+            "mode"
+          ],
+          "info_short"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats"
+          ],
+          [
+            {
+              "beat_index": 0,
+              "arc_stage": "scene",
+              "story_function": "scene",
+              "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 1,
+              "arc_stage": "tension",
+              "story_function": "tension",
+              "scene_intent": "tension를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 2,
+              "arc_stage": "bad_alternative",
+              "story_function": "bad_alternative",
+              "scene_intent": "bad_alternative를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 3,
+              "arc_stage": "urgent_moment",
+              "story_function": "urgent_moment",
+              "scene_intent": "urgent_moment를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 4,
+              "arc_stage": "proof",
+              "story_function": "proof",
+              "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [
+                "claim-fast-absorption"
+              ],
+              "addresses_anchor_ids": [
+                "evidence-fast-absorption"
+              ]
+            },
+            {
+              "beat_index": 5,
+              "arc_stage": "proof",
+              "story_function": "proof",
+              "scene_intent": "proof를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [
+                "claim-fast-absorption"
+              ],
+              "addresses_anchor_ids": [
+                "evidence-fast-absorption"
+              ]
+            },
+            {
+              "beat_index": 6,
+              "arc_stage": "objection",
+              "story_function": "objection",
+              "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": [
+                "objection-price"
+              ]
+            },
+            {
+              "beat_index": 7,
+              "arc_stage": "objection",
+              "story_function": "objection",
+              "scene_intent": "objection를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": [
+                "objection-price"
+              ]
+            },
+            {
+              "beat_index": 8,
+              "arc_stage": "transformation",
+              "story_function": "transformation",
+              "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 9,
+              "arc_stage": "transformation",
+              "story_function": "transformation",
+              "scene_intent": "transformation를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 10,
+              "arc_stage": "offer",
+              "story_function": "offer",
+              "scene_intent": "offer를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            },
+            {
+              "beat_index": 11,
+              "arc_stage": "cta",
+              "story_function": "cta",
+              "scene_intent": "cta를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            }
+          ]
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:4ef29f257936ee38989ea322a38232f6e0ad53ce32ea7bbf3ace3cedc12226fc"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "hook_directive",
+            "fields",
+            "hook_line"
+          ],
+          "Ares가 새로 만든 훅"
+        ],
+        [
+          [
+            "fields",
+            "hook_directive",
+            "fields",
+            "directive_digest"
+          ],
+          "sha256:db9ca716e75ff450876835a293a73ad23b5ee493b0bffbdc556f49d3c7d0889c"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "message": "metis_hook_directive_ref.artifact_digest must match hook directive",
+      "edits": [
+        [
+          [
+            "fields",
+            "hook_directive",
+            "fields",
+            "hook_line"
+          ],
+          "Ares가 새로 만든 훅"
+        ],
+        [
+          [
+            "fields",
+            "hook_directive",
+            "fields",
+            "directive_digest"
+          ],
+          "sha256:db9ca716e75ff450876835a293a73ad23b5ee493b0bffbdc556f49d3c7d0889c"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, metis_hook_directive_ref.artifact_digest must match hook directive",
+      "edits": [
+        [
+          [
+            "hook_directive",
+            "hook_line"
+          ],
+          "Ares가 새로 만든 훅"
+        ],
+        [
+          [
+            "hook_directive",
+            "directive_digest"
+          ],
+          "sha256:db9ca716e75ff450876835a293a73ad23b5ee493b0bffbdc556f49d3c7d0889c"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, ugc_story requires exactly 16 story beats",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:1e587e31f98575357225a126a2cf1ea616e71d970b22da48be19b5da33e804b9"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:6739ef3c7a716d751915c928d5c68ca4294beb459e50b0d0ed5241f8d54b77db"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:643c8973e0adadd9d60e73a615da19d0c4c3e750b3b925051857176a8415027b"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats"
+          ],
+          [
+            {
+              "beat_index": 0,
+              "arc_stage": "scene",
+              "story_function": "scene",
+              "scene_intent": "scene를 고객의 실제 장면으로 보여준다",
+              "used_claim_ids": [],
+              "addresses_anchor_ids": []
+            }
+          ]
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:1e587e31f98575357225a126a2cf1ea616e71d970b22da48be19b5da33e804b9"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, info_short requires exactly 12 story beats",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:1ed495a0f57c5e5c7f4f3a26ac2f3cddc513161b07293ea71d9116fc365d0194"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:ff13d395eb76be3fe21f7e6e0dbbb6cca9ecf0fc464dec7d3e016d43639b2e2b"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:9fa0e144a3c8aed2d1aab64ae73b1c109a3b25bc2afc6c4e6c3844ccf10d9c51"
+        ],
+        [
+          [
+            "narrative_brief",
+            "mode"
+          ],
+          "info_short"
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:1ed495a0f57c5e5c7f4f3a26ac2f3cddc513161b07293ea71d9116fc365d0194"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, beat 1 arc_stage must be scene for ugc_story",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:bc8c773abe6c7e25d68925ea54f374152bd3ffb5541687d3859bc1a8059da3db"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:dc921343debaf91a03829a39a67f5475613e359f3232c26471166530edf03b00"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:9df11dac194c9f17f1094cd8df184dccfc8f396961b6a6d7b85cfccf760624da"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            1,
+            "arc_stage"
+          ],
+          "tension"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            1,
+            "story_function"
+          ],
+          "tension"
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:bc8c773abe6c7e25d68925ea54f374152bd3ffb5541687d3859bc1a8059da3db"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:67e3a1b0ef152d0c053e9f14a55e1b2d01fa899ab4394782fd007b40f6befd99"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e04f1462f8636277857b737aefcd78b60b9350dbe1f666886e9642c6d06dc163"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "objection-price"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:67e3a1b0ef152d0c053e9f14a55e1b2d01fa899ab4394782fd007b40f6befd99"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e04f1462f8636277857b737aefcd78b60b9350dbe1f666886e9642c6d06dc163"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "objection-price"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "message": "proof stage must address at least one Artemis evidence anchor",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:67e3a1b0ef152d0c053e9f14a55e1b2d01fa899ab4394782fd007b40f6befd99"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e04f1462f8636277857b737aefcd78b60b9350dbe1f666886e9642c6d06dc163"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "objection-price"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, proof stage must address at least one Artemis evidence anchor",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:67e3a1b0ef152d0c053e9f14a55e1b2d01fa899ab4394782fd007b40f6befd99"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:e04f1462f8636277857b737aefcd78b60b9350dbe1f666886e9642c6d06dc163"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            8,
+            "addresses_anchor_ids",
+            0
+          ],
+          "objection-price"
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:8b8d4e433518e548a42d234fa07eb2ec30cd743bf6bed6a1c782c6ad708b7f33"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:3feb8ad83429768a58f0bf8b1cc74e42a0bd7bccbaebe9e0f0600b9e39705549"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e6bbc6b0ba5648c7160651900ae98648ef8cc03ed7a7cd7f15673d2a4c5f2d9c"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple"
+          ],
+          []
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:3feb8ad83429768a58f0bf8b1cc74e42a0bd7bccbaebe9e0f0600b9e39705549"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e6bbc6b0ba5648c7160651900ae98648ef8cc03ed7a7cd7f15673d2a4c5f2d9c"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple"
+          ],
+          []
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "message": "proof stage requires at least one used_claim_id",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:3feb8ad83429768a58f0bf8b1cc74e42a0bd7bccbaebe9e0f0600b9e39705549"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e6bbc6b0ba5648c7160651900ae98648ef8cc03ed7a7cd7f15673d2a4c5f2d9c"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple"
+          ],
+          []
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, proof stage requires at least one used_claim_id",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:3feb8ad83429768a58f0bf8b1cc74e42a0bd7bccbaebe9e0f0600b9e39705549"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:e6bbc6b0ba5648c7160651900ae98648ef8cc03ed7a7cd7f15673d2a4c5f2d9c"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            8,
+            "used_claim_ids"
+          ],
+          []
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:f10c17a297d244a08f1409cd6a99b84da59fb8a911fb56b13b9fd5a4ba2225c7"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:f60ce5e5db69541e509de61cac6ceb5ba76089a9c47cd6480b8821d1cc89a47f"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:20636040cfe811585f11b638d8d3e4bc5bb375259afe97ebfa7b57b162da7492"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            10,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "evidence-fast-absorption"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:f60ce5e5db69541e509de61cac6ceb5ba76089a9c47cd6480b8821d1cc89a47f"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:20636040cfe811585f11b638d8d3e4bc5bb375259afe97ebfa7b57b162da7492"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            10,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "evidence-fast-absorption"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "message": "objection stage must address at least one Karma objection anchor",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:f60ce5e5db69541e509de61cac6ceb5ba76089a9c47cd6480b8821d1cc89a47f"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:20636040cfe811585f11b638d8d3e4bc5bb375259afe97ebfa7b57b162da7492"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            10,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "evidence-fast-absorption"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, objection stage must address at least one Karma objection anchor",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:f60ce5e5db69541e509de61cac6ceb5ba76089a9c47cd6480b8821d1cc89a47f"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:20636040cfe811585f11b638d8d3e4bc5bb375259afe97ebfa7b57b162da7492"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            10,
+            "addresses_anchor_ids",
+            0
+          ],
+          "evidence-fast-absorption"
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:7501ce1c1a3770de3a7605a73b0d5a46929ef93e5f754127019d1103c5b186cd"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Extra inputs are not permitted",
+      "edits": [
+        [
+          [
+            "thirteen_questions"
+          ],
+          {
+            "q1": "원문 13Q는 여기로 전달하면 안 된다"
+          }
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, artemis_evidence_bundle_ref must be issued by artemis as evidence_bundle",
+      "edits": [
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "producer"
+          ],
+          "janus"
+        ],
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "receipt_digest"
+          ],
+          "sha256:ede6e4eaf34dbb152256ea8fcb633e1bede6ad7e3f636d5ab4e04a64426b341b"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Extra inputs are not permitted",
+      "edits": [
+        [
+          [
+            "n_beats"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple",
+            0,
+            "fields",
+            "statement"
+          ],
+          "변조된 증거"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "message": "artemis_evidence_bundle_ref.payload_digest must bind evidence bundle",
+      "edits": [
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple",
+            0,
+            "fields",
+            "statement"
+          ],
+          "변조된 증거"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "Value error, artemis_evidence_bundle_ref.payload_digest must bind evidence bundle",
+      "edits": [
+        [
+          [
+            "evidence_bundle",
+            "anchors",
+            0,
+            "statement"
+          ],
+          "변조된 증거"
+        ]
+      ]
+    },
+    {
+      "class": "AresStoryAuthorityRefV4",
+      "method": "_bind_receipt_subject",
+      "message": "receipt_digest must bind the canonical V4 authority reference",
+      "edits": []
+    },
+    {
+      "class": "AresStoryEvidenceBundleV4",
+      "method": "_require_unique_anchor_and_claim_ids",
+      "message": "Artemis evidence anchor_id values must be unique",
+      "edits": []
+    },
+    {
+      "class": "AresStoryEvidenceBundleV4",
+      "method": "_require_unique_anchor_and_claim_ids",
+      "message": "Artemis evidence claim_id values must be unique",
+      "edits": [
+        [
+          [
+            "fields",
+            "anchors",
+            "$tuple",
+            1,
+            "fields",
+            "anchor_id"
+          ],
+          "anchor-2"
+        ],
+        [
+          [
+            "fields",
+            "anchors",
+            "$tuple",
+            1,
+            "fields",
+            "claim_id"
+          ],
+          "claim-fast-absorption"
+        ]
+      ]
+    },
+    {
+      "class": "AresStoryHookDirectiveV4",
+      "method": "_bind_canonical_hook_line",
+      "message": "directive_digest must bind the canonical Ares V4 Metis hook line",
+      "edits": []
+    },
+    {
+      "class": "AresStoryBeatV4",
+      "method": "_require_unique_ids",
+      "message": "used_claim_ids must not repeat a claim",
+      "edits": []
+    },
+    {
+      "class": "AresStoryBeatV4",
+      "method": "_require_unique_ids",
+      "message": "addresses_anchor_ids must not repeat an anchor",
+      "edits": [
+        [
+          [
+            "fields",
+            "used_claim_ids",
+            "$tuple"
+          ],
+          []
+        ],
+        [
+          [
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple"
+          ],
+          [
+            "a",
+            "a"
+          ]
+        ]
+      ]
+    },
+    {
+      "class": "AresStoryNarrativeBriefV4",
+      "method": "_bind_fixed_slots_and_digest",
+      "message": "story beat indices must be exactly 0..N-1",
+      "edits": []
+    },
+    {
+      "class": "AresStoryNarrativeBriefV4",
+      "method": "_bind_fixed_slots_and_digest",
+      "message": "beat 0 story_function must be scene for ugc_story",
+      "edits": [
+        [
+          [
+            "fields",
+            "beats",
+            "$tuple",
+            0,
+            "fields",
+            "beat_index"
+          ],
+          0
+        ],
+        [
+          [
+            "fields",
+            "beats",
+            "$tuple",
+            0,
+            "fields",
+            "story_function"
+          ],
+          "tension"
+        ]
+      ]
+    },
+    {
+      "class": "AresStoryNarrativeBriefV4",
+      "method": "_bind_fixed_slots_and_digest",
+      "message": "Karma objection anchor_id values must be unique",
+      "edits": [
+        [
+          [
+            "fields",
+            "beats",
+            "$tuple",
+            0,
+            "fields",
+            "beat_index"
+          ],
+          0
+        ],
+        [
+          [
+            "fields",
+            "karma_objection_anchors",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresKarmaObjectionAnchorV4",
+              "fields": {
+                "anchor_id": "objection-price",
+                "objection": "가격이 부담스럽다는 망설임"
+              }
+            },
+            {
+              "$model": "AresKarmaObjectionAnchorV4",
+              "fields": {
+                "anchor_id": "objection-price",
+                "objection": "가격이 부담스럽다는 망설임"
+              }
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "class": "AresStoryNarrativeBriefV4",
+      "method": "_bind_fixed_slots_and_digest",
+      "message": "story_brief_digest must bind the canonical Ares V4 narrative brief",
+      "edits": [
+        [
+          [
+            "fields",
+            "beats",
+            "$tuple",
+            0,
+            "fields",
+            "beat_index"
+          ],
+          0
+        ],
+        [
+          [
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:fa82380e914da609c407598963641fc73928cc848c40188d8d73d7d201c0819b"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "message": "authority ref workspace_id must match request scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "janus_product_truth_ref",
+            "fields",
+            "workspace_id"
+          ],
+          "other"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "message": "authority ref run_id must match request scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "janus_product_truth_ref",
+            "fields",
+            "run_id"
+          ],
+          "other"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "message": "artemis_evidence_bundle_ref.artifact_digest must match evidence bundle",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:222cc75defaf851507165eeeba2cdd466cf3ea2d9ad307b670f0a56a7e942ebe"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "message": "karma_story_brief_ref.artifact_digest must match narrative brief",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:2116af7e17efe9b693e89e04a53871f25c34571df47c20ecc559edf14e699ea4"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "message": "karma_story_brief_ref.payload_digest must bind narrative brief",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:0cdd1ffcb0c1f979dcc224efd054e236ee3f16f955e22e15b46a9f64e48c0b08"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "message": "metis_hook_directive_ref.payload_digest must bind hook directive",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "metis_hook_directive_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:87ebcb69aa26ddcf6577f4ab4b9f9c112babef48a5a8462a594a6f65545d3b39"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "message": "Artemis and Karma anchor_id values must not overlap",
+      "edits": [
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "karma_objection_anchors",
+            "$tuple",
+            0,
+            "fields",
+            "anchor_id"
+          ],
+          "evidence-fast-absorption"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:c1da4907f5a64f40432a819aec4d46b195b9305d408beb60dd325a4c8829dcf0"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:cf3c6e3854d49f4e04f9a6a0d7f3d585459ba4af892266c8d1b99c182e8145f9"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-fast-absorption",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            },
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-2",
+                "claim_id": "claim-2",
+                "statement": "source two"
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "evidence-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:c1da4907f5a64f40432a819aec4d46b195b9305d408beb60dd325a4c8829dcf0"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:cf3c6e3854d49f4e04f9a6a0d7f3d585459ba4af892266c8d1b99c182e8145f9"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-fast-absorption",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            },
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-2",
+                "claim_id": "claim-2",
+                "statement": "source two"
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "evidence-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:c1da4907f5a64f40432a819aec4d46b195b9305d408beb60dd325a4c8829dcf0"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:cf3c6e3854d49f4e04f9a6a0d7f3d585459ba4af892266c8d1b99c182e8145f9"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-fast-absorption",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            },
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-2",
+                "claim_id": "claim-2",
+                "statement": "source two"
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "addresses_anchor_ids",
+            "$tuple",
+            0
+          ],
+          "evidence-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "digest": "sha256:090bb47212c0b5a7fd0a88cdc4eb493c217a08be2deb2ba8f24b19e47429117c",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:c1da4907f5a64f40432a819aec4d46b195b9305d408beb60dd325a4c8829dcf0"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:cf3c6e3854d49f4e04f9a6a0d7f3d585459ba4af892266c8d1b99c182e8145f9"
+        ],
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "evidence_bundle",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "evidence_bundle",
+            "anchors"
+          ],
+          [
+            {
+              "anchor_id": "evidence-fast-absorption",
+              "claim_id": "claim-fast-absorption",
+              "statement": "흡수가 빠르다는 검증된 제품 사실"
+            },
+            {
+              "anchor_id": "evidence-2",
+              "claim_id": "claim-2",
+              "statement": "source two"
+            }
+          ]
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            8,
+            "used_claim_ids",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            8,
+            "addresses_anchor_ids",
+            0
+          ],
+          "evidence-2"
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:f25f078048a2b55e92ba25023842d6b8ceaa5ec28a8dabcbbbb0176cbe3ee6d5"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_authority_scope",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:71629393466f09619056253c74acf165714478656f54e8bc28c5a99db1c05c39"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e43f3d9269e3db3f5dfb09e409cf4e8dfeeea39709c58f33ca4d2909f7589d57"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-fast-absorption",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            },
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-2",
+                "claim_id": "claim-2",
+                "statement": "source two"
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_payload_bindings",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:71629393466f09619056253c74acf165714478656f54e8bc28c5a99db1c05c39"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e43f3d9269e3db3f5dfb09e409cf4e8dfeeea39709c58f33ca4d2909f7589d57"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-fast-absorption",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            },
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-2",
+                "claim_id": "claim-2",
+                "statement": "source two"
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "_assert_beat_authority",
+      "message": "proof stage must address the Artemis evidence anchor for each used claim",
+      "edits": [
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:71629393466f09619056253c74acf165714478656f54e8bc28c5a99db1c05c39"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "karma_story_brief_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:e43f3d9269e3db3f5dfb09e409cf4e8dfeeea39709c58f33ca4d2909f7589d57"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "fields",
+            "authority",
+            "fields",
+            "artemis_evidence_bundle_ref",
+            "fields",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "fields",
+            "evidence_bundle",
+            "fields",
+            "anchors",
+            "$tuple"
+          ],
+          [
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-fast-absorption",
+                "claim_id": "claim-fast-absorption",
+                "statement": "흡수가 빠르다는 검증된 제품 사실"
+              }
+            },
+            {
+              "$model": "AresStoryEvidenceAnchorV4",
+              "fields": {
+                "anchor_id": "evidence-2",
+                "claim_id": "claim-2",
+                "statement": "source two"
+              }
+            }
+          ]
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "beats",
+            "$tuple",
+            8,
+            "fields",
+            "used_claim_ids",
+            "$tuple",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "fields",
+            "narrative_brief",
+            "fields",
+            "story_brief_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ]
+      ]
+    },
+    {
+      "class": "AresCreateStoryRequestV4",
+      "method": "model_validate",
+      "message": "proof stage must address the Artemis evidence anchor for each used claim",
+      "edits": [
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "artifact_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "payload_digest"
+          ],
+          "sha256:71629393466f09619056253c74acf165714478656f54e8bc28c5a99db1c05c39"
+        ],
+        [
+          [
+            "authority",
+            "karma_story_brief_ref",
+            "receipt_digest"
+          ],
+          "sha256:e43f3d9269e3db3f5dfb09e409cf4e8dfeeea39709c58f33ca4d2909f7589d57"
+        ],
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "artifact_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "payload_digest"
+          ],
+          "sha256:cabeefc1ad69fd9e5ed91fbd59735a67982af22fda881c1d62919df0c79bc3c3"
+        ],
+        [
+          [
+            "authority",
+            "artemis_evidence_bundle_ref",
+            "receipt_digest"
+          ],
+          "sha256:62c5cb5c58d88888faeabeb4446e45649c51a31f6becca2e3619a750d4ee2ee1"
+        ],
+        [
+          [
+            "evidence_bundle",
+            "evidence_bundle_digest"
+          ],
+          "sha256:42eaa7abf195009115396b54e113c5cd0a7ff75db0e473361d6017d8028b864c"
+        ],
+        [
+          [
+            "evidence_bundle",
+            "anchors"
+          ],
+          [
+            {
+              "anchor_id": "evidence-fast-absorption",
+              "claim_id": "claim-fast-absorption",
+              "statement": "흡수가 빠르다는 검증된 제품 사실"
+            },
+            {
+              "anchor_id": "evidence-2",
+              "claim_id": "claim-2",
+              "statement": "source two"
+            }
+          ]
+        ],
+        [
+          [
+            "narrative_brief",
+            "beats",
+            8,
+            "used_claim_ids",
+            0
+          ],
+          "claim-2"
+        ],
+        [
+          [
+            "narrative_brief",
+            "story_brief_digest"
+          ],
+          "sha256:b0e7f5bb17cb7385c2dd36569a1129e176257a6f3a4908922be0c443e9aca8a2"
+        ]
+      ]
+    }
+  ]
+}

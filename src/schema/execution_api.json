@@ -2584,5 +2584,136 @@
         "doc": null
       }
     }
+  },
+  "AresStoryRequestScopeV4": {
+    "methods": {}
+  },
+  "AresStoryAuthorityRefV4": {
+    "methods": {
+      "_bind_receipt_subject": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresStoryAuthorityRefV4'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresStoryAuthorityBundleV4": {
+    "methods": {
+      "_require_correct_producer_owners": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresStoryAuthorityBundleV4'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresStoryEvidenceAnchorV4": {
+    "methods": {}
+  },
+  "AresStoryEvidenceBundleV4": {
+    "methods": {
+      "_anchors_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_require_unique_anchor_and_claim_ids": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresStoryEvidenceBundleV4'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresStoryHookDirectiveV4": {
+    "methods": {
+      "_bind_canonical_hook_line": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresStoryHookDirectiveV4'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresKarmaObjectionAnchorV4": {
+    "methods": {}
+  },
+  "AresStoryBeatV4": {
+    "methods": {
+      "_ids_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_require_unique_ids": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresStoryBeatV4'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresStoryNarrativeBriefV4": {
+    "methods": {
+      "_to_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_fixed_slots_and_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresStoryNarrativeBriefV4'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AresCreateStoryRequestV4": {
+    "methods": {
+      "_assert_authority_scope": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_payload_bindings": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_beat_authority": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_authority_scope_anchors_and_payloads": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AresCreateStoryRequestV4'"
+        },
+        "doc": null
+      }
+    }
   }
 }

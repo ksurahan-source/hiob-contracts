@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "ares_create_story_v4",
     feature = "story_producer_seal_v4",
     feature = "script_generation_v1",
     feature = "ensemble_story_v1",
@@ -451,6 +452,7 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "ares_create_story_v4",
     feature = "story_producer_seal_v4",
     feature = "script_generation_v1",
     feature = "ensemble_story_v1",
@@ -680,4 +682,13 @@ pub mod producer_seal;
 #[pymodule(name = "story_producer_seal_v4")]
 fn populate_story_producer_seal_v4(m: &Bound<'_, PyModule>) -> PyResult<()> {
     producer_seal::install(m)
+}
+
+#[cfg(any(test, feature = "ares_create_story_v4"))]
+pub mod ares_story;
+
+#[cfg(feature = "ares_create_story_v4")]
+#[pymodule(name = "ares_create_story_v4")]
+fn populate_ares_create_story_v4(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    ares_story::install(m)
 }

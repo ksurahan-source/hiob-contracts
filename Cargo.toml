@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+ares_create_story_v4=[]
 story_producer_seal_v4=[]
 script_generation_v1=[]
 ensemble_story_v1=[]

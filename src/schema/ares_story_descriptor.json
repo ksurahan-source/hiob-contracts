@@ -1,0 +1,111 @@
+{
+  "contract_version": "AresCreateStoryRequest.v4",
+  "modes": {
+    "ugc_story": [
+      "scene",
+      "scene",
+      "tension",
+      "tension",
+      "bad_alternative",
+      "bad_alternative",
+      "urgent_moment",
+      "urgent_moment",
+      "proof",
+      "proof",
+      "objection",
+      "objection",
+      "transformation",
+      "transformation",
+      "offer_or_cta",
+      "offer_or_cta"
+    ],
+    "info_short": [
+      "scene",
+      "tension",
+      "bad_alternative",
+      "urgent_moment",
+      "proof",
+      "proof",
+      "objection",
+      "objection",
+      "transformation",
+      "transformation",
+      "offer",
+      "cta"
+    ]
+  },
+  "request_fields": [
+    "authority",
+    "contract_version",
+    "evidence_bundle",
+    "hook_directive",
+    "narrative_brief",
+    "scope"
+  ],
+  "scope_fields": [
+    "idempotency_key",
+    "operation_id",
+    "run_id",
+    "workspace_id"
+  ],
+  "authority_fields": [
+    "artemis_evidence_bundle_ref",
+    "janus_product_truth_ref",
+    "karma_story_brief_ref",
+    "metis_hook_directive_ref",
+    "parzifal_identity_lock_ref"
+  ],
+  "authority_ref_fields": [
+    "artifact_digest",
+    "artifact_type",
+    "payload_digest",
+    "producer",
+    "receipt_digest",
+    "receipt_id",
+    "run_id",
+    "source_output_digest",
+    "workspace_id"
+  ],
+  "evidence_bundle_fields": [
+    "anchors",
+    "contract_version",
+    "evidence_bundle_digest"
+  ],
+  "evidence_anchor_fields": [
+    "anchor_id",
+    "claim_id",
+    "statement"
+  ],
+  "hook_directive_fields": [
+    "contract_version",
+    "directive_digest",
+    "hook_line"
+  ],
+  "narrative_brief_fields": [
+    "beats",
+    "contract_version",
+    "karma_objection_anchors",
+    "mode",
+    "story_brief_digest"
+  ],
+  "story_beat_fields": [
+    "addresses_anchor_ids",
+    "arc_stage",
+    "beat_index",
+    "scene_intent",
+    "story_function",
+    "used_claim_ids"
+  ],
+  "objection_anchor_fields": [
+    "anchor_id",
+    "objection"
+  ],
+  "invariants": [
+    "raw_13q=forbidden",
+    "one_beat=forbidden",
+    "proof=artemis_evidence_anchor+claim",
+    "objection=karma_objection_anchor",
+    "hook=metis_hook_directive",
+    "all_five_upstream_refs=scope_bound+receipt_bound"
+  ]
+}
