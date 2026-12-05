@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "visual_materialization",
     feature = "beat_coverage",
     feature = "ares_script_revision_v1",
     feature = "artemis_product_lock_v1",
@@ -798,4 +799,13 @@ pub mod beat_coverage;
 #[pymodule(name = "beat_coverage")]
 fn populate_beat_coverage(m: &Bound<'_, PyModule>) -> PyResult<()> {
     beat_coverage::install(m)
+}
+
+#[cfg(any(test, feature = "visual_materialization"))]
+pub mod visual_materialization;
+
+#[cfg(feature = "visual_materialization")]
+#[pymodule(name = "visual_materialization")]
+fn populate_visual_materialization(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    visual_materialization::install(m)
 }

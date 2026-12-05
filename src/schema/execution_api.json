@@ -4652,5 +4652,407 @@
         "doc": null
       }
     }
+  },
+  "_FrozenJsonMapping": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "value": "Mapping[str, Any]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__getitem__": {
+        "receiver": "self",
+        "annotations": {
+          "key": "str",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "__iter__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "Iterator[str]"
+        },
+        "doc": null
+      },
+      "__len__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "int"
+        },
+        "doc": null
+      },
+      "__repr__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      },
+      "__eq__": {
+        "receiver": "self",
+        "annotations": {
+          "other": "object",
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "__setattr__": {
+        "receiver": "self",
+        "annotations": {
+          "name": "str",
+          "value": "Any",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__deepcopy__": {
+        "receiver": "self",
+        "annotations": {
+          "memo": "dict[int, Any]",
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "__reduce__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "tuple[Any, tuple[dict[str, Any]]]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReferenceSnapshotV1": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'ReferenceSnapshotV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "CastRoleIntentV1": {
+    "methods": {
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'CastRoleIntentV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatCastIntentV1": {
+    "methods": {
+      "required_roles": {
+        "receiver": "self",
+        "annotations": {
+          "return": "tuple[CastRoleIntentV1, ...]"
+        },
+        "doc": null
+      },
+      "forbidden_roles": {
+        "receiver": "self",
+        "annotations": {
+          "return": "tuple[CastRoleIntentV1, ...]"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'BeatCastIntentV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "PlannedReferenceV1": {
+    "methods": {
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'PlannedReferenceV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatFramePlanV1": {
+    "methods": {
+      "digest_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "_reference_errors": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "create": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'BeatFramePlanV1'"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'BeatFramePlanV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatFramePlanV2": {
+    "methods": {
+      "__post_init__": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "__deepcopy__": {
+        "receiver": "self",
+        "annotations": {
+          "memo": "dict[int, Any]",
+          "return": "'BeatFramePlanV2'"
+        },
+        "doc": null
+      },
+      "digest_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "create": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'BeatFramePlanV2'"
+        },
+        "doc": null
+      },
+      "from_v1": {
+        "receiver": "cls",
+        "annotations": {
+          "plan": "BeatFramePlanV1",
+          "visual_bridge_digest": "str",
+          "visual_policy": "dict[str, Any]",
+          "return": "'BeatFramePlanV2'"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'BeatFramePlanV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VisualMaterializationRequestV1": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "idempotency_key": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'VisualMaterializationRequestV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VisualMaterializationRequestV2": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "idempotency_key": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": "End-to-end command identity, including the review gate."
+      },
+      "provider_idempotency_key": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": "Provider-call identity; review policy does not create another paid call."
+      },
+      "command_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "str"
+        },
+        "doc": "Digest of the complete paid command and its execution policy."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'VisualMaterializationRequestV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "VisualMaterializationReceiptV1": {
+    "methods": {
+      "_committed_errors": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'VisualMaterializationReceiptV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }

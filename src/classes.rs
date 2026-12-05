@@ -47,6 +47,11 @@ pub fn frozen_classes(m: &Bound<'_, PyModule>, schema: &str) -> PyResult<()> {
                 .transpose()?
                 .unwrap_or(true),
         )?;
+        if let Some(hook) = spec.cast::<PyDict>()?.get_item("post_init")? {
+            let ns = PyDict::new(py);
+            ns.set_item("__post_init__", m.getattr(hook.extract::<String>()?)?)?;
+            kw.set_item("namespace", ns)?;
+        }
         let c = dc.call_method("make_dataclass", (&name, fields), Some(&kw))?;
         c.setattr("__module__", m.name()?)?;
         let doc = spec.get_item("doc")?;

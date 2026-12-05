@@ -1,0 +1,433 @@
+{
+  "ReferenceSnapshotV1": {
+    "fields": [
+      [
+        "owner",
+        "ReferenceOwner"
+      ],
+      [
+        "workspace_id",
+        "str"
+      ],
+      [
+        "master_id",
+        "str"
+      ],
+      [
+        "version",
+        "int"
+      ],
+      [
+        "approval_status",
+        "ApprovalStatus"
+      ],
+      [
+        "storage_key",
+        "str"
+      ],
+      [
+        "content_digest",
+        "str"
+      ],
+      [
+        "ref_kind",
+        "ReferenceKind"
+      ],
+      [
+        "subject_id",
+        "str"
+      ],
+      [
+        "label",
+        "str",
+        "front"
+      ],
+      [
+        "url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "source_run_id",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "One immutable, approved asset captured in the Ares run seal."
+  },
+  "CastRoleIntentV1": {
+    "fields": [
+      [
+        "role",
+        "CastRole"
+      ],
+      [
+        "subject_id",
+        "str"
+      ],
+      [
+        "requirement",
+        "RoleRequirement",
+        "required"
+      ]
+    ],
+    "doc": "A subject assigned to a semantic role in one beat."
+  },
+  "BeatCastIntentV1": {
+    "fields": [
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "render_mode",
+        "str"
+      ],
+      [
+        "roles",
+        "tuple[CastRoleIntentV1, ...]",
+        []
+      ]
+    ],
+    "doc": "Ares-sealed role matrix for one beat; Athena may not invent roles."
+  },
+  "PlannedReferenceV1": {
+    "fields": [
+      [
+        "role",
+        "CastRole"
+      ],
+      [
+        "required",
+        "bool"
+      ],
+      [
+        "snapshot",
+        "ReferenceSnapshotV1"
+      ]
+    ],
+    "doc": "A role-bound reference in exact provider input order."
+  },
+  "BeatFramePlanV1": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "workspace_id",
+        "str"
+      ],
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "shot_list_digest",
+        "str"
+      ],
+      [
+        "render_mode",
+        "str"
+      ],
+      [
+        "ordered_refs",
+        "tuple[PlannedReferenceV1, ...]"
+      ],
+      [
+        "shot",
+        "dict[str, Any]"
+      ],
+      [
+        "prompt",
+        "str"
+      ],
+      [
+        "prompt_constitution_version",
+        "str"
+      ],
+      [
+        "plan_digest",
+        "str"
+      ],
+      [
+        "provider",
+        "str",
+        "seedream"
+      ],
+      [
+        "model",
+        "str",
+        "seedream-5-pro"
+      ],
+      [
+        "width",
+        "int",
+        1024
+      ],
+      [
+        "height",
+        "int",
+        1536
+      ],
+      [
+        "quality",
+        "str",
+        "low"
+      ],
+      [
+        "lock_policy",
+        "str",
+        "hard_fail"
+      ],
+      [
+        "max_refs",
+        "int",
+        5
+      ]
+    ],
+    "doc": "Athena's single immutable composition plan for one visual beat."
+  },
+  "BeatFramePlanV2": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "workspace_id",
+        "str"
+      ],
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "shot_list_digest",
+        "str"
+      ],
+      [
+        "visual_bridge_digest",
+        "str"
+      ],
+      [
+        "visual_policy",
+        "Mapping[str, Any]"
+      ],
+      [
+        "render_mode",
+        "str"
+      ],
+      [
+        "ordered_refs",
+        "tuple[PlannedReferenceV1, ...]"
+      ],
+      [
+        "shot",
+        "Mapping[str, Any]"
+      ],
+      [
+        "prompt",
+        "str"
+      ],
+      [
+        "prompt_constitution_version",
+        "str"
+      ],
+      [
+        "plan_digest",
+        "str"
+      ],
+      [
+        "provider",
+        "str",
+        "seedream"
+      ],
+      [
+        "model",
+        "str",
+        "seedream-5-pro"
+      ],
+      [
+        "width",
+        "int",
+        1024
+      ],
+      [
+        "height",
+        "int",
+        1536
+      ],
+      [
+        "quality",
+        "str",
+        "low"
+      ],
+      [
+        "lock_policy",
+        "str",
+        "hard_fail"
+      ],
+      [
+        "max_refs",
+        "int",
+        5
+      ],
+      [
+        "contract_version",
+        "str",
+        "visual-materialization.v2"
+      ]
+    ],
+    "doc": "V1 composition plus the exact Ares visual seal and policy.\n\n    V2 is additive. V1 payloads remain valid and unchanged; callers opt into\n    V2 only when both Ares-owned fields are available.\n    ",
+    "post_init": "_plan_post_init"
+  },
+  "VisualMaterializationRequestV1": {
+    "fields": [
+      [
+        "plan",
+        "BeatFramePlanV1"
+      ],
+      [
+        "generation_nonce",
+        "str"
+      ],
+      [
+        "requires_human_review",
+        "bool",
+        true
+      ],
+      [
+        "contract_version",
+        "str",
+        "visual-materialization.v1"
+      ]
+    ],
+    "doc": "Paid generation command; a new explicit command gets a new nonce."
+  },
+  "VisualMaterializationRequestV2": {
+    "fields": [
+      [
+        "plan",
+        "BeatFramePlanV2"
+      ],
+      [
+        "generation_nonce",
+        "str"
+      ],
+      [
+        "requires_human_review",
+        "bool",
+        true
+      ],
+      [
+        "contract_version",
+        "str",
+        "visual-materialization.v2"
+      ]
+    ],
+    "doc": "Paid generation command that accepts only a sealed BeatFramePlanV2."
+  },
+  "VisualMaterializationReceiptV1": {
+    "fields": [
+      [
+        "idempotency_key",
+        "str"
+      ],
+      [
+        "plan_digest",
+        "str"
+      ],
+      [
+        "status",
+        "MaterializationStatus"
+      ],
+      [
+        "requested_provider",
+        "str"
+      ],
+      [
+        "requested_model",
+        "str"
+      ],
+      [
+        "resolved_provider",
+        "str"
+      ],
+      [
+        "resolved_model",
+        "str"
+      ],
+      [
+        "transport",
+        "str",
+        "piapi"
+      ],
+      [
+        "planned_refs",
+        "tuple[dict[str, Any], ...]",
+        []
+      ],
+      [
+        "downloaded_refs",
+        "tuple[dict[str, Any], ...]",
+        []
+      ],
+      [
+        "sent_refs",
+        "tuple[dict[str, Any], ...]",
+        []
+      ],
+      [
+        "provider_task_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "actual_width",
+        "Optional[int]",
+        null
+      ],
+      [
+        "actual_height",
+        "Optional[int]",
+        null
+      ],
+      [
+        "artifact_sha256",
+        "Optional[str]",
+        null
+      ],
+      [
+        "execution_validation",
+        "dict[str, Any]",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "semantic_validation",
+        "dict[str, Any]",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "human_review_status",
+        "Literal['pending', 'approved', 'rejected', 'not_required']",
+        "pending"
+      ],
+      [
+        "failure_reason",
+        "Optional[str]",
+        null
+      ],
+      [
+        "degraded_reason",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "Execution and semantic proof for one provider materialization."
+  }
+}
