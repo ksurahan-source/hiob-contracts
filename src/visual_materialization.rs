@@ -531,9 +531,9 @@ fn upgrade<'p>(
     cls.call_method("create", (), Some(&d))
 }
 #[pyfunction]
-fn plan2_from<'p>(class: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
+fn plan2_from<'p>(class_obj: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
     let py = value.py();
-    let d = _extra_forbid_dataclass_mapping(value, class, PLAN2)?;
+    let d = _extra_forbid_dataclass_mapping(value, class_obj, PLAN2)?;
     check(
         get(value, "contract_version")?.eq(V2)?,
         "BeatFramePlanV2 contract_version downgrade",
@@ -576,7 +576,7 @@ fn plan2_from<'p>(class: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
         rows.push(refs.call((), Some(&r))?);
     }
     d.set_item("ordered_refs", PyTuple::new(py, rows)?)?;
-    class.call((), Some(&d))
+    class_obj.call((), Some(&d))
 }
 fn nonce(obj: &Obj<'_>, e: &Bound<'_, PyList>) -> PyResult<()> {
     let n = obj.getattr("generation_nonce")?;
@@ -703,7 +703,7 @@ fn _assert_visual_v2_request_digests(value: &Obj<'_>, request: &Obj<'_>) -> PyRe
     Ok(())
 }
 #[pyfunction]
-fn req2_from<'p>(class: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
+fn req2_from<'p>(class_obj: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
     _assert_exact_visual_v2_request_fields(value)?;
     check(
         get(value, "contract_version")?.eq(V2)?,
@@ -727,7 +727,7 @@ fn req2_from<'p>(class: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
     )?;
     kw.set_item("requires_human_review", rev)?;
     kw.set_item("contract_version", value.get_item("contract_version")?)?;
-    let request = class.call((), Some(&kw))?;
+    let request = class_obj.call((), Some(&kw))?;
     errors(&request, "invalid VisualMaterializationRequestV2")?;
     _assert_visual_v2_request_digests(value, &request)?;
     Ok(request)
@@ -737,10 +737,10 @@ fn assert_visual_provider_key_reuse_safe_v2<'p>(
     existing: &Obj<'p>,
     incoming: &Obj<'p>,
 ) -> PyResult<Obj<'p>> {
-    let class = cls(existing.py(), REQ2)?;
+    let class_obj = cls(existing.py(), REQ2)?;
     let validated = |v: &Obj<'p>| -> PyResult<Obj<'p>> {
-        if !v.is_instance(&class)? {
-            return class.call_method1("from_dict", (v,));
+        if !v.is_instance(&class_obj)? {
+            return class_obj.call_method1("from_dict", (v,));
         }
         errors(v, "invalid VisualMaterializationRequestV2 object")?;
         Ok(v.clone())
@@ -823,7 +823,7 @@ fn receipt_valid<'p>(obj: &Obj<'p>) -> PyResult<Bound<'p, PyList>> {
     Ok(e)
 }
 #[pyfunction]
-fn receipt_from<'p>(class: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
+fn receipt_from<'p>(class_obj: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
     let d = copydict(value)?;
     for k in ["planned_refs", "downloaded_refs", "sent_refs"] {
         d.set_item(
@@ -831,7 +831,7 @@ fn receipt_from<'p>(class: &Obj<'p>, value: &Obj<'p>) -> PyResult<Obj<'p>> {
             tuple(&value.call_method1("get", (k, PyTuple::empty(value.py())))?)?,
         )?;
     }
-    class.call((), Some(&d))
+    class_obj.call((), Some(&d))
 }
 fn dicts<'p>(seq: &Obj<'p>) -> PyResult<Obj<'p>> {
     let l = PyList::empty(seq.py());
@@ -1481,4 +1481,72 @@ pub fn install(m: &Bound<'_, PyModule>) -> PyResult<()> {
             ],
         )?,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn visual_plans_preserve_identity_approval_and_provider_key_reuse() {
+        Python::attach(|py| -> PyResult<()> {
+            let m = py.import(MOD)?;
+            let fixtures = py.import("json")?.call_method1(
+                "loads",
+                (include_str!("../tests/native/visual-materialization.json"),),
+            )?;
+            let plan = m
+                .getattr(PLAN1)?
+                .call_method1("from_dict", (fixtures.get_item("plan")?,))?;
+            assert!(plan.call_method0("validate")?.is_empty()?);
+            let data = fixtures.get_item("request")?;
+            let request = m.getattr(REQ2)?.call_method1("from_dict", (&data,))?;
+            assert!(request.call_method0("to_dict")?.eq(&data)?);
+            let plan = request.getattr("plan")?;
+            let review = plan.getattr("visual_policy")?;
+            assert!(review.set_item("allow_all_persona", true).is_err());
+            assert!(py
+                .import("copy")?
+                .call_method1("deepcopy", (&plan,))?
+                .eq(&plan)?);
+            assert!(py
+                .import("pickle")?
+                .call_method1(
+                    "loads",
+                    (py.import("pickle")?.call_method1("dumps", (&plan,))?,)
+                )?
+                .eq(&plan)?);
+            let changes = PyDict::new(py);
+            changes.set_item(
+                "requires_human_review",
+                !request.getattr("requires_human_review")?.is_truthy()?,
+            )?;
+            let changed =
+                py.import("dataclasses")?
+                    .call_method("replace", (&request,), Some(&changes))?;
+            assert!(request
+                .getattr("provider_idempotency_key")?
+                .eq(changed.getattr("provider_idempotency_key")?)?);
+            assert!(assert_visual_provider_key_reuse_safe_v2(&request, &changed).is_err());
+            for key in [
+                "command_digest",
+                "provider_idempotency_key",
+                "idempotency_key",
+                "contract_version",
+            ] {
+                let wrong = copydict(&data)?;
+                wrong.set_item(key, "different")?;
+                assert!(m
+                    .getattr(REQ2)?
+                    .call_method1("from_dict", (wrong,))
+                    .is_err());
+            }
+            let receipt = m
+                .getattr("VisualMaterializationReceiptV1")?
+                .call_method1("from_dict", (fixtures.get_item("receipt")?,))?;
+            assert!(receipt.call_method0("validate")?.is_empty()?);
+            Ok(())
+        })
+        .unwrap()
+    }
 }

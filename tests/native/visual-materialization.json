@@ -1,0 +1,170 @@
+{
+  "plan": {
+    "run_id": "run-1",
+    "workspace_id": "ws-1",
+    "beat_index": 2,
+    "shot_list_digest": "sha256:4b5d2f275afee15f1632ac990a73ed99439d431343f2306a86ac14640469344e",
+    "render_mode": "duet",
+    "ordered_refs": [
+      {
+        "role": "lead",
+        "required": true,
+        "snapshot": {
+          "owner": "parzifal",
+          "workspace_id": "ws-1",
+          "master_id": "master-mom",
+          "version": 1,
+          "approval_status": "approved",
+          "storage_key": "sealed/mom/front.png",
+          "content_digest": "sha256:0037a41810ce5e81c67173a07cb66fe08fb7793b93dc6ea5fe448cba8eeca784",
+          "ref_kind": "character",
+          "subject_id": "mom",
+          "label": "front",
+          "url": null,
+          "source_run_id": null
+        }
+      }
+    ],
+    "shot": {
+      "beat_index": 2,
+      "shot_size": "mcu"
+    },
+    "prompt": "Image 1 is the approved lead. Preserve identity exactly.",
+    "prompt_constitution_version": "visual-constitution.v1",
+    "plan_digest": "sha256:23349b78d4e96f08ab6d93dd0f702005b04af4e50bbba648e0adc1f8778f2caa",
+    "provider": "seedream",
+    "model": "seedream-5-pro",
+    "width": 1024,
+    "height": 1536,
+    "quality": "low",
+    "lock_policy": "hard_fail",
+    "max_refs": 5
+  },
+  "request": {
+    "contract_version": "visual-materialization.v2",
+    "plan": {
+      "contract_version": "visual-materialization.v2",
+      "run_id": "run-1",
+      "workspace_id": "ws-1",
+      "beat_index": 2,
+      "shot_list_digest": "sha256:4b5d2f275afee15f1632ac990a73ed99439d431343f2306a86ac14640469344e",
+      "visual_bridge_digest": "sha256:ccd2b9ca674c12a858b3799a1e88c78e095b476b55724c92663600373e18d34f",
+      "visual_policy": {
+        "allow_all_persona": false
+      },
+      "render_mode": "duet",
+      "ordered_refs": [
+        {
+          "role": "lead",
+          "required": true,
+          "snapshot": {
+            "owner": "parzifal",
+            "workspace_id": "ws-1",
+            "master_id": "master-mom",
+            "version": 1,
+            "approval_status": "approved",
+            "storage_key": "sealed/mom/front.png",
+            "content_digest": "sha256:0037a41810ce5e81c67173a07cb66fe08fb7793b93dc6ea5fe448cba8eeca784",
+            "ref_kind": "character",
+            "subject_id": "mom",
+            "label": "front",
+            "url": null,
+            "source_run_id": null
+          }
+        }
+      ],
+      "shot": {
+        "beat_index": 2,
+        "shot_size": "mcu"
+      },
+      "prompt": "Image 1 is the approved lead. Preserve identity exactly.",
+      "prompt_constitution_version": "visual-constitution.v1",
+      "plan_digest": "sha256:317afec735d2ca3e0439cd43ed35f63685ae16ba01e451320230a3fda95b2097",
+      "provider": "seedream",
+      "model": "seedream-5-pro",
+      "width": 1024,
+      "height": 1536,
+      "quality": "low",
+      "lock_policy": "hard_fail",
+      "max_refs": 5
+    },
+    "generation_nonce": "11111111-1111-4111-8111-111111111111",
+    "requires_human_review": true,
+    "command_digest": "sha256:cc07b5181e8a62c25970b759bb48c5cfe107eb80b58b7d9ad7bbe28b01e80360",
+    "provider_idempotency_key": "sha256:bacf6da10f64fb9a7bea0ee136b9958ec94283905142b4f495382bb3098f2913",
+    "idempotency_key": "sha256:cc07b5181e8a62c25970b759bb48c5cfe107eb80b58b7d9ad7bbe28b01e80360"
+  },
+  "receipt": {
+    "idempotency_key": "sha256:7980b2545157c42c28bf94709ec309a9e9462f13d67dc310be5459807a849437",
+    "plan_digest": "sha256:e3b32f140c37173a80d8a0e58ad62fe3e3af92d8462a6406c7acdef0fecb7c97",
+    "status": "committed",
+    "requested_provider": "seedream",
+    "requested_model": "seedream-5-pro",
+    "resolved_provider": "seedream",
+    "resolved_model": "seedream-5-pro",
+    "transport": "piapi",
+    "planned_refs": [
+      {
+        "role": "lead",
+        "storage_key": "sealed/mom/front.png",
+        "content_digest": "sha256:ff62f4a0245fcc89bc7cae19217dad8e322fb8cb1b0d8739d6ae237c30700baa"
+      },
+      {
+        "role": "co_star",
+        "storage_key": "sealed/child/front.png",
+        "content_digest": "sha256:0afbc7c3c11c0f7d165fc3801ee0a4f400832fcb600a05f20d7d6a2d860711da"
+      },
+      {
+        "role": "product",
+        "storage_key": "sealed/sku/hero.png",
+        "content_digest": "sha256:f839976b28a22de36b045b448f1cb440c93e8a58420439003c496c1dc9b022e3"
+      }
+    ],
+    "downloaded_refs": [
+      {
+        "role": "lead",
+        "storage_key": "sealed/mom/front.png",
+        "content_digest": "sha256:ff62f4a0245fcc89bc7cae19217dad8e322fb8cb1b0d8739d6ae237c30700baa"
+      },
+      {
+        "role": "co_star",
+        "storage_key": "sealed/child/front.png",
+        "content_digest": "sha256:0afbc7c3c11c0f7d165fc3801ee0a4f400832fcb600a05f20d7d6a2d860711da"
+      },
+      {
+        "role": "product",
+        "storage_key": "sealed/sku/hero.png",
+        "content_digest": "sha256:f839976b28a22de36b045b448f1cb440c93e8a58420439003c496c1dc9b022e3"
+      }
+    ],
+    "sent_refs": [
+      {
+        "role": "lead",
+        "storage_key": "sealed/mom/front.png",
+        "content_digest": "sha256:ff62f4a0245fcc89bc7cae19217dad8e322fb8cb1b0d8739d6ae237c30700baa"
+      },
+      {
+        "role": "co_star",
+        "storage_key": "sealed/child/front.png",
+        "content_digest": "sha256:0afbc7c3c11c0f7d165fc3801ee0a4f400832fcb600a05f20d7d6a2d860711da"
+      },
+      {
+        "role": "product",
+        "storage_key": "sealed/sku/hero.png",
+        "content_digest": "sha256:f839976b28a22de36b045b448f1cb440c93e8a58420439003c496c1dc9b022e3"
+      }
+    ],
+    "provider_task_id": "ddce02d0-d7ec-42e8-a69c-6fd68e91ab7d",
+    "actual_width": 1440,
+    "actual_height": 2560,
+    "artifact_sha256": "sha256:83c5b3c2c53e4071ace8c4a4a533112e756ac8bf15473740543198e7ef4ae925",
+    "execution_validation": {},
+    "semantic_validation": {
+      "ok": true,
+      "roles_matched": true
+    },
+    "human_review_status": "not_required",
+    "failure_reason": null,
+    "degraded_reason": null
+  }
+}
