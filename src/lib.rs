@@ -27,6 +27,9 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "beat_plan",
+    feature = "gate",
+    feature = "parzifal_target_input",
     feature = "planet_output_builder",
     feature = "stage_receipt_builder",
     feature = "karma_edge",
@@ -386,4 +389,30 @@ fn populate_planet_output_builder(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "stage_receipt_builder")]
 fn populate_stage_receipt_builder(m: &Bound<'_, PyModule>) -> PyResult<()> {
     factory_builders::stage_builder(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "beat_plan",
+    feature = "gate",
+    feature = "parzifal_target_input"
+))]
+pub mod render_readiness;
+
+#[cfg(feature = "beat_plan")]
+#[pymodule(name = "beat_plan")]
+fn populate_beat_plan(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    render_readiness::beat_plan(m)
+}
+
+#[cfg(feature = "gate")]
+#[pymodule(name = "gate")]
+fn populate_gate(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    render_readiness::gate(m)
+}
+
+#[cfg(feature = "parzifal_target_input")]
+#[pymodule(name = "parzifal_target_input")]
+fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    render_readiness::target(m)
 }

@@ -313,6 +313,27 @@ binding = "PyO3"
 features = ["stage_receipt_builder"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.beat_plan"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["beat_plan"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.gate"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["gate"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.parzifal_target_input"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["parzifal_target_input"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

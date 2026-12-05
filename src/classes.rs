@@ -32,6 +32,8 @@ pub fn frozen_classes(m: &Bound<'_, PyModule>, schema: &str) -> PyResult<()> {
                 };
                 kw.set_item("default_factory", ctor)?;
                 fields.append((n, ty, dc.call_method("field", (), Some(&kw))?))?;
+            } else if default.is_instance_of::<PyList>() {
+                fields.append((n, ty, py.get_type::<PyTuple>().call1((default,))?))?;
             } else {
                 fields.append((n, ty, default))?;
             }
