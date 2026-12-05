@@ -326,10 +326,7 @@ const ParzifalIdentityAuthorityMaterialBodyV1Schema = z
         path: ['artifact_digest'],
       });
     }
-    if (
-      value.payload_digest
-      !== deriveParzifalIdentityAuthorityMaterialPayloadDigestV1(value.sealed_payload)
-    ) {
+    if (value.payload_digest !== sha256Digest(value.sealed_payload)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'payload_digest does not match sealed_payload',

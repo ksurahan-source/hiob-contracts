@@ -16,7 +16,7 @@ export type RenderStatusType = z.infer<typeof RenderStatusType>;
  */
 export const CompositionSnapshotSchema = z.object({
   run_id: z.string().min(1),
-  selection: z.record(z.string()).default({}),
+  selection: z.record(z.string(), z.string()).default({}),
   render_status: RenderStatusType.default('pending'),
   output_url: z.string().url().optional().nullable(),
   preview_artifact_id: z.string().optional().nullable(),

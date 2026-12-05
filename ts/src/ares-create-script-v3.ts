@@ -1035,7 +1035,7 @@ export const AresCreateScriptResultV3Schema = z
     semantic_beat_plan: SemanticBeatPlanV3Schema.nullable().default(null),
     quality_findings: z.array(AresQualityFindingV3Schema).default([]),
     provenance: AresGenerateProvenanceV3Schema,
-    usage: AresGenerateUsageV3Schema.default({}),
+    usage: AresGenerateUsageV3Schema.prefault({}),
     content_digest: DigestSchema,
     block_reason: NonBlankString.nullable().default(null),
   })

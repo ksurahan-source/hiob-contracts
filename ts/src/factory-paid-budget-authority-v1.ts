@@ -123,8 +123,6 @@ export const FactoryPaidBudgetAuthorityV1Schema = z
   })
   .strict()
   .superRefine((value, ctx) => {
-    if (!Number.isSafeInteger(value.all_beat_count)
-      || !Number.isSafeInteger(value.max_total_cost_microunits)) return;
     const expectedCalls = factoryPaidCallCardinalityV1(value.all_beat_count);
     if (sha256Digest(value.paid_calls) !== sha256Digest(expectedCalls)) {
       ctx.addIssue({
