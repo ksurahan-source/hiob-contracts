@@ -4436,5 +4436,221 @@
         "doc": "Authorize only after resolving current durable state.\n\n        The receipt value alone is never sufficient authority. Resolver errors\n        intentionally propagate so callers cannot mistake an unavailable\n        authority for approval.\n        "
       }
     }
+  },
+  "BeatLaneTerminalReceiptV1": {
+    "methods": {
+      "digest_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'BeatLaneTerminalReceiptV1'"
+        },
+        "doc": null
+      },
+      "create": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'BeatLaneTerminalReceiptV1'"
+        },
+        "doc": null
+      },
+      "_validate_identity": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_validate_contract_and_index": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_validate_payload_digests": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_validate_terminal_status": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_validate_receipt_digest": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "assert_valid": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'BeatLaneTerminalReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatCoverageV1": {
+    "methods": {
+      "digest_payload": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict[str, Any]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "dict[str, Any]",
+          "return": "'BeatCoverageV1'"
+        },
+        "doc": null
+      },
+      "create": {
+        "receiver": "cls",
+        "annotations": {
+          "return": "'BeatCoverageV1'"
+        },
+        "doc": null
+      },
+      "_validate_scope": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_valid_expected_count": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "int"
+        },
+        "doc": null
+      },
+      "_validate_expected_indices": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "valid_n": "int",
+          "return": "list[int]"
+        },
+        "doc": null
+      },
+      "_validate_required_lanes": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "tuple[Any, ...]"
+        },
+        "doc": null
+      },
+      "_append_receipt_scope_errors": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "receipt": "BeatLaneTerminalReceiptV1",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_append_receipt_key": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "receipt": "BeatLaneTerminalReceiptV1",
+          "valid_n": "int",
+          "seen": "set[tuple[int, str]]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_validate_lane_receipts": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "valid_n": "int",
+          "return": "tuple[set[tuple[int, str]], tuple[Any, ...]]"
+        },
+        "doc": null
+      },
+      "_validate_complete_pairs": {
+        "receiver": "errors",
+        "annotations": {
+          "errors": "list[str]",
+          "expected": "list[int]",
+          "required": "tuple[Any, ...]",
+          "seen": "set[tuple[int, str]]",
+          "receipt_count": "int",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_validate_coverage_digest": {
+        "receiver": "self",
+        "annotations": {
+          "errors": "list[str]",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "assert_valid": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'BeatCoverageV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }

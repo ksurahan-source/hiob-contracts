@@ -9,6 +9,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+beat_coverage=[]
 ares_script_revision_v1=[]
 artemis_product_lock_v1=[]
 all_beat_video=[]

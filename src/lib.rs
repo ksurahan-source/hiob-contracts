@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "beat_coverage",
     feature = "ares_script_revision_v1",
     feature = "artemis_product_lock_v1",
     feature = "all_beat_video",
@@ -788,4 +789,13 @@ pub mod ares_revision;
 #[pymodule(name = "ares_script_revision_v1")]
 fn populate_ares_script_revision_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     ares_revision::install(m)
+}
+
+#[cfg(any(test, feature = "beat_coverage"))]
+pub mod beat_coverage;
+
+#[cfg(feature = "beat_coverage")]
+#[pymodule(name = "beat_coverage")]
+fn populate_beat_coverage(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    beat_coverage::install(m)
 }

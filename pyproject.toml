@@ -565,6 +565,13 @@ binding = "PyO3"
 features = ["ares_script_revision_v1"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.beat_coverage"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["beat_coverage"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]
