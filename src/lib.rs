@@ -449,6 +449,7 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "ensemble_story_v1",
     feature = "story_script_review_v1",
     feature = "parzifal_identity_authority_v1",
     feature = "orpheus_voice_materialization_v1",
