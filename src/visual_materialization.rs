@@ -944,7 +944,7 @@ fn req1_to_dict<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
 }
 #[pyfunction]
 fn req2_idempotency_key<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
-    Ok(obj.getattr("command_digest")?)
+    obj.getattr("command_digest")
 }
 #[pyfunction]
 fn req2_provider_idempotency_key<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
