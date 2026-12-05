@@ -1594,9 +1594,15 @@ mod tests {
                     .and_then(|v| v.call_method0("validate"));
                 if let Some(kind) = case.get_item("error_type")? {
                     let exc = result.unwrap_err();
-                    assert!(exc.get_type(py).name()?.eq(&kind)?, "{fixture} {path}");
                     assert!(
-                        exc.value(py).str()?.eq(case.as_any().get_item("error")?)?,
+                        exc.get_type(py).name()?.as_any().eq(&kind)?,
+                        "{fixture} {path}"
+                    );
+                    assert!(
+                        exc.value(py)
+                            .str()?
+                            .as_any()
+                            .eq(case.as_any().get_item("error")?)?,
                         "{fixture} {path}"
                     );
                 } else {
