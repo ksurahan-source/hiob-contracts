@@ -345,5 +345,45 @@
         "doc": "FeedbackSignal → dict."
       }
     }
+  },
+  "RenderPersistenceV1": {
+    "methods": {
+      "_bind_success_to_artifact": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'RenderPersistenceV1'"
+        },
+        "doc": null
+      },
+      "is_success": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AcceptedIdentityReceiptV1": {
+    "methods": {
+      "_bind_identity": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AcceptedIdentityReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ParzifalVoiceEnvelopeV1": {
+    "methods": {
+      "_digest_matches_content": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ParzifalVoiceEnvelopeV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }
