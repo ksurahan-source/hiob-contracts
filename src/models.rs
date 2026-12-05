@@ -372,10 +372,19 @@ mod tests {
                 (include_str!("../tests/native/character-models.json"),),
             )?;
             cases.call_method1("extend", (additional,))?;
+            let reels = py.import("json")?.call_method1(
+                "loads",
+                (include_str!("../tests/native/reels-receipts.json"),),
+            )?;
+            cases.call_method1("extend", (reels,))?;
             for case in cases.try_iter()? {
                 let case = case?.cast_into::<PyDict>()?;
                 let fld = |k: &str| case.as_any().get_item(k);
-                let c = sdk.getattr(fld("model")?.extract::<String>()?)?;
+                let module = match case.get_item("module")? {
+                    Some(name) => py.import(name.extract::<String>()?)?,
+                    None => sdk.clone(),
+                };
+                let c = module.getattr(fld("model")?.extract::<String>()?)?;
                 let parsed = c.call_method1("model_validate", (fld("input")?,));
                 if let Some(want) = case.get_item("errors")? {
                     let err = parsed.unwrap_err();

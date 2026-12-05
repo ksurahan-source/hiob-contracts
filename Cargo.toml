@@ -9,6 +9,10 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+provenance=[]
+reels_factory_failure_v1=[]
+reels_factory_progress_v1=[]
+ares_narration_document_v1=[]
 parzifal_target_input=[]
 gate=[]
 beat_plan=[]

@@ -27,6 +27,10 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "ares_narration_document_v1",
+    feature = "reels_factory_progress_v1",
+    feature = "reels_factory_failure_v1",
+    feature = "provenance",
     feature = "beat_plan",
     feature = "gate",
     feature = "parzifal_target_input",
@@ -415,4 +419,37 @@ fn populate_gate(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "parzifal_target_input")]
 fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
     render_readiness::target(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "ares_narration_document_v1",
+    feature = "reels_factory_progress_v1",
+    feature = "reels_factory_failure_v1",
+    feature = "provenance"
+))]
+pub mod reels_receipts;
+
+#[cfg(feature = "ares_narration_document_v1")]
+#[pymodule(name = "ares_narration_document_v1")]
+fn populate_ares_narration_document_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    reels_receipts::narration(m)
+}
+
+#[cfg(feature = "reels_factory_progress_v1")]
+#[pymodule(name = "reels_factory_progress_v1")]
+fn populate_reels_factory_progress_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    reels_receipts::progress(m)
+}
+
+#[cfg(feature = "reels_factory_failure_v1")]
+#[pymodule(name = "reels_factory_failure_v1")]
+fn populate_reels_factory_failure_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    reels_receipts::failure(m)
+}
+
+#[cfg(feature = "provenance")]
+#[pymodule(name = "provenance")]
+fn populate_provenance(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    reels_receipts::provenance(m)
 }
