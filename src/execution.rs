@@ -78,7 +78,12 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     frozen_classes(m, include_str!("schema/execution_backend.json"))?;
     m.getattr("JobEnvelope")?.setattr(
         "validate",
-        instance_method(wrap_pyfunction!(validate, m)?.into_any())?,
+        instance_method(
+            m,
+            "JobEnvelope",
+            "validate",
+            wrap_pyfunction!(validate, m)?.into_any(),
+        )?,
     )?;
     let exc = py.import("builtins")?.getattr("Exception")?;
     let base = namespaces(m, "ExecutionContractError", &exc, &PyDict::new(py))?;
@@ -91,16 +96,43 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         namespaces(m, n, &base, &PyDict::new(py))?;
     }
     let ns = PyDict::new(py);
-    let partial = py.import("functools")?.getattr("partial")?;
     for (n, f) in [
         ("is_configured", wrap_pyfunction!(is_configured, m)?),
         ("submit", wrap_pyfunction!(submit, m)?),
         ("status", wrap_pyfunction!(status, m)?),
         ("cancel", wrap_pyfunction!(cancel, m)?),
     ] {
-        let abs = m.call_method1("abstractmethod", (partial.call1((f,))?,))?;
-        ns.set_item(n, instance_method(abs)?)?;
+        let method = instance_method(m, "ExecutionBackend", n, f.into_any())?;
+        ns.set_item(n, m.call_method1("abstractmethod", (method,))?)?;
     }
     namespaces(m, "ExecutionBackend", &m.getattr("ABC")?, &ns)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn installed_contracts_retain_annotated_callables_and_abstractness() {
+        Python::attach(|py| -> PyResult<()> {
+            let sdk=py.import("hiob_contracts.execution_backend")?;
+            let backend=sdk.getattr("ExecutionBackend")?;
+            assert!(backend.call0().is_err());
+            let method=backend.getattr("submit")?;
+            let hints=py.import("typing")?.call_method1("get_type_hints",(&method,))?;
+            assert!(hints.get_item("envelope")?.is(&sdk.getattr("JobEnvelope")?));
+            assert!(hints.get_item("return")?.is(&sdk.getattr("OperationRef")?));
+            let protocol=py.import("hiob_contracts.defect_signal_provider")?.getattr("DefectSignalProvider")?;
+            let fetch=protocol.getattr("fetch_defect_signals")?;
+            let signature=py.import("inspect")?.call_method1("signature",(&fetch,))?;
+            assert_eq!(signature.str()?.to_str()?,"(self, *, run_id: 'str', min_confidence: 'float' = 0.75) -> 'list[dict[str, Any]]'");
+            let kw=PyDict::new(py);
+            kw.set_item("self",py.None())?;
+            kw.set_item("run_id","synthetic")?;
+            kw.set_item("min_confidence","untyped protocol stub")?;
+            assert!(fetch.call((),Some(&kw))?.is_none());
+            Ok(())
+        }).unwrap();
+    }
 }

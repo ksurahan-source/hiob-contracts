@@ -51,10 +51,103 @@ pub fn literal<'py>(py: Python<'py>, values: &[&str]) -> PyResult<Bound<'py, PyA
         .get_item(PyTuple::new(py, values)?)
 }
 
-pub fn instance_method<'py>(func: Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
-    func.py()
-        .import("functools")?
-        .call_method1("partialmethod", (func,))
+#[pyclass(dict)]
+struct ContractMethod {
+    function: Py<PyAny>,
+    receiver_name: String,
+}
+
+#[pymethods]
+impl ContractMethod {
+    #[pyo3(signature=(*args, **kwargs))]
+    fn __call__<'py>(
+        &self,
+        py: Python<'py>,
+        args: &Bound<'py, PyTuple>,
+        kwargs: Option<&Bound<'py, PyDict>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        if let Some(kw) = kwargs {
+            if let Some(receiver) = kw.get_item("self")? {
+                let renamed = kw.copy()?;
+                renamed.del_item("self")?;
+                renamed.set_item(&self.receiver_name, receiver)?;
+                return self.function.bind(py).call(args, Some(&renamed));
+            }
+        }
+        self.function.bind(py).call(args, kwargs)
+    }
+
+    fn __get__<'py>(
+        slf: Bound<'py, Self>,
+        obj: Option<&Bound<'py, PyAny>>,
+        _owner: Option<&Bound<'py, PyAny>>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        match obj {
+            Some(instance) => slf
+                .py()
+                .import("types")?
+                .call_method1("MethodType", (slf, instance)),
+            None => Ok(slf.into_any()),
+        }
+    }
+}
+
+pub fn instance_method<'py>(
+    m: &Bound<'py, PyModule>,
+    owner: &str,
+    name: &str,
+    function: Bound<'py, PyAny>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let py = m.py();
+    let spec = py
+        .import("json")?
+        .call_method1("loads", (include_str!("schema/execution_api.json"),))?
+        .get_item(owner)?
+        .get_item("methods")?
+        .get_item(name)?;
+    let annotations = spec.get_item("annotations")?.cast_into::<PyDict>()?;
+    let inspect = py.import("inspect")?;
+    let signature = inspect.call_method1("signature", (&function,))?;
+    let params = PyList::empty(py);
+    let mut receiver = String::new();
+    for entry in signature
+        .getattr("parameters")?
+        .call_method0("values")?
+        .try_iter()?
+    {
+        let param = entry?;
+        let n = param.getattr("name")?.extract::<String>()?;
+        let attrs = PyDict::new(py);
+        if params.is_empty() {
+            receiver = n.clone();
+            attrs.set_item("name", "self")?;
+        } else if let Some(annotation) = annotations.get_item(&n)? {
+            attrs.set_item("annotation", annotation)?;
+        }
+        params.append(param.call_method("replace", (), Some(&attrs))?)?;
+    }
+    let attrs = PyDict::new(py);
+    attrs.set_item("parameters", params)?;
+    attrs.set_item("return_annotation", annotations.get_item("return")?)?;
+    let method = Bound::new(
+        py,
+        ContractMethod {
+            function: function.unbind(),
+            receiver_name: receiver,
+        },
+    )?
+    .into_any();
+    method.setattr(
+        "__signature__",
+        signature.call_method("replace", (), Some(&attrs))?,
+    )?;
+    method.setattr("__annotations__", annotations)?;
+    method.setattr("__globals__", m.dict())?;
+    method.setattr("__doc__", spec.get_item("doc")?)?;
+    method.setattr("__module__", m.name()?)?;
+    method.setattr("__qualname__", format!("{owner}.{name}"))?;
+    method.setattr("__name__", name)?;
+    Ok(method)
 }
 
 pub fn namespaces<'py>(
@@ -68,6 +161,11 @@ pub fn namespaces<'py>(
         .py()
         .import("builtins")?
         .call_method1("type", (name, (base,), ns))?;
+    let metadata = module
+        .py()
+        .import("json")?
+        .call_method1("loads", (include_str!("schema/execution_api.json"),))?;
+    c.setattr("__doc__", metadata.get_item(name)?.get_item("doc")?)?;
     module.add(name, &c)?;
     Ok(c)
 }
