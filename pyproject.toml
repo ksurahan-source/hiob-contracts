@@ -390,6 +390,20 @@ binding = "PyO3"
 features = ["ares_script_input"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.element_lock_v3"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["element_lock_v3"]
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.janus_story_product_record_v4"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["janus_story_product_record_v4"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

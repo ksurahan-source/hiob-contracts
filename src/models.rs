@@ -377,6 +377,10 @@ mod tests {
                 (include_str!("../tests/native/reels-receipts.json"),),
             )?;
             cases.call_method1("extend", (reels,))?;
+            let evidence = py
+                .import("json")?
+                .call_method1("loads", (include_str!("../tests/native/evidence.json"),))?;
+            cases.call_method1("extend", (evidence,))?;
             for case in cases.try_iter()? {
                 let case = case?.cast_into::<PyDict>()?;
                 let fld = |k: &str| case.as_any().get_item(k);
@@ -385,7 +389,12 @@ mod tests {
                     None => sdk.clone(),
                 };
                 let c = module.getattr(fld("model")?.extract::<String>()?)?;
-                let parsed = c.call_method1("model_validate", (fld("input")?,));
+                let input = fld("input")?;
+                let parsed = if case.contains("build")? {
+                    c.call_method("build", (), Some(input.cast::<PyDict>()?))
+                } else {
+                    c.call_method1("model_validate", (input,))
+                };
                 if let Some(want) = case.get_item("errors")? {
                     let err = parsed.unwrap_err();
                     assert!(

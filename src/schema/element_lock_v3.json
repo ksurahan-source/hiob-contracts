@@ -1,0 +1,315 @@
+{
+  "aliases": {
+    "_FROZEN": {
+      "mapping": {
+        "frozen": true,
+        "extra": "forbid"
+      }
+    },
+    "ElementRole": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "source"
+        },
+        {
+          "value": "character_sheet"
+        }
+      ]
+    },
+    "ElementStatus": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "review"
+        },
+        {
+          "value": "ready"
+        },
+        {
+          "value": "failed"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "ElementArtifactRefV1": {
+      "doc": "Stable binary handle. Storage and signed URLs stay behind the adapter.",
+      "fields": {
+        "artifact_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "sha256": [
+          {
+            "name": "Digest"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "role": [
+          {
+            "name": "ElementRole"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "CreateElementLockRequestV1": {
+      "doc": "Exactly one paid character-sheet operation.",
+      "fields": {
+        "operation_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "run_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "subject_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "identity_spec": [
+          {
+            "generic": "dict",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_refs": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "ElementArtifactRefV1"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "tuple": []
+          }
+        ],
+        "paid_policy_digest": [
+          {
+            "name": "Digest"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "request_digest": [
+          {
+            "name": "Digest"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN"
+      },
+      "base": "BaseModel"
+    },
+    "ElementLockPackageV1": {
+      "doc": "Review candidate or approved immutable character sheet.",
+      "fields": {
+        "lock_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "version": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1
+            }
+          }
+        ],
+        "operation_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "run_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "subject_id": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            }
+          }
+        ],
+        "status": [
+          {
+            "name": "ElementStatus"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "character_sheet_ref": [
+          {
+            "union": [
+              {
+                "name": "ElementArtifactRefV1"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "provider_receipt_digest": [
+          {
+            "union": [
+              {
+                "name": "Digest"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "approved_by": [
+          {
+            "union": [
+              {
+                "name": "str"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "lock_digest": [
+          {
+            "name": "Digest"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "CreateElementLockRequestV1",
+    "ElementArtifactRefV1",
+    "ElementLockPackageV1"
+  ]
+}
