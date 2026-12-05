@@ -1783,5 +1783,150 @@
         "doc": null
       }
     }
+  },
+  "ElementRef": {
+    "methods": {
+      "has_image": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      }
+    }
+  },
+  "CharacterLock": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ProductLock": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BackgroundLock": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ElementLocks": {
+    "methods": {
+      "is_approved": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "approve": {
+        "receiver": "self",
+        "annotations": {
+          "by": "str",
+          "return": "'ElementLocks'"
+        },
+        "doc": "draft→approved 전이 — frozen이므로 새 인스턴스 반환 (2026-07-09 좀비 해소:\n        메서드 부재로 approved_refs() 소비자들이 영원히 빈 리스트를 받던 것)."
+      },
+      "matches_scope": {
+        "receiver": "self",
+        "annotations": {
+          "workspace_id": "str",
+          "brand_slug": "str",
+          "return": "bool"
+        },
+        "doc": "Strict dual-key equality. Empty self fields never match (no unscoped inheritance)."
+      },
+      "for_scope": {
+        "receiver": "self",
+        "annotations": {
+          "workspace_id": "str",
+          "brand_slug": "str",
+          "return": "Optional['ElementLocks']"
+        },
+        "doc": "Standing-data gate. Scope mismatch → None (empty). Zero fallback."
+      },
+      "character": {
+        "receiver": "self",
+        "annotations": {
+          "persona_id": "str",
+          "return": "Optional[CharacterLock]"
+        },
+        "doc": "Exact persona_id only. ZERO fallback — no single-heroine inheritance on mismatch."
+      },
+      "approved_refs": {
+        "receiver": "self",
+        "annotations": {
+          "persona_id": "str",
+          "workspace_id": "str",
+          "brand_slug": "str",
+          "return": "list[ElementRef]"
+        },
+        "doc": "승인된 [character, product, background] 히어로컷(존재분만). 미승인=빈 리스트.\n\n        3-ref edit 소스. 순서 = character(base 후보)·product·background.\n        workspace_id/brand_slug 제공 시 스코프 불일치 → [] (폴백 0).\n        "
+      },
+      "constraint_prompt": {
+        "receiver": "self",
+        "annotations": {
+          "persona_id": "str",
+          "workspace_id": "str",
+          "brand_slug": "str",
+          "return": "str"
+        },
+        "doc": "승인 락의 프롬프트 제약 블록(비주얼 edit 최후미 주입). 미승인=''.\n\n        workspace_id/brand_slug 제공 시 스코프 불일치 → '' (폴백 0).\n        "
+      },
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'ElementLocks'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      }
+    }
   }
 }
