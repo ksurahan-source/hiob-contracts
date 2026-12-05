@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "edge_target_inputs",
     feature = "envelope_validation",
     feature = "parzifal_master_sheet",
     feature = "element_locks",
@@ -637,4 +638,13 @@ pub mod validation;
 #[pymodule(name = "envelope_validation")]
 fn populate_envelope_validation(m: &Bound<'_, PyModule>) -> PyResult<()> {
     validation::install(m)
+}
+
+#[cfg(any(test, feature = "edge_target_inputs"))]
+pub mod edge_inputs;
+
+#[cfg(feature = "edge_target_inputs")]
+#[pymodule(name = "edge_target_inputs")]
+fn populate_edge_target_inputs(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    edge_inputs::install(m)
 }

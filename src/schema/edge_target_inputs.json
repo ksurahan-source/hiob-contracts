@@ -1,0 +1,346 @@
+{
+  "AthenaPlanInput": {
+    "fields": [
+      [
+        "beat_plan",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "context",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "beat_personas",
+        "Optional[dict]",
+        null
+      ],
+      [
+        "element_locks",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ]
+    ],
+    "doc": "Karma-refined visual plan input for Athena (a2athena).",
+    "frozen": true
+  },
+  "OrpheusPlanInput": {
+    "fields": [
+      [
+        "music_vibe",
+        "str",
+        ""
+      ],
+      [
+        "target_ms",
+        "int",
+        0
+      ],
+      [
+        "voice_persona",
+        "str",
+        ""
+      ],
+      [
+        "voice_concept",
+        "str",
+        ""
+      ],
+      [
+        "source_text",
+        "str",
+        ""
+      ],
+      [
+        "beat_index",
+        "Optional[int]",
+        null
+      ],
+      [
+        "music_bpm",
+        "int",
+        0
+      ],
+      [
+        "music_pool",
+        "tuple[dict, ...]",
+        []
+      ]
+    ],
+    "doc": "Karma-refined voice/music plan input for Orpheus (a2orpheus).",
+    "frozen": true
+  },
+  "ApolloPlanInput": {
+    "fields": [
+      [
+        "cues",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "asset_pool",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "shot_list_digest",
+        "str",
+        ""
+      ]
+    ],
+    "doc": "Karma-refined SFX plan input for Apollo (a2apollo; optional edge).",
+    "frozen": true
+  },
+  "AtroposDraftInput": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "media",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "audio",
+        "tuple[dict, ...]",
+        []
+      ]
+    ],
+    "doc": "Karma-refined media fan-in for Atropos draft (media2atropos).",
+    "frozen": true
+  },
+  "ArtemisReviewInput": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "selection",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "render_status",
+        "str",
+        "pending"
+      ],
+      [
+        "output_url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "preview_artifact_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "final_artifact_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "share_token",
+        "Optional[str]",
+        null
+      ],
+      [
+        "gate_passed",
+        "bool",
+        false
+      ],
+      [
+        "rendered_at",
+        "Optional[str]",
+        null
+      ],
+      [
+        "beat_count",
+        "int",
+        0
+      ],
+      [
+        "expected_media",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "defect_signals",
+        "list",
+        {
+          "factory": "list"
+        }
+      ],
+      [
+        "prior_revisions",
+        "int",
+        0
+      ],
+      [
+        "approval_digest",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "SUNSET: was Karma-refined editorial review input (atropos2artemis).\n\nArtemis live identity is product/evidence sealing via\nartemis.references.snapshot — not this contract.",
+    "frozen": true
+  },
+  "AtroposApplyInput": {
+    "fields": [
+      [
+        "run_id",
+        "str"
+      ],
+      [
+        "accepted_proposals",
+        "tuple[dict, ...]",
+        []
+      ],
+      [
+        "approval_receipt_ref",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "Karma-refined accepted editorial proposals for Atropos apply (optional).",
+    "frozen": true
+  },
+  "HephaestusRenderInput": {
+    "fields": [
+      [
+        "run_id",
+        "str",
+        ""
+      ],
+      [
+        "snapshot",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "approval_receipt_ref",
+        "Optional[str]",
+        null
+      ],
+      [
+        "render_job_id",
+        "str",
+        ""
+      ],
+      [
+        "mode",
+        "str",
+        "final"
+      ]
+    ],
+    "doc": "Karma-refined render authorization for Hephaestus (atropos2hephaestus).\n\nFinal render requires a G3 approval_receipt_ref (FR-8). Preview/draft may omit it.",
+    "frozen": true
+  },
+  "CAPIEvent": {
+    "fields": [
+      [
+        "event_name",
+        "str",
+        ""
+      ],
+      [
+        "event_id",
+        "str",
+        ""
+      ],
+      [
+        "event_time",
+        "int",
+        0
+      ],
+      [
+        "user_data",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "custom_data",
+        "dict",
+        {
+          "factory": "dict"
+        }
+      ],
+      [
+        "event_source_url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "action_source",
+        "str",
+        "website"
+      ]
+    ],
+    "doc": "Inbound CAPI Purchase/event envelope (Hermes input).",
+    "frozen": true
+  },
+  "CAPIPayload": {
+    "fields": [
+      [
+        "install_id",
+        "str",
+        ""
+      ],
+      [
+        "event_name",
+        "str",
+        ""
+      ],
+      [
+        "event_id",
+        "str",
+        ""
+      ],
+      [
+        "matched_session",
+        "bool",
+        false
+      ],
+      [
+        "event_source_url",
+        "Optional[str]",
+        null
+      ],
+      [
+        "recovered_via",
+        "Optional[str]",
+        null
+      ],
+      [
+        "params_sent",
+        "tuple[str, ...]",
+        []
+      ],
+      [
+        "pipa_consent",
+        "bool",
+        true
+      ]
+    ],
+    "doc": "Hermes-prepared CAPI payload ready for owner-gated write (Hermes output).",
+    "frozen": true
+  }
+}

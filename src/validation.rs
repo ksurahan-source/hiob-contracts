@@ -395,7 +395,14 @@ fn _append_freshness_errors(
         .sub(created)?
         .call_method0("total_seconds")?;
     let builtins = py.import("builtins")?;
-    if age.gt(builtins.call_method1("float", (max_age_seconds,))?)? {
+    let max_age = builtins
+        .call_method1("float", (max_age_seconds,))?
+        .extract::<f64>()?;
+    if !max_age.is_finite() || max_age < 0.0 {
+        errors.append("max_age_seconds must be a finite non-negative number")?;
+        return Ok(());
+    }
+    if age.gt(max_age)? {
         errors.append(format!(
             "receipt stale: age={}s > max_age_seconds={max_age_seconds}",
             builtins.call_method1("format", (&age, ".0f"))?
@@ -454,12 +461,19 @@ fn verify_karma_edge_receipt<'p>(
     let cls = rmod.getattr("KarmaEdgeReceipt")?;
     let errs = PyList::empty(py);
     let obj = if receipt.is_instance(&cls)? {
-        // model_copy and nested input mutation can invalidate seals on an already-created instance.
-        if let Err(e) = cls.call_method1("_assert_decision_payload", (receipt,)) {
+        // Validate a plain field snapshot so updated or nested mutable SDK models face
+        // the same receipt checks as incoming JSON. Keep valid caller object identity.
+        let validated = receipt
+            .call_method0("model_dump")
+            .and_then(|data| cls.call_method1("model_validate", (data,)));
+        if let Err(e) = validated {
             if !e.is_instance_of::<PyException>(py) {
                 return Err(e);
             }
-            errs.append(message(py, &e)?)?;
+            return invalid(
+                contract.as_any(),
+                &format!("parse error: {}", message(py, &e)?),
+            );
         }
         receipt.clone()
     } else if receipt.is_instance_of::<PyDict>() {
@@ -671,7 +685,29 @@ mod tests {
             assert!(!denied.getattr("ok")?.is_truthy()?);
             assert!(denied
                 .getattr("errors")?
-                .contains("target_input_digest does not match target_input")?);
+                .str()?
+                .extract::<String>()?
+                .contains("target_input_digest does not match target_input"));
+            for (field, invalid) in [
+                ("workspace_id", PyString::new(py, "").into_any()),
+                ("source_output_digests", PyTuple::empty(py).into_any()),
+            ] {
+                let update = PyDict::new(py);
+                update.set_item(field, invalid)?;
+                let copy = PyDict::new(py);
+                copy.set_item("update", update)?;
+                let changed = receipt.call_method("model_copy", (), Some(&copy))?;
+                assert!(!m
+                    .call_method("verify_karma_edge_receipt", (changed,), Some(&kw))?
+                    .getattr("ok")?
+                    .is_truthy()?);
+            }
+            let kw = kw.copy()?;
+            kw.set_item("max_age_seconds", f64::NAN)?;
+            assert!(!m
+                .call_method("verify_karma_edge_receipt", (receipt,), Some(&kw))?
+                .getattr("ok")?
+                .is_truthy()?);
             Ok(())
         })
         .unwrap()

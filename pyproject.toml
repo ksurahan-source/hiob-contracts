@@ -474,6 +474,13 @@ binding = "PyO3"
 features = ["envelope_validation"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.edge_target_inputs"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["edge_target_inputs"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]
