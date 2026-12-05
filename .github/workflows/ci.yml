@@ -39,6 +39,7 @@ jobs:
           export PYTHONPATH="$PWD:$PWD/.venv/lib/python3.11/site-packages"
           export PYO3_PYTHON="$PWD/.venv/bin/python"
           cargo test --locked --lib
+          cargo test --locked -p hiob-contracts-wire
       - name: Run Python tests with branch coverage
         run: >-
           uv run --frozen --dev --no-sync --no-build python -m pytest tests/ -q
