@@ -1,0 +1,358 @@
+[
+  {
+    "fixture": "plan",
+    "path": [
+      "workspace_id"
+    ],
+    "value": "other",
+    "errors": [
+      "cross-workspace reference",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "render_mode"
+    ],
+    "value": "unknown",
+    "errors": [
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "provider"
+    ],
+    "value": "openai",
+    "errors": [
+      "V1 materialization engine must be seedream-5-pro",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "model"
+    ],
+    "value": "gpt-image-1",
+    "errors": [
+      "V1 materialization engine must be seedream-5-pro",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "width"
+    ],
+    "value": 0,
+    "errors": [
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "lock_policy"
+    ],
+    "value": "soft",
+    "errors": [
+      "V1 lock_policy must be hard_fail",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "prompt"
+    ],
+    "value": "",
+    "errors": [
+      "compiled prompt is required",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "max_refs"
+    ],
+    "value": 0,
+    "errors": [
+      "max_refs must be 1..5",
+      "ordered_refs exceeds max_refs",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "ordered_refs",
+      0,
+      "snapshot",
+      "approval_status"
+    ],
+    "value": "revoked",
+    "errors": [
+      "lead: reference must be approved",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "ordered_refs",
+      0,
+      "snapshot",
+      "content_digest"
+    ],
+    "value": "x",
+    "errors": [
+      "lead: content_digest must be a sha256 digest",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "ordered_refs",
+      0,
+      "snapshot",
+      "version"
+    ],
+    "value": 0,
+    "errors": [
+      "lead: version must be >= 1",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "ordered_refs",
+      0,
+      "snapshot",
+      "owner"
+    ],
+    "value": "unknown",
+    "errors": [
+      "lead: character references must be owned by parzifal",
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "plan",
+    "path": [
+      "plan_digest"
+    ],
+    "value": "wrong",
+    "errors": [
+      "plan_digest does not match plan payload"
+    ]
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "contract_version"
+    ],
+    "value": "visual-materialization.v1",
+    "error_type": "ValueError",
+    "error": "V2 request downgrade or missing contract_version"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "plan",
+      "contract_version"
+    ],
+    "value": "visual-materialization.v1",
+    "error_type": "ValueError",
+    "error": "V2 request rejects downgraded plan"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "requires_human_review"
+    ],
+    "value": "true",
+    "error_type": "ValueError",
+    "error": "requires_human_review must be a boolean"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "plan",
+      "ordered_refs",
+      0,
+      "required"
+    ],
+    "value": "true",
+    "error_type": "ValueError",
+    "error": "invalid BeatFramePlanV2: PlannedReferenceV1.required must be a boolean"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "plan",
+      "ordered_refs",
+      0,
+      "snapshot"
+    ],
+    "value": false,
+    "error_type": "ValueError",
+    "error": "invalid BeatFramePlanV2: PlannedReferenceV1.snapshot must be an object"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "plan",
+      "ordered_refs",
+      0
+    ],
+    "value": false,
+    "error_type": "ValueError",
+    "error": "invalid BeatFramePlanV2: BeatFramePlanV2 ordered_ref must be an object"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "plan",
+      "visual_policy"
+    ],
+    "value": null,
+    "error_type": "ValueError",
+    "error": "invalid VisualMaterializationRequestV2: visual_policy must contain only allow_all_persona; plan_digest does not match plan payload"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "generation_nonce"
+    ],
+    "value": "x",
+    "error_type": "ValueError",
+    "error": "invalid VisualMaterializationRequestV2: generation_nonce must be a UUID"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "other_field"
+    ],
+    "value": true,
+    "error_type": "ValueError",
+    "error": "unexpected VisualMaterializationRequestV2 fields: other_field"
+  },
+  {
+    "fixture": "request",
+    "path": [
+      "plan",
+      "other_field"
+    ],
+    "value": true,
+    "error_type": "ValueError",
+    "error": "invalid BeatFramePlanV2: unexpected BeatFramePlanV2 fields: other_field"
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "transport"
+    ],
+    "value": "byteplus_modelark",
+    "errors": [
+      "V1 transport must be one of ['piapi']; got 'byteplus_modelark'"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "transport"
+    ],
+    "value": "openai",
+    "errors": [
+      "V1 transport must be one of ['piapi']; got 'openai'"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "degraded_reason"
+    ],
+    "value": "used_neighbor_beat",
+    "errors": [
+      "degraded output is forbidden in V1"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "resolved_model"
+    ],
+    "value": "gpt-image-1",
+    "errors": [
+      "model fallback is forbidden"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "sent_refs"
+    ],
+    "value": [],
+    "errors": [
+      "committed receipt requires exact reference lineage"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "human_review_status"
+    ],
+    "value": "pending",
+    "errors": [
+      "committed receipt requires human approval or explicit not_required"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "semantic_validation"
+    ],
+    "value": {
+      "ok": false
+    },
+    "errors": [
+      "committed receipt requires semantic_validation.ok=true"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "artifact_sha256"
+    ],
+    "value": "x",
+    "errors": [
+      "committed receipt requires artifact_sha256"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "idempotency_key"
+    ],
+    "value": "x",
+    "errors": [
+      "idempotency_key and plan_digest must be sha256 digests"
+    ]
+  },
+  {
+    "fixture": "receipt",
+    "path": [
+      "actual_height"
+    ],
+    "value": 0,
+    "errors": [
+      "committed receipt requires decoded dimensions"
+    ]
+  }
+]

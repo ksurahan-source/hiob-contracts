@@ -674,6 +674,10 @@ fn _parse_visual_v2_plan<'p>(value: &Obj<'p>) -> PyResult<Obj<'p>> {
         return Ok(value.clone());
     }
     check(mapping(value)?, "V2 request requires BeatFramePlanV2 plan")?;
+    check(
+        value.call_method1("get", ("contract_version",))?.eq(V2)?,
+        "V2 request rejects downgraded plan",
+    )?;
     cls(py, PLAN2)?
         .call_method1("from_dict", (copydict(value)?,))
         .map_err(|e| {
@@ -1545,6 +1549,63 @@ mod tests {
                 .getattr("VisualMaterializationReceiptV1")?
                 .call_method1("from_dict", (fixtures.get_item("receipt")?,))?;
             assert!(receipt.call_method0("validate")?.is_empty()?);
+            Ok(())
+        })
+        .unwrap()
+    }
+
+    #[test]
+    fn rejects_invalid_provider_inputs_with_the_historical_errors() {
+        Python::attach(|py| -> PyResult<()> {
+            let m = py.import(MOD)?;
+            let json = py.import("json")?;
+            let fixtures = json.call_method1(
+                "loads",
+                (include_str!("../tests/native/visual-materialization.json"),),
+            )?;
+            let cases = json.call_method1(
+                "loads",
+                (include_str!("../tests/native/visual-invalid.json"),),
+            )?;
+            for case in cases.try_iter()? {
+                let case = case?.cast_into::<PyDict>()?;
+                let fixture = case.as_any().get_item("fixture")?.extract::<String>()?;
+                let class = match fixture.as_str() {
+                    "plan" => PLAN1,
+                    "request" => REQ2,
+                    "receipt" => "VisualMaterializationReceiptV1",
+                    _ => panic!("unknown fixture {fixture}"),
+                };
+                let input = py
+                    .import("copy")?
+                    .call_method1("deepcopy", (fixtures.get_item(&fixture)?,))?;
+                let mut parent = input.clone();
+                let path = case.as_any().get_item("path")?.cast_into::<PyList>()?;
+                for i in 0..path.len() - 1 {
+                    parent = parent.get_item(path.get_item(i)?)?;
+                }
+                parent.set_item(
+                    path.get_item(path.len() - 1)?,
+                    case.as_any().get_item("value")?,
+                )?;
+                let result = m
+                    .getattr(class)?
+                    .call_method1("from_dict", (input,))
+                    .and_then(|v| v.call_method0("validate"));
+                if let Some(kind) = case.get_item("error_type")? {
+                    let exc = result.unwrap_err();
+                    assert!(exc.get_type(py).name()?.eq(&kind)?, "{fixture} {path}");
+                    assert!(
+                        exc.value(py).str()?.eq(case.as_any().get_item("error")?)?,
+                        "{fixture} {path}"
+                    );
+                } else {
+                    assert!(
+                        result?.eq(case.as_any().get_item("errors")?)?,
+                        "{fixture} {path}"
+                    );
+                }
+            }
             Ok(())
         })
         .unwrap()
