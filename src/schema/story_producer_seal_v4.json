@@ -1,0 +1,390 @@
+{
+  "aliases": {
+    "StoryProducerV4": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "janus"
+        },
+        {
+          "value": "karma"
+        },
+        {
+          "value": "parzifal"
+        },
+        {
+          "value": "artemis"
+        },
+        {
+          "value": "metis"
+        }
+      ]
+    },
+    "StoryArtifactTypeV4": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "product_truth"
+        },
+        {
+          "value": "story_brief"
+        },
+        {
+          "value": "identity_lock"
+        },
+        {
+          "value": "evidence_bundle"
+        },
+        {
+          "value": "hook_directive"
+        }
+      ]
+    },
+    "StoryProducerStagedStatusV4": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "sealed"
+        }
+      ]
+    },
+    "StoryProducerAcceptedAuthorityFieldV4": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "authority_ref"
+        },
+        {
+          "value": "sealed_payload"
+        },
+        {
+          "value": "issuer"
+        },
+        {
+          "value": "status"
+        },
+        {
+          "value": "upstream_output_digests"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "StoryProducerSealScopeV4": {
+      "doc": "Tenant and run scope shared by staged payload and staged reference.",
+      "fields": {
+        "workspace_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryProducerSealPayloadV4": {
+      "doc": "Frozen artifact and pre-DB causal material a producer stages.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StoryProducerSealPayload.v4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scope": [
+          {
+            "name": "StoryProducerSealScopeV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "producer": [
+          {
+            "name": "StoryProducerV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_type": [
+          {
+            "name": "StoryArtifactTypeV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_output_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "upstream_output_digests": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "tuple": []
+          }
+        ],
+        "canonical_payload": [
+          {
+            "generic": "Mapping",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "canonical_payload_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "payload_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryProducerStagedRefV4": {
+      "doc": "Producer-issued staging reference; it is not a Star authority receipt.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StoryProducerStagedRef.v4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scope": [
+          {
+            "name": "StoryProducerSealScopeV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "producer": [
+          {
+            "name": "StoryProducerV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_type": [
+          {
+            "name": "StoryArtifactTypeV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "issuer": [
+          {
+            "name": "StoryProducerV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "status": [
+          {
+            "name": "StoryProducerStagedStatusV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_output_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "upstream_output_digests": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "tuple": []
+          }
+        ],
+        "canonical_payload_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "payload_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "candidate_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "candidate_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "StoryProducerSealCandidateV4": {
+      "doc": "Public producer input: staged material only, never accepted authority.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "StoryProducerSealCandidate.v4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "payload": [
+          {
+            "name": "StoryProducerSealPayloadV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "staged_ref": [
+          {
+            "name": "StoryProducerStagedRefV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "StoryProducerV4",
+    "StoryArtifactTypeV4",
+    "StoryProducerStagedStatusV4",
+    "StoryProducerAcceptedAuthorityFieldV4",
+    "STORY_PRODUCER_ARTIFACT_PAIRS_V4",
+    "STORY_PRODUCER_ACCEPTED_AUTHORITY_FIELD_NAMES_V4",
+    "story_producer_artifact_pair_v4",
+    "canonical_story_producer_payload_digest_v4",
+    "story_producer_seal_payload_digest_v4",
+    "story_producer_staged_ref_digest_v4",
+    "story_producer_accepted_authority_projection_v4_schema_descriptor",
+    "StoryProducerSealScopeV4",
+    "StoryProducerSealPayloadV4",
+    "StoryProducerStagedRefV4",
+    "StoryProducerSealCandidateV4"
+  ]
+}

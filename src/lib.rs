@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "story_producer_seal_v4",
     feature = "script_generation_v1",
     feature = "ensemble_story_v1",
     feature = "edge_target_inputs",
@@ -450,6 +451,7 @@ fn populate_parzifal_target_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
 pub mod reels_receipts;
 #[cfg(any(
     test,
+    feature = "story_producer_seal_v4",
     feature = "script_generation_v1",
     feature = "ensemble_story_v1",
     feature = "story_script_review_v1",
@@ -669,4 +671,13 @@ pub mod generation;
 #[pymodule(name = "script_generation_v1")]
 fn populate_script_generation_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     generation::install(m)
+}
+
+#[cfg(any(test, feature = "story_producer_seal_v4"))]
+pub mod producer_seal;
+
+#[cfg(feature = "story_producer_seal_v4")]
+#[pymodule(name = "story_producer_seal_v4")]
+fn populate_story_producer_seal_v4(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    producer_seal::install(m)
 }
