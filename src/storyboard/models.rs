@@ -1923,7 +1923,7 @@ fn fan_in<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
     )?;
     let audio = PyList::empty(py);
     for item in artifacts.try_iter()? {
-        audio.append(super::budget::dumped(&item?)?)?;
+        audio.append(crate::storyboard_budget::dumped(&item?)?)?;
     }
     let body = PyDict::new(py);
     body.set_item("audio_artifacts", audio)?;
