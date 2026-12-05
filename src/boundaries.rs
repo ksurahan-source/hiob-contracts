@@ -1,8 +1,12 @@
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList, PyTuple};
 
-fn scheme(value: &Bound<'_, PyAny>, trim: bool, embedded: bool) -> PyResult<bool> {
-    let text = if trim {
+fn scheme(
+    value: &Bound<'_, PyAny>,
+    trim: Option<&Bound<'_, PyAny>>,
+    embedded: bool,
+) -> PyResult<bool> {
+    let text = if trim.map(|v| v.is_truthy()).transpose()?.unwrap_or(false) {
         value.call_method0("strip")?
     } else {
         value.clone()
@@ -23,14 +27,17 @@ fn scheme(value: &Bound<'_, PyAny>, trim: bool, embedded: bool) -> PyResult<bool
             .is_truthy()?)
 }
 
-#[pyfunction(signature=(value,*,trim=false))]
-fn starts_with_web_url(value: &Bound<'_, PyAny>, trim: bool) -> PyResult<bool> {
+#[pyfunction(signature=(value,*,trim=None),text_signature="(value, *, trim=False)")]
+fn starts_with_web_url(
+    value: &Bound<'_, PyAny>,
+    trim: Option<&Bound<'_, PyAny>>,
+) -> PyResult<bool> {
     scheme(value, trim, false)
 }
-#[pyfunction(signature=(value,*,trim=false))]
+#[pyfunction(signature=(value,*,trim=None),text_signature="(value, *, trim=False)")]
 fn starts_with_forbidden_artifact_reference(
     value: &Bound<'_, PyAny>,
-    trim: bool,
+    trim: Option<&Bound<'_, PyAny>>,
 ) -> PyResult<bool> {
     scheme(value, trim, true)
 }
