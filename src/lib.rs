@@ -27,6 +27,10 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "script_contract",
+    feature = "beat_personas",
+    feature = "shot_list",
+    feature = "ares_script_input",
     feature = "ares_narration_document_v1",
     feature = "reels_factory_progress_v1",
     feature = "reels_factory_failure_v1",
@@ -452,4 +456,37 @@ fn populate_reels_factory_failure_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
 #[pymodule(name = "provenance")]
 fn populate_provenance(m: &Bound<'_, PyModule>) -> PyResult<()> {
     reels_receipts::provenance(m)
+}
+
+#[cfg(any(
+    test,
+    feature = "script_contract",
+    feature = "beat_personas",
+    feature = "shot_list",
+    feature = "ares_script_input"
+))]
+pub mod grammar;
+
+#[cfg(feature = "script_contract")]
+#[pymodule(name = "script_contract")]
+fn populate_script_contract(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    grammar::script(m)
+}
+
+#[cfg(feature = "beat_personas")]
+#[pymodule(name = "beat_personas")]
+fn populate_beat_personas(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    grammar::personas(m)
+}
+
+#[cfg(feature = "shot_list")]
+#[pymodule(name = "shot_list")]
+fn populate_shot_list(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    grammar::shots(m)
+}
+
+#[cfg(feature = "ares_script_input")]
+#[pymodule(name = "ares_script_input")]
+fn populate_ares_script_input(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    grammar::ares(m)
 }

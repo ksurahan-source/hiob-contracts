@@ -1,0 +1,93 @@
+{
+  "BeatPersona": {
+    "fields": [
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "persona_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "render_mode",
+        "Optional[str]",
+        null
+      ],
+      [
+        "emotion",
+        "Optional[str]",
+        null
+      ],
+      [
+        "scene_type",
+        "Optional[str]",
+        null
+      ],
+      [
+        "social_proof_style",
+        "Optional[str]",
+        null
+      ],
+      [
+        "gender",
+        "Optional[str]",
+        null
+      ],
+      [
+        "role",
+        "Optional[str]",
+        null
+      ],
+      [
+        "body",
+        "Optional[str]",
+        null
+      ],
+      [
+        "image",
+        "Optional[str]",
+        null
+      ],
+      [
+        "wardrobe",
+        "Optional[str]",
+        null
+      ],
+      [
+        "setting",
+        "Optional[str]",
+        null
+      ],
+      [
+        "face_lock_id",
+        "Optional[str]",
+        null
+      ],
+      [
+        "voice_persona",
+        "Optional[str]",
+        null
+      ],
+      [
+        "locks_accessories",
+        "tuple[str, ...]",
+        []
+      ]
+    ],
+    "doc": "단일 비트의 인물·연출 메타 (Ares 산출 → Athena 소비). beat_index=결박 앵커(필수).",
+    "frozen": true
+  },
+  "BeatPersonas": {
+    "fields": [
+      [
+        "personas",
+        "tuple[BeatPersona, ...]",
+        []
+      ]
+    ],
+    "doc": "비트별 인물·연출 시퀀스. BeatPlan.beats와 beat_index로 1:1 정렬.",
+    "frozen": true
+  }
+}

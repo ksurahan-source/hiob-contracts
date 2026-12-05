@@ -1,0 +1,212 @@
+{
+  "script_contract": {
+    "STORY_FUNCTIONS": [
+      "tuple",
+      [
+        "훅",
+        "배경",
+        "사건",
+        "인과",
+        "전환",
+        "처방",
+        "증거",
+        "신뢰",
+        "변신",
+        "CTA"
+      ]
+    ],
+    "STORY_BUDGET_MIN": [
+      "dict",
+      {
+        "훅": 1,
+        "배경": 2,
+        "사건": 1,
+        "인과": 1,
+        "증거": 1,
+        "CTA": 1
+      }
+    ],
+    "TRAUMA_GRADES": [
+      "tuple",
+      [
+        "A",
+        "B",
+        "C"
+      ]
+    ],
+    "EMOTION_REGISTERS": [
+      "tuple",
+      [
+        "비극",
+        "가십",
+        "공포",
+        "분노"
+      ]
+    ]
+  },
+  "beat_personas": {
+    "RENDER_MODES": [
+      "tuple",
+      [
+        "still",
+        "video",
+        "avatar",
+        "carousel",
+        "social_proof"
+      ]
+    ],
+    "_RENDER_ALIASES": [
+      "dict",
+      {
+        "image": "still",
+        "photo": "still",
+        "still": "still",
+        "video": "video",
+        "motion": "video",
+        "clip": "video",
+        "avatar": "avatar",
+        "kling": "avatar",
+        "lipsync": "avatar",
+        "carousel": "carousel",
+        "social_proof": "social_proof",
+        "socialproof": "social_proof",
+        "proof": "social_proof"
+      }
+    ]
+  },
+  "shot_list": {
+    "ShotKind": [
+      "literal",
+      [
+        "still",
+        "video",
+        "avatar",
+        "carousel",
+        "social_proof"
+      ]
+    ],
+    "CameraMove": [
+      "literal",
+      [
+        "static",
+        "pan_right",
+        "pan_left",
+        "whip_pan_right",
+        "whip_pan_left",
+        "tilt_up",
+        "tilt_down",
+        "slow_zoom_in",
+        "slow_zoom_out",
+        "fast_zoom_in",
+        "fast_zoom_out",
+        "crash_zoom_in",
+        "crash_zoom_out",
+        "dolly_in",
+        "dolly_out",
+        "tracking",
+        "follow",
+        "reverse_tracking",
+        "side_tracking",
+        "low_tracking",
+        "chase",
+        "truck_right",
+        "truck_left",
+        "pedestal_up",
+        "pedestal_down",
+        "slider_right",
+        "slider_left",
+        "arc_right",
+        "arc_left",
+        "orbit_cw",
+        "orbit_ccw",
+        "handheld",
+        "snorricam",
+        "crane_up",
+        "crane_down",
+        "drone_push_in",
+        "drone_pull_back"
+      ]
+    ],
+    "ShotSize": [
+      "literal",
+      [
+        "ecu",
+        "cu",
+        "mcu",
+        "ms",
+        "wide",
+        "insert"
+      ]
+    ],
+    "ShotAngle": [
+      "literal",
+      [
+        "eye",
+        "low",
+        "high",
+        "three_quarter",
+        "over_shoulder"
+      ]
+    ],
+    "ShotLens": [
+      "literal",
+      [
+        "35",
+        "50",
+        "85",
+        "macro"
+      ]
+    ],
+    "ShotLighting": [
+      "literal",
+      [
+        "soft",
+        "rembrandt",
+        "rim",
+        "golden",
+        "split",
+        "clinical"
+      ]
+    ],
+    "ShotComposition": [
+      "literal",
+      [
+        "thirds",
+        "center",
+        "negative",
+        "layered"
+      ]
+    ],
+    "FrameDirection": [
+      "literal",
+      [
+        "camera_left",
+        "camera_right",
+        "toward_camera",
+        "away_camera",
+        "none"
+      ]
+    ],
+    "GestureIntent": [
+      "literal",
+      [
+        "talking",
+        "holding_product",
+        "demonstrating_product",
+        "interacting",
+        "none"
+      ]
+    ],
+    "ProductIntent": [
+      "literal",
+      [
+        "absent",
+        "background",
+        "held",
+        "demonstrated",
+        "hero",
+        "evidence"
+      ]
+    ]
+  }
+}
