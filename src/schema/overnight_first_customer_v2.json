@@ -1,0 +1,1146 @@
+{
+  "aliases": {
+    "FIRST_CUSTOMER_CONTRACT_VERSIONS_V2": {
+      "mapping": {
+        "CreativeOrder": "CreativeOrder.v2",
+        "ScriptApprovalReceipt": "ScriptApprovalReceipt.v2",
+        "EditorApprovalReceipt": "EditorApprovalReceipt.v2",
+        "PaidEffectIntent": "PaidEffectIntent.v2",
+        "PaidEffectAttempt": "PaidEffectAttempt.v2",
+        "VerifiedRenderReceipt": "VerifiedRenderReceipt.v2"
+      }
+    },
+    "_FROZEN_STRICT": {
+      "constraint": "ConfigDict",
+      "kwargs": {
+        "frozen": true,
+        "extra": "forbid",
+        "strict": true
+      },
+      "refs": {}
+    },
+    "NonEmptyStr": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "strip_whitespace": true,
+            "min_length": 1
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "DigestStr": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "Sha256Hex": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "UtcTimestamp": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "name": "_utc_after_validator"
+        }
+      ]
+    },
+    "CurrencyCode": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "pattern": "^[A-Z]{3}$"
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "PositiveMoney": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "float"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "gt": 0,
+            "allow_inf_nan": false
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "NonNegativeMoney": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "float"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 0,
+            "allow_inf_nan": false
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "PositiveInt": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "gt": 0
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "NonNegativeInt": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "int"
+        },
+        {
+          "constraint": "Field",
+          "kwargs": {
+            "ge": 0
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "EffectKind": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "visual"
+        },
+        {
+          "value": "video"
+        },
+        {
+          "value": "voiceover"
+        },
+        {
+          "value": "music"
+        },
+        {
+          "value": "sfx"
+        },
+        {
+          "value": "render"
+        }
+      ]
+    },
+    "PaidEffectState": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "PLANNED"
+        },
+        {
+          "value": "CLAIMED"
+        },
+        {
+          "value": "PROVIDER_STARTING"
+        },
+        {
+          "value": "PROVIDER_STARTED"
+        },
+        {
+          "value": "RECONCILE_REQUIRED"
+        },
+        {
+          "value": "SUCCEEDED"
+        },
+        {
+          "value": "FAILED_CONFIRMED"
+        },
+        {
+          "value": "NOT_STARTED_CONFIRMED"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "CreativeOrderV2": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "CreativeOrder.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_order_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "account_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "brand_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_or_listing_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_external_order_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "canonical_order_payload": [
+          {
+            "generic": "dict",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "Any"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "canonical_order_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "created_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "ScriptApprovalReceiptV2": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "ScriptApprovalReceipt.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_receipt_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_order_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approval_kind": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "script"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approver_account_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "order_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "script_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "policy_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "transaction_audit_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "EditorApprovalReceiptV2": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "EditorApprovalReceipt.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "editor_approval_receipt_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_order_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "editor_account_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_script_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "timeline_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "media_manifest_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "render_policy_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "editor_approval_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "transaction_audit_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "PaidEffectIntentV2": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "PaidEffectIntent.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "effect_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_order_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_script_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "effect_kind": [
+          {
+            "name": "EffectKind"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "asset_slot": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "spend_ceiling": [
+          {
+            "name": "PositiveMoney"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "currency": [
+          {
+            "name": "CurrencyCode"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "created_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "PaidEffectAttemptV2": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "PaidEffectAttempt.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "effect_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_order_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "approved_script_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "effect_kind": [
+          {
+            "name": "EffectKind"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "asset_slot": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "attempt_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "attempt_number": [
+          {
+            "name": "PositiveInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_idempotency_key": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "provider_job_id": [
+          {
+            "union": [
+              {
+                "name": "NonEmptyStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "state": [
+          {
+            "name": "PaidEffectState"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "lease_owner": [
+          {
+            "union": [
+              {
+                "name": "NonEmptyStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "lease_expires_at_utc": [
+          {
+            "union": [
+              {
+                "name": "UtcTimestamp"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "fencing_token": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "request_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "spend_ceiling": [
+          {
+            "name": "PositiveMoney"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "currency": [
+          {
+            "name": "CurrencyCode"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "response_digest": [
+          {
+            "union": [
+              {
+                "name": "DigestStr"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "cost_currency": [
+          {
+            "union": [
+              {
+                "name": "CurrencyCode"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "cost_amount": [
+          {
+            "union": [
+              {
+                "name": "NonNegativeMoney"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "last_reconciled_at_utc": [
+          {
+            "union": [
+              {
+                "name": "UtcTimestamp"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "created_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "updated_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "VerifiedRenderReceiptV2": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "VerifiedRenderReceipt.v2"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "verified_render_receipt_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_order_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "render_job_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "render_effect_key": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "editor_approval_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_url": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "pattern": "^https://\\S+$"
+                },
+                "refs": {}
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "storage_key": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_sha256": [
+          {
+            "name": "Sha256Hex"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "output_bytes": [
+          {
+            "name": "PositiveInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "duration_ms": [
+          {
+            "name": "PositiveInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "video_codec": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "audio_codec": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "mechanical_checker_version": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "qa_checker_version": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "qa_verdict": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "PASS"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "qa_evidence_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_revisions": [
+          {
+            "generic": "dict",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "NonEmptyStr"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "deployed_revisions": [
+          {
+            "generic": "dict",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "NonEmptyStr"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "created_at_utc": [
+          {
+            "name": "UtcTimestamp"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "transaction_audit_id": [
+          {
+            "name": "NonEmptyStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "FIRST_CUSTOMER_CONTRACT_VERSIONS_V2",
+    "CreativeOrderV2",
+    "ScriptApprovalReceiptV2",
+    "EditorApprovalReceiptV2",
+    "PaidEffectIntentV2",
+    "PaidEffectAttemptV2",
+    "VerifiedRenderReceiptV2",
+    "EffectKind",
+    "PaidEffectState",
+    "derive_customer_order_key_v2",
+    "derive_effect_key_v2",
+    "derive_editor_approval_digest_v2",
+    "validate_creative_order_v2",
+    "validate_script_approval_receipt_v2",
+    "validate_editor_approval_receipt_v2",
+    "validate_paid_effect_intent_v2",
+    "validate_paid_effect_attempt_v2",
+    "validate_verified_render_receipt_v2"
+  ]
+}

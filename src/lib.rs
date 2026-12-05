@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "overnight_first_customer_v2",
     feature = "factory_paid_budget_authority_v1",
     feature = "ares_create_script_v3",
     feature = "ares_create_script_v2",
@@ -457,6 +458,7 @@ pub mod reels_receipts;
 #[cfg(any(
     test,
     feature = "factory_paid_budget_authority_v1",
+    feature = "overnight_first_customer_v2",
     feature = "ares_create_script_v3",
     feature = "ares_create_script_v2",
     feature = "ares_create_story_v4",
@@ -744,4 +746,13 @@ pub mod paid_authority;
 #[pymodule(name = "factory_paid_budget_authority_v1")]
 fn populate_factory_paid_budget_authority_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
     paid_authority::install(m)
+}
+
+#[cfg(any(test, feature = "overnight_first_customer_v2"))]
+pub mod overnight_v2;
+
+#[cfg(feature = "overnight_first_customer_v2")]
+#[pymodule(name = "overnight_first_customer_v2")]
+fn populate_overnight_first_customer_v2(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    overnight_v2::install(m)
 }
