@@ -365,9 +365,10 @@ fn _historical_evidence_binds_scene_receipt_v2(
             .getattr("provider")?
             .eq(&request.getattr("provider")?)?
         && evidence.getattr("model")?.eq(&request.getattr("model")?)?
-        && evidence
-            .getattr("operation_key")?
-            .eq(&m.call_method1("derive_storyboard_scene_video_operation_key_v1", (&request,))?)?
+        && evidence.getattr("operation_key")?.eq(&m.call_method1(
+            "derive_storyboard_scene_video_operation_key_v1",
+            (&request,),
+        )?)?
         && evidence
             .getattr("execution_request_digest")?
             .eq(&request.getattr("execution_request_digest")?)?

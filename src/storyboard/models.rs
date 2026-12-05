@@ -389,6 +389,30 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 wrap_pyfunction!(safe_projections, m)?,
             ))
         }
+        "StoryboardSceneVideoReceiptV1" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_opaque_provider_job_id",
+                &["provider_job_id"],
+                FieldMethod::Validate("after"),
+                wrap_pyfunction!(opaque, m)?,
+            )?;
+            Some(("_bind_receipt_digest", wrap_pyfunction!(scene_result, m)?))
+        }
+        "StoryboardImageProviderReceiptV1" => {
+            field_method(
+                m,
+                name,
+                &rules,
+                "_relative_storage_key",
+                &["storage_key"],
+                FieldMethod::Validate("after"),
+                wrap_pyfunction!(storage, m)?,
+            )?;
+            Some(("_bind_result", wrap_pyfunction!(image_result, m)?))
+        }
         _ => return Err(PyValueError::new_err("unknown storyboard model")),
     };
     let cls = model_with_validators(m, &specs, name, after, &rules)?;
@@ -538,6 +562,101 @@ fn _native_storyboard_model<'p>(m: &Bound<'p, PyModule>, name: &str) -> PyResult
                 name,
                 "binds",
                 wrap_pyfunction!(binds_scene_summary, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoReceiptV1" {
+        cls.setattr(
+            "from_verified_request",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_verified_request",
+                    wrap_pyfunction!(verified_scene, m)?.into_any(),
+                )?,),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoReceiptV1" {
+        cls.setattr(
+            "binds_verified_request",
+            crate::classes::instance_method(
+                m,
+                name,
+                "binds_verified_request",
+                wrap_pyfunction!(binds_scene_request, m)?.into_any(),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoReceiptV1" {
+        cls.setattr(
+            "from_historical_evidence",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_historical_evidence",
+                    wrap_pyfunction!(historical_scene, m)?.into_any(),
+                )?,),
+            )?,
+        )?;
+    }
+    if name == "StoryboardSceneVideoReceiptV1" {
+        cls.setattr(
+            "from_reconciled_claim",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_reconciled_claim",
+                    wrap_pyfunction!(reconciled_result, m)?.into_any(),
+                )?,),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageProviderReceiptV1" {
+        cls.setattr(
+            "from_verified_request",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_verified_request",
+                    wrap_pyfunction!(verified_image, m)?.into_any(),
+                )?,),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageProviderReceiptV1" {
+        cls.setattr(
+            "from_historical_evidence",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_historical_evidence",
+                    wrap_pyfunction!(historical_image, m)?.into_any(),
+                )?,),
+            )?,
+        )?;
+    }
+    if name == "StoryboardImageProviderReceiptV1" {
+        cls.setattr(
+            "from_reconciled_claim",
+            m.py().import("builtins")?.call_method1(
+                "classmethod",
+                (crate::classes::instance_method(
+                    m,
+                    name,
+                    "from_reconciled_claim",
+                    wrap_pyfunction!(reconciled_result, m)?.into_any(),
+                )?,),
             )?,
         )?;
     }
@@ -1295,4 +1414,148 @@ fn binds_factory_summary(
     let kw = proof_scope(manifest, authority, operation_proofs)?;
     kw.set_item("scene_video_set_summary", scene_video_set_summary)?;
     obj.eq(obj.call_method("from_receipt", (receipt,), Some(&kw))?)
+}
+
+#[pyfunction]
+fn image_result<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let request = obj.getattr("request")?;
+    check(
+        same(obj, &request, &["operation_key", "provider", "model"])?
+            && attr_eq(obj, "artifact_id", &request, "expected_artifact_id")?
+            && attr_eq(obj, "storage_key", &request, "expected_storage_key")?,
+        "provider result does not match exact verified request",
+    )?;
+    check(
+        !utc(&obj.getattr("completed_at_utc")?)?.lt(utc(&obj.getattr("started_at_utc")?)?)?,
+        "completed_at_utc must not precede started_at_utc",
+    )?;
+    sealed(
+        obj,
+        "receipt_digest",
+        "derive_storyboard_image_provider_receipt_digest_v1",
+        "receipt_digest does not match image provider receipt",
+    )
+}
+#[pyfunction]
+fn scene_result<'p>(obj: &Obj<'p>) -> PyResult<Obj<'p>> {
+    check(
+        same(
+            &obj.getattr("artifact")?,
+            &obj.getattr("request")?,
+            &["duration_ms", "width", "height"],
+        )?,
+        "video artifact output profile does not match request",
+    )?;
+    sealed(
+        obj,
+        "receipt_digest",
+        "derive_storyboard_scene_video_receipt_digest_v1",
+        "receipt_digest does not match scene video receipt",
+    )
+}
+#[pyfunction(signature=(cls,value,*,request))]
+fn verified_image<'p>(cls: &Obj<'p>, value: &Obj<'p>, request: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let expected = cls.py().import(MOD)?.call_method1(
+        "require_verified_storyboard_image_provider_request_v1",
+        (request,),
+    )?;
+    let receipt = cls.call_method1("model_validate", (value,))?;
+    check(
+        receipt.getattr("request")?.eq(expected)?,
+        "provider receipt does not bind verified image request",
+    )?;
+    Ok(receipt)
+}
+#[pyfunction]
+fn binds_scene_request(obj: &Obj<'_>, request: &Obj<'_>) -> PyResult<bool> {
+    match obj.py().import(MOD)?.call_method1(
+        "require_verified_storyboard_scene_video_request_v1",
+        (request,),
+    ) {
+        Ok(expected) => obj.getattr("request")?.eq(expected),
+        Err(error) if error.is_instance_of::<pyo3::exceptions::PyTypeError>(obj.py()) => Ok(false),
+        Err(error) => Err(error),
+    }
+}
+#[pyfunction(signature=(cls,value,*,request))]
+fn verified_scene<'p>(cls: &Obj<'p>, value: &Obj<'p>, request: &Obj<'p>) -> PyResult<Obj<'p>> {
+    let data = cls
+        .py()
+        .import(MOD)?
+        .call_method1("_as_json_dict", (value,))?;
+    let receipt = cls.call_method1("model_validate", (data,))?;
+    check(
+        receipt
+            .call_method1("binds_verified_request", (request,))?
+            .is_truthy()?,
+        "receipt does not bind the exact verified request",
+    )?;
+    Ok(receipt)
+}
+fn historical_result<'p>(
+    cls: &Obj<'p>,
+    value: &Obj<'p>,
+    request: &Obj<'p>,
+    evidence: &Obj<'p>,
+    scene: bool,
+) -> PyResult<Obj<'p>> {
+    let m = cls.py().import(MOD)?;
+    let data = if scene {
+        m.call_method1("_as_json_dict", (value,))?
+    } else {
+        value.clone()
+    };
+    let receipt = cls.call_method1("model_validate", (data,))?;
+    let historical = m.call_method1(
+        "require_verified_factory_paid_operation_historical_evidence_v2",
+        (evidence,),
+    )?;
+    let (method, message) = if scene {
+        (
+            "_historical_evidence_binds_scene_receipt_v2",
+            "historical evidence does not bind scene video receipt",
+        )
+    } else {
+        (
+            "_historical_evidence_binds_image_receipt_v2",
+            "historical evidence does not bind image receipt",
+        )
+    };
+    check(
+        receipt.getattr("request")?.eq(request)?
+            && m.call_method1(method, (historical, &receipt))?
+                .is_truthy()?,
+        message,
+    )?;
+    Ok(receipt)
+}
+#[pyfunction(signature=(cls,value,*,request,evidence))]
+fn historical_image<'p>(
+    cls: &Obj<'p>,
+    value: &Obj<'p>,
+    request: &Obj<'p>,
+    evidence: &Obj<'p>,
+) -> PyResult<Obj<'p>> {
+    historical_result(cls, value, request, evidence, false)
+}
+#[pyfunction(signature=(cls,value,*,request,evidence))]
+fn historical_scene<'p>(
+    cls: &Obj<'p>,
+    value: &Obj<'p>,
+    request: &Obj<'p>,
+    evidence: &Obj<'p>,
+) -> PyResult<Obj<'p>> {
+    historical_result(cls, value, request, evidence, true)
+}
+#[pyfunction(signature=(cls,value,*,request,reconciliation))]
+fn reconciled_result<'p>(
+    cls: &Obj<'p>,
+    value: &Obj<'p>,
+    request: &Obj<'p>,
+    reconciliation: &Obj<'p>,
+) -> PyResult<Obj<'p>> {
+    let params = PyDict::new(cls.py());
+    params.set_item("request", request)?;
+    params.set_item("evidence", reconciliation)?;
+    cls.call_method("from_historical_evidence", (value,), Some(&params))
 }
