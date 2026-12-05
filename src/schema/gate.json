@@ -1,0 +1,22 @@
+{
+  "RenderReadiness": {
+    "fields": [
+      [
+        "ok",
+        "bool"
+      ],
+      [
+        "violations",
+        "tuple[str, ...]",
+        []
+      ],
+      [
+        "warnings",
+        "tuple[str, ...]",
+        []
+      ]
+    ],
+    "doc": null,
+    "frozen": true
+  }
+}

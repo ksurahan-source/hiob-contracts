@@ -1,0 +1,83 @@
+{
+  "Beat": {
+    "fields": [
+      [
+        "beat_index",
+        "int"
+      ],
+      [
+        "text",
+        "str",
+        ""
+      ],
+      [
+        "emotion",
+        "Optional[str]",
+        null
+      ],
+      [
+        "shot_type",
+        "Optional[str]",
+        null
+      ],
+      [
+        "voice_concept",
+        "Optional[str]",
+        null
+      ],
+      [
+        "sfx_cue",
+        "Optional[str]",
+        null
+      ],
+      [
+        "caption",
+        "Optional[str]",
+        null
+      ],
+      [
+        "role",
+        "Optional[str]",
+        null
+      ],
+      [
+        "duration_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "beat_duration_ms",
+        "Optional[int]",
+        null
+      ],
+      [
+        "cta",
+        "Optional[dict]",
+        null
+      ],
+      [
+        "scene_direction",
+        "Optional[dict]",
+        null
+      ]
+    ],
+    "doc": "단일 비트. beat_index는 전 다운스트림 결박의 앵커(필수).",
+    "frozen": true
+  },
+  "BeatPlan": {
+    "fields": [
+      [
+        "beats",
+        "tuple[Beat, ...]",
+        []
+      ],
+      [
+        "spine",
+        "Optional[str]",
+        null
+      ]
+    ],
+    "doc": "비트 시퀀스. 척추 = 단일 카테고리 재프레임이 훅~CTA 관통.",
+    "frozen": true
+  }
+}

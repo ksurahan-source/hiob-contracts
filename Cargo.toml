@@ -9,6 +9,9 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
+parzifal_target_input=[]
+gate=[]
+beat_plan=[]
 stage_receipt_builder=[]
 planet_output_builder=[]
 karma_edge=[]

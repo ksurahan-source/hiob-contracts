@@ -182,10 +182,8 @@ def test_render_gate_reports_empty_invalid_and_optional_lanes() -> None:
     assert any("P1 보이스 없는 비트 [1]" in item for item in blocked.violations)
     assert any("audio invalid" in item for item in blocked.violations)
     assert any("media @1" in item for item in blocked.violations)
-    assert blocked.warnings == (
-        "P13 자막 없는 비트 [1] (dead air 위험)",
-        "음악 트랙 없음",
-    )
+    assert "음악 트랙 없음" in blocked.violations
+    assert blocked.warnings == ("P13 자막 없는 비트 [1] (dead air 위험)",)
     missing_media = assert_render_ready(
         plan,
         [

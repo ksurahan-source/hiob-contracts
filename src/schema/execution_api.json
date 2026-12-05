@@ -858,5 +858,88 @@
       }
     },
     "doc": "Build StageReceipt envelopes for terminal stage execution records.\n\n    A Stage Receipt records one Planet's execution of one semantic stage, with\n    terminal status, input/output digests, and optional error details. Unlike\n    spawn handles (202 accepted), a StageReceipt is a **terminal** record of\n    what actually happened.\n    "
+  },
+  "Beat": {
+    "methods": {
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "dict",
+          "return": "'Beat'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": "Emit both scene_direction and direction for Star/Ares compatibility."
+      }
+    }
+  },
+  "BeatPlan": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": null
+      },
+      "beat_for": {
+        "receiver": "self",
+        "annotations": {
+          "beat_index": "int",
+          "return": "Optional[Beat]"
+        },
+        "doc": null
+      },
+      "from_list": {
+        "receiver": "cls",
+        "annotations": {
+          "beats": "list[dict]",
+          "spine": "Optional[str]",
+          "return": "'BeatPlan'"
+        },
+        "doc": null
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      }
+    }
+  },
+  "RenderReadiness": {
+    "methods": {}
+  },
+  "ParzifalTargetInput": {
+    "methods": {
+      "validate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "list[str]"
+        },
+        "doc": "Completeness check. Parzifal expects brand_slug + at least one target fact."
+      },
+      "to_dict": {
+        "receiver": "self",
+        "annotations": {
+          "return": "dict"
+        },
+        "doc": null
+      },
+      "from_dict": {
+        "receiver": "cls",
+        "annotations": {
+          "d": "Optional[dict]",
+          "return": "'ParzifalTargetInput'"
+        },
+        "doc": "Construct from a dict (e.g., Karma's target_input JSON)."
+      }
+    }
   }
 }
