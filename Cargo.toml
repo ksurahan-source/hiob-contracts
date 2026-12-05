@@ -30,3 +30,6 @@ overnight = []
 [dependencies]
 pyo3 = { version = "0.29", features = ["abi3-py310"] }
 sha2 = "0.10"
+
+[dev-dependencies]
+pyo3 = { version = "0.29", features = ["auto-initialize"] }
