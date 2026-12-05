@@ -755,5 +755,108 @@
         "doc": "True iff this receipt accepts an edge whose target input matches byte-for-byte.\n\n        The target Planet calls this after recomputing the digest of what it was\n        handed — a mismatch means the input was altered in transit (§4.2 step 6).\n        "
       }
     }
+  },
+  "PlanetOutputBuilder": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "run_id": "str",
+          "workspace_id": "str",
+          "trace_id": "str",
+          "execution_id": "str",
+          "node_id": "str",
+          "planet": "str"
+        },
+        "doc": null
+      },
+      "build_output": {
+        "receiver": "self",
+        "annotations": {
+          "output": "dict[str, Any]",
+          "output_id": "str",
+          "producer_revision": "str",
+          "contract_name": "str",
+          "contract_version": "str",
+          "contract_schema_digest": "str",
+          "attempt_no": "int",
+          "artifacts": "tuple[ArtifactRef, ...]",
+          "prior_edge_receipt_id": "str | None",
+          "factory_revision": "int",
+          "return": "PlanetOutput"
+        },
+        "doc": "Build immutable PlanetOutput with digest verification.\n\n        Args:\n            output: Handler's raw output dict.\n            output_id: Unique output identifier (e.g., \"out-janus-abc123\").\n            producer_revision: Producer planet's code revision.\n            contract_name: Consumer contract name (e.g., \"hiob.janus.brief\").\n            contract_version: Consumer contract version (e.g., \"1.0.0\").\n            contract_schema_digest: Digest of consumer contract schema.\n            attempt_no: Attempt number (≥1).\n            artifacts: Tuple of ArtifactRef objects (binary artifact metadata).\n            prior_edge_receipt_id: Previous Karma edge receipt ID (if chained).\n            factory_revision: Factory schema revision (≥0).\n\n        Returns:\n            Immutable PlanetOutput with payload_digest and output_digest computed.\n        Raises:\n            ValueError: If digests don't match payload or if producer is invalid.\n        "
+      },
+      "verify_output": {
+        "receiver": "planet_output",
+        "annotations": {
+          "planet_output": "PlanetOutput",
+          "return": "bool"
+        },
+        "doc": "Verify PlanetOutput is internally consistent (digests match payload).\n\n        Returns:\n            True iff payload_digest and output_digest are valid.\n        "
+      }
+    },
+    "doc": "Build immutable PlanetOutput envelopes with digest verification.\n\n    Builder captures execution metadata (run_id, workspace_id, trace_id, execution_id)\n    and wraps the node handler output, computing payload digest and output digest\n    deterministically. Every PlanetOutput is immutable and digest-linked.\n    "
+  },
+  "StageReceiptBuilder": {
+    "methods": {
+      "__init__": {
+        "receiver": "self",
+        "annotations": {
+          "operation_id": "str",
+          "stage_id": "str",
+          "planet": "str",
+          "node_id": "str",
+          "producer_revision": "str",
+          "contract_version": "str"
+        },
+        "doc": null
+      },
+      "build_succeeded": {
+        "receiver": "self",
+        "annotations": {
+          "output_digests": "tuple[Digest, ...]",
+          "input_digests": "tuple[Digest, ...]",
+          "attempt_no": "int",
+          "started_at": "str | None",
+          "warnings": "tuple[str, ...]",
+          "cost": "dict[str, Any] | None",
+          "image_digest": "Digest | None",
+          "return": "StageReceipt"
+        },
+        "doc": "Build a successful (succeeded) stage receipt.\n\n        Args:\n            output_digests: Tuple of output artifact/payload digests (≥1 required).\n            input_digests: Tuple of input digests (optional, defaults to empty).\n            attempt_no: Attempt number (≥1).\n            started_at: ISO 8601 timestamp of stage start (defaults to now).\n            warnings: Tuple of warning messages (optional).\n            cost: Cost metadata (optional).\n            image_digest: Optional image digest for visual stages.\n\n        Returns:\n            Immutable StageReceipt with status=\"succeeded\".\n        Raises:\n            ValueError: If output_digests is empty (succeeded requires at least one output).\n        "
+      },
+      "build_failed": {
+        "receiver": "self",
+        "annotations": {
+          "error_code": "str",
+          "error_message": "str",
+          "retryable": "bool",
+          "input_digests": "tuple[Digest, ...]",
+          "attempt_no": "int",
+          "started_at": "str | None",
+          "warnings": "tuple[str, ...]",
+          "error_details": "str",
+          "cost": "dict[str, Any] | None",
+          "image_digest": "Digest | None",
+          "return": "StageReceipt"
+        },
+        "doc": "Build a failed stage receipt.\n\n        Args:\n            error_code: Structured error code (e.g., \"TIMEOUT\", \"LLAMA_ERROR\").\n            error_message: Human-readable error message.\n            retryable: Whether the error is retryable by Star.\n            input_digests: Tuple of input digests (optional).\n            attempt_no: Attempt number (≥1).\n            started_at: ISO 8601 timestamp of stage start (defaults to now).\n            warnings: Tuple of warning messages (optional).\n            error_details: Extended error details (optional).\n            cost: Cost metadata (optional).\n            image_digest: Optional image digest for visual stages.\n\n        Returns:\n            Immutable StageReceipt with status=\"failed\" and error set.\n        "
+      },
+      "build_blocked": {
+        "receiver": "self",
+        "annotations": {
+          "input_digests": "tuple[Digest, ...]",
+          "attempt_no": "int",
+          "started_at": "str | None",
+          "reason": "str",
+          "cost": "dict[str, Any] | None",
+          "image_digest": "Digest | None",
+          "return": "StageReceipt"
+        },
+        "doc": "Build a blocked stage receipt (terminal, not retryable).\n\n        Args:\n            input_digests: Tuple of input digests (optional).\n            attempt_no: Attempt number (≥1).\n            started_at: ISO 8601 timestamp of stage start (defaults to now).\n            reason: Reason the stage was blocked.\n            cost: Cost metadata (optional).\n            image_digest: Optional image digest for visual stages.\n\n        Returns:\n            Immutable StageReceipt with status=\"cancelled\" and error.\n        "
+      }
+    },
+    "doc": "Build StageReceipt envelopes for terminal stage execution records.\n\n    A Stage Receipt records one Planet's execution of one semantic stage, with\n    terminal status, input/output digests, and optional error details. Unlike\n    spawn handles (202 accepted), a StageReceipt is a **terminal** record of\n    what actually happened.\n    "
   }
 }
