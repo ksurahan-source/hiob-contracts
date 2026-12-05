@@ -156,7 +156,16 @@ pub(crate) fn model_with_validators<'p>(
         fields.set_item("__config__", field_type(m, &s.get_item("config")?)?)?;
     }
     if let Some(base) = s.cast::<PyDict>()?.get_item("base")? {
-        fields.set_item("__base__", m.getattr(base.extract::<String>()?)?)?;
+        if let Ok(name) = base.extract::<String>() {
+            fields.set_item("__base__", m.getattr(name)?)?;
+        } else {
+            let names = base.extract::<Vec<String>>()?;
+            let bases = names
+                .into_iter()
+                .map(|n| m.getattr(n))
+                .collect::<PyResult<Vec<_>>>()?;
+            fields.set_item("__base__", PyTuple::new(py, bases)?)?;
+        }
     }
     fields.set_item("__module__", m.name()?)?;
     fields.set_item("__doc__", s.get_item("doc")?)?;

@@ -1,0 +1,2363 @@
+{
+  "objects": [
+    {
+      "value": {
+        "cast": [
+          {
+            "appearance": "성인, 다른 머리 1",
+            "character_id": "c1",
+            "name": "배우1",
+            "relationship": "같이 수영하는 친구",
+            "role": "친구",
+            "voice": "자연스러운 한국어, 음색 1",
+            "wardrobe": "색상 1 티셔츠"
+          },
+          {
+            "appearance": "성인, 다른 머리 2",
+            "character_id": "c2",
+            "name": "배우2",
+            "relationship": "같이 수영하는 친구",
+            "role": "친구",
+            "voice": "자연스러운 한국어, 음색 2",
+            "wardrobe": "색상 2 티셔츠"
+          },
+          {
+            "appearance": "성인, 다른 머리 3",
+            "character_id": "c3",
+            "name": "배우3",
+            "relationship": "같이 수영하는 친구",
+            "role": "친구",
+            "voice": "자연스러운 한국어, 음색 3",
+            "wardrobe": "색상 3 티셔츠"
+          },
+          {
+            "appearance": "성인, 다른 머리 4",
+            "character_id": "c4",
+            "name": "배우4",
+            "relationship": "같이 수영하는 친구",
+            "role": "친구",
+            "voice": "자연스러운 한국어, 음색 4",
+            "wardrobe": "색상 4 티셔츠"
+          }
+        ],
+        "contract_version": "EnsembleStory.v1",
+        "cta": "용도와 사용법 보기",
+        "emotional_hypothesis": "함께하는 준비가 다음 수영을 기대하게 한다.",
+        "hook_variants": [
+          {
+            "label": "관계",
+            "opening": "또 쉬어?",
+            "product_entry": "중간 질문"
+          }
+        ],
+        "logline": "친구가 속도를 맞춘다.",
+        "scenes": [
+          {
+            "action": "친구의 말을 듣고 멈춘다.",
+            "caption": "",
+            "cast_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ],
+            "dialogue": [
+              {
+                "character_id": "c1",
+                "end_ms": 2500,
+                "start_ms": 1000,
+                "text": "같이 가자."
+              }
+            ],
+            "duration_ms": 9000,
+            "emotional_change": "혼자라는 생각에서 함께라는 생각으로",
+            "product_fact_ids": [],
+            "product_role": "none",
+            "scene_id": "s1",
+            "setting": "장소 0",
+            "source_duration_sec": 9,
+            "trim_start_ms": 0
+          },
+          {
+            "action": "친구의 말을 듣고 멈춘다.",
+            "caption": "",
+            "cast_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ],
+            "dialogue": [
+              {
+                "character_id": "c2",
+                "end_ms": 2500,
+                "start_ms": 1000,
+                "text": "같이 가자."
+              }
+            ],
+            "duration_ms": 11000,
+            "emotional_change": "혼자라는 생각에서 함께라는 생각으로",
+            "product_fact_ids": [],
+            "product_role": "none",
+            "scene_id": "s2",
+            "setting": "장소 1",
+            "source_duration_sec": 11,
+            "trim_start_ms": 0
+          },
+          {
+            "action": "친구의 말을 듣고 멈춘다.",
+            "caption": "",
+            "cast_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ],
+            "dialogue": [
+              {
+                "character_id": "c3",
+                "end_ms": 2500,
+                "start_ms": 1000,
+                "text": "같이 가자."
+              }
+            ],
+            "duration_ms": 11000,
+            "emotional_change": "혼자라는 생각에서 함께라는 생각으로",
+            "product_fact_ids": [],
+            "product_role": "none",
+            "scene_id": "s3",
+            "setting": "장소 2",
+            "source_duration_sec": 11,
+            "trim_start_ms": 0
+          },
+          {
+            "action": "친구의 말을 듣고 멈춘다.",
+            "caption": "",
+            "cast_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ],
+            "dialogue": [
+              {
+                "character_id": "c4",
+                "end_ms": 2500,
+                "start_ms": 1000,
+                "text": "같이 가자."
+              }
+            ],
+            "duration_ms": 8000,
+            "emotional_change": "혼자라는 생각에서 함께라는 생각으로",
+            "product_fact_ids": [],
+            "product_role": "none",
+            "scene_id": "s4",
+            "setting": "장소 0",
+            "source_duration_sec": 8,
+            "trim_start_ms": 0
+          },
+          {
+            "action": "친구의 말을 듣고 멈춘다.",
+            "caption": "",
+            "cast_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ],
+            "dialogue": [
+              {
+                "character_id": "c1",
+                "end_ms": 2500,
+                "start_ms": 1000,
+                "text": "같이 가자."
+              }
+            ],
+            "duration_ms": 15000,
+            "emotional_change": "혼자라는 생각에서 함께라는 생각으로",
+            "product_fact_ids": [],
+            "product_role": "none",
+            "scene_id": "s5",
+            "setting": "장소 1",
+            "source_duration_sec": 15,
+            "trim_start_ms": 0
+          }
+        ],
+        "target_duration_ms": 54000,
+        "title": "같이 가자"
+      }
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "cast"
+          ],
+          [
+            {
+              "appearance": "성인, 다른 머리 1",
+              "character_id": "c1",
+              "name": "배우1",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 1",
+              "wardrobe": "색상 1 티셔츠"
+            },
+            {
+              "appearance": "성인, 다른 머리 2",
+              "character_id": "c2",
+              "name": "배우2",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 2",
+              "wardrobe": "색상 2 티셔츠"
+            },
+            {
+              "appearance": "성인, 다른 머리 3",
+              "character_id": "c3",
+              "name": "배우3",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 3",
+              "wardrobe": "색상 3 티셔츠"
+            },
+            {
+              "appearance": "성인, 다른 머리 4",
+              "character_id": "c4",
+              "name": "배우4",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 4",
+              "wardrobe": "색상 4 티셔츠"
+            },
+            {
+              "appearance": "성인, 다른 머리 1",
+              "character_id": "c1",
+              "name": "배우1",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 1",
+              "wardrobe": "색상 1 티셔츠"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "cast",
+            1,
+            "character_id"
+          ],
+          "c1"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "dialogue",
+            0,
+            "character_id"
+          ],
+          "stranger"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "duration_ms"
+          ],
+          8000
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "source_duration_sec"
+          ],
+          4
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "dialogue",
+            0,
+            "end_ms"
+          ],
+          12000
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "dialogue"
+          ],
+          [
+            {
+              "character_id": "c1",
+              "end_ms": 2500,
+              "start_ms": 1000,
+              "text": "같이 가자."
+            },
+            {
+              "character_id": "c2",
+              "end_ms": 2700,
+              "start_ms": 2000,
+              "text": "응"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "dialogue",
+            0,
+            "text"
+          ],
+          "아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를아주긴대사를"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            1,
+            "dialogue",
+            0,
+            "character_id"
+          ],
+          "c1"
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "dialogue",
+            0,
+            "character_id"
+          ],
+          "c1"
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "dialogue",
+            0,
+            "character_id"
+          ],
+          "c1"
+        ]
+      ]
+    },
+    {
+      "value": {
+        "cast_count": 4,
+        "contract_version": "EnsembleBrief.v1",
+        "creative_notes": "한국어 대화. 과장된 효과 주장 없음.",
+        "emotional_hypothesis": "친구가 속도를 맞춰준다",
+        "hook_strategy": "relationship",
+        "intake_13q": {},
+        "observation": "수경 때문에 친구보다 출발이 늦다",
+        "observation_kind": "creator_hypothesis",
+        "observation_source": "",
+        "product_facts": [
+          {
+            "fact_id": "f1",
+            "text": "수경용 안티포그"
+          }
+        ],
+        "product_name": "아이세이프",
+        "target_duration_ms": 54000
+      }
+    },
+    {
+      "base": 10,
+      "set": [
+        [
+          [
+            "observation_kind"
+          ],
+          "verified_customer"
+        ]
+      ]
+    },
+    {
+      "base": 10,
+      "set": [
+        [
+          [
+            "creative_notes"
+          ],
+          ""
+        ],
+        [
+          [
+            "emotional_hypothesis"
+          ],
+          "함께 준비한다"
+        ],
+        [
+          [
+            "observation"
+          ],
+          "친구를 기다린다"
+        ],
+        [
+          [
+            "product_facts"
+          ],
+          [
+            {
+              "fact_id": "f1",
+              "text": "수경용 안티포그"
+            },
+            {
+              "fact_id": "f1",
+              "text": "서로 다른 주장"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "base": 12,
+      "set": [
+        [
+          [
+            "observation_kind"
+          ],
+          "external_observation"
+        ],
+        [
+          [
+            "product_facts"
+          ],
+          [
+            {
+              "fact_id": "f1",
+              "text": "수경용 안티포그"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "base": 13,
+      "set": [
+        [
+          [
+            "intake_13q",
+            "0"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "1"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "10"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "11"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "12"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "13"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "2"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "3"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "4"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "5"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "6"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "7"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "8"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "intake_13q",
+            "9"
+          ],
+          "answer"
+        ],
+        [
+          [
+            "observation_kind"
+          ],
+          "creator_hypothesis"
+        ]
+      ]
+    },
+    {
+      "base": 14,
+      "set": [
+        [
+          [
+            "intake_13q"
+          ],
+          {
+            "pain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "cast_ids",
+            3
+          ],
+          "c1"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            1,
+            "scene_id"
+          ],
+          "s1"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "cast_ids",
+            3
+          ],
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "setting"
+          ],
+          "변화 없는 하나의 장소"
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "setting"
+          ],
+          "변화 없는 하나의 장소"
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "setting"
+          ],
+          "변화 없는 하나의 장소"
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "setting"
+          ],
+          "변화 없는 하나의 장소"
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "setting"
+          ],
+          "변화 없는 하나의 장소"
+        ]
+      ]
+    },
+    {
+      "base": 14,
+      "set": [
+        [
+          [
+            "intake_13q"
+          ],
+          {}
+        ]
+      ]
+    },
+    {
+      "base": 20,
+      "set": [
+        [
+          [
+            "cast_count"
+          ],
+          3
+        ]
+      ]
+    },
+    {
+      "base": 20,
+      "set": [
+        [
+          [
+            "target_duration_ms"
+          ],
+          60000
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "product_fact_ids"
+          ],
+          [
+            "not_evidenced"
+          ]
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "cast"
+          ],
+          [
+            {
+              "appearance": "성인, 다른 머리 1",
+              "character_id": "c1",
+              "name": "배우1",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 1",
+              "wardrobe": "색상 1 티셔츠"
+            },
+            {
+              "appearance": "성인, 다른 머리 2",
+              "character_id": "c2",
+              "name": "배우2",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 2",
+              "wardrobe": "색상 2 티셔츠"
+            },
+            {
+              "appearance": "성인, 다른 머리 3",
+              "character_id": "c3",
+              "name": "배우3",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 3",
+              "wardrobe": "색상 3 티셔츠"
+            }
+          ]
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "cast_ids"
+          ],
+          [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "cast_ids"
+          ],
+          [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "cast_ids"
+          ],
+          [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "cast_ids"
+          ],
+          [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "dialogue",
+            0,
+            "character_id"
+          ],
+          "c2"
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "cast_ids"
+          ],
+          [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "duration_ms"
+          ],
+          6000
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "source_duration_sec"
+          ],
+          6
+        ],
+        [
+          [
+            "target_duration_ms"
+          ],
+          45000
+        ]
+      ]
+    },
+    {
+      "base": 24,
+      "set": [
+        [
+          [
+            "scenes",
+            4,
+            "duration_ms"
+          ],
+          21000
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "source_duration_sec"
+          ],
+          21
+        ],
+        [
+          [
+            "target_duration_ms"
+          ],
+          60000
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "cast"
+          ],
+          [
+            {
+              "appearance": "성인, 다른 머리 1",
+              "character_id": "c1",
+              "name": "배우1",
+              "relationship": "같이 수영하는 친구",
+              "role": "친구",
+              "voice": "자연스러운 한국어, 음색 1",
+              "wardrobe": "색상 1 티셔츠"
+            }
+          ]
+        ],
+        [
+          [
+            "narrator"
+          ],
+          {
+            "role": "guide",
+            "voice": "changu"
+          }
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ]
+      ]
+    },
+    {
+      "base": 20,
+      "set": [
+        [
+          [
+            "cast_count"
+          ],
+          1
+        ],
+        [
+          [
+            "narrator"
+          ],
+          {
+            "role": "guide",
+            "voice": "changu"
+          }
+        ]
+      ]
+    },
+    {
+      "base": 26,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "dialogue"
+          ],
+          [
+            {
+              "character_id": "c1",
+              "end_ms": 2500,
+              "start_ms": 1000,
+              "text": "같이 가자."
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "narration"
+          ],
+          "또 멈췄네요."
+        ]
+      ]
+    },
+    {
+      "base": 29,
+      "set": [
+        [
+          [
+            "narrator"
+          ],
+          {
+            "role": "guide",
+            "voice": "changu"
+          }
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "cast_ids"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "product_fact_ids"
+          ],
+          [
+            "f1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "product_role"
+          ],
+          "guide"
+        ]
+      ]
+    },
+    {
+      "base": 30,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "product_role"
+          ],
+          "none"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "narrator"
+          ],
+          {
+            "role": "guide",
+            "voice": "changu"
+          }
+        ]
+      ]
+    },
+    {
+      "base": 29,
+      "set": [
+        [
+          [
+            "narrator"
+          ],
+          {
+            "role": "guide",
+            "voice": "changu"
+          }
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "narration"
+          ],
+          "  "
+        ]
+      ]
+    },
+    {
+      "base": 33,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "audio_mode"
+          ],
+          "narration"
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "cast_ids"
+          ],
+          [
+            "c1"
+          ]
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "dialogue"
+          ],
+          []
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "narration"
+          ],
+          "수경 때문에 또 멈췄네요."
+        ]
+      ]
+    },
+    {
+      "base": 20,
+      "set": [
+        [
+          [
+            "creative_context"
+          ],
+          {
+            "audience": "비교 중인 고객",
+            "awareness": "solution_aware",
+            "desire": "내게 맞는 선택",
+            "desired_action": "제품 조건 확인",
+            "hesitation": "조건을 모름",
+            "vertical": "생활용품"
+          }
+        ],
+        [
+          [
+            "creative_direction"
+          ],
+          {
+            "character_roles": [
+              "선택하는 고객",
+              "질문을 돕는 동료"
+            ],
+            "cta": "제품 조건 확인하기",
+            "customer_situation": "처음 제품을 비교한다",
+            "direction_id": "d1",
+            "missing_evidence": [
+              "실제 사용 시연"
+            ],
+            "motivation": "나에게 맞는 것을 고르고 싶다",
+            "narrative_approach": "비교하며 선택하는 이야기",
+            "opening": "어느 쪽이 내게 맞을까?",
+            "product_entry": "선택 조건을 확인할 때",
+            "product_fact_ids": [
+              "f1"
+            ],
+            "proof_plan": "공식 용도 자료를 확인한다",
+            "rationale": "고객은 제품의 존재보다 선택 조건을 궁금해한다",
+            "recommended_cast_count": 2,
+            "title": "내 선택의 이유"
+          }
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "creative_direction"
+          ],
+          {
+            "character_roles": [
+              "선택하는 고객",
+              "질문을 돕는 동료"
+            ],
+            "cta": "제품 조건 확인하기",
+            "customer_situation": "처음 제품을 비교한다",
+            "direction_id": "d1",
+            "missing_evidence": [
+              "실제 사용 시연"
+            ],
+            "motivation": "나에게 맞는 것을 고르고 싶다",
+            "narrative_approach": "비교하며 선택하는 이야기",
+            "opening": "어느 쪽이 내게 맞을까?",
+            "product_entry": "선택 조건을 확인할 때",
+            "product_fact_ids": [
+              "f1"
+            ],
+            "proof_plan": "공식 용도 자료를 확인한다",
+            "rationale": "고객은 제품의 존재보다 선택 조건을 궁금해한다",
+            "recommended_cast_count": 2,
+            "title": "내 선택의 이유"
+          }
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "intent"
+          ],
+          {
+            "after": "조건 하나를 이해한다",
+            "before": "선택 조건을 모른다",
+            "observable_action": "고객이 두 선택지를 가리킨다",
+            "reason_to_continue": "다음 조건이 궁금하다"
+          }
+        ],
+        [
+          [
+            "scenes",
+            1,
+            "intent"
+          ],
+          {
+            "after": "조건 하나를 이해한다",
+            "before": "선택 조건을 모른다",
+            "observable_action": "고객이 두 선택지를 가리킨다",
+            "reason_to_continue": "다음 조건이 궁금하다"
+          }
+        ],
+        [
+          [
+            "scenes",
+            2,
+            "intent"
+          ],
+          {
+            "after": "조건 하나를 이해한다",
+            "before": "선택 조건을 모른다",
+            "observable_action": "고객이 두 선택지를 가리킨다",
+            "reason_to_continue": "다음 조건이 궁금하다"
+          }
+        ],
+        [
+          [
+            "scenes",
+            3,
+            "intent"
+          ],
+          {
+            "after": "조건 하나를 이해한다",
+            "before": "선택 조건을 모른다",
+            "observable_action": "고객이 두 선택지를 가리킨다",
+            "reason_to_continue": "다음 조건이 궁금하다"
+          }
+        ],
+        [
+          [
+            "scenes",
+            4,
+            "intent"
+          ],
+          {
+            "after": "조건 하나를 이해한다",
+            "before": "선택 조건을 모른다",
+            "observable_action": "고객이 두 선택지를 가리킨다",
+            "reason_to_continue": "다음 조건이 궁금하다"
+          }
+        ]
+      ]
+    },
+    {
+      "base": 35,
+      "set": [
+        [
+          [
+            "creative_direction",
+            "product_fact_ids",
+            0
+          ],
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "base": 36,
+      "set": [
+        [
+          [
+            "creative_direction",
+            "direction_id"
+          ],
+          "d2"
+        ]
+      ]
+    },
+    {
+      "base": 36,
+      "set": [
+        [
+          [
+            "scenes",
+            2
+          ],
+          {
+            "action": "친구의 말을 듣고 멈춘다.",
+            "caption": "",
+            "cast_ids": [
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ],
+            "dialogue": [
+              {
+                "character_id": "c3",
+                "end_ms": 2500,
+                "start_ms": 1000,
+                "text": "같이 가자."
+              }
+            ],
+            "duration_ms": 11000,
+            "emotional_change": "혼자라는 생각에서 함께라는 생각으로",
+            "product_fact_ids": [],
+            "product_role": "none",
+            "scene_id": "s3",
+            "setting": "장소 2",
+            "source_duration_sec": 11,
+            "trim_start_ms": 0
+          }
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "product_role"
+          ],
+          "demonstration"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "product_role"
+          ],
+          "comparison"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "product_role"
+          ],
+          "self_expression"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "product_role"
+          ],
+          "workflow"
+        ]
+      ]
+    },
+    {
+      "base": 0,
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "product_role"
+          ],
+          "trust"
+        ]
+      ]
+    },
+    {
+      "base": 20,
+      "set": [
+        [
+          [
+            "creative_direction"
+          ],
+          {
+            "character_roles": [
+              "선택하는 고객",
+              "질문을 돕는 동료"
+            ],
+            "cta": "제품 조건 확인하기",
+            "customer_situation": "처음 제품을 비교한다",
+            "direction_id": "d1",
+            "missing_evidence": [
+              "실제 사용 시연"
+            ],
+            "motivation": "나에게 맞는 것을 고르고 싶다",
+            "narrative_approach": "비교하며 선택하는 이야기",
+            "opening": "어느 쪽이 내게 맞을까?",
+            "product_entry": "선택 조건을 확인할 때",
+            "product_fact_ids": [
+              "f1"
+            ],
+            "proof_plan": "공식 용도 자료를 확인한다",
+            "rationale": "고객은 제품의 존재보다 선택 조건을 궁금해한다",
+            "recommended_cast_count": 2,
+            "title": "내 선택의 이유"
+          }
+        ]
+      ]
+    },
+    {
+      "value": {
+        "character_roles": [
+          "선택하는 고객",
+          "질문을 돕는 동료"
+        ],
+        "cta": "제품 조건 확인하기",
+        "customer_situation": "처음 제품을 비교한다",
+        "direction_id": "d1",
+        "missing_evidence": [
+          "실제 사용 시연"
+        ],
+        "motivation": "나에게 맞는 것을 고르고 싶다",
+        "narrative_approach": "비교하며 선택하는 이야기",
+        "opening": "어느 쪽이 내게 맞을까?",
+        "product_entry": "선택 조건을 확인할 때",
+        "product_fact_ids": [
+          "f1"
+        ],
+        "proof_plan": "공식 용도 자료를 확인한다",
+        "rationale": "고객은 제품의 존재보다 선택 조건을 궁금해한다",
+        "recommended_cast_count": 1,
+        "title": "내 선택의 이유"
+      }
+    },
+    {
+      "base": 46,
+      "set": [
+        [
+          [
+            "product_fact_ids"
+          ],
+          [
+            "f1",
+            "f1"
+          ]
+        ],
+        [
+          [
+            "recommended_cast_count"
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "value": {
+        "directions": [
+          {
+            "character_roles": [
+              "선택하는 고객",
+              "질문을 돕는 동료"
+            ],
+            "cta": "제품 조건 확인하기",
+            "customer_situation": "처음 제품을 비교한다",
+            "direction_id": "d1",
+            "missing_evidence": [
+              "실제 사용 시연"
+            ],
+            "motivation": "나에게 맞는 것을 고르고 싶다",
+            "narrative_approach": "비교하며 선택하는 이야기",
+            "opening": "어느 쪽이 내게 맞을까?",
+            "product_entry": "선택 조건을 확인할 때",
+            "product_fact_ids": [
+              "f1"
+            ],
+            "proof_plan": "공식 용도 자료를 확인한다",
+            "rationale": "고객은 제품의 존재보다 선택 조건을 궁금해한다",
+            "recommended_cast_count": 2,
+            "title": "내 선택의 이유"
+          },
+          {
+            "character_roles": [
+              "선택하는 고객",
+              "질문을 돕는 동료"
+            ],
+            "cta": "제품 조건 확인하기",
+            "customer_situation": "처음 제품을 비교한다",
+            "direction_id": "d2",
+            "missing_evidence": [
+              "실제 사용 시연"
+            ],
+            "motivation": "나에게 맞는 것을 고르고 싶다",
+            "narrative_approach": "공간에서 발견하는 취향",
+            "opening": "어느 쪽이 내게 맞을까?",
+            "product_entry": "선택 조건을 확인할 때",
+            "product_fact_ids": [
+              "f1"
+            ],
+            "proof_plan": "공식 용도 자료를 확인한다",
+            "rationale": "고객은 제품의 존재보다 선택 조건을 궁금해한다",
+            "recommended_cast_count": 2,
+            "title": "내 선택의 이유"
+          }
+        ],
+        "recommended_direction_id": "d1"
+      }
+    },
+    {
+      "base": 48,
+      "set": [
+        [
+          [
+            "recommended_direction_id"
+          ],
+          "missing"
+        ]
+      ]
+    },
+    {
+      "base": 48,
+      "set": [
+        [
+          [
+            "directions",
+            1,
+            "direction_id"
+          ],
+          "d1"
+        ],
+        [
+          [
+            "directions",
+            1,
+            "narrative_approach"
+          ],
+          "비교하며 선택하는 이야기"
+        ]
+      ]
+    },
+    {
+      "base": 50,
+      "set": [
+        [
+          [
+            "directions",
+            1,
+            "direction_id"
+          ],
+          "d2"
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 0,
+      "input": 0,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "cast"
+          ],
+          "msg": "List should have at most 4 items after validation, not 5"
+        }
+      ],
+      "input": 1
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, character IDs must be unique"
+        }
+      ],
+      "input": 2
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, speaker must belong to the scene cast"
+        }
+      ],
+      "input": 3
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, scene durations must sum to the exact target"
+        }
+      ],
+      "input": 4
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, edit cannot exceed generated source duration"
+        }
+      ],
+      "input": 5
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, dialogue must be ordered, non-overlapping and inside the edit"
+        }
+      ],
+      "input": 6
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, dialogue must be ordered, non-overlapping and inside the edit"
+        }
+      ],
+      "input": 7
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0,
+            "dialogue",
+            0
+          ],
+          "msg": "Value error, dialogue needs natural speaking time"
+        }
+      ],
+      "input": 8
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, every character must contribute dialogue"
+        }
+      ],
+      "input": 9
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "dump": 10,
+      "input": 10
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "errors": [
+        {
+          "loc": [
+            "observation_kind"
+          ],
+          "msg": "Input should be 'creator_hypothesis' or 'external_observation'"
+        }
+      ],
+      "input": 11
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, product fact IDs must be unique"
+        }
+      ],
+      "input": 12
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, external observation requires its source URL"
+        }
+      ],
+      "input": 13
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, 13Q input is too large"
+        }
+      ],
+      "input": 14
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, 13Q input is too large"
+        }
+      ],
+      "input": 15
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, scene cast must be unique"
+        }
+      ],
+      "input": 16
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, scene IDs must be unique"
+        }
+      ],
+      "input": 17
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, scene contains an unknown character"
+        }
+      ],
+      "input": 18
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, story needs a situation change"
+        }
+      ],
+      "input": 19
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "dump": 20,
+      "input": 20
+    },
+    {
+      "brief": 20,
+      "story": 0
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "dump": 21,
+      "input": 21
+    },
+    {
+      "brief": 21,
+      "error": "story does not match the approved brief",
+      "story": 0
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "dump": 22,
+      "input": 22
+    },
+    {
+      "brief": 22,
+      "error": "story does not match the approved brief",
+      "story": 0
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 23,
+      "input": 23,
+      "seconds": 54
+    },
+    {
+      "brief": 20,
+      "error": "story cites a product fact outside the approved source",
+      "story": 23
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 24,
+      "input": 24,
+      "seconds": 45
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 25,
+      "input": 25,
+      "seconds": 60
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 26,
+      "input": 26,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "dump": 27,
+      "input": 27
+    },
+    {
+      "brief": 27,
+      "story": 26
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, audio mode conflicts with native dialogue or external narration"
+        }
+      ],
+      "input": 28
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, external narration requires a selected guide narrator"
+        }
+      ],
+      "input": 29
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 30,
+      "input": 30,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, product cutaway requires product facts"
+        }
+      ],
+      "input": 31
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, selected narrator requires a planned narration scene"
+        }
+      ],
+      "input": 32
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [
+            "scenes",
+            0
+          ],
+          "msg": "Value error, narration audio mode requires its planned sentence"
+        }
+      ],
+      "input": 33
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, every character must contribute visible action"
+        }
+      ],
+      "input": 34
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "dump": 35,
+      "input": 35
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 36,
+      "input": 36,
+      "seconds": 54
+    },
+    {
+      "brief": 35,
+      "story": 36
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, direction cites an unknown product fact"
+        }
+      ],
+      "input": 37
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 38,
+      "input": 38,
+      "seconds": 54
+    },
+    {
+      "brief": 35,
+      "error": "story does not match the selected creative direction",
+      "story": 38
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, a directed story requires observable intent for every scene"
+        }
+      ],
+      "input": 39
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 40,
+      "input": 40,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 41,
+      "input": 41,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 42,
+      "input": 42,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 43,
+      "input": 43,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleStoryV1",
+      "dump": 44,
+      "input": 44,
+      "seconds": 54
+    },
+    {
+      "class": "EnsembleBriefV1",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, creative direction requires customer context"
+        }
+      ],
+      "input": 45
+    },
+    {
+      "class": "CreativeDirection",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, direction character roles must match its recommended cast"
+        }
+      ],
+      "input": 46
+    },
+    {
+      "class": "CreativeDirection",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, direction product fact IDs must be unique"
+        }
+      ],
+      "input": 47
+    },
+    {
+      "class": "CreativeDirections",
+      "dump": 48,
+      "input": 48
+    },
+    {
+      "class": "CreativeDirections",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, directions require unique IDs and a valid recommendation"
+        }
+      ],
+      "input": 49
+    },
+    {
+      "class": "CreativeDirections",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, directions require unique IDs and a valid recommendation"
+        }
+      ],
+      "input": 50
+    },
+    {
+      "class": "CreativeDirections",
+      "errors": [
+        {
+          "loc": [],
+          "msg": "Value error, directions must offer distinct narrative approaches"
+        }
+      ],
+      "input": 51
+    }
+  ]
+}

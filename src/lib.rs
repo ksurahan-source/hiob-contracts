@@ -27,6 +27,7 @@ pub mod brand;
     feature = "composition_snapshot",
     feature = "feedback_signal",
     feature = "audio_clip",
+    feature = "ensemble_story_v1",
     feature = "edge_target_inputs",
     feature = "envelope_validation",
     feature = "parzifal_master_sheet",
@@ -647,4 +648,13 @@ pub mod edge_inputs;
 #[pymodule(name = "edge_target_inputs")]
 fn populate_edge_target_inputs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     edge_inputs::install(m)
+}
+
+#[cfg(any(test, feature = "ensemble_story_v1"))]
+pub mod ensemble;
+
+#[cfg(feature = "ensemble_story_v1")]
+#[pymodule(name = "ensemble_story_v1")]
+fn populate_ensemble_story_v1(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    ensemble::install(m)
 }

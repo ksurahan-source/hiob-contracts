@@ -481,6 +481,13 @@ binding = "PyO3"
 features = ["edge_target_inputs"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.ensemble_story_v1"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["ensemble_story_v1"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

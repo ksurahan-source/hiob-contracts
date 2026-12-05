@@ -1,0 +1,1170 @@
+{
+  "aliases": {
+    "Text": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "strip_whitespace": true,
+            "min_length": 1,
+            "max_length": 4000
+          },
+          "refs": {}
+        }
+      ]
+    },
+    "Id": {
+      "generic": "Annotated",
+      "args": [
+        {
+          "name": "str"
+        },
+        {
+          "constraint": "StringConstraints",
+          "kwargs": {
+            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "refs": {}
+        }
+      ]
+    }
+  },
+  "classes": {
+    "StrictValue": {
+      "doc": null,
+      "fields": {},
+      "config": {
+        "constraint": "ConfigDict",
+        "kwargs": {
+          "extra": "forbid",
+          "frozen": true
+        },
+        "refs": {}
+      },
+      "base": "BaseModel"
+    },
+    "ProductFact": {
+      "doc": null,
+      "fields": {
+        "fact_id": [
+          {
+            "name": "Id"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "GuideNarrator": {
+      "doc": null,
+      "fields": {
+        "role": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "guide"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "changu"
+              },
+              {
+                "value": "gongchul"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "CreativeContext": {
+      "doc": null,
+      "fields": {
+        "vertical": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "audience": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "awareness": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "unaware"
+              },
+              {
+                "value": "problem_aware"
+              },
+              {
+                "value": "solution_aware"
+              },
+              {
+                "value": "product_aware"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "desire": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hesitation": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "desired_action": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "CreativeDirection": {
+      "doc": null,
+      "fields": {
+        "direction_id": [
+          {
+            "name": "Id"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "title": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "customer_situation": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "motivation": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "narrative_approach": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "rationale": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "opening": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_entry": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "proof_plan": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_fact_ids": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "Id"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 20
+            },
+            "refs": {}
+          }
+        ],
+        "missing_evidence": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "Text"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 6
+            },
+            "refs": {}
+          }
+        ],
+        "cta": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "recommended_cast_count": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1,
+              "le": 4,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "character_roles": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "Text"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1,
+              "max_length": 4
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "CreativeDirections": {
+      "doc": null,
+      "fields": {
+        "directions": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "CreativeDirection"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 2,
+              "max_length": 3
+            },
+            "refs": {}
+          }
+        ],
+        "recommended_direction_id": [
+          {
+            "name": "Id"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "SceneIntent": {
+      "doc": null,
+      "fields": {
+        "before": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "after": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "observable_action": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "reason_to_continue": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "EnsembleBriefV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "EnsembleBrief.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "target_duration_ms": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 45000,
+              "le": 60000,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "cast_count": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": 1
+              },
+              {
+                "value": 2
+              },
+              {
+                "value": 3
+              },
+              {
+                "value": 4
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "narrator": [
+          {
+            "union": [
+              {
+                "name": "GuideNarrator"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "product_name": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_facts": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "ProductFact"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1,
+              "max_length": 20
+            },
+            "refs": {}
+          }
+        ],
+        "intake_13q": [
+          {
+            "generic": "dict",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "name": "str"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "observation": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "observation_kind": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "creator_hypothesis"
+              },
+              {
+                "value": "external_observation"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "observation_source": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 2000
+            },
+            "refs": {}
+          }
+        ],
+        "emotional_hypothesis": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hook_strategy": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "relationship"
+              },
+              {
+                "value": "product_question"
+              },
+              {
+                "value": "situation"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "creative_notes": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 6000
+            },
+            "refs": {}
+          }
+        ],
+        "creative_context": [
+          {
+            "union": [
+              {
+                "name": "CreativeContext"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "creative_direction": [
+          {
+            "union": [
+              {
+                "name": "CreativeDirection"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "EnsembleCharacter": {
+      "doc": null,
+      "fields": {
+        "character_id": [
+          {
+            "name": "Id"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "name": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "role": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "relationship": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "appearance": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "wardrobe": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "voice": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "EnsembleCastV1": {
+      "doc": null,
+      "fields": {
+        "cast": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "EnsembleCharacter"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1,
+              "max_length": 4
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "DialogueTurn": {
+      "doc": null,
+      "fields": {
+        "character_id": [
+          {
+            "name": "Id"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "text": [
+          {
+            "generic": "Annotated",
+            "args": [
+              {
+                "name": "str"
+              },
+              {
+                "constraint": "StringConstraints",
+                "kwargs": {
+                  "strip_whitespace": true,
+                  "min_length": 1,
+                  "max_length": 500
+                },
+                "refs": {}
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "start_ms": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "end_ms": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "gt": 0,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "EnsembleScene": {
+      "doc": null,
+      "fields": {
+        "scene_id": [
+          {
+            "name": "Id"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "setting": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "cast_ids": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "Id"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 4
+            },
+            "refs": {}
+          }
+        ],
+        "audio_mode": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "dialogue"
+              },
+              {
+                "value": "narration"
+              },
+              {
+                "value": "silent"
+              }
+            ]
+          },
+          {
+            "value": "dialogue"
+          }
+        ],
+        "narration": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "default": "",
+              "max_length": 300
+            },
+            "refs": {}
+          }
+        ],
+        "action": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "emotional_change": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "intent": [
+          {
+            "union": [
+              {
+                "name": "SceneIntent"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "product_role": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "none"
+              },
+              {
+                "value": "incidental"
+              },
+              {
+                "value": "question"
+              },
+              {
+                "value": "guide"
+              },
+              {
+                "value": "demonstration"
+              },
+              {
+                "value": "comparison"
+              },
+              {
+                "value": "self_expression"
+              },
+              {
+                "value": "workflow"
+              },
+              {
+                "value": "trust"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_fact_ids": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "Id"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 20
+            },
+            "refs": {}
+          }
+        ],
+        "source_duration_sec": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 4,
+              "le": 30,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "trim_start_ms": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 0,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "duration_ms": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 1000,
+              "le": 30000,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "dialogue": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "DialogueTurn"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 16
+            },
+            "refs": {}
+          }
+        ],
+        "caption": [
+          {
+            "name": "str"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "max_length": 160
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "HookVariant": {
+      "doc": null,
+      "fields": {
+        "label": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "opening": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "product_entry": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "EnsembleNarrativeV1": {
+      "doc": null,
+      "fields": {
+        "title": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "logline": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "emotional_hypothesis": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scenes": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "EnsembleScene"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 4,
+              "max_length": 10
+            },
+            "refs": {}
+          }
+        ],
+        "hook_variants": [
+          {
+            "generic": "list",
+            "args": [
+              {
+                "name": "HookVariant"
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1,
+              "max_length": 3
+            },
+            "refs": {}
+          }
+        ],
+        "cta": [
+          {
+            "name": "Text"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": null,
+      "base": "StrictValue"
+    },
+    "EnsembleStoryV1": {
+      "doc": null,
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "EnsembleStory.v1"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "target_duration_ms": [
+          {
+            "name": "int"
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "ge": 45000,
+              "le": 60000,
+              "strict": true
+            },
+            "refs": {}
+          }
+        ],
+        "narrator": [
+          {
+            "union": [
+              {
+                "name": "GuideNarrator"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ],
+        "creative_direction": [
+          {
+            "union": [
+              {
+                "name": "CreativeDirection"
+              },
+              {
+                "value": null
+              }
+            ]
+          },
+          {
+            "value": null
+          }
+        ]
+      },
+      "config": null,
+      "base": ["EnsembleNarrativeV1","EnsembleCastV1"]
+    }
+  }
+}

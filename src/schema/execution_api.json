@@ -2339,5 +2339,113 @@
         "doc": null
       }
     }
+  },
+  "StrictValue": {
+    "methods": {
+      "preserve_legacy_shape": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "ProductFact": {
+    "methods": {}
+  },
+  "GuideNarrator": {
+    "methods": {}
+  },
+  "CreativeContext": {
+    "methods": {}
+  },
+  "CreativeDirection": {
+    "methods": {
+      "role_count": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "CreativeDirections": {
+    "methods": {
+      "distinct_directions": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "SceneIntent": {
+    "methods": {}
+  },
+  "EnsembleBriefV1": {
+    "methods": {
+      "source_scope": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "EnsembleCharacter": {
+    "methods": {}
+  },
+  "EnsembleCastV1": {
+    "methods": {
+      "unique_people": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "DialogueTurn": {
+    "methods": {
+      "speakable": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "EnsembleScene": {
+    "methods": {
+      "timing": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      }
+    }
+  },
+  "HookVariant": {
+    "methods": {}
+  },
+  "EnsembleNarrativeV1": {
+    "methods": {}
+  },
+  "EnsembleStoryV1": {
+    "methods": {
+      "source_duration_sec": {
+        "receiver": "self",
+        "annotations": {
+          "return": "int"
+        },
+        "doc": null
+      },
+      "whole_story": {
+        "receiver": "self",
+        "annotations": {},
+        "doc": null
+      },
+      "bind_brief": {
+        "receiver": "self",
+        "annotations": {
+          "brief": "EnsembleBriefV1",
+          "return": "'EnsembleStoryV1'"
+        },
+        "doc": null
+      }
+    }
   }
 }
