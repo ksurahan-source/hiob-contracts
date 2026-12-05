@@ -5054,5 +5054,466 @@
         "doc": null
       }
     }
+  },
+  "_StarReelsBudgetV1": {
+    "methods": {}
+  },
+  "_StarReelsBudgetMultiBeatV1": {
+    "methods": {
+      "_bind_per_beat_lanes": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_StarReelsBudgetMultiBeatV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_StarReelsBudgetV2": {
+    "methods": {
+      "_bind_all_paid_beat_lanes": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_StarReelsBudgetV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_AtroposRenderArtifactV1": {
+    "methods": {}
+  },
+  "_AtroposRenderReceiptV1": {
+    "methods": {
+      "_require_https_output": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_render_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_AtroposRenderReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_ZeroProviderReplaysV1": {
+    "methods": {}
+  },
+  "_ReelsFactoryReadyReceiptV1": {
+    "methods": {
+      "_bind_ready_success": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'_ReelsFactoryReadyReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "_StarReelsViewReceiptsV1": {
+    "methods": {}
+  },
+  "_StarReelsViewReceiptsV2": {
+    "methods": {}
+  },
+  "_StarReelsViewReceiptsV3": {
+    "methods": {}
+  },
+  "StarReelsViewV1": {
+    "methods": {
+      "_freeze_product_review": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_assert_section_status_pair": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_review_shape": {
+        "receiver": "self",
+        "annotations": {
+          "reviewing": "bool",
+          "product_review": "bool",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_product_review_shape": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_error_and_factory_shape": {
+        "receiver": "self",
+        "annotations": {
+          "lock_gate": "bool",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_run_receipt_shape": {
+        "receiver": "self",
+        "annotations": {
+          "reviewing": "bool",
+          "product_review": "bool",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_factory_provider_call": {
+        "receiver": "factory",
+        "annotations": {
+          "factory": "Any",
+          "return": "str | None"
+        },
+        "doc": null
+      },
+      "_bind_view_shape_to_state": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StarReelsViewV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StarReelsViewV2": {
+    "methods": {
+      "_bind_budget_to_ready_authority": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StarReelsViewV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryStoryboardCarrierV1": {
+    "methods": {
+      "_require_approval_before_execution": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryStoryboardCarrierV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardPhaseACompletionReceiptV1": {
+    "methods": {
+      "_tuple_fields": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_assert_completion_authority_scope": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_regen_cards_unchanged": {
+        "receiver": "self",
+        "annotations": {
+          "previous": "StoryboardDraftV1",
+          "current": "StoryboardDraftV1",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_purpose_lineage": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_output_evidence": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_paid_receipts_and_carrier": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_regen_image_preservation": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_assert_completion_terminal": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_completion": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardPhaseACompletionReceiptV1'"
+        },
+        "doc": null
+      },
+      "binds_paid_operations": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StoryboardPhaseACompletionSummaryV1": {
+    "methods": {
+      "_bind_summary_digest": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StoryboardPhaseACompletionSummaryV1'"
+        },
+        "doc": null
+      },
+      "from_completion": {
+        "receiver": "cls",
+        "annotations": {
+          "completion": "StoryboardPhaseACompletionReceiptV1",
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "'StoryboardPhaseACompletionSummaryV1'"
+        },
+        "doc": null
+      },
+      "binds": {
+        "receiver": "self",
+        "annotations": {
+          "completion": "StoryboardPhaseACompletionReceiptV1",
+          "authority": "object",
+          "operation_proofs": "tuple[object, ...]",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StarReelsBudgetV3": {
+    "methods": {
+      "_bind_purpose_label_and_paid_call_mask": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StarReelsBudgetV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "StarReelsViewV3": {
+    "methods": {
+      "_freeze_typed_review_output": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_view_shape_to_state": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'StarReelsViewV3'"
+        },
+        "doc": null
+      },
+      "_require_valid_section_status_pair": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_legacy_gate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_lock_gate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_storyboard_review": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_storyboard_generating": {
+        "receiver": "self",
+        "annotations": {
+          "pointer": "FactoryStoryboardCarrierV1 | None",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_storyboard_ready_for_review": {
+        "receiver": "self",
+        "annotations": {
+          "pointer": "FactoryStoryboardCarrierV1 | None",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_production_budget_gate": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_two_stage_run": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_two_stage_pointer": {
+        "receiver": "self",
+        "annotations": {
+          "pointer": "FactoryStoryboardCarrierV1 | None",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_two_stage_error": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_two_stage_factory": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_paid_budget_evidence": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_unapproved_budget_evidence": {
+        "receiver": "self",
+        "annotations": {
+          "approval": "FactoryPaidBudgetApprovalReceiptV2 | None",
+          "authority": "FactoryPaidBudgetAuthorityV2 | None",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_paid_authority_budget": {
+        "receiver": "self",
+        "annotations": {
+          "approval": "FactoryPaidBudgetApprovalReceiptV2",
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_paid_authority_storyboard": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "pointer": "FactoryStoryboardCarrierV1 | None",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_paid_factory": {
+        "receiver": "self",
+        "annotations": {
+          "authority": "FactoryPaidBudgetAuthorityV2",
+          "pointer": "FactoryStoryboardCarrierV1 | None",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_phase_a_completion_summary": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_is_pre_phase_a_completion": {
+        "receiver": "self",
+        "annotations": {
+          "return": "bool"
+        },
+        "doc": null
+      },
+      "_bind_phase_a_summary_lineage": {
+        "receiver": "summary",
+        "annotations": {
+          "summary": "StoryboardPhaseACompletionSummaryV1",
+          "pointer": "FactoryStoryboardCarrierV1",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_phase_a_review_authority": {
+        "receiver": "self",
+        "annotations": {
+          "summary": "StoryboardPhaseACompletionSummaryV1",
+          "pointer": "FactoryStoryboardCarrierV1",
+          "return": "None"
+        },
+        "doc": null
+      },
+      "_bind_factory_receipt_provider_state": {
+        "receiver": "self",
+        "annotations": {
+          "return": "None"
+        },
+        "doc": null
+      }
+    }
   }
 }

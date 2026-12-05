@@ -10,6 +10,7 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 visual_materialization=[]
+star_reels_view_v1=[]
 beat_coverage=[]
 ares_script_revision_v1=[]
 artemis_product_lock_v1=[]
