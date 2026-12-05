@@ -9,7 +9,10 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
-extension-module = ["pyo3/extension-module"]
+digest = []
+identity = []
+brand = []
+overnight = []
 
 [dependencies]
 pyo3 = { version = "0.27", features = ["abi3-py310"] }

@@ -110,7 +110,7 @@ fn assert_digest<'py>(value: &Bound<'py, PyAny>, field: &str) -> PyResult<Bound<
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     let py = m.py();
     let error = py.get_type::<DigestError>();
-    error.setattr("__module__", m.name()?)?;
+    error.setattr("__module__", "hiob_contracts.factory.digest")?;
     m.add("DigestError", error)?;
     m.add("Digest", py.get_type::<PyString>())?;
     m.add(

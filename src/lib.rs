@@ -1,34 +1,36 @@
+#[cfg(any(
+    feature = "digest",
+    feature = "brand",
+    feature = "identity",
+    feature = "overnight"
+))]
 use pyo3::prelude::*;
-use pyo3::types::PyDict;
 
-mod brand;
-mod digest;
-mod identity;
-mod overnight;
+pub mod brand;
+pub mod digest;
+pub mod identity;
+pub mod overnight;
 
-#[pymodule]
-fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    let py = m.py();
-    let modules = py
-        .import("sys")?
-        .getattr("modules")?
-        .cast_into::<PyDict>()?;
-    for (name, register) in [
-        (
-            "hiob_contracts.factory.digest",
-            digest::register as fn(&Bound<'_, PyModule>) -> PyResult<()>,
-        ),
-        ("hiob_contracts.brand_scope", brand::register),
-        ("hiob_contracts.character_identity_v1", identity::register),
-        (
-            "hiob_contracts.overnight_first_customer_v1",
-            overnight::register,
-        ),
-    ] {
-        let module = PyModule::new(py, name)?;
-        register(&module)?;
-        modules.set_item(name, &module)?;
-        m.add(name.rsplit('.').next().unwrap(), module)?;
-    }
-    Ok(())
+#[cfg(feature = "digest")]
+#[pymodule(name = "digest")]
+fn populate_digest(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    digest::register(module)
+}
+
+#[cfg(feature = "identity")]
+#[pymodule(name = "character_identity_v1")]
+fn populate_identity(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    identity::register(module)
+}
+
+#[cfg(feature = "brand")]
+#[pymodule(name = "brand_scope")]
+fn populate_brand(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    brand::register(module)
+}
+
+#[cfg(feature = "overnight")]
+#[pymodule(name = "overnight_first_customer_v1")]
+fn populate_overnight(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    overnight::register(module)
 }
