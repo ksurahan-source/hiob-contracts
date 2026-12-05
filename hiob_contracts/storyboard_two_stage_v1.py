@@ -52,6 +52,12 @@ from .url_policy import starts_with_forbidden_artifact_reference
 import sys
 
 from ._storyboard_wire import (
+    factory_paid_call_cardinality_v2,
+    _expected_paid_phase_calls_v2,
+    _v3_attempt_limits,
+    _validate_v3_progress_scope,
+    _v3_factory_receipt_structurally_binds,
+
     _assert_storage_key,
     _assert_opaque_artifact_id,
     _exclude_none,
@@ -2262,104 +2268,8 @@ class StoryboardApprovalReceiptV1(BaseModel):
 FactoryPaidCallCardinalityV2 = _native_storyboard_model(sys.modules[__name__], "FactoryPaidCallCardinalityV2")
 
 
-def factory_paid_call_cardinality_v2(
-    purpose: FactoryPaidBudgetPurposeV2,
-    *,
-    regen_image_count: int | None = None,
-    storyboard_scene_count: int | None = None,
-) -> dict[str, int]:
-    if purpose == "storyboard_draft":
-        if storyboard_scene_count is not None:
-            raise ValueError("storyboard_draft cannot carry storyboard_scene_count")
-        calls = (1, 16, 0, 16, 0)
-    elif purpose == "storyboard_regen":
-        if storyboard_scene_count is not None:
-            raise ValueError("storyboard_regen cannot carry storyboard_scene_count")
-        if (
-            isinstance(regen_image_count, bool)
-            or not isinstance(regen_image_count, int)
-            or not 1 <= regen_image_count <= 16
-        ):
-            raise ValueError("regen_image_count must be an integer from 1 to 16")
-        calls = (0, regen_image_count, 0, 0, 0)
-    elif purpose == "final_production":
-        if (
-            isinstance(storyboard_scene_count, bool)
-            or not isinstance(storyboard_scene_count, int)
-            or not 1 <= storyboard_scene_count <= 16
-        ):
-            raise ValueError("storyboard_scene_count must be an integer from 1 to 16")
-        calls = (0, 0, storyboard_scene_count, 0, 1)
-    else:
-        raise ValueError("unsupported paid budget purpose")
-    return {
-        "script": calls[0],
-        "image": calls[1],
-        "video": calls[2],
-        "voice": calls[3],
-        "render": calls[4],
-        "retries": 0,
-        "fallbacks": 0,
-        "character_lock": 0,
-    }
 
 
-def _expected_paid_phase_calls_v2(
-    *,
-    purpose: FactoryPaidBudgetPurposeV2,
-    plan_digest: str | None,
-    storyboard_draft_digest: str | None,
-    storyboard_approval_receipt_digest: str | None,
-    storyboard_scene_count: int | None,
-    image_source_beat_indices: tuple[int, ...],
-) -> dict[str, int]:
-    indices = image_source_beat_indices
-    if purpose == "storyboard_draft":
-        if (
-            plan_digest is not None
-            or indices != tuple(range(_STORYBOARD_BEAT_COUNT))
-            or storyboard_draft_digest is not None
-            or storyboard_approval_receipt_digest is not None
-            or storyboard_scene_count is not None
-        ):
-            raise ValueError(
-                "storyboard_draft must be pre-plan, cover 0..15, and have no "
-                "draft/approval/storyboard_scene_count refs"
-            )
-        return factory_paid_call_cardinality_v2(purpose)
-    if purpose == "storyboard_regen":
-        if (
-            plan_digest is None
-            or not indices
-            or len(indices) != len(set(indices))
-            or tuple(sorted(indices)) != indices
-            or storyboard_draft_digest is None
-            or storyboard_approval_receipt_digest is not None
-            or storyboard_scene_count is not None
-        ):
-            raise ValueError(
-                "storyboard_regen requires a plan, sorted unique source beats, "
-                "one draft ref, and no approval/storyboard_scene_count ref"
-            )
-        return factory_paid_call_cardinality_v2(
-            purpose,
-            regen_image_count=len(indices),
-        )
-    if (
-        plan_digest is None
-        or indices
-        or storyboard_draft_digest is None
-        or storyboard_approval_receipt_digest is None
-        or storyboard_scene_count is None
-    ):
-        raise ValueError(
-            "final_production requires a plan, current draft and approval refs, "
-            "one storyboard_scene_count, and no image generation scope"
-        )
-    return factory_paid_call_cardinality_v2(
-        purpose,
-        storyboard_scene_count=storyboard_scene_count,
-    )
 
 
 class FactoryPaidBudgetAuthorityV2(BaseModel):
@@ -3224,87 +3134,10 @@ _FAILURE_STAGES_BY_PURPOSE_V3: dict[str, frozenset[str]] = {
 }
 
 
-def _v3_attempt_limits(
-    *,
-    purpose: FactoryPaidBudgetPurposeV2,
-    storyboard_scene_count: int | None,
-) -> dict[str, int]:
-    if purpose == "storyboard_draft":
-        return {"script": 1, "image": 16, "video": 0, "voice": 16, "render": 0}
-    if purpose == "storyboard_regen":
-        return {"script": 0, "image": 16, "video": 0, "voice": 0, "render": 0}
-    if storyboard_scene_count is None:
-        raise ValueError("final_production requires storyboard_scene_count")
-    return {
-        "script": 0,
-        "image": 0,
-        "video": storyboard_scene_count,
-        "voice": 0,
-        "render": 1,
-    }
 
 
-def _validate_v3_progress_scope(
-    *,
-    purpose: FactoryPaidBudgetPurposeV2,
-    storyboard_scene_count: int | None,
-    storyboard_execution_manifest_digest: str | None,
-    provider_attempts: ReelsFactoryProviderAttemptsV3,
-    stage: str,
-    allowed_stages: Mapping[str, frozenset[str]],
-) -> None:
-    if purpose == "final_production":
-        if (
-            storyboard_scene_count is None
-            or storyboard_execution_manifest_digest is None
-        ):
-            raise ValueError(
-                "final_production progress requires scene count and execution manifest"
-            )
-    elif (
-        storyboard_scene_count is not None
-        or storyboard_execution_manifest_digest is not None
-    ):
-        raise ValueError(
-            "storyboard progress cannot carry scene count or execution manifest"
-        )
-    if stage not in allowed_stages[purpose]:
-        raise ValueError("progress stage does not match paid purpose")
-    limits = _v3_attempt_limits(
-        purpose=purpose,
-        storyboard_scene_count=storyboard_scene_count,
-    )
-    observed = provider_attempts.model_dump(mode="python")
-    if any(observed[track] > limit for track, limit in limits.items()):
-        raise ValueError("provider attempts exceed the paid purpose mask")
 
 
-def _v3_factory_receipt_structurally_binds(
-    *,
-    workspace_id: str,
-    run_id: str,
-    factory_revision: int,
-    idempotency_key: str,
-    all_beat_count: int,
-    purpose: FactoryPaidBudgetPurposeV2,
-    storyboard_scene_count: int | None,
-    paid_budget_authority_digest: str,
-    provider_attempts: ReelsFactoryProviderAttemptsV3,
-    authority: FactoryPaidBudgetAuthorityV2,
-) -> bool:
-    observed = provider_attempts.model_dump(mode="python")
-    paid_calls = authority.paid_calls.model_dump(mode="python")
-    return (
-        workspace_id == authority.workspace_id
-        and run_id == authority.run_id
-        and factory_revision == authority.factory_revision
-        and idempotency_key == authority.idempotency_key
-        and all_beat_count == authority.all_beat_count
-        and purpose == authority.purpose
-        and storyboard_scene_count == authority.storyboard_scene_count
-        and paid_budget_authority_digest == authority.authority_digest
-        and all(observed[track] <= paid_calls[track] for track in observed)
-    )
 
 
 class ReelsFactoryProgressReceiptV3(BaseModel):
