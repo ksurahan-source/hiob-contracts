@@ -502,6 +502,13 @@ binding = "PyO3"
 features = ["story_producer_seal_v4"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.ares_create_story_v4"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["ares_create_story_v4"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

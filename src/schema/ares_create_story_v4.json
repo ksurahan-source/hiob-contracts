@@ -1,0 +1,633 @@
+{
+  "aliases": {
+    "StoryModeV4": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "ugc_story"
+        },
+        {
+          "value": "info_short"
+        }
+      ]
+    },
+    "StoryFunctionV4": {
+      "generic": "Literal",
+      "args": [
+        {
+          "value": "scene"
+        },
+        {
+          "value": "tension"
+        },
+        {
+          "value": "bad_alternative"
+        },
+        {
+          "value": "urgent_moment"
+        },
+        {
+          "value": "proof"
+        },
+        {
+          "value": "objection"
+        },
+        {
+          "value": "transformation"
+        },
+        {
+          "value": "offer_or_cta"
+        },
+        {
+          "value": "offer"
+        },
+        {
+          "value": "cta"
+        }
+      ]
+    }
+  },
+  "classes": {
+    "AresStoryRequestScopeV4": {
+      "doc": "Caller execution scope shared by all five upstream authority refs.",
+      "fields": {
+        "workspace_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "operation_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "idempotency_key": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresStoryAuthorityRefV4": {
+      "doc": "Immutable receipt and digest binding for one producer-owned artifact.",
+      "fields": {
+        "producer": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "janus"
+              },
+              {
+                "value": "karma"
+              },
+              {
+                "value": "parzifal"
+              },
+              {
+                "value": "artemis"
+              },
+              {
+                "value": "metis"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_type": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "product_truth"
+              },
+              {
+                "value": "story_brief"
+              },
+              {
+                "value": "identity_lock"
+              },
+              {
+                "value": "evidence_bundle"
+              },
+              {
+                "value": "hook_directive"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artifact_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "source_output_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "payload_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "receipt_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "workspace_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "run_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresStoryAuthorityBundleV4": {
+      "doc": "The five explicit producers permitted to author a V4 story input.",
+      "fields": {
+        "janus_product_truth_ref": [
+          {
+            "name": "AresStoryAuthorityRefV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "karma_story_brief_ref": [
+          {
+            "name": "AresStoryAuthorityRefV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "parzifal_identity_lock_ref": [
+          {
+            "name": "AresStoryAuthorityRefV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "artemis_evidence_bundle_ref": [
+          {
+            "name": "AresStoryAuthorityRefV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "metis_hook_directive_ref": [
+          {
+            "name": "AresStoryAuthorityRefV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresStoryEvidenceAnchorV4": {
+      "doc": "One Artemis-owned proof anchor and the claim Ares may use with it.",
+      "fields": {
+        "anchor_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "claim_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "statement": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresStoryEvidenceBundleV4": {
+      "doc": "The exact proof-anchor projection of Artemis evidence for this story.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresStoryEvidenceBundle.v4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "evidence_bundle_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "anchors": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresStoryEvidenceAnchorV4"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresStoryHookDirectiveV4": {
+      "doc": "The exact Metis hook line that the Ares adapter must consume verbatim.\n\n    This is intentionally a typed source input rather than a candidate-output\n    field: V4 has no generated script artifact yet, so no later consumer can\n    mistake an Ares-invented hook for the Metis-selected one.\n    ",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresStoryHookDirective.v4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hook_line": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "directive_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresKarmaObjectionAnchorV4": {
+      "doc": "A Karma-reconciled customer objection Ares must address, not invent.",
+      "fields": {
+        "anchor_id": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "objection": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresStoryBeatV4": {
+      "doc": "One semantic story slot; Athena still owns camera and render grammar.",
+      "fields": {
+        "beat_index": [
+          {
+            "name": "NonNegativeInt"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "arc_stage": [
+          {
+            "name": "StoryFunctionV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "story_function": [
+          {
+            "name": "StoryFunctionV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scene_intent": [
+          {
+            "name": "NonBlankStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "used_claim_ids": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "tuple": []
+          }
+        ],
+        "addresses_anchor_ids": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "NonBlankStr"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "tuple": []
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresStoryNarrativeBriefV4": {
+      "doc": "Karma-sealed story arc that Ares may turn into a script, never re-plan.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresStoryNarrativeBrief.v4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "mode": [
+          {
+            "name": "StoryModeV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "beats": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresStoryBeatV4"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "karma_objection_anchors": [
+          {
+            "generic": "tuple",
+            "args": [
+              {
+                "name": "AresKarmaObjectionAnchorV4"
+              },
+              {
+                "ellipsis": true
+              }
+            ]
+          },
+          {
+            "constraint": "Field",
+            "kwargs": {
+              "min_length": 1
+            },
+            "refs": {}
+          }
+        ],
+        "story_brief_digest": [
+          {
+            "name": "DigestStr"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    },
+    "AresCreateStoryRequestV4": {
+      "doc": "Ares input for a complete, authority-bound UGC or informational story.",
+      "fields": {
+        "contract_version": [
+          {
+            "generic": "Literal",
+            "args": [
+              {
+                "value": "AresCreateStoryRequest.v4"
+              }
+            ]
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "scope": [
+          {
+            "name": "AresStoryRequestScopeV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "authority": [
+          {
+            "name": "AresStoryAuthorityBundleV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "evidence_bundle": [
+          {
+            "name": "AresStoryEvidenceBundleV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "narrative_brief": [
+          {
+            "name": "AresStoryNarrativeBriefV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ],
+        "hook_directive": [
+          {
+            "name": "AresStoryHookDirectiveV4"
+          },
+          {
+            "ellipsis": true
+          }
+        ]
+      },
+      "config": {
+        "name": "_FROZEN_STRICT"
+      },
+      "base": "BaseModel"
+    }
+  },
+  "exports": [
+    "StoryModeV4",
+    "StoryFunctionV4",
+    "UGC_STORY_SLOT_SEQUENCE_V4",
+    "INFO_SHORT_SLOT_SEQUENCE_V4",
+    "story_slot_sequence_v4",
+    "AresStoryRequestScopeV4",
+    "story_authority_ref_receipt_digest_v4",
+    "AresStoryAuthorityRefV4",
+    "AresStoryAuthorityBundleV4",
+    "AresStoryEvidenceAnchorV4",
+    "AresStoryEvidenceBundleV4",
+    "AresStoryHookDirectiveV4",
+    "AresKarmaObjectionAnchorV4",
+    "AresStoryBeatV4",
+    "AresStoryNarrativeBriefV4",
+    "AresCreateStoryRequestV4",
+    "ares_create_story_request_v4_schema_descriptor",
+    "ares_create_story_request_v4_schema_digest",
+    "request_content_digest_v4"
+  ]
+}
