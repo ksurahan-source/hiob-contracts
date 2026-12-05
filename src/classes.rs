@@ -26,14 +26,25 @@ pub fn frozen_classes(m: &Bound<'_, PyModule>, schema: &str) -> PyResult<()> {
                     .get_item("factory")?
                     .expect("class schema factory")
                     .extract::<String>()?;
-                kw.set_item("default_factory", builtins.getattr(factory)?)?;
+                let ctor = match m.dict().get_item(&factory)? {
+                    Some(ctor) => ctor,
+                    None => builtins.getattr(factory)?,
+                };
+                kw.set_item("default_factory", ctor)?;
                 fields.append((n, ty, dc.call_method("field", (), Some(&kw))?))?;
             } else {
                 fields.append((n, ty, default))?;
             }
         }
         let kw = PyDict::new(py);
-        kw.set_item("frozen", true)?;
+        kw.set_item(
+            "frozen",
+            spec.cast::<PyDict>()?
+                .get_item("frozen")?
+                .map(|v| v.is_truthy())
+                .transpose()?
+                .unwrap_or(true),
+        )?;
         let c = dc.call_method("make_dataclass", (&name, fields), Some(&kw))?;
         c.setattr("__module__", m.name()?)?;
         let doc = spec.get_item("doc")?;

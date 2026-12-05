@@ -1,0 +1,28 @@
+{
+  "LocalePack": {
+    "fields": [
+      [
+        "code",
+        "str"
+      ],
+      [
+        "aliases",
+        "tuple[str, ...]"
+      ],
+      [
+        "voice_provider",
+        "str"
+      ],
+      [
+        "tts_language",
+        "str"
+      ],
+      [
+        "default_ethnicity",
+        "str"
+      ]
+    ],
+    "doc": "The Modal-side knobs that vary by locale, in one place.\n\ncode              — canonical short code used across layers (ko/en/...).\naliases           — language strings (brief.locale/language/lang) mapping here.\nvoice_provider    — TTS provider (Napkin I5 routing: ko→typecast, en→elevenlabs).\ntts_language      — provider language tag (Typecast ISO 639-3 `kor`, ...).\ndefault_ethnicity — cast face default when the brief sets no target_ethnicity.",
+    "frozen": true
+  }
+}
