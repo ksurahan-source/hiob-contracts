@@ -544,6 +544,13 @@ binding = "PyO3"
 features = ["overnight_first_customer_v2"]
 args = ["--locked"]
 
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_contracts.all_beat_video"
+path = "Cargo.toml"
+binding = "PyO3"
+features = ["all_beat_video"]
+args = ["--locked"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hiob_contracts*"]

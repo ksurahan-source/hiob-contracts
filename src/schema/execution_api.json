@@ -3623,5 +3623,188 @@
         "doc": null
       }
     }
+  },
+  "StrictAllBeatArtifactRefV1": {
+    "methods": {
+      "_tuple_fields": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryBeatSpecV1": {
+    "methods": {
+      "_reference_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_references_to_beat": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryBeatSpecV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "FactoryBeatManifestV1": {
+    "methods": {
+      "_beats_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_all_beats": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'FactoryBeatManifestV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatVideoRequestV1": {
+    "methods": {
+      "_reference_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_request": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'BeatVideoRequestV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatVideoReceiptV1": {
+    "methods": {
+      "_bind_success_artifact": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'BeatVideoReceiptV1'"
+        },
+        "doc": null
+      },
+      "binds_request": {
+        "receiver": "self",
+        "annotations": {
+          "request": "BeatVideoRequestV1",
+          "return": "bool"
+        },
+        "doc": null
+      }
+    }
+  },
+  "BeatArtifactSetReceiptV1": {
+    "methods": {
+      "_receipts_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_complete_set": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'BeatArtifactSetReceiptV1'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AtroposFanInManifestV2": {
+    "methods": {
+      "_artifacts_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_fan_in": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AtroposFanInManifestV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "AtroposFanInManifestV3": {
+    "methods": {
+      "_audio_tuple": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "Any",
+          "return": "Any"
+        },
+        "doc": null
+      },
+      "_bind_fan_in": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'AtroposFanInManifestV3'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "HephaestusFinalRenderReceiptV2": {
+    "methods": {
+      "_durable_output_url": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_final_render": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'HephaestusFinalRenderReceiptV2'"
+        },
+        "doc": null
+      }
+    }
+  },
+  "ReelsFactoryReceiptV2": {
+    "methods": {
+      "_durable_output_url": {
+        "receiver": "cls",
+        "annotations": {
+          "value": "str",
+          "return": "str"
+        },
+        "doc": null
+      },
+      "_bind_terminal_success": {
+        "receiver": "self",
+        "annotations": {
+          "return": "'ReelsFactoryReceiptV2'"
+        },
+        "doc": null
+      }
+    }
   }
 }

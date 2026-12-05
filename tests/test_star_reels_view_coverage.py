@@ -1,6 +1,8 @@
 """Fail-closed coverage for Star Reels view state projections."""
 
 from copy import deepcopy
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -21,11 +23,6 @@ from hiob_contracts import (
 from hiob_contracts.star_reels_view_v1 import (
     _ReelsFactoryReadyReceiptV1,
     _StarReelsBudgetV2,
-)
-from tests.test_all_beat_video_contracts import (
-    AUTHORITY_DIGEST,
-    _artifact_set,
-    _factory_receipt,
 )
 from tests.test_star_reels_view_v1 import (
     DIGEST,
@@ -190,6 +187,7 @@ def test_v1_view_rejects_every_invalid_review_and_run_shape() -> None:
 
 
 def test_v2_budget_and_ready_view_bind_all_paid_lanes() -> None:
+    chain = json.loads((Path(__file__).parent / "native" / "all-beat.json").read_text())
     invalid_budget = {
         "script": 1,
         "image": 2,
@@ -223,12 +221,12 @@ def test_v2_budget_and_ready_view_bind_all_paid_lanes() -> None:
                 "fallbacks": 0,
                 "character_lock": 0,
                 "all_beat_count": 2,
-                "paid_budget_authority_digest": AUTHORITY_DIGEST,
-                "beat_artifact_set_receipt": _artifact_set(),
+                "paid_budget_authority_digest": chain["manifest"]["paid_budget_authority_digest"],
+                "beat_artifact_set_receipt": chain["artifact_set"],
             },
             "review_digest": None,
             "receipts": {
-                "factory": _factory_receipt(),
+                "factory": chain["factory_receipt"],
                 "script_approval": None,
                 "plan_approval": None,
             },
@@ -236,6 +234,11 @@ def test_v2_budget_and_ready_view_bind_all_paid_lanes() -> None:
             "error": None,
         }
     )
+    mismatched = view.model_dump(mode="json")
+    for field in ["image", "video", "voice", "all_beat_count"]:
+        mismatched["budget"][field] = 1
+    with pytest.raises(ValidationError, match="artifact count"):
+        StarReelsViewV2.model_validate(mismatched)
     unsealed = view.model_copy(
         update={
             "budget": view.budget.model_copy(
